@@ -108,7 +108,7 @@ arc-rival-shadow = The campaign is open, and { $rival } turns up wherever you go
 arc-rival-offer = { $rival } has made you an offer.
 arc-rival-pact = The pact with { $rival } is holding.
 arc-rival-lead-up = { $rival } has called you out to a public debate at { $hall } before the vote.
-arc-rival-showdown = The debate with { $rival } at { $hall } is on { $clock_month } { $clock_day }. { $chair_cast ->
+arc-rival-showdown = The debate with { $rival } at { $hall } must be held before { $clock_month } { $clock_day }: go any day until then. { $chair_cast ->
         [yes] { $chair }, from the paper, is in the chair and puts the last question.
        *[no] Nobody is in the chair, so { $rival } puts every question.
     }

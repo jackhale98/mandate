@@ -86,8 +86,10 @@ describe("asks and promises", () => {
     if (desk) {
       const go = within(item).getByTestId(`ask-go-${work.id}`);
       expect(go.getAttribute("aria-label")).toMatch(new RegExp(`% chance\\)$`));
+      // One tap walks there and sorts it out on arrival (playtest 2026-12-15: arriving needed the pocket again).
+      expect(go.textContent).toContain("Sort it out at");
       fireEvent.click(go);
-      expect(visit).toHaveBeenCalledWith(desk.location);
+      expect(visit).toHaveBeenCalledWith(desk.location, expect.any(Function));
       expect(casework).not.toHaveBeenCalled();
       expect(within(item).queryByTestId(`ask-casework-${work.id}`)).toBeNull();
       // Quick mode keeps "Sort it out" from the list.

@@ -47,7 +47,7 @@
         {
           "factor": "record",
           "key": "factor-record",
-          "margin_pm": 710
+          "margin_pm": 708
         },
         {
           "factor": "party",
@@ -124,7 +124,9 @@
       "decisions": "0",
       "elections_won": "0",
       "laws_passed": "0",
+      "months": "0",
       "posts_held": "1",
+      "span": "months",
       "years": "0"
     }
   },
@@ -156,6 +158,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.3.S0.-.B2GE.BR43.-.Y8SS3.RJV",
-  "build": "0.1.0 · 68cdd21a"
+  "code": "M1.3.S0.-.B2GE.BR43.-.CSIDL.KC7",
+  "build": "0.1.0 · 35b24863"
 }

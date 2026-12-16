@@ -5,8 +5,8 @@
       "asker": "Saul Stonewood",
       "body_key": "talk-body-council",
       "chamber_key": "talk-body-council",
-      "days": "14",
-      "here_key": "talk-place-council_chamber",
+      "days": "3",
+      "here": "Quarryrow",
       "office_key": "talk-office-mayor",
       "player": "Wilma Fair",
       "post_key": "talk-body-council-member",
@@ -1030,19 +1030,6 @@
         },
         {
           "about": {
-            "person": 929,
-            "type": "person"
-          },
-          "available": true,
-          "kind": "person",
-          "label": "Xan Sallow",
-          "label_key": "occupation-shopkeeper",
-          "likely": false,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
             "person": 933,
             "type": "person"
           },
@@ -1303,19 +1290,6 @@
         },
         {
           "about": {
-            "person": 1757,
-            "type": "person"
-          },
-          "available": true,
-          "kind": "person",
-          "label": "Alba Graywood",
-          "label_key": "occupation-retiree",
-          "likely": false,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
             "person": 1758,
             "type": "person"
           },
@@ -1381,19 +1355,6 @@
         },
         {
           "about": {
-            "person": 1764,
-            "type": "person"
-          },
-          "available": true,
-          "kind": "person",
-          "label": "Neve Lark",
-          "label_key": "occupation-resident",
-          "likely": false,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
             "person": 1765,
             "type": "person"
           },
@@ -1420,6 +1381,19 @@
         },
         {
           "about": {
+            "person": 1768,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Cosmo Lowewood",
+          "label_key": "occupation-resident",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
             "person": 1769,
             "type": "person"
           },
@@ -1438,7 +1412,7 @@
           },
           "available": true,
           "kind": "person",
-          "label": "Frida North",
+          "label": "Lucan Rowe",
           "label_key": "occupation-resident",
           "likely": false,
           "odds": null,
@@ -1451,7 +1425,7 @@
           },
           "available": true,
           "kind": "person",
-          "label": "Felix Rowefield",
+          "label": "Mina Oakfield",
           "label_key": "occupation-resident",
           "likely": false,
           "odds": null,
@@ -1464,8 +1438,8 @@
           },
           "available": true,
           "kind": "person",
-          "label": "Milo Roweley",
-          "label_key": "occupation-retiree",
+          "label": "Felix Rowefield",
+          "label_key": "occupation-resident",
           "likely": false,
           "odds": null,
           "unavailable_key": null
@@ -1498,25 +1472,12 @@
         },
         {
           "about": {
-            "person": 1935,
-            "type": "person"
-          },
-          "available": true,
-          "kind": "person",
-          "label": "Mara Varga",
-          "label_key": "occupation-resident",
-          "likely": false,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
             "person": 1936,
             "type": "person"
           },
           "available": true,
           "kind": "person",
-          "label": "Kit Ironfield",
+          "label": "Felix Achterwell",
           "label_key": "occupation-resident",
           "likely": false,
           "odds": null,

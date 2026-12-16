@@ -180,9 +180,10 @@ pub struct SceneGroupView {
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
 #[ts(export)]
 pub struct ScenePromptView {
-    /// Who puts it: the other side, or the chair.
+    /// Who puts it: the other side, or the chair; none when someone in the
+    /// crowd does (the prompt's words name them).
     pub speaker: Option<PersonRefView>,
-    /// `other` | `chair`.
+    /// `other` | `chair` | `crowd`.
     pub by: String,
     /// The source's id (`broken_promise`, `top_worry`, …).
     pub source: String,
@@ -371,7 +372,10 @@ pub struct ArcSceneView {
     pub available: bool,
     /// Why not, as a Fluent key, when it is open and cannot be begun.
     pub blocked_key: Option<String>,
-    pub last_day: Option<DateView>,
+    /// The day it can no longer be begun (the stage's clock: an empty chair
+    /// on the day), as every row naming it shows it: the day played when
+    /// this turn is the last (`days_left` 0).
+    pub before: Option<DateView>,
     pub days_left: Option<u32>,
     pub other: Option<PersonRefView>,
     pub chair: Option<PersonRefView>,
@@ -501,8 +505,21 @@ fn changes(groups: &[String], spans: &[Span], margin: f64) -> Vec<SceneChangeVie
         .collect()
 }
 
-fn args_of(v: &[(String, String)]) -> BTreeMap<String, String> {
-    v.iter().cloned().collect()
+/// An item's arguments; one that names an ask (`ask`: a promise kept or
+/// broken) takes the ask's own too, which its name reads ("A meeting in
+/// { $asker_hood }"; playtest 2026-12-15). Its own win a clash.
+fn args_of(engine: &Engine, v: &[(String, String)]) -> BTreeMap<String, String> {
+    let mut a: BTreeMap<String, String> = v.iter().cloned().collect();
+    if let Some(id) = a.get("ask").and_then(|x| x.parse::<u32>().ok()) {
+        let asks = &engine.state().asks;
+        let ask = mandate_sim::asks::AskId(id);
+        if let Some(x) = asks.get(ask).or_else(|| asks.past(ask)) {
+            for (k, v) in crate::narrative::ask_args(engine, x) {
+                a.entry(k).or_insert(v);
+            }
+        }
+    }
+    a
 }
 
 fn halves(t: VisitTime) -> u32 {
@@ -718,7 +735,7 @@ fn build(engine: &Engine, arc: u32, beat: &str, known: bool) -> Option<ArcSceneV
     // A table's bill, named in every line of the scene (its want, its
     // offers, the result and the paper).
     if let Some(t) = &v.table {
-        args.extend(args_of(&t.args));
+        args.extend(args_of(engine, &t.args));
     }
     let text = |suffix: &str| TextView::of(format!("{}-{suffix}", v.text), args.clone());
     let keys: Vec<String> = v.groups.iter().map(|g| g.key.clone()).collect();
@@ -752,12 +769,13 @@ fn build(engine: &Engine, arc: u32, beat: &str, known: bool) -> Option<ArcSceneV
         by: match p.by {
             mandate_content::exchange::Speaker::Other => "other",
             mandate_content::exchange::Speaker::Chair => "chair",
+            mandate_content::exchange::Speaker::Crowd => "crowd",
         }
         .into(),
         source: p.source.key().into(),
         text: {
             let mut a = args.clone();
-            a.extend(args_of(&p.args));
+            a.extend(args_of(engine, &p.args));
             TextView::of(p.key.clone(), a)
         },
         event: p.event.map(|e| e.0),
@@ -789,12 +807,12 @@ fn build(engine: &Engine, arc: u32, beat: &str, known: bool) -> Option<ArcSceneV
                 .collect();
             let (answer, answer_key) = answer_key(o.answer);
             let mut largs = args.clone();
-            largs.extend(args_of(&o.args));
+            largs.extend(args_of(engine, &o.args));
             SceneOptionView {
                 id: o.id.clone(),
                 kind: o.kind.key().into(),
                 label: TextView::of(o.label_key.clone(), largs),
-                args: args_of(&o.args),
+                args: args_of(engine, &o.args),
                 answers: o.answers,
                 safe: o.kind == MoveKind::Pass,
                 prep: o.prep,
@@ -808,7 +826,7 @@ fn build(engine: &Engine, arc: u32, beat: &str, known: bool) -> Option<ArcSceneV
                     .iter()
                     .map(|n| {
                         let mut a = args.clone();
-                        a.extend(args_of(&n.args));
+                        a.extend(args_of(engine, &n.args));
                         TextView::of(n.key.clone(), a)
                     })
                     .collect(),
@@ -820,7 +838,7 @@ fn build(engine: &Engine, arc: u32, beat: &str, known: bool) -> Option<ArcSceneV
 
     let locked = v.locked.as_ref().map(|l| {
         let mut a = args.clone();
-        a.extend(args_of(&l.args));
+        a.extend(args_of(engine, &l.args));
         SceneLockedView {
             kind: l.kind.key().into(),
             text: TextView::of(l.key.clone(), a),
@@ -912,13 +930,18 @@ fn build(engine: &Engine, arc: u32, beat: &str, known: bool) -> Option<ArcSceneV
         halves: halves(v.time),
         available,
         blocked_key,
-        // Begun on or before its last day: this turn is the last when the
-        // day after it falls in this turn (counted from the day played).
-        last_day: v.last_day.map(|d| clock.after(d).0),
+        // Begun before its day (the clock): this turn is the last when that
+        // day falls in this turn (counted from the day played).
+        before: v
+            .last_day
+            .filter(|d| *d >= today)
+            .and(run.clock)
+            .map(|d| clock.on(d).0),
         days_left: v
             .last_day
             .filter(|d| *d >= today)
-            .map(|d| clock.left_after(d)),
+            .and(run.clock)
+            .map(|d| clock.left_on(d)),
         other: v.other.and_then(|id| person_ref(engine, id)),
         chair: v.chair.and_then(|id| person_ref(engine, id)),
         second: v.second.and_then(|id| person_ref(engine, id)),
@@ -939,7 +962,7 @@ fn build(engine: &Engine, arc: u32, beat: &str, known: bool) -> Option<ArcSceneV
                 list.iter()
                     .map(|(k, a)| {
                         let mut x = args.clone();
-                        x.extend(args_of(a));
+                        x.extend(args_of(engine, a));
                         TextView::of(k.clone(), x)
                     })
                     .collect()
@@ -961,7 +984,8 @@ fn build(engine: &Engine, arc: u32, beat: &str, known: bool) -> Option<ArcSceneV
 }
 
 /// A scene the player can begin now or has under way, for Today's "Needs
-/// you": (run, `<stage>.<beat>`, the last day it can be begun).
+/// you": (run, `<stage>.<beat>`, the day it can no longer be begun: the
+/// stage's clock).
 pub fn scenes_waiting(engine: &Engine) -> Vec<(u32, String, Option<mandate_core::SimDate>)> {
     let st = engine.state();
     let content = engine.content();
@@ -970,7 +994,7 @@ pub fn scenes_waiting(engine: &Engine) -> Vec<(u32, String, Option<mandate_core:
             .into_iter()
             .filter_map(|(run, b, _)| {
                 let r = st.arcs.run(run)?;
-                Some((run.0, b.key(), exchange::last_day(r)))
+                Some((run.0, b.key(), r.clock))
             })
             .collect();
     for r in st.arcs.runs.iter().chain(&st.arcs.scenes) {

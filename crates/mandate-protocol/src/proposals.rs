@@ -269,6 +269,16 @@ pub fn family_record_args(engine: &Engine, p: &PolicyInstance) -> BTreeMap<Strin
         .unwrap_or_default()
 }
 
+/// The bill a conversation's choice is about when its id names it: a
+/// broker asked to bring the members round on it (`choice.broker.lobby.<id>`).
+pub(crate) fn choice_bill(id: &str) -> Option<u32> {
+    use mandate_sim::actions::broker::Opening;
+    match Opening::parse(id)? {
+        Opening::Lobby { policy } => Some(policy),
+        _ => None,
+    }
+}
+
 /// The outcome of a command that names a bill by its key (`bill_key`: a
 /// word with a colleague about it, "came round on { $bill }"): a family
 /// bill's slots come with it, the record's, so the toast renders whole.
@@ -284,7 +294,9 @@ pub fn command_bill_args(
     }
     let policy = match command {
         mandate_sim::Command::Player(PlayerCommand::Talk { topic, .. }) => {
-            lobbying::parse_id(topic).map(|(p, _)| p)
+            lobbying::parse_id(topic)
+                .map(|(p, _)| p)
+                .or_else(|| choice_bill(topic))
         }
         _ => None,
     };

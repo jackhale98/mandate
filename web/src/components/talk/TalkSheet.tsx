@@ -29,6 +29,7 @@ import type { TopicView } from "../../engine/protocol/TopicView";
 import { useGame } from "../../state/gameStore";
 import { topicLabel } from "../asks/choiceText";
 import { placeName } from "../../places/labels";
+import type { LocationView } from "../../engine/protocol/LocationView";
 import { roleText } from "../CharacterSheet";
 import { Portrait } from "../portrait/Portrait";
 import { keepLook, lookVariant } from "../portrait/look";
@@ -462,7 +463,7 @@ function Dialogue({ v, x, conv, onLost }: { v: TalkView; x: ExchangeView | null;
     </>
   );
 
-  const choice = (id: string, opts: { label: string; onChoose: () => void; disabled?: boolean; why?: string | null; odds?: number | null; opens?: boolean; asked?: boolean; kind?: string; testId?: string; describedBy?: string | undefined; costs?: string | null }) => {
+  const choice = (id: string, opts: { label: string; onChoose: () => void; disabled?: boolean; why?: string | null; go?: LocationView | null; odds?: number | null; opens?: boolean; asked?: boolean; kind?: string; testId?: string; describedBy?: string | undefined; costs?: string | null }) => {
     const disabled = !!opts.disabled || busy;
     const whyId = opts.why ? `dlg-why-${id.replace(/\W/g, "-")}` : undefined;
     const costId = opts.costs ? `dlg-cost-${id.replace(/\W/g, "-")}` : undefined;
@@ -501,8 +502,25 @@ function Dialogue({ v, x, conv, onLost }: { v: TalkView; x: ExchangeView | null;
         )}
         {opts.why && (
           <p className="dlg-why" id={whyId} data-testid="talk-why">
-            {tr.t(opts.why)}
+            {/* Done somewhere else: the engine names where, and Go goes there (playtest 2026-12-15). */}
+            {opts.go && opts.why === "talk-why-verb-place" ? tr.t("talk-why-verb-place-at", { place: placeName(tr, opts.go) }) : tr.t(opts.why)}
           </p>
+        )}
+        {opts.why && opts.go && (
+          <button
+            type="button"
+            className="btn btn-sm dlg-why-go"
+            disabled={busy}
+            data-testid="talk-why-go"
+            onClick={() => {
+              const to = opts.go;
+              if (!to) return;
+              void openTalk(null);
+              void visit(to.location);
+            }}
+          >
+            {tr.t("ui-talk-go", { place: placeName(tr, opts.go) })}
+          </button>
         )}
       </li>
     );
@@ -613,6 +631,7 @@ function Dialogue({ v, x, conv, onLost }: { v: TalkView; x: ExchangeView | null;
             label: topicLabel(tr, t),
             disabled: !t.available,
             why: t.available || shared.has(t.unavailable_key ?? "") ? null : t.unavailable_key,
+              go: t.go ?? null,
             describedBy: !t.available ? statusId : undefined,
             costs: costLine(tr, t),
             testId: "talk-gossip-piece",
@@ -651,6 +670,7 @@ function Dialogue({ v, x, conv, onLost }: { v: TalkView; x: ExchangeView | null;
               label: topicLabel(tr, t),
               disabled: !t.available,
               why: t.available || shared.has(t.unavailable_key ?? "") ? null : t.unavailable_key,
+              go: t.go ?? null,
               describedBy: !t.available ? statusId : undefined,
               odds: t.odds,
               costs: costLine(tr, t),
@@ -694,6 +714,7 @@ function Dialogue({ v, x, conv, onLost }: { v: TalkView; x: ExchangeView | null;
               label: topicLabel(tr, t),
               disabled: !t.available,
               why: t.available || shared.has(t.unavailable_key ?? "") ? null : t.unavailable_key,
+              go: t.go ?? null,
               describedBy: !t.available ? statusId : undefined,
               odds: t.odds,
               costs: costLine(tr, t),
@@ -750,6 +771,7 @@ function Dialogue({ v, x, conv, onLost }: { v: TalkView; x: ExchangeView | null;
               label: tr.t("ui-talk-about-none"),
               disabled: !topic.available,
               why: topic.available || shared.has(topic.unavailable_key ?? "") ? null : topic.unavailable_key,
+              go: topic.go ?? null,
               odds: topic.odds,
               testId: "talk-subject",
               onChoose: () => ask(topic, null),
@@ -760,6 +782,7 @@ function Dialogue({ v, x, conv, onLost }: { v: TalkView; x: ExchangeView | null;
                 label: aboutText(tr, c.label, c.label_key, c.label_args),
                 disabled: !c.available,
                 why: c.available || shared.has(c.unavailable_key ?? "") ? null : c.unavailable_key,
+                go: c.unavailable_key === topic.unavailable_key ? (topic.go ?? null) : null,
                 describedBy: !c.available ? statusId : undefined,
                 odds: c.odds,
                 testId: "talk-subject",

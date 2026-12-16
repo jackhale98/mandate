@@ -91,6 +91,30 @@ fn hood_name(engine: &Engine, h: NeighborhoodId) -> String {
 }
 
 /// A fault as the client shows it.
+/// A fault's name, what was wrong, where and since when, for a line about
+/// it once it is fixed and gone from the queue (an ask about it, resolved,
+/// still names it): read from its first event. `(name_key, what_key,
+/// hood, opened)`; `None` if the log no longer holds it.
+pub fn past_fault(
+    engine: &Engine,
+    fault: FaultId,
+) -> Option<(String, String, String, mandate_core::time::SimDate)> {
+    let st = engine.state();
+    let e = st.events.iter().find(|e| {
+        matches!(&e.kind, mandate_sim::events::EventKind::Fault { fault: id, .. } if *id == fault.0)
+    })?;
+    let mandate_sim::events::EventKind::Fault { template, hood, .. } = &e.kind else {
+        return None;
+    };
+    let text = engine.content().fault(template)?.text.clone();
+    Some((
+        format!("{text}name"),
+        format!("{text}what"),
+        hood_name(engine, NeighborhoodId(*hood)),
+        e.date,
+    ))
+}
+
 pub fn fault_view(engine: &Engine, f: &Fault) -> FaultView {
     let st = engine.state();
     let content = engine.content();

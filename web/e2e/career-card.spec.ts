@@ -74,7 +74,7 @@ test("step away → the career card → Copy, Share's fallback → start from it
   await expect(card).toHaveAttribute("data-unfinished", "true");
   await expect(card.getByRole("heading", { name: fixture.name })).toBeVisible();
   await expect(card).toContainText(fixture.town);
-  await expect(card.getByTestId("card-opening-rating")).toContainText(/rated \d+%/);
+  await expect(card.getByTestId("card-opening-rating")).toContainText(/trial runs from here were won \(\d+%\)/);
   await expect(card.getByTestId("card-code")).toHaveText(fixture.code);
   await expect(card).not.toContainText("⟦");
   // No more turns: the bar offers the epilogue.

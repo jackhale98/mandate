@@ -383,18 +383,26 @@ pub fn ask_args(engine: &Engine, a: &mandate_sim::asks::Ask) -> BTreeMap<String,
             // The fault it is about (DEC-114): its name, what is wrong,
             // where, and since when.
             Need::Fixed { fault } => {
-                if let Some(f) = st.upkeep.get(*fault) {
-                    let v = crate::upkeep::fault_view(engine, f);
-                    put(&mut args, "fault_key", v.name_key.clone());
-                    put(&mut args, "fault_what_key", v.what_key.clone());
-                    let hood = v.args.get("hood").cloned().unwrap_or_default();
+                // Fixed and gone from the queue (a resolved ask still
+                // names it, playtest 2): from its first event.
+                let known = match st.upkeep.get(*fault) {
+                    Some(f) => {
+                        let v = crate::upkeep::fault_view(engine, f);
+                        let hood = v.args.get("hood").cloned().unwrap_or_default();
+                        Some((v.name_key, v.what_key, hood, f.opened))
+                    }
+                    None => crate::upkeep::past_fault(engine, *fault),
+                };
+                if let Some((name_key, what_key, hood, opened)) = known {
+                    put(&mut args, "fault_key", name_key);
+                    put(&mut args, "fault_what_key", what_key);
                     put(&mut args, "fault_hood", hood.clone());
                     // What is wrong names its neighbourhood as `$hood`.
                     args.entry("hood".into()).or_insert(hood);
                     put(
                         &mut args,
                         "fault_month_key",
-                        format!("month-{}", f.opened.calendar().month),
+                        format!("month-{}", opened.calendar().month),
                     );
                 }
             }

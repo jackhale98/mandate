@@ -9,7 +9,7 @@ import type { CardRaceView } from "../../engine/protocol/CardRaceView";
 import type { PostDto } from "../../engine/protocol/PostDto";
 import type { RatingView } from "../../engine/protocol/RatingView";
 import type { Translator } from "../../i18n/fluent";
-import { formatDate } from "../../i18n/format";
+import { formatDate, formatExpected } from "../../i18n/format";
 import { actArgs } from "../act/actArgs";
 
 /** Lines of the copied text the lists are cut to (the card on screen shows them all). */
@@ -46,16 +46,18 @@ export function ratingText(tr: Translator, r: RatingView | null): string {
   return facts.length ? `${head}: ${facts.join(", ")}` : head;
 }
 
-export function whoText(tr: Translator, c: CareerCardView): string {
+/** Party and town, with the name (the copied text) or without it (under the name in large type: never said twice). */
+export function whoText(tr: Translator, c: CareerCardView, withName = true): string {
+  if (!withName) return c.party ? tr.t("ui-card-who-rest", { party: c.party, town: c.town }) : tr.t("ui-card-who-rest-independent", { town: c.town });
   return c.party ? tr.t("ui-card-who", { name: c.name, party: c.party, town: c.town }) : tr.t("ui-card-who-independent", { name: c.name, town: c.town });
 }
 
 export function worldText(tr: Translator, c: CareerCardView): string {
-  return tr.t("ui-card-world", {
-    size: tr.t(`ui-card-size-${c.world.size}`),
-    scenario: c.world.scenario_key ? tr.t(c.world.scenario_key) : tr.t("ui-card-world-random"),
-    constitution: tr.t(c.world.constitution_key),
-  });
+  const size = tr.t(`ui-card-size-${c.world.size}`);
+  const constitution = tr.t(c.world.constitution_key);
+  // A world made with no scenario names none ("a random country" read as a joke).
+  if (!c.world.scenario_key) return tr.t("ui-card-world-plain", { size, constitution });
+  return tr.t("ui-card-world", { size, scenario: tr.t(c.world.scenario_key), constitution });
 }
 
 /** Where and on what play began, and how far on. */
@@ -103,7 +105,9 @@ export function endedWhen(tr: Translator, c: CareerCardView): string {
 export function figureText(tr: Translator, c: CareerCardView): string {
   const f = c.figure;
   if (f.rated === 0) return tr.t("ui-card-figure-none");
-  return tr.t("ui-card-figure-value", { over: signed(f.over_pm), wins: f.wins, rated: f.rated, expected: (f.expected_pm / 1000).toFixed(2) });
+  // Plain words (playtest 2026-12-15): races won, what the trial runs expected, and better or worse by how much.
+  const how = f.over_pm > 0 ? "better" : f.over_pm < 0 ? "worse" : "same";
+  return tr.t("ui-card-figure-value", { over: formatExpected(Math.abs(f.over_pm) / 1000), wins: f.wins, rated: f.rated, expected: formatExpected(f.expected_pm / 1000), how });
 }
 
 /** A line's first letter in capitals (an arc's title opens lower case: "the plant"). */

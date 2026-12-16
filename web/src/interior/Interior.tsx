@@ -26,6 +26,7 @@ import { roomFor } from "./roomCache";
 import { setTalkStage, useTalkStage, type TalkStage } from "../components/talk/stage";
 import { keepLook, lookVariant } from "../components/portrait/look";
 import "./interior.css";
+import { useProposal } from "../components/proposal/proposalStore";
 import { powerProfile, reducedMotion, useSettings } from "../state/settings";
 
 /** What tests see (`window.__interior`). */
@@ -78,6 +79,7 @@ export function Interior() {
   const [pack, setPack] = useState<ArtPack | null>(null);
   const [failed, setFailed] = useState<string | null>(null);
   const [hot, setHot] = useState<HotspotDef | null>(null);
+  const proposalOpen = useProposal((s) => s.open !== null);
   const [leaving, setLeaving] = useState(false);
   const [near, setNear] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
@@ -314,16 +316,20 @@ export function Interior() {
           if (leaving) leaveInterior();
         }}
       />
+      {/* A proposal's sheet takes the window's place on a phone, not a layer over it (playtest 2026-12-15); the window
+          is back when it closes. */}
       {hot && v && (
-        <HotspotSheet
-          hotspot={hot}
-          view={v}
-          ctx={ctx}
-          onClose={() => {
-            setHot(null);
-            viewRef.current?.focus();
-          }}
-        />
+        <div className="under-sheet" data-under={proposalOpen ? "true" : undefined}>
+          <HotspotSheet
+            hotspot={hot}
+            view={v}
+            ctx={ctx}
+            onClose={() => {
+              setHot(null);
+              viewRef.current?.focus();
+            }}
+          />
+        </div>
       )}
     </div>
   );

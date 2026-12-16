@@ -31,6 +31,17 @@
     "newspaper": null,
     "people": [
       {
+        "id": 1347,
+        "ambient_slot": null,
+        "name": "Odile Zellerfield",
+        "role_key": "occupation-organiser",
+        "tier": "named",
+        "level": "heard",
+        "rumoured": false,
+        "can_talk": true,
+        "has_news": false
+      },
+      {
         "id": 1348,
         "ambient_slot": null,
         "name": "Halle Harrow",
@@ -43,6 +54,7 @@
       }
     ],
     "here_as": [
+      "works",
       "works"
     ],
     "interior": {
@@ -2594,29 +2606,7 @@
         "has_news": false
       },
       {
-        "id": 1673,
-        "ambient_slot": null,
-        "name": "",
-        "role_key": "occupation-shop_steward",
-        "tier": "named",
-        "level": "unknown",
-        "rumoured": false,
-        "can_talk": true,
-        "has_news": false
-      },
-      {
         "id": 1674,
-        "ambient_slot": null,
-        "name": "",
-        "role_key": "occupation-shop_steward",
-        "tier": "named",
-        "level": "unknown",
-        "rumoured": false,
-        "can_talk": true,
-        "has_news": false
-      },
-      {
-        "id": 1808,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-shop_steward",
@@ -2640,8 +2630,6 @@
     ],
     "here_as": [
       "presiding",
-      "visitor",
-      "visitor",
       "visitor",
       "visitor"
     ],

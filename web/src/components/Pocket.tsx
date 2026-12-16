@@ -18,7 +18,7 @@ import { useGame } from "../state/gameStore";
 import { useReport } from "../state/reportStore";
 import { routeFor } from "../state/routing";
 import { isWide } from "../state/devicePrefs";
-import { formatDate, formatMoney } from "../i18n/format";
+import { formatDate, formatMoney, timeLeft } from "../i18n/format";
 import { ActionForm, AGENDA, type FormAction } from "./ActionForm";
 import { TALK_VERBS, VerbTalk } from "./talk/VerbTalk";
 import { placeName } from "../places/labels";
@@ -382,7 +382,7 @@ function Today({ p }: { p: PocketView }) {
         <div>
           <span>{tr.t("ui-slots-short")}</span>
           <b>
-            {p.slots_left}/{p.slot_cap}
+            {timeLeft(p.slots_left, p.half_slot_left)}/{p.slot_cap}
           </b>
         </div>
         <div>

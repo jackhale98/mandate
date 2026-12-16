@@ -47,12 +47,12 @@
         {
           "factor": "record",
           "key": "factor-record",
-          "margin_pm": -558
+          "margin_pm": -562
         },
         {
           "factor": "valence",
           "key": "factor-valence",
-          "margin_pm": 56
+          "margin_pm": 55
         },
         {
           "factor": "issues",
@@ -370,7 +370,9 @@
       "decisions": "0",
       "elections_won": "0",
       "laws_passed": "0",
+      "months": "3",
       "posts_held": "1",
+      "span": "months",
       "years": "0"
     }
   },
@@ -402,6 +404,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.S.S0.-.B2GE.BR43.-.Y8SS3.0BJ",
-  "build": "0.1.0 · 68cdd21a"
+  "code": "M1.S.S0.-.B2GE.BR43.-.CSIDL.NRB",
+  "build": "0.1.0 · 35b24863"
 }

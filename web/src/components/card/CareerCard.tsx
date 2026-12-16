@@ -44,7 +44,7 @@ export function CardBody({ tr, c }: { tr: Translator; c: CareerCardView }) {
           )}
         </p>
         <h3 className="career-card-name">{c.name}</h3>
-        <p className="muted">{whoText(tr, c)}</p>
+        <p className="muted">{whoText(tr, c, false)}</p>
         <p className="muted small">{worldText(tr, c)}</p>
       </header>
       <section>

@@ -21,7 +21,17 @@ import type { WorksNewsView } from "./WorksNewsView";
 /**
  * The pocket (phone and notebook): always available (DEC-079 rule 3).
  */
-export type PocketView = { date: DateView, turn: number, turn_days: number, slots_left: number, slots_total: number, slot_cap: number, late_night_available: boolean, money: number, mandate: number, tracks: TracksView, 
+export type PocketView = { date: DateView, turn: number, turn_days: number, 
+/**
+ * Whole slots left this turn.
+ */
+slots_left: number, 
+/**
+ * Half of a slot is left too (a conversation or a short visit took
+ * the other half): the time left is `slots_left` and a half. One
+ * model for every counter (the bar, Today, a conversation).
+ */
+half_slot_left: boolean, slots_total: number, slot_cap: number, late_night_available: boolean, money: number, mandate: number, tracks: TracksView, 
 /**
  * Visible work in office (0..100), DEC-076.
  */

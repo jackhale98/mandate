@@ -54,7 +54,13 @@ available: boolean,
 /**
  * Why not, as a Fluent key, when it is open and cannot be begun.
  */
-blocked_key: string | null, last_day: DateView | null, days_left: number | null, other: PersonRefView | null, chair: PersonRefView | null, second: PersonRefView | null, groups: Array<SceneGroupView>, 
+blocked_key: string | null, 
+/**
+ * The day it can no longer be begun (the stage's clock: an empty chair
+ * on the day), as every row naming it shows it: the day played when
+ * this turn is the last (`days_left` 0).
+ */
+before: DateView | null, days_left: number | null, other: PersonRefView | null, chair: PersonRefView | null, second: PersonRefView | null, groups: Array<SceneGroupView>, 
 /**
  * Who is in the room, for a crowd (BEING_THERE §2): the people whose
  * routines have them at the scene's place now, then the people who

@@ -587,6 +587,11 @@ pub struct PlaceRef {
     pub id: u32,
     pub name: String,
     pub kind: String,
+    /// A ward's neighbourhoods, by name (a rider says where its project
+    /// goes, not only "Ward 3"); empty, and not written, for anything else.
+    #[ts(as = "Option<Vec<String>>", optional)]
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub within: Vec<String>,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
@@ -1761,6 +1766,7 @@ pub fn office_view(engine: &Engine) -> Option<OfficeView> {
                         id: h.0,
                         name: n.name.clone(),
                         kind: snake(&n.kind),
+                        within: Vec::new(),
                     }
                 })
                 .collect(),
@@ -1773,6 +1779,12 @@ pub fn office_view(engine: &Engine) -> Option<OfficeView> {
                     id: c.id.0,
                     name: c.number.to_string(),
                     kind: "ward".into(),
+                    within: c
+                        .neighborhoods
+                        .iter()
+                        .filter_map(|h| st.world.neighborhoods.get(h.index()))
+                        .map(|n| n.name.clone())
+                        .collect(),
                 })
                 .collect(),
             town_hall_risk: mu

@@ -940,11 +940,31 @@ pub(crate) fn ending_view(engine: &Engine, rec: &LegacyRecord) -> Option<EndingV
                 value: *v,
             })
             .collect(),
-        args: e
-            .facts
-            .iter()
-            .map(|(k, v)| (k.clone(), v.to_string()))
-            .collect_map(),
+        args: {
+            let mut a: BTreeMap<String, String> = e
+                .facts
+                .iter()
+                .map(|(k, v)| (k.clone(), v.to_string()))
+                .collect_map();
+            // How long the act ran, in the words a reader counts in: the
+            // nearest month under a year ("after 10 months", never "after a
+            // year"; sixty days is two months, not one; playtest
+            // 2026-12-15), else the years.
+            let end = rec.closed.unwrap_or(engine.state().calendar.date);
+            let days = rec.began.days_until(end);
+            let year = mandate_core::time::DAYS_PER_YEAR;
+            let months = if days < year {
+                ((days * 12 + year / 2) / year).min(11)
+            } else {
+                days * 12 / year
+            };
+            a.insert("months".into(), months.to_string());
+            a.insert(
+                "span".into(),
+                if months < 12 { "months" } else { "years" }.into(),
+            );
+            a
+        },
     })
 }
 

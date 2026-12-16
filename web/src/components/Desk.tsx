@@ -98,7 +98,10 @@ export function TemplateCard({ t }: { t: TemplateView }) {
         <span>
           {tr.t(t.name_key)} <span className="muted">· {tr.t(`category-${t.category}`)}</span>
         </span>
-        <span className="num muted">{t.support.overall === null ? tr.t(`support-band-${t.support.band}`) : signed(t.support.overall)}</span>
+        {/* The figure with its unit: net support among voters, −100 to +100 (playtest 2026-12-15: "+20" said nothing). */}
+        <span className="num muted" data-testid="template-support">
+          {t.support.overall === null ? tr.t(`support-band-${t.support.band}`) : tr.t("ui-support-net", { n: signed(t.support.overall) })}
+        </span>
       </button>
       {open && stub && (
         <div className="template-body" data-testid="policy-stub">

@@ -1,98 +1,90 @@
 {
-  "absent_votes": [
-    {
-      "args": {},
-      "policy": 662,
-      "stage_key": "stage-vote-council",
-      "title_key": "policy-affordable-housing"
-    }
-  ],
   "alerts": [],
   "arcs": [
     {
       "args": {
-        "above": "Meravale",
-        "away": "684",
+        "above": "Loreshire",
+        "away": "376",
         "chamber_key": "talk-body-council",
-        "clock_day": "7",
+        "clock_day": "4",
         "clock_month_key": "month-3",
         "crisis_key": "crisis-disaster_recovery",
         "day": "1",
-        "hall": "Pelldale",
-        "homes": "562",
-        "hood": "Pelldale",
+        "hall": "Bridgegate",
+        "homes": "277",
+        "hood": "Orchardfield",
         "month_key": "month-2",
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
-        "official": "Vic Alder",
+        "official": "Nadia Gallowaywood",
         "official_cast": "yes",
         "official_role_key": "role-mayor",
-        "organiser": "Neve Petrovley",
-        "organiser_role_key": "occupation-organiser",
-        "place": "Pelldale",
-        "player": "Birgit Wexler",
-        "region": "Meravale",
+        "organiser": "Sana Vargawell",
+        "organiser_role_key": "occupation-shopkeeper",
+        "place": "Halobridge",
+        "player": "Selma Rookley",
+        "region": "Loreshire",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
         "repaired": "0",
-        "town": "Pelldale",
+        "town": "Halobridge",
         "weeks": "1",
         "year": "2020"
       },
       "at": {
-        "id": 6,
+        "id": 8,
         "kind": "municipality",
-        "name": "Pelldale",
+        "name": "Halobridge",
         "name_key": "jurisdiction-municipality",
         "tier": "local"
       },
       "clock": {
-        "days_left": 19,
+        "days_left": 18,
         "due": {
-          "day": 7,
-          "day_number": 737365,
+          "day": 4,
+          "day_number": 737362,
           "month": 3,
           "year": 2020
         },
         "text": {
           "args": {
-            "days": "19"
+            "days": "18"
           },
           "key": "now-clock-days"
         }
       },
       "id": 0,
       "open_beats": 3,
-      "place": "Pelldale",
+      "place": "Halobridge",
       "stage": {
         "args": {
-          "above": "Meravale",
-          "away": "684",
+          "above": "Loreshire",
+          "away": "376",
           "chamber_key": "talk-body-council",
-          "clock_day": "7",
+          "clock_day": "4",
           "clock_month_key": "month-3",
           "crisis_key": "crisis-disaster_recovery",
           "day": "1",
-          "hall": "Pelldale",
-          "homes": "562",
-          "hood": "Pelldale",
+          "hall": "Bridgegate",
+          "homes": "277",
+          "hood": "Orchardfield",
           "month_key": "month-2",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
-          "official": "Vic Alder",
+          "official": "Nadia Gallowaywood",
           "official_cast": "yes",
           "official_role_key": "role-mayor",
-          "organiser": "Neve Petrovley",
-          "organiser_role_key": "occupation-organiser",
-          "place": "Pelldale",
-          "player": "Birgit Wexler",
-          "region": "Meravale",
+          "organiser": "Sana Vargawell",
+          "organiser_role_key": "occupation-shopkeeper",
+          "place": "Halobridge",
+          "player": "Selma Rookley",
+          "region": "Loreshire",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
           "repaired": "0",
-          "town": "Pelldale",
+          "town": "Halobridge",
           "weeks": "1",
           "year": "2020"
         },
@@ -104,10 +96,10 @@
   "asks": [
     {
       "args": {
-        "asker": "Senna Vane",
-        "asker_hood": "Abbeyvale",
-        "asker_occupation": "editor",
-        "asker_role_key": "occupation-editor",
+        "asker": "Sana Vargawell",
+        "asker_hood": "Orchardfield",
+        "asker_occupation": "shopkeeper",
+        "asker_role_key": "occupation-shopkeeper",
         "chamber_key": "talk-body-council",
         "crisis_key": "ask-crisis-disaster_recovery",
         "days": "0",
@@ -115,23 +107,174 @@
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
-        "player": "Birgit Wexler",
-        "region": "Meravale",
+        "official": "Nadia Gallowaywood",
+        "official_role_key": "role-mayor",
+        "player": "Selma Rookley",
+        "region": "Loreshire",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
-        "town": "Pelldale"
+        "town": "Halobridge"
       },
       "asker": {
         "person": {
           "ambient_slot": null,
           "can_talk": false,
           "has_news": true,
-          "id": 1424,
+          "id": 1404,
           "level": "heard",
-          "name": "Senna Vane",
-          "role_key": "occupation-editor",
+          "name": "Sana Vargawell",
+          "role_key": "occupation-shopkeeper",
           "rumoured": false,
-          "tier": "principal"
+          "tier": "named"
+        },
+        "type": "person"
+      },
+      "big": true,
+      "break_lines": [
+        {
+          "args": {
+            "delta": "−10",
+            "name": "Sana Vargawell"
+          },
+          "key": "effect-opinion",
+          "tone": "cost"
+        }
+      ],
+      "days_left": 0,
+      "decline_lines": [
+        {
+          "args": {
+            "delta": "−4",
+            "name": "Sana Vargawell"
+          },
+          "key": "effect-opinion",
+          "tone": "cost"
+        }
+      ],
+      "detail_key": "ask-flood-shelter-detail",
+      "due": {
+        "day": 14,
+        "day_number": 737344,
+        "month": 2,
+        "year": 2020
+      },
+      "due_this_turn": true,
+      "history": "none",
+      "how": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 100,
+        "to": {
+          "kind_key": "town_hall",
+          "location": {
+            "place": 132,
+            "type": "place"
+          },
+          "name": "",
+          "neighborhood": 100,
+          "neighborhood_args": {
+            "centre_town": "Halobridge"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Halobridge"
+        }
+      },
+      "id": 2,
+      "keep_lines": [
+        {
+          "args": {
+            "delta": "+10",
+            "name": "Sana Vargawell"
+          },
+          "key": "effect-opinion",
+          "tone": "gain"
+        },
+        {
+          "args": {
+            "delta": "+1",
+            "hood": "Orchardfield"
+          },
+          "key": "effect-approval-hood",
+          "tone": "gain"
+        }
+      ],
+      "need_key": "ask-flood-shelter-need",
+      "needs": [
+        {
+          "kind": "talk",
+          "progress": null,
+          "state": "current",
+          "watch": false
+        }
+      ],
+      "odds": null,
+      "opened": {
+        "day": 8,
+        "day_number": 737338,
+        "month": 2,
+        "year": 2020
+      },
+      "outcome_key": null,
+      "person": {
+        "ambient_slot": null,
+        "can_talk": false,
+        "has_news": true,
+        "id": 1031,
+        "level": "known",
+        "name": "Nadia Gallowaywood",
+        "role_key": "role-mayor",
+        "rumoured": false,
+        "tier": "principal"
+      },
+      "progress": null,
+      "promise": false,
+      "public": false,
+      "resolved_on": null,
+      "respond_by": {
+        "day": 14,
+        "day_number": 737344,
+        "month": 2,
+        "year": 2020
+      },
+      "status": "offered",
+      "template": "ask.flood_shelter",
+      "title_key": "ask-flood-shelter",
+      "unanswered": false
+    }
+  ],
+  "asks_due_soon": 1,
+  "asks_recent": [
+    {
+      "args": {
+        "asker": "Imre Rasku",
+        "asker_hood": "Churchfield",
+        "asker_occupation": "journalist",
+        "asker_role_key": "occupation-journalist",
+        "chamber_key": "talk-body-council",
+        "crisis_key": "ask-crisis-disaster_recovery",
+        "days": "0",
+        "history": "none",
+        "nation_chamber_key": "talk-body-house",
+        "nation_office_key": "talk-office-president",
+        "office_key": "talk-office-mayor",
+        "player": "Selma Rookley",
+        "region": "Loreshire",
+        "region_chamber_key": "talk-body-regional-assembly",
+        "region_office_key": "talk-office-governor",
+        "town": "Halobridge"
+      },
+      "asker": {
+        "person": {
+          "ambient_slot": null,
+          "can_talk": false,
+          "has_news": false,
+          "id": 1408,
+          "level": "known",
+          "name": "Imre Rasku",
+          "role_key": "occupation-journalist",
+          "rumoured": false,
+          "tier": "named"
         },
         "type": "person"
       },
@@ -140,7 +283,7 @@
         {
           "args": {
             "delta": "−10",
-            "name": "Senna Vane"
+            "name": "Imre Rasku"
           },
           "key": "effect-opinion",
           "tone": "cost"
@@ -155,51 +298,24 @@
         }
       ],
       "days_left": 0,
-      "decline_lines": [
-        {
-          "args": {
-            "delta": "−3",
-            "name": "Senna Vane"
-          },
-          "key": "effect-opinion",
-          "tone": "cost"
-        }
-      ],
+      "decline_lines": [],
       "detail_key": "ask-say-something-detail",
       "due": {
-        "day": 16,
-        "day_number": 737346,
+        "day": 11,
+        "day_number": 737341,
         "month": 2,
         "year": 2020
       },
-      "due_this_turn": true,
+      "due_this_turn": false,
+      "event": 3533,
       "history": "none",
-      "how": {
-        "action": "press",
-        "here": false,
-        "late_night": false,
-        "neighborhood": null,
-        "to": {
-          "kind_key": "news_office",
-          "location": {
-            "place": 108,
-            "type": "place"
-          },
-          "name": "The Pelldale Herald",
-          "neighborhood": 81,
-          "neighborhood_args": {
-            "centre_town": "Pelldale"
-          },
-          "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Pelldale"
-        }
-      },
+      "how": null,
       "id": 1,
       "keep_lines": [
         {
           "args": {
             "delta": "+6",
-            "name": "Senna Vane"
+            "name": "Imre Rasku"
           },
           "key": "effect-opinion",
           "tone": "gain"
@@ -234,124 +350,98 @@
       "progress": null,
       "promise": false,
       "public": true,
-      "resolved_on": null,
-      "respond_by": {
-        "day": 16,
-        "day_number": 737346,
+      "resolved_on": {
+        "day": 12,
+        "day_number": 737342,
         "month": 2,
         "year": 2020
       },
-      "status": "offered",
+      "respond_by": null,
+      "status": "declined",
       "template": "ask.say_something",
       "title_key": "ask-say-something",
-      "unanswered": false
+      "unanswered": true
     },
     {
       "args": {
-        "asker": "Neve Petrovley",
-        "asker_hood": "Pelldale",
-        "asker_occupation": "organiser",
-        "asker_role_key": "occupation-organiser",
+        "asker": "Goran Brackenwood",
+        "asker_hood": "Bridgegate",
+        "asker_occupation": "business_leader",
+        "asker_role_key": "occupation-business_leader",
         "chamber_key": "talk-body-council",
         "crisis_key": "ask-crisis-disaster_recovery",
         "days": "0",
         "history": "none",
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
+        "newcomer": "Anders Nashwell",
+        "newcomer_occupation": "plant_manager",
+        "newcomer_role_key": "occupation-plant_manager",
         "office_key": "talk-office-mayor",
-        "official": "Vic Alder",
-        "official_role_key": "role-mayor",
-        "player": "Birgit Wexler",
-        "region": "Meravale",
+        "player": "Selma Rookley",
+        "region": "Loreshire",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
-        "town": "Pelldale"
+        "town": "Halobridge"
       },
       "asker": {
         "person": {
           "ambient_slot": null,
           "can_talk": false,
-          "has_news": true,
-          "id": 1423,
+          "has_news": false,
+          "id": 1409,
           "level": "detailed",
-          "name": "Neve Petrovley",
-          "role_key": "occupation-organiser",
+          "name": "Goran Brackenwood",
+          "role_key": "occupation-business_leader",
           "rumoured": false,
-          "tier": "named"
+          "tier": "principal"
         },
         "type": "person"
       },
-      "big": true,
+      "big": false,
       "break_lines": [
         {
           "args": {
-            "delta": "−10",
-            "name": "Neve Petrovley"
+            "delta": "−8",
+            "name": "Goran Brackenwood"
           },
           "key": "effect-opinion",
           "tone": "cost"
         }
       ],
       "days_left": 0,
-      "decline_lines": [
-        {
-          "args": {
-            "delta": "−4",
-            "name": "Neve Petrovley"
-          },
-          "key": "effect-opinion",
-          "tone": "cost"
-        }
-      ],
-      "detail_key": "ask-flood-shelter-detail",
+      "decline_lines": [],
+      "detail_key": "ask-meet-the-newcomer-detail",
       "due": {
-        "day": 16,
-        "day_number": 737346,
+        "day": 24,
+        "day_number": 737354,
         "month": 2,
         "year": 2020
       },
-      "due_this_turn": true,
+      "due_this_turn": false,
+      "event": 3532,
       "history": "none",
-      "how": {
-        "action": "talk",
-        "here": true,
-        "late_night": false,
-        "neighborhood": 81,
-        "to": {
-          "kind_key": "town_hall",
-          "location": {
-            "place": 99,
-            "type": "place"
-          },
-          "name": "",
-          "neighborhood": 81,
-          "neighborhood_args": {
-            "centre_town": "Pelldale"
-          },
-          "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Pelldale"
-        }
-      },
-      "id": 2,
+      "how": null,
+      "id": 0,
       "keep_lines": [
         {
           "args": {
-            "delta": "+10",
-            "name": "Neve Petrovley"
+            "delta": "+6",
+            "name": "Goran Brackenwood"
           },
           "key": "effect-opinion",
           "tone": "gain"
         },
         {
           "args": {
-            "delta": "+1",
-            "hood": "Pelldale"
+            "delta": "+5",
+            "name": "Anders Nashwell"
           },
-          "key": "effect-approval-hood",
+          "key": "effect-opinion",
           "tone": "gain"
         }
       ],
-      "need_key": "ask-flood-shelter-need",
+      "need_key": "ask-meet-the-newcomer-need",
       "needs": [
         {
           "kind": "talk",
@@ -362,138 +452,8 @@
       ],
       "odds": null,
       "opened": {
-        "day": 8,
-        "day_number": 737338,
-        "month": 2,
-        "year": 2020
-      },
-      "outcome_key": null,
-      "person": {
-        "ambient_slot": null,
-        "can_talk": true,
-        "has_news": true,
-        "id": 1215,
-        "level": "detailed",
-        "name": "Vic Alder",
-        "role_key": "role-mayor",
-        "rumoured": false,
-        "tier": "principal"
-      },
-      "progress": null,
-      "promise": false,
-      "public": false,
-      "resolved_on": null,
-      "respond_by": {
-        "day": 16,
-        "day_number": 737346,
-        "month": 2,
-        "year": 2020
-      },
-      "status": "offered",
-      "template": "ask.flood_shelter",
-      "title_key": "ask-flood-shelter",
-      "unanswered": false
-    }
-  ],
-  "asks_due_soon": 2,
-  "asks_recent": [
-    {
-      "args": {
-        "asker": "Neve Petrovley",
-        "asker_hood": "Pelldale",
-        "asker_occupation": "organiser",
-        "asker_role_key": "occupation-organiser",
-        "chamber_key": "talk-body-council",
-        "crisis_key": "ask-crisis-disaster_recovery",
-        "days": "0",
-        "history": "none",
-        "nation_chamber_key": "talk-body-house",
-        "nation_office_key": "talk-office-president",
-        "office_key": "talk-office-mayor",
-        "player": "Birgit Wexler",
-        "region": "Meravale",
-        "region_chamber_key": "talk-body-regional-assembly",
-        "region_office_key": "talk-office-governor",
-        "town": "Pelldale"
-      },
-      "asker": {
-        "person": {
-          "ambient_slot": null,
-          "can_talk": false,
-          "has_news": true,
-          "id": 1423,
-          "level": "detailed",
-          "name": "Neve Petrovley",
-          "role_key": "occupation-organiser",
-          "rumoured": false,
-          "tier": "named"
-        },
-        "type": "person"
-      },
-      "big": false,
-      "break_lines": [
-        {
-          "args": {
-            "delta": "−10",
-            "name": "Neve Petrovley"
-          },
-          "key": "effect-opinion",
-          "tone": "cost"
-        },
-        {
-          "args": {
-            "delta": "−0.6",
-            "hood": "Pelldale"
-          },
-          "key": "effect-approval-hood",
-          "tone": "cost"
-        }
-      ],
-      "days_left": 0,
-      "decline_lines": [],
-      "detail_key": "ask-town-hall-here-detail",
-      "due": {
-        "day": 17,
-        "day_number": 737347,
-        "month": 2,
-        "year": 2020
-      },
-      "due_this_turn": false,
-      "event": 3853,
-      "history": "none",
-      "how": null,
-      "id": 0,
-      "keep_lines": [
-        {
-          "args": {
-            "delta": "+8",
-            "name": "Neve Petrovley"
-          },
-          "key": "effect-opinion",
-          "tone": "gain"
-        },
-        {
-          "args": {
-            "delta": "+1",
-            "hood": "Pelldale"
-          },
-          "key": "effect-approval-hood",
-          "tone": "gain"
-        }
-      ],
-      "need_key": "ask-town-hall-here-need",
-      "needs": [
-        {
-          "kind": "town_hall",
-          "progress": null,
-          "state": "current",
-          "watch": false
-        }
-      ],
-      "odds": null,
-      "opened": {
-        "day": 18,
-        "day_number": 737317,
+        "day": 25,
+        "day_number": 737324,
         "month": 1,
         "year": 2020
       },
@@ -501,41 +461,21 @@
       "person": null,
       "progress": null,
       "promise": false,
-      "public": true,
+      "public": false,
       "resolved_on": {
-        "day": 2,
-        "day_number": 737332,
+        "day": 9,
+        "day_number": 737339,
         "month": 2,
         "year": 2020
       },
       "respond_by": null,
       "status": "declined",
-      "template": "ask.town_hall_here",
-      "title_key": "ask-town-hall-here",
+      "template": "ask.meet_the_newcomer",
+      "title_key": "ask-meet-the-newcomer",
       "unanswered": true
     }
   ],
-  "bills": [
-    {
-      "about_yes": 2,
-      "can_vote": true,
-      "id": 662,
-      "my_vote": null,
-      "name_args": {},
-      "name_key": "policy-affordable-housing",
-      "needed": 4,
-      "next_stage_key": "stage-vote-council",
-      "next_vote": {
-        "day": 16,
-        "day_number": 737346,
-        "month": 2,
-        "year": 2020
-      },
-      "seats": 7,
-      "sponsor_is_player": false,
-      "status": "under_consideration"
-    }
-  ],
+  "bills": [],
   "can_promise": false,
   "date": {
     "day": 12,
@@ -543,31 +483,31 @@
     "month": 2,
     "year": 2020
   },
-  "days_to_election": 260,
+  "days_to_election": 262,
   "decisions": [
     {
       "aftermath": null,
       "args": {
         "chamber_key": "talk-body-council",
         "crisis_key": "crisis-disaster_recovery",
-        "hood": "Pelldale",
+        "hood": "Orchardfield",
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
-        "official": "Vic Alder",
+        "official": "Nadia Gallowaywood",
         "official_role_key": "role-mayor",
-        "organiser": "Neve Petrovley",
-        "organiser_role_key": "occupation-organiser",
-        "player": "Birgit Wexler",
-        "region": "Meravale",
+        "organiser": "Sana Vargawell",
+        "organiser_role_key": "occupation-shopkeeper",
+        "player": "Selma Rookley",
+        "region": "Loreshire",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
-        "town": "Pelldale"
+        "town": "Halobridge"
       },
       "days_left": 0,
       "deadline": {
-        "day": 16,
-        "day_number": 737346,
+        "day": 14,
+        "day_number": 737344,
         "month": 2,
         "year": 2020
       },
@@ -596,7 +536,7 @@
             {
               "args": {
                 "delta": "+8",
-                "name": "Neve Petrovley"
+                "name": "Sana Vargawell"
               },
               "key": "effect-opinion",
               "tone": "gain"
@@ -604,7 +544,7 @@
             {
               "args": {
                 "delta": "+2",
-                "hood": "Pelldale"
+                "hood": "Orchardfield"
               },
               "key": "effect-approval-hood",
               "tone": "gain"
@@ -630,7 +570,7 @@
             {
               "args": {
                 "delta": "+3",
-                "name": "Neve Petrovley"
+                "name": "Sana Vargawell"
               },
               "key": "effect-opinion",
               "tone": "gain"
@@ -638,7 +578,7 @@
             {
               "args": {
                 "delta": "+1",
-                "hood": "Pelldale"
+                "hood": "Orchardfield"
               },
               "key": "effect-approval-hood",
               "tone": "gain"
@@ -654,7 +594,7 @@
             {
               "args": {
                 "delta": "−6",
-                "name": "Neve Petrovley"
+                "name": "Sana Vargawell"
               },
               "key": "effect-opinion",
               "tone": "cost"
@@ -662,7 +602,7 @@
             {
               "args": {
                 "delta": "−1",
-                "hood": "Pelldale"
+                "hood": "Orchardfield"
               },
               "key": "effect-approval-hood",
               "tone": "cost"
@@ -689,20 +629,20 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": true,
-          "id": 1423,
-          "level": "detailed",
-          "name": "Neve Petrovley",
-          "role_key": "occupation-organiser",
+          "id": 1404,
+          "level": "heard",
+          "name": "Sana Vargawell",
+          "role_key": "occupation-shopkeeper",
           "rumoured": false,
           "tier": "named"
         },
         {
           "ambient_slot": null,
-          "can_talk": true,
+          "can_talk": false,
           "has_news": true,
-          "id": 1215,
-          "level": "detailed",
-          "name": "Vic Alder",
+          "id": 1031,
+          "level": "known",
+          "name": "Nadia Gallowaywood",
           "role_key": "role-mayor",
           "rumoured": false,
           "tier": "principal"
@@ -716,33 +656,33 @@
         },
         {
           "args": {
-            "above": "Meravale",
-            "away": "684",
+            "above": "Loreshire",
+            "away": "376",
             "chamber_key": "talk-body-council",
-            "clock_day": "7",
+            "clock_day": "4",
             "clock_month_key": "month-3",
             "crisis_key": "crisis-disaster_recovery",
             "day": "1",
-            "hall": "Pelldale",
-            "homes": "562",
-            "hood": "Pelldale",
+            "hall": "Bridgegate",
+            "homes": "277",
+            "hood": "Orchardfield",
             "month_key": "month-2",
             "nation_chamber_key": "talk-body-house",
             "nation_office_key": "talk-office-president",
             "office_key": "talk-office-mayor",
-            "official": "Vic Alder",
+            "official": "Nadia Gallowaywood",
             "official_cast": "yes",
             "official_role_key": "role-mayor",
-            "organiser": "Neve Petrovley",
-            "organiser_role_key": "occupation-organiser",
-            "place": "Pelldale",
-            "player": "Birgit Wexler",
-            "region": "Meravale",
+            "organiser": "Sana Vargawell",
+            "organiser_role_key": "occupation-shopkeeper",
+            "place": "Halobridge",
+            "player": "Selma Rookley",
+            "region": "Loreshire",
             "region_chamber_key": "talk-body-regional-assembly",
             "region_office_key": "talk-office-governor",
             "repaired": "0",
             "title_key": "arc-flood",
-            "town": "Pelldale",
+            "town": "Halobridge",
             "weeks": "1",
             "year": "2020"
           },
@@ -756,47 +696,43 @@
         "place": {
           "kind_key": "streets",
           "location": {
-            "neighborhood": 81,
+            "neighborhood": 101,
             "type": "street"
           },
           "name": "",
-          "neighborhood": 81,
-          "neighborhood_args": {
-            "centre_town": "Pelldale"
-          },
-          "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Pelldale"
+          "neighborhood": 101,
+          "neighborhood_name": "Orchardfield"
         }
       },
       "situation_key": "dilemma-flood-money-situation",
       "status": "pending",
       "storyline_args": {
-        "above": "Meravale",
-        "away": "684",
+        "above": "Loreshire",
+        "away": "376",
         "chamber_key": "talk-body-council",
-        "clock_day": "7",
+        "clock_day": "4",
         "clock_month_key": "month-3",
         "crisis_key": "crisis-disaster_recovery",
         "day": "1",
-        "hall": "Pelldale",
-        "homes": "562",
-        "hood": "Pelldale",
+        "hall": "Bridgegate",
+        "homes": "277",
+        "hood": "Orchardfield",
         "month_key": "month-2",
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
-        "official": "Vic Alder",
+        "official": "Nadia Gallowaywood",
         "official_cast": "yes",
         "official_role_key": "role-mayor",
-        "organiser": "Neve Petrovley",
-        "organiser_role_key": "occupation-organiser",
-        "place": "Pelldale",
-        "player": "Birgit Wexler",
-        "region": "Meravale",
+        "organiser": "Sana Vargawell",
+        "organiser_role_key": "occupation-shopkeeper",
+        "place": "Halobridge",
+        "player": "Selma Rookley",
+        "region": "Loreshire",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
         "repaired": "0",
-        "town": "Pelldale",
+        "town": "Halobridge",
         "weeks": "1",
         "year": "2020"
       },
@@ -810,8 +746,8 @@
       "attended": false,
       "cost": null,
       "date": {
-        "day": 16,
-        "day_number": 737346,
+        "day": 14,
+        "day_number": 737344,
         "month": 2,
         "year": 2020
       },
@@ -821,7 +757,7 @@
       "main": false,
       "name": {
         "args": {
-          "town": "Pelldale"
+          "town": "Halobridge"
         },
         "key": "cal-market-day"
       },
@@ -831,60 +767,22 @@
       "place": {
         "kind_key": "market",
         "location": {
-          "place": 103,
+          "place": 136,
           "type": "place"
         },
         "name": "",
-        "neighborhood": 81,
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Pelldale"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood_name": "Halobridge"
       },
       "today": true,
-      "weekday_key": "weekday-tue"
-    },
-    {
-      "attended": false,
-      "cost": null,
-      "date": {
-        "day": 16,
-        "day_number": 737346,
-        "month": 2,
-        "year": 2020
-      },
-      "expected": false,
-      "here": false,
-      "id": "event.council_night",
-      "main": false,
-      "name": {
-        "args": {
-          "town": "Pelldale"
-        },
-        "key": "cal-council-night"
-      },
-      "now": false,
-      "part": "evening",
-      "part_key": "day-part-evening",
-      "place": {
-        "kind_key": "council_chamber",
-        "location": {
-          "place": 100,
-          "type": "place"
-        },
-        "name": "",
-        "neighborhood": 81,
-        "neighborhood_args": {
-          "centre_town": "Pelldale"
-        },
-        "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
-      },
-      "today": true,
-      "weekday_key": "weekday-tue"
+      "weekday_key": "weekday-fri"
     }
   ],
+  "half_slot_left": false,
   "headlines": {
     "approval_town": 0.0,
     "approval_ward": 0.1,
@@ -895,13 +793,13 @@
       "level": "known",
       "stale": false
     },
-    "gov_approval": 0.55,
-    "monthly_rent": 940.0,
+    "gov_approval": 0.5,
+    "monthly_rent": 1020.0,
     "top_concern_keys": [
       "concern-recovery",
-      "concern-young-leaving"
+      "concern-environment"
     ],
-    "unemployment": 0.03
+    "unemployment": 0.06
   },
   "in_campaign": false,
   "late_night_available": true,
@@ -918,80 +816,42 @@
     "scandals": []
   },
   "location": {
-    "kind_key": "town_hall",
+    "kind_key": "community_centre",
     "location": {
-      "place": 99,
+      "place": 139,
       "type": "place"
     },
     "name": "",
-    "neighborhood": 81,
-    "neighborhood_args": {
-      "centre_town": "Pelldale"
-    },
-    "neighborhood_key": "ui-hood-centre",
-    "neighborhood_name": "Pelldale"
+    "neighborhood": 104,
+    "neighborhood_name": "Bridgegate"
   },
-  "mandate": 96.15515899658203,
+  "mandate": 66.78978729248047,
   "money": 5000.0,
-  "needs_count": 4,
+  "needs_count": 2,
   "needs_you": [
-    {
-      "arc": null,
-      "args": {
-        "asker": "Senna Vane",
-        "asker_hood": "Abbeyvale",
-        "asker_occupation": "editor",
-        "asker_role_key": "occupation-editor",
-        "chamber_key": "talk-body-council",
-        "crisis_key": "ask-crisis-disaster_recovery",
-        "days": "0",
-        "history": "none",
-        "nation_chamber_key": "talk-body-house",
-        "nation_office_key": "talk-office-president",
-        "office_key": "talk-office-mayor",
-        "player": "Birgit Wexler",
-        "region": "Meravale",
-        "region_chamber_key": "talk-body-regional-assembly",
-        "region_office_key": "talk-office-governor",
-        "town": "Pelldale"
-      },
-      "days_left": 0,
-      "due": {
-        "day": 16,
-        "day_number": 737346,
-        "month": 2,
-        "year": 2020
-      },
-      "kind": "ask_offer",
-      "target": {
-        "id": 1,
-        "type": "ask"
-      },
-      "title_key": "ask-say-something"
-    },
     {
       "arc": 0,
       "args": {
         "chamber_key": "talk-body-council",
         "crisis_key": "crisis-disaster_recovery",
-        "hood": "Pelldale",
+        "hood": "Orchardfield",
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
-        "official": "Vic Alder",
+        "official": "Nadia Gallowaywood",
         "official_role_key": "role-mayor",
-        "organiser": "Neve Petrovley",
-        "organiser_role_key": "occupation-organiser",
-        "player": "Birgit Wexler",
-        "region": "Meravale",
+        "organiser": "Sana Vargawell",
+        "organiser_role_key": "occupation-shopkeeper",
+        "player": "Selma Rookley",
+        "region": "Loreshire",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
-        "town": "Pelldale"
+        "town": "Halobridge"
       },
       "days_left": 0,
       "due": {
-        "day": 16,
-        "day_number": 737346,
+        "day": 14,
+        "day_number": 737344,
         "month": 2,
         "year": 2020
       },
@@ -1003,29 +863,12 @@
       "title_key": "dilemma-flood-money"
     },
     {
-      "arc": null,
-      "args": {},
-      "days_left": 0,
-      "due": {
-        "day": 16,
-        "day_number": 737346,
-        "month": 2,
-        "year": 2020
-      },
-      "kind": "vote",
-      "target": {
-        "id": 662,
-        "type": "bill"
-      },
-      "title_key": "policy-affordable-housing"
-    },
-    {
       "arc": 0,
       "args": {
-        "asker": "Neve Petrovley",
-        "asker_hood": "Pelldale",
-        "asker_occupation": "organiser",
-        "asker_role_key": "occupation-organiser",
+        "asker": "Sana Vargawell",
+        "asker_hood": "Orchardfield",
+        "asker_occupation": "shopkeeper",
+        "asker_role_key": "occupation-shopkeeper",
         "chamber_key": "talk-body-council",
         "crisis_key": "ask-crisis-disaster_recovery",
         "days": "0",
@@ -1033,18 +876,18 @@
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
-        "official": "Vic Alder",
+        "official": "Nadia Gallowaywood",
         "official_role_key": "role-mayor",
-        "player": "Birgit Wexler",
-        "region": "Meravale",
+        "player": "Selma Rookley",
+        "region": "Loreshire",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
-        "town": "Pelldale"
+        "town": "Halobridge"
       },
       "days_left": 0,
       "due": {
-        "day": 16,
-        "day_number": 737346,
+        "day": 14,
+        "day_number": 737344,
         "month": 2,
         "year": 2020
       },
@@ -1060,34 +903,34 @@
     {
       "about_you": false,
       "args": {
-        "above": "Meravale",
-        "away": "684",
+        "above": "Loreshire",
+        "away": "376",
         "chamber_key": "talk-body-council",
-        "clock_day": "7",
+        "clock_day": "4",
         "clock_month_key": "month-3",
         "crisis_key": "crisis-disaster_recovery",
         "day": "1",
-        "hall": "Pelldale",
+        "hall": "Bridgegate",
         "headline_key": "headline-arc-flood-struck",
-        "homes": "562",
-        "hood": "Pelldale",
+        "homes": "277",
+        "hood": "Orchardfield",
         "month_key": "month-2",
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
-        "official": "Vic Alder",
+        "official": "Nadia Gallowaywood",
         "official_cast": "yes",
         "official_role_key": "role-mayor",
         "ok": "yes",
-        "organiser": "Neve Petrovley",
-        "organiser_role_key": "occupation-organiser",
-        "place": "Pelldale",
-        "player": "Birgit Wexler",
-        "region": "Meravale",
+        "organiser": "Sana Vargawell",
+        "organiser_role_key": "occupation-shopkeeper",
+        "place": "Halobridge",
+        "player": "Selma Rookley",
+        "region": "Loreshire",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
         "repaired": "0",
-        "town": "Pelldale",
+        "town": "Halobridge",
         "weeks": "1",
         "year": "2020"
       },
@@ -1097,16 +940,16 @@
         "month": 2,
         "year": 2020
       },
-      "event": 3856,
+      "event": 3528,
       "framing": "straight",
       "headline_key": "headline-arc-flood-struck",
-      "id": 17,
+      "id": 18,
       "outlet": {
-        "credibility": "medium",
-        "id": 6,
+        "credibility": "high",
+        "id": 8,
         "kind": "town",
         "name_key": "outlet-local_paper",
-        "place": "The Pelldale Herald"
+        "place": "The Halobridge Herald"
       }
     },
     {
@@ -1114,7 +957,7 @@
       "args": {
         "hazard_key": "hazard-flood",
         "severity": "90",
-        "town": "Pelldale"
+        "town": "Halobridge"
       },
       "date": {
         "day": 1,
@@ -1122,42 +965,42 @@
         "month": 2,
         "year": 2020
       },
-      "event": 3835,
+      "event": 3497,
       "framing": "straight",
       "headline_key": "headline-disaster",
-      "id": 6,
+      "id": 5,
       "outlet": {
-        "credibility": "medium",
-        "id": 6,
+        "credibility": "high",
+        "id": 8,
         "kind": "town",
         "name_key": "outlet-local_paper",
-        "place": "The Pelldale Herald"
+        "place": "The Halobridge Herald"
       }
     },
     {
       "about_you": false,
       "args": {
-        "no": "4",
-        "policy_key": "policy-affordable-housing",
-        "town": "Pelldale",
-        "yes": "2"
+        "no": "0",
+        "policy_key": "policy-parks",
+        "town": "Halobridge",
+        "yes": "5"
       },
       "date": {
-        "day": 25,
-        "day_number": 737324,
-        "month": 1,
+        "day": 1,
+        "day_number": 737331,
+        "month": 2,
         "year": 2020
       },
-      "event": 3798,
+      "event": 3474,
       "framing": "straight",
-      "headline_key": "headline-policy-defeated",
-      "id": 0,
+      "headline_key": "headline-policy-enacted",
+      "id": 4,
       "outlet": {
-        "credibility": "medium",
-        "id": 6,
+        "credibility": "high",
+        "id": 8,
         "kind": "town",
         "name_key": "outlet-local_paper",
-        "place": "The Pelldale Herald"
+        "place": "The Halobridge Herald"
       }
     }
   ],
@@ -1174,49 +1017,49 @@
     "ask": null,
     "bill": null,
     "date": {
-      "day": 7,
-      "day_number": 737365,
+      "day": 4,
+      "day_number": 737362,
       "month": 3,
       "year": 2020
     },
-    "days_left": 19,
+    "days_left": 18,
     "key": "now-next-arc",
     "kind": "arc",
     "title": {
       "args": {
-        "above": "Meravale",
-        "away": "684",
+        "above": "Loreshire",
+        "away": "376",
         "chamber_key": "talk-body-council",
-        "clock_day": "7",
+        "clock_day": "4",
         "clock_month_key": "month-3",
         "crisis_key": "crisis-disaster_recovery",
         "day": "1",
-        "hall": "Pelldale",
-        "homes": "562",
-        "hood": "Pelldale",
+        "hall": "Bridgegate",
+        "homes": "277",
+        "hood": "Orchardfield",
         "month_key": "month-2",
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
-        "official": "Vic Alder",
+        "official": "Nadia Gallowaywood",
         "official_cast": "yes",
         "official_role_key": "role-mayor",
-        "organiser": "Neve Petrovley",
-        "organiser_role_key": "occupation-organiser",
-        "place": "Pelldale",
-        "player": "Birgit Wexler",
-        "region": "Meravale",
+        "organiser": "Sana Vargawell",
+        "organiser_role_key": "occupation-shopkeeper",
+        "place": "Halobridge",
+        "player": "Selma Rookley",
+        "region": "Loreshire",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
         "repaired": "0",
-        "town": "Pelldale",
+        "town": "Halobridge",
         "weeks": "1",
         "year": "2020"
       },
       "key": "arc-flood"
     }
   },
-  "notebook_new": 109,
+  "notebook_new": 63,
   "record": 27.60000228881836,
   "renomination_standing": 25.0,
   "routes": [
@@ -1224,396 +1067,300 @@
       "action": "canvass",
       "here": false,
       "late_night": false,
-      "neighborhood": 81,
+      "neighborhood": 100,
       "to": {
         "kind_key": "streets",
         "location": {
-          "neighborhood": 81,
+          "neighborhood": 100,
           "type": "street"
         },
         "name": "",
-        "neighborhood": 81,
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Pelldale"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood_name": "Halobridge"
       }
     },
     {
       "action": "canvass",
       "here": false,
       "late_night": false,
-      "neighborhood": 82,
+      "neighborhood": 101,
       "to": {
         "kind_key": "streets",
         "location": {
-          "neighborhood": 82,
+          "neighborhood": 101,
           "type": "street"
         },
         "name": "",
-        "neighborhood": 82,
-        "neighborhood_name": "Upperend"
+        "neighborhood": 101,
+        "neighborhood_name": "Orchardfield"
       }
     },
     {
       "action": "canvass",
       "here": false,
       "late_night": false,
-      "neighborhood": 83,
+      "neighborhood": 102,
       "to": {
         "kind_key": "streets",
         "location": {
-          "neighborhood": 83,
+          "neighborhood": 102,
           "type": "street"
         },
         "name": "",
-        "neighborhood": 83,
-        "neighborhood_name": "Westheath"
+        "neighborhood": 102,
+        "neighborhood_name": "Abbey Green"
       }
     },
     {
       "action": "canvass",
       "here": false,
       "late_night": false,
-      "neighborhood": 84,
+      "neighborhood": 103,
       "to": {
         "kind_key": "streets",
         "location": {
-          "neighborhood": 84,
+          "neighborhood": 103,
           "type": "street"
         },
         "name": "",
-        "neighborhood": 84,
-        "neighborhood_name": "Orchardheath"
+        "neighborhood": 103,
+        "neighborhood_name": "Wharfvale"
       }
     },
     {
       "action": "canvass",
       "here": false,
       "late_night": false,
-      "neighborhood": 85,
+      "neighborhood": 104,
       "to": {
         "kind_key": "streets",
         "location": {
-          "neighborhood": 85,
+          "neighborhood": 104,
           "type": "street"
         },
         "name": "",
-        "neighborhood": 85,
-        "neighborhood_name": "Abbeyvale"
+        "neighborhood": 104,
+        "neighborhood_name": "Bridgegate"
       }
     },
     {
       "action": "canvass",
       "here": false,
       "late_night": false,
-      "neighborhood": 86,
+      "neighborhood": 105,
       "to": {
         "kind_key": "streets",
         "location": {
-          "neighborhood": 86,
+          "neighborhood": 105,
           "type": "street"
         },
         "name": "",
-        "neighborhood": 86,
-        "neighborhood_name": "Northtown"
-      }
-    },
-    {
-      "action": "canvass",
-      "here": false,
-      "late_night": false,
-      "neighborhood": 87,
-      "to": {
-        "kind_key": "streets",
-        "location": {
-          "neighborhood": 87,
-          "type": "street"
-        },
-        "name": "",
-        "neighborhood": 87,
-        "neighborhood_name": "Lowergate"
-      }
-    },
-    {
-      "action": "canvass",
-      "here": false,
-      "late_night": false,
-      "neighborhood": 88,
-      "to": {
-        "kind_key": "streets",
-        "location": {
-          "neighborhood": 88,
-          "type": "street"
-        },
-        "name": "",
-        "neighborhood": 88,
-        "neighborhood_name": "Upperlands"
+        "neighborhood": 105,
+        "neighborhood_name": "Churchfield"
       }
     },
     {
       "action": "speech",
       "here": false,
       "late_night": false,
-      "neighborhood": 81,
+      "neighborhood": 100,
       "to": {
         "kind_key": "streets",
         "location": {
-          "neighborhood": 81,
+          "neighborhood": 100,
           "type": "street"
         },
         "name": "",
-        "neighborhood": 81,
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Pelldale"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood_name": "Halobridge"
       }
     },
     {
       "action": "speech",
       "here": false,
       "late_night": false,
-      "neighborhood": 82,
+      "neighborhood": 101,
       "to": {
         "kind_key": "streets",
         "location": {
-          "neighborhood": 82,
+          "neighborhood": 101,
           "type": "street"
         },
         "name": "",
-        "neighborhood": 82,
-        "neighborhood_name": "Upperend"
+        "neighborhood": 101,
+        "neighborhood_name": "Orchardfield"
       }
     },
     {
       "action": "speech",
       "here": false,
       "late_night": false,
-      "neighborhood": 83,
+      "neighborhood": 102,
       "to": {
         "kind_key": "streets",
         "location": {
-          "neighborhood": 83,
+          "neighborhood": 102,
           "type": "street"
         },
         "name": "",
-        "neighborhood": 83,
-        "neighborhood_name": "Westheath"
+        "neighborhood": 102,
+        "neighborhood_name": "Abbey Green"
       }
     },
     {
       "action": "speech",
       "here": false,
       "late_night": false,
-      "neighborhood": 84,
+      "neighborhood": 103,
       "to": {
         "kind_key": "streets",
         "location": {
-          "neighborhood": 84,
+          "neighborhood": 103,
           "type": "street"
         },
         "name": "",
-        "neighborhood": 84,
-        "neighborhood_name": "Orchardheath"
+        "neighborhood": 103,
+        "neighborhood_name": "Wharfvale"
       }
     },
     {
       "action": "speech",
       "here": false,
       "late_night": false,
-      "neighborhood": 85,
+      "neighborhood": 104,
       "to": {
         "kind_key": "streets",
         "location": {
-          "neighborhood": 85,
+          "neighborhood": 104,
           "type": "street"
         },
         "name": "",
-        "neighborhood": 85,
-        "neighborhood_name": "Abbeyvale"
+        "neighborhood": 104,
+        "neighborhood_name": "Bridgegate"
       }
     },
     {
       "action": "speech",
       "here": false,
       "late_night": false,
-      "neighborhood": 86,
+      "neighborhood": 105,
       "to": {
         "kind_key": "streets",
         "location": {
-          "neighborhood": 86,
+          "neighborhood": 105,
           "type": "street"
         },
         "name": "",
-        "neighborhood": 86,
-        "neighborhood_name": "Northtown"
-      }
-    },
-    {
-      "action": "speech",
-      "here": false,
-      "late_night": false,
-      "neighborhood": 87,
-      "to": {
-        "kind_key": "streets",
-        "location": {
-          "neighborhood": 87,
-          "type": "street"
-        },
-        "name": "",
-        "neighborhood": 87,
-        "neighborhood_name": "Lowergate"
-      }
-    },
-    {
-      "action": "speech",
-      "here": false,
-      "late_night": false,
-      "neighborhood": 88,
-      "to": {
-        "kind_key": "streets",
-        "location": {
-          "neighborhood": 88,
-          "type": "street"
-        },
-        "name": "",
-        "neighborhood": 88,
-        "neighborhood_name": "Upperlands"
+        "neighborhood": 105,
+        "neighborhood_name": "Churchfield"
       }
     },
     {
       "action": "town_hall",
       "here": false,
       "late_night": false,
-      "neighborhood": 81,
+      "neighborhood": 100,
       "to": {
         "kind_key": "streets",
         "location": {
-          "neighborhood": 81,
+          "neighborhood": 100,
           "type": "street"
         },
         "name": "",
-        "neighborhood": 81,
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Pelldale"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood_name": "Halobridge"
       }
     },
     {
       "action": "town_hall",
       "here": false,
       "late_night": false,
-      "neighborhood": 82,
+      "neighborhood": 101,
       "to": {
         "kind_key": "streets",
         "location": {
-          "neighborhood": 82,
+          "neighborhood": 101,
           "type": "street"
         },
         "name": "",
-        "neighborhood": 82,
-        "neighborhood_name": "Upperend"
+        "neighborhood": 101,
+        "neighborhood_name": "Orchardfield"
       }
     },
     {
       "action": "town_hall",
       "here": false,
       "late_night": false,
-      "neighborhood": 83,
+      "neighborhood": 102,
       "to": {
         "kind_key": "streets",
         "location": {
-          "neighborhood": 83,
+          "neighborhood": 102,
           "type": "street"
         },
         "name": "",
-        "neighborhood": 83,
-        "neighborhood_name": "Westheath"
+        "neighborhood": 102,
+        "neighborhood_name": "Abbey Green"
       }
     },
     {
       "action": "town_hall",
       "here": false,
       "late_night": false,
-      "neighborhood": 84,
+      "neighborhood": 103,
       "to": {
         "kind_key": "streets",
         "location": {
-          "neighborhood": 84,
+          "neighborhood": 103,
           "type": "street"
         },
         "name": "",
-        "neighborhood": 84,
-        "neighborhood_name": "Orchardheath"
+        "neighborhood": 103,
+        "neighborhood_name": "Wharfvale"
       }
     },
     {
       "action": "town_hall",
-      "here": false,
+      "here": true,
       "late_night": false,
-      "neighborhood": 85,
+      "neighborhood": 104,
       "to": {
         "kind_key": "community_centre",
         "location": {
-          "place": 106,
+          "place": 139,
           "type": "place"
         },
         "name": "",
-        "neighborhood": 85,
-        "neighborhood_name": "Abbeyvale"
+        "neighborhood": 104,
+        "neighborhood_name": "Bridgegate"
       }
     },
     {
       "action": "town_hall",
       "here": false,
       "late_night": false,
-      "neighborhood": 86,
+      "neighborhood": 105,
       "to": {
         "kind_key": "streets",
         "location": {
-          "neighborhood": 86,
+          "neighborhood": 105,
           "type": "street"
         },
         "name": "",
-        "neighborhood": 86,
-        "neighborhood_name": "Northtown"
-      }
-    },
-    {
-      "action": "town_hall",
-      "here": false,
-      "late_night": false,
-      "neighborhood": 87,
-      "to": {
-        "kind_key": "streets",
-        "location": {
-          "neighborhood": 87,
-          "type": "street"
-        },
-        "name": "",
-        "neighborhood": 87,
-        "neighborhood_name": "Lowergate"
-      }
-    },
-    {
-      "action": "town_hall",
-      "here": false,
-      "late_night": false,
-      "neighborhood": 88,
-      "to": {
-        "kind_key": "streets",
-        "location": {
-          "neighborhood": 88,
-          "type": "street"
-        },
-        "name": "",
-        "neighborhood": 88,
-        "neighborhood_name": "Upperlands"
+        "neighborhood": 105,
+        "neighborhood_name": "Churchfield"
       }
     },
     {
@@ -1624,16 +1371,16 @@
       "to": {
         "kind_key": "news_office",
         "location": {
-          "place": 108,
+          "place": 141,
           "type": "place"
         },
-        "name": "The Pelldale Herald",
-        "neighborhood": 81,
+        "name": "The Halobridge Herald",
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Pelldale"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood_name": "Halobridge"
       }
     },
     {
@@ -1644,16 +1391,16 @@
       "to": {
         "kind_key": "party_office",
         "location": {
-          "place": 101,
+          "place": 134,
           "type": "place"
         },
         "name": "",
-        "neighborhood": 81,
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Pelldale"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood_name": "Halobridge"
       }
     },
     {
@@ -1664,16 +1411,16 @@
       "to": {
         "kind_key": "party_office",
         "location": {
-          "place": 101,
+          "place": 134,
           "type": "place"
         },
         "name": "",
-        "neighborhood": 81,
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Pelldale"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood_name": "Halobridge"
       }
     },
     {
@@ -1684,16 +1431,16 @@
       "to": {
         "kind_key": "council_chamber",
         "location": {
-          "place": 100,
+          "place": 133,
           "type": "place"
         },
         "name": "",
-        "neighborhood": 81,
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Pelldale"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood_name": "Halobridge"
       }
     },
     {
@@ -1704,16 +1451,16 @@
       "to": {
         "kind_key": "diner",
         "location": {
-          "place": 102,
+          "place": 135,
           "type": "place"
         },
-        "name": "Anders's",
-        "neighborhood": 81,
+        "name": "Rolf's",
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Pelldale"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood_name": "Halobridge"
       }
     },
     {
@@ -1724,16 +1471,16 @@
       "to": {
         "kind_key": "council_chamber",
         "location": {
-          "place": 100,
+          "place": 133,
           "type": "place"
         },
         "name": "",
-        "neighborhood": 81,
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Pelldale"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood_name": "Halobridge"
       }
     },
     {
@@ -1744,16 +1491,16 @@
       "to": {
         "kind_key": "diner",
         "location": {
-          "place": 102,
+          "place": 135,
           "type": "place"
         },
-        "name": "Anders's",
-        "neighborhood": 81,
+        "name": "Rolf's",
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Pelldale"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood_name": "Halobridge"
       }
     },
     {
@@ -1764,16 +1511,16 @@
       "to": {
         "kind_key": "news_office",
         "location": {
-          "place": 108,
+          "place": 141,
           "type": "place"
         },
-        "name": "The Pelldale Herald",
-        "neighborhood": 81,
+        "name": "The Halobridge Herald",
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Pelldale"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood_name": "Halobridge"
       }
     },
     {
@@ -1787,8 +1534,8 @@
           "type": "home"
         },
         "name": "",
-        "neighborhood": 88,
-        "neighborhood_name": "Upperlands"
+        "neighborhood": 103,
+        "neighborhood_name": "Wharfvale"
       }
     },
     {
@@ -1799,16 +1546,16 @@
       "to": {
         "kind_key": "council_chamber",
         "location": {
-          "place": 100,
+          "place": 133,
           "type": "place"
         },
         "name": "",
-        "neighborhood": 81,
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Pelldale"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood_name": "Halobridge"
       }
     },
     {
@@ -1819,16 +1566,16 @@
       "to": {
         "kind_key": "council_chamber",
         "location": {
-          "place": 100,
+          "place": 133,
           "type": "place"
         },
         "name": "",
-        "neighborhood": 81,
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Pelldale"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood_name": "Halobridge"
       }
     },
     {
@@ -1839,76 +1586,76 @@
       "to": {
         "kind_key": "council_chamber",
         "location": {
-          "place": 100,
+          "place": 133,
           "type": "place"
         },
         "name": "",
-        "neighborhood": 81,
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Pelldale"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood_name": "Halobridge"
       }
     },
     {
       "action": "draft",
-      "here": true,
+      "here": false,
       "late_night": false,
       "neighborhood": null,
       "to": {
         "kind_key": "town_hall",
         "location": {
-          "place": 99,
+          "place": 132,
           "type": "place"
         },
         "name": "",
-        "neighborhood": 81,
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Pelldale"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood_name": "Halobridge"
       }
     },
     {
       "action": "file",
-      "here": true,
+      "here": false,
       "late_night": false,
       "neighborhood": null,
       "to": {
         "kind_key": "town_hall",
         "location": {
-          "place": 99,
+          "place": 132,
           "type": "place"
         },
         "name": "",
-        "neighborhood": 81,
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Pelldale"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood_name": "Halobridge"
       }
     },
     {
       "action": "withdraw",
-      "here": true,
+      "here": false,
       "late_night": false,
       "neighborhood": null,
       "to": {
         "kind_key": "town_hall",
         "location": {
-          "place": 99,
+          "place": 132,
           "type": "place"
         },
         "name": "",
-        "neighborhood": 81,
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Pelldale"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood_name": "Halobridge"
       }
     },
     {
@@ -1919,16 +1666,16 @@
       "to": {
         "kind_key": "diner",
         "location": {
-          "place": 102,
+          "place": 135,
           "type": "place"
         },
-        "name": "Anders's",
-        "neighborhood": 81,
+        "name": "Rolf's",
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Pelldale"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood_name": "Halobridge"
       }
     },
     {
@@ -1939,16 +1686,16 @@
       "to": {
         "kind_key": "diner",
         "location": {
-          "place": 102,
+          "place": 135,
           "type": "place"
         },
-        "name": "Anders's",
-        "neighborhood": 81,
+        "name": "Rolf's",
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Pelldale"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood_name": "Halobridge"
       }
     },
     {
@@ -1959,16 +1706,16 @@
       "to": {
         "kind_key": "party_office",
         "location": {
-          "place": 101,
+          "place": 134,
           "type": "place"
         },
         "name": "",
-        "neighborhood": 81,
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Pelldale"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood_name": "Halobridge"
       }
     },
     {
@@ -1979,56 +1726,56 @@
       "to": {
         "kind_key": "news_office",
         "location": {
-          "place": 108,
+          "place": 141,
           "type": "place"
         },
-        "name": "The Pelldale Herald",
-        "neighborhood": 81,
+        "name": "The Halobridge Herald",
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Pelldale"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood_name": "Halobridge"
       }
     },
     {
       "action": "casework",
-      "here": true,
+      "here": false,
       "late_night": false,
       "neighborhood": null,
       "to": {
         "kind_key": "town_hall",
         "location": {
-          "place": 99,
+          "place": 132,
           "type": "place"
         },
         "name": "",
-        "neighborhood": 81,
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Pelldale"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood_name": "Halobridge"
       }
     },
     {
       "action": "investigate",
-      "here": true,
+      "here": false,
       "late_night": false,
       "neighborhood": null,
       "to": {
         "kind_key": "town_hall",
         "location": {
-          "place": 99,
+          "place": 132,
           "type": "place"
         },
         "name": "",
-        "neighborhood": 81,
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Pelldale"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood_name": "Halobridge"
       }
     },
     {
@@ -2039,16 +1786,16 @@
       "to": {
         "kind_key": "news_office",
         "location": {
-          "place": 108,
+          "place": 141,
           "type": "place"
         },
-        "name": "The Pelldale Herald",
-        "neighborhood": 81,
+        "name": "The Halobridge Herald",
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Pelldale"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood_name": "Halobridge"
       }
     }
   ],
@@ -2060,7 +1807,7 @@
     "legal_jeopardy": 0.0,
     "standing": 65.0,
     "threat": 5.0,
-    "viability": 60.335960388183594
+    "viability": 60.33554458618164
   },
   "turn": 3,
   "turn_days": 14,
@@ -2072,10 +1819,10 @@
       "person": {
         "ambient_slot": null,
         "can_talk": false,
-        "has_news": true,
-        "id": 1424,
+        "has_news": false,
+        "id": 1407,
         "level": "heard",
-        "name": "Senna Vane",
+        "name": "Felix Hollisley",
         "role_key": "occupation-editor",
         "rumoured": false,
         "tier": "principal"
@@ -2083,16 +1830,16 @@
       "to": {
         "kind_key": "news_office",
         "location": {
-          "place": 108,
+          "place": 141,
           "type": "place"
         },
-        "name": "The Pelldale Herald",
-        "neighborhood": 81,
+        "name": "The Halobridge Herald",
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Pelldale"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood_name": "Halobridge"
       },
       "topic": "choice.press.interview"
     },
@@ -2104,9 +1851,9 @@
         "ambient_slot": null,
         "can_talk": false,
         "has_news": false,
-        "id": 1419,
+        "id": 1402,
         "level": "known",
-        "name": "Sabine Varga",
+        "name": "Noor Fennwood",
         "role_key": "occupation-party_chair",
         "rumoured": false,
         "tier": "principal"
@@ -2114,16 +1861,16 @@
       "to": {
         "kind_key": "party_office",
         "location": {
-          "place": 101,
+          "place": 134,
           "type": "place"
         },
         "name": "",
-        "neighborhood": 81,
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Pelldale"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood_name": "Halobridge"
       },
       "topic": "choice.fundraise.day"
     },
@@ -2135,9 +1882,9 @@
         "ambient_slot": null,
         "can_talk": false,
         "has_news": false,
-        "id": 1419,
+        "id": 1402,
         "level": "known",
-        "name": "Sabine Varga",
+        "name": "Noor Fennwood",
         "role_key": "occupation-party_chair",
         "rumoured": false,
         "tier": "principal"
@@ -2145,16 +1892,16 @@
       "to": {
         "kind_key": "party_office",
         "location": {
-          "place": 101,
+          "place": 134,
           "type": "place"
         },
         "name": "",
-        "neighborhood": 81,
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Pelldale"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood_name": "Halobridge"
       },
       "topic": "choice.fundraise.late"
     },
@@ -2166,9 +1913,9 @@
         "ambient_slot": null,
         "can_talk": false,
         "has_news": false,
-        "id": 1425,
-        "level": "known",
-        "name": "Kit Teaguefield",
+        "id": 1409,
+        "level": "detailed",
+        "name": "Goran Brackenwood",
         "role_key": "occupation-business_leader",
         "rumoured": false,
         "tier": "principal"
@@ -2176,16 +1923,16 @@
       "to": {
         "kind_key": "diner",
         "location": {
-          "place": 102,
+          "place": 135,
           "type": "place"
         },
-        "name": "Anders's",
-        "neighborhood": 81,
+        "name": "Rolf's",
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Pelldale"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood_name": "Halobridge"
       },
       "topic": "choice.bribe.take"
     },
@@ -2196,10 +1943,10 @@
       "person": {
         "ambient_slot": null,
         "can_talk": false,
-        "has_news": true,
-        "id": 1424,
+        "has_news": false,
+        "id": 1407,
         "level": "heard",
-        "name": "Senna Vane",
+        "name": "Felix Hollisley",
         "role_key": "occupation-editor",
         "rumoured": false,
         "tier": "principal"
@@ -2207,16 +1954,16 @@
       "to": {
         "kind_key": "news_office",
         "location": {
-          "place": 108,
+          "place": 141,
           "type": "place"
         },
-        "name": "The Pelldale Herald",
-        "neighborhood": 81,
+        "name": "The Halobridge Herald",
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Pelldale"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Pelldale"
+        "neighborhood_name": "Halobridge"
       },
       "topic": "choice.leak.file"
     }

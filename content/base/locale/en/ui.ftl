@@ -289,7 +289,7 @@ ui-talk-cost-slot = A conversation takes a slot. { $left ->
     [one] One slot left this turn.
    *[other] { $left } slots left this turn.
 }
-ui-talk-cost-half-left = This one uses the half slot left from your last conversation.
+ui-talk-cost-half-left = This one uses the half slot you have left.
 ui-talk-cost-late = Late at night it uses the late slot, and costs health.
 ui-talk-out-of-time = You're out of time this turn. End the turn to talk again.
 ui-talk-late = Late at night (the late slot)
@@ -437,6 +437,7 @@ ui-withdraw-there = withdraw the bill
 ui-route-go = Done at { $place }: go there and do it there.
 ui-place-go-first = You are not here. Go here to do what is done here.
 ui-ask-go-to-sort = Go to { $place } to sort it out: { $ask } ({ $pct }% chance)
+ui-ask-sort-at = Sort it out at { $place }
 ui-interior-events = On here today
 ui-quick-mode-off = Quick mode: off
 ui-quick-mode-on = Quick mode: on
@@ -549,6 +550,7 @@ ui-arc-next-at = aimed at { $name }
 ui-arc-next-window = likely { $from } – { $until }
 ui-arc-next-from = likely from { $from }
 ui-arc-days-on = { $n ->
+    [0] New this turn
     [one] 1 day on
    *[other] { $n } days on
 }
@@ -617,7 +619,8 @@ ui-scene-n-choices = { $n ->
    *[other] { $n } choices.
 }
 ui-scene-round = Round { $n } of { $of }
-ui-scene-on = Open until { $date }
+ui-scene-on = Before { $date }
+ui-scene-on-now = This turn is the last chance
 ui-scene-begin = Take your place at { $place }
 ui-scene-not-now = Not now
 ui-scene-next-round = On to round { $n } of { $of }
@@ -639,6 +642,8 @@ ui-scene-points = Points are hundredths of the room's lean, from −100 to +100.
 ui-scene-range = { $lo } to { $hi }
 ui-scene-chance = { $pct }% chance it stands up
 ui-scene-chance-short = { $pct }%
+# A line's tag on the stage when it lands the same way with every group in the room.
+ui-scene-tag-all = everyone
 ui-scene-no-cost = No cost
 ui-scene-lands-up-1 = Lands a little with { $group }
 ui-scene-lands-up-2 = Lands well with { $group }

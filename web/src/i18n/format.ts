@@ -11,6 +11,21 @@ export function formatDay(tr: Translator, d: DateView, weekdayKey: string): stri
   return tr.t("ui-date-weekday", { weekday: tr.t(weekdayKey), day: d.day, month: tr.t(`month-${d.month}`), year: String(d.year) });
 }
 
+/**
+ * Time left this turn, as every counter shows it (the bar, Today, a conversation): whole slots, and the half a
+ * conversation or a short visit left ("2½", "½", "2"). One model (playtest 2026-12-15: "Time 1/3" beside "1½ left").
+ */
+export function timeLeft(slots: number, half: boolean): string {
+  if (!half) return String(slots);
+  return slots > 0 ? `${slots}½` : "½";
+}
+
+/** The slot marks of the bar: one ● a whole slot left, ◐ for a half, ○ for each used, out of the turn's cap. */
+export function slotMarks(slots: number, half: boolean, cap: number): string {
+  const used = Math.max(0, cap - slots - (half ? 1 : 0));
+  return "●".repeat(slots) + (half ? "◐" : "") + "○".repeat(used);
+}
+
 export function formatCount(n: number): string {
   return new Intl.NumberFormat("en", { notation: n >= 1e6 ? "compact" : "standard", maximumFractionDigits: 2 }).format(n);
 }

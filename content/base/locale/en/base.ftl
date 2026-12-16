@@ -383,10 +383,16 @@ role-private = Out of office
 ui-ward = Ward { $n }
 ui-mandate = Mandate
 ui-money = Campaign funds
-ui-slots = { $left ->
-    [0] No time left this turn
-    [one] 1 slot left this turn
-   *[other] { $left } slots left this turn
+ui-slots = { $half ->
+    [yes] { $left ->
+        [0] Half a slot left this turn
+       *[other] { $left }½ slots left this turn
+    }
+   *[no] { $left ->
+        [0] No time left this turn
+        [one] 1 slot left this turn
+       *[other] { $left } slots left this turn
+    }
 }
 ui-late-night = Late night available
 ui-late-night-used = Late night used
@@ -501,6 +507,8 @@ ui-support-low = Low income
 ui-support-middle = Middle income
 ui-support-high = High income
 ui-support-overall = Voters overall
+# A policy idea's support among voters, net of those against, from −100 to +100.
+ui-support-net = { $n } net support
 ui-secondary = Side effects
 ui-ledger = What it has done
 ui-votes = Votes
@@ -512,6 +520,7 @@ ui-failed = failed
 ui-vetoed = vetoed
 ui-clauses = Riders
 ui-earmark = Project in ward { $n }
+ui-earmark-in = Project in ward { $n }: { $hoods }
 ui-add-earmark = Add a project for a ward
 ui-sunset = Expires after { $years } years
 ui-add-sunset = Add an expiry date
@@ -1062,7 +1071,11 @@ alert-tired = { $n ->
 }
 alert-party-patience = Your party is losing patience. Below { $n } Standing it will not renominate you.
 alert-legal = Your legal exposure is serious.
-alert-campaign = Campaign season: { $n } days to the election.
+alert-campaign = { $n ->
+    [0] Campaign season: the election is this turn.
+    [one] Campaign season: 1 day to the election.
+   *[other] Campaign season: { $n } days to the election.
+}
 short-canvass = Canvass
 short-town_hall = Town hall meetings
 short-speech = Speeches

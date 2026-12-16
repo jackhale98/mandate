@@ -461,6 +461,9 @@ pub enum Speaker {
     #[default]
     Other,
     Chair,
+    /// Someone in the crowd, whom the prompt's own words name ("A man by
+    /// the curb: …"): no one of the cast speaks it.
+    Crowd,
 }
 
 /// One round: who speaks and the sources they may draw on, best first.

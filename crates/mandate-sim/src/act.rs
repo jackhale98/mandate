@@ -94,7 +94,8 @@ pub fn step_away(state: &mut crate::State, content: &ContentBundle) -> Result<()
         crate::legacy::begin(state, content);
     }
     crate::legacy::observe(state, content);
-    let date = state.calendar.date;
+    // On the day played, the date the bar shows (DEC-114).
+    let date = crate::characters::calendar::play_day(state, content);
     let race = crate::career::race_under_way(state);
     if let Some(rec) = state.act.records.last_mut() {
         rec.entries.push(crate::legacy::LegacyEntry {

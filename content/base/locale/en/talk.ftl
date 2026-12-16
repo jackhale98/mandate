@@ -902,6 +902,7 @@ why-leak-file-rumour = There was nothing solid in { $rival }'s file, so { $name 
 outcome-leak-talk-exposed = { $name } ran it. { $rival }'s secret is out.
 outcome-leak-talk-rumour = { $name } found nothing solid in { $rival }'s file, but a rumor is spreading.
 talk-why-verb-place = That is done somewhere else. Go there first.
+talk-why-verb-place-at = That is done at { $place }.
 
 ## Conversations that remember (ENGAGEMENT §4.8, E13): lines that react to
 ## what the player did, and the beats of an ask.

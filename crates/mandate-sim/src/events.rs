@@ -605,6 +605,12 @@ pub struct EventLog {
     /// every event (the proof that the spine changes no outcome).
     #[serde(skip)]
     keep_all: bool,
+    /// While the player plays the turn (not state): the turn's first day
+    /// and the day played. What they do is recorded on the day played, the
+    /// one date the turn shows (DEC-114; playtest 2026-12-15: the bar said
+    /// January 22 while the log said January 16).
+    #[serde(skip)]
+    played: Option<(SimDate, SimDate)>,
 }
 
 impl EventLog {
@@ -616,8 +622,18 @@ impl EventLog {
         self.record_caused(date, kind, causes.into().into_vec())
     }
 
+    /// Record what the player does on the day played (`Some((turn's first
+    /// day, day played))`), or as the caller dates it (`None`).
+    pub fn play_on(&mut self, played: Option<(SimDate, SimDate)>) {
+        self.played = played;
+    }
+
     /// `record`, once (not per cause type: the body is not small).
     fn record_caused(&mut self, date: SimDate, kind: EventKind, mut causes: Vec<Cause>) -> EventId {
+        let date = match self.played {
+            Some((first, day)) if date == first => day,
+            _ => date,
+        };
         let id: EventId = self.ids.alloc();
         if let Some((thread, role)) = spine::thread(&kind, date) {
             let at = self.heads.binary_search_by_key(&thread, |h| h.0);

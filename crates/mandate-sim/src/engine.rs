@@ -428,7 +428,7 @@ impl Engine {
         }
         let outcome = match &command {
             Command::StepAway => {
-                crate::act::step_away(&mut self.state, &self.content)
+                self.on_the_day(crate::act::step_away)
                     .map_err(EngineError::InvalidCommand)?;
                 CommandOutcome {
                     days_advanced: 0,
@@ -478,7 +478,7 @@ impl Engine {
             }
             Command::Player(cmd) => {
                 let before = self.state.player.as_ref().map(|p| p.location);
-                let result = match crate::actions::apply(&mut self.state, &self.content, cmd) {
+                let result = match self.on_the_day(|st, c| crate::actions::apply(st, c, cmd)) {
                     Ok(r) => r,
                     Err(e) => {
                         // A failed `Go` keeps its move (DEC-079): log it so a
@@ -698,7 +698,19 @@ impl Engine {
         &mut self,
         cmd: &crate::actions::PlayerCommand,
     ) -> Result<crate::actions::ActionResult, EngineError> {
-        crate::actions::apply(&mut self.state, &self.content, cmd)
+        self.on_the_day(|st, c| crate::actions::apply(st, c, cmd))
+    }
+
+    /// Something the player does in the turn, recorded on the day played
+    /// (DEC-114: the one date a turn has; `EventLog::play_on`).
+    fn on_the_day<R>(&mut self, f: impl FnOnce(&mut State, &ContentBundle) -> R) -> R {
+        let day = crate::characters::calendar::play_day(&self.state, &self.content);
+        self.state
+            .events
+            .play_on(Some((self.state.calendar.date, day)));
+        let r = f(&mut self.state, &self.content);
+        self.state.events.play_on(None);
+        r
     }
 
     /// A time skip (DEC-012), reporting progress before each turn: the

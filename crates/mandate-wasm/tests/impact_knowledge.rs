@@ -578,3 +578,39 @@ fn an_omniscient_and_a_default_player_live_in_one_world() {
         lab.state().player.as_ref().unwrap().knowledge
     );
 }
+
+/// Playtest 2026-12-15: an upzoning card said "Private builders may start
+/// 50% more homes" over "No clear change in the number of homes". The card
+/// reads from one estimate: a count whose result there reads "no clear
+/// change" does not lead (it stays on the full sheet).
+#[test]
+fn the_card_never_leads_with_a_count_its_result_says_is_flat() {
+    let c = no_arcs();
+    let e = world(&c, SEED);
+    let result_of = |key: &str| match key {
+        "impact-target-homes-started" | "impact-target-extra-building" => Some("homes"),
+        "impact-target-jobs-supported" | "impact-target-jobs-created" => Some("sector_jobs"),
+        _ => None,
+    };
+    let mut checked = 0;
+    for level in [Level::Heard, Level::Known, Level::Detailed] {
+        for (id, est) in estimates(&e) {
+            let v = impact_view(e.state(), e.content(), &est, knows(level));
+            let lead: Vec<&ImpactLine> = v.lines.iter().filter(|l| l.lead).collect();
+            for l in lead.iter().filter(|l| l.outcome == "target") {
+                let Some(result) = result_of(&l.key) else {
+                    continue;
+                };
+                checked += 1;
+                assert!(
+                    !lead
+                        .iter()
+                        .any(|o| o.outcome == result && o.direction == "flat"),
+                    "{id}: the card leads with {} over a flat {result}",
+                    l.key
+                );
+            }
+        }
+    }
+    assert!(checked > 0, "some card leads with a count");
+}

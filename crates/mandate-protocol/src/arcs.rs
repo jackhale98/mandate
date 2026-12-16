@@ -226,7 +226,9 @@ pub struct ArcView {
     pub title: Option<TextView>,
     /// Where it runs.
     pub at: Option<JurisdictionDto>,
-    /// When the matter began, and for how many days it has run.
+    /// When the matter began; for how many days it has run as a matter of
+    /// the player's (from the day it was raised; 0: new this turn), or, once
+    /// ended, ran from when it began.
     pub began: Option<DateView>,
     pub days: Option<u32>,
     pub stage: Option<ArcStageView>,
@@ -736,13 +738,14 @@ fn beats_view(engine: &Engine, run: &ArcRun, def: &ArcDef) -> Vec<ArcBeatView> {
                 v.route = scene.route.clone();
                 v.available = scene.available;
                 v.blocked_key = scene.blocked_key.clone();
-                own_due = mandate_sim::arcs::exchange::last_day(run);
+                // Its day is the stage's clock, as the prep beats beside it
+                // read (the default above): "before October 24", never a
+                // day less in one row than in the next (playtest
+                // 2026-12-15: "15 days" beside "16 days").
             }
             _ => continue,
         }
         if let Some(d) = own_due {
-            // The last day a scene can be begun: this turn is the last
-            // when the day after it falls in this turn.
             let (date, left) = clock.after(d);
             v.due = Some(date);
             v.days_left = Some(left);
@@ -957,7 +960,15 @@ pub fn arc_view(engine: &Engine, id: u32) -> Option<ArcView> {
         v.title = Some(TextView::of(def.title_key.clone(), args.clone()));
         v.at = Some(jurisdiction_dto(&st.world, run.at));
         v.began = Some(DateView::of(run.began));
-        v.days = Some(run.began.days_until(today));
+        // Counted from the day it was raised, not from its root (a worry
+        // years old read "600 days on" on a new story; playtest
+        // 2026-12-15); raised in this turn, it is new (the turn has one
+        // date, the day played).
+        v.days = Some(if run.started >= st.calendar.date {
+            0
+        } else {
+            run.started.days_until(today)
+        });
         v.stage = def.stage(&run.stage).map(|s| ArcStageView {
             id: s.id.clone(),
             text: TextView::of(s.key.clone(), args),
