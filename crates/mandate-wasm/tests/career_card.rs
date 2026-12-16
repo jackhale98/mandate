@@ -351,8 +351,10 @@ fn a_world_code_starts_the_same_opening() {
 /// The seed whose campaign debate the scene tests play (`scene_views.rs`):
 /// 4242 until the law-impact and elections tuning (2026-12-15) moved the
 /// worlds, where a favour debt now leads the campaign chapter and holds its
-/// one scene (DEC-112); 4243 is the next.
-const SCENE_SEED: u64 = 4243;
+/// one scene (DEC-112); 4243 is the next. 4245 from 2026-12-16: need adding
+/// to a police law's approval (owner decision 2) moved the worlds, and 4243
+/// holds no debate in eighty turns (4244 none in the scene tests).
+const SCENE_SEED: u64 = 4245;
 
 /// Mid-race and mid-scene: in the campaign, a round into the debate, the
 /// player steps away. The race was rated as it opened; the card names it

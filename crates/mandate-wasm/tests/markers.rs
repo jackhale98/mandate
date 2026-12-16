@@ -216,8 +216,10 @@ fn a_new_top_worry_is_news() {
     // nobody at its party office names a worry now; 42 was the next where
     // someone did (41 still held on the law-impact tuning's side) until the
     // merge of both (2026-12-15) moved them: 43 is the next where someone
-    // does.
-    let mut e = game(43);
+    // does. 44 from 2026-12-16: need adding to a police law's approval
+    // (owner decision 2) moved the worlds, and at 43's party office the one
+    // who names a worry is alone, so nobody else can have named it since.
+    let mut e = game(44);
     let at = party_office(&e);
     e.apply(Command::Player(PlayerCommand::MoveTo { location: at }))
         .unwrap();
