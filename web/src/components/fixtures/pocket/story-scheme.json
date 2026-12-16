@@ -180,7 +180,7 @@
         "month": 9,
         "year": 2020
       },
-      "event": 3714,
+      "event": 3715,
       "id": 16,
       "text_key": "event-polls-published"
     },
@@ -2143,8 +2143,8 @@
             "month": 11,
             "year": 2020
           },
-          "event": 3814,
-          "id": 3814,
+          "event": 3821,
+          "id": 3821,
           "text_key": "arc-rival-won"
         }
       ],

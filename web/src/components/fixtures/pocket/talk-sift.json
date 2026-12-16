@@ -1342,19 +1342,6 @@
         },
         {
           "about": {
-            "person": 1763,
-            "type": "person"
-          },
-          "available": true,
-          "kind": "person",
-          "label": "Jalen Reed",
-          "label_key": "occupation-retiree",
-          "likely": false,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
             "person": 1765,
             "type": "person"
           },
@@ -1472,12 +1459,25 @@
         },
         {
           "about": {
-            "person": 1936,
+            "person": 1934,
             "type": "person"
           },
           "available": true,
           "kind": "person",
-          "label": "Felix Achterwell",
+          "label": "Ewan Castell",
+          "label_key": "occupation-resident",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 1935,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Dagny Ferranteley",
           "label_key": "occupation-resident",
           "likely": false,
           "odds": null,

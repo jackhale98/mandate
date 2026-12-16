@@ -47,17 +47,17 @@
         {
           "factor": "record",
           "key": "factor-record",
-          "margin_pm": -562
+          "margin_pm": -563
         },
         {
           "factor": "valence",
           "key": "factor-valence",
-          "margin_pm": 55
+          "margin_pm": 64
         },
         {
           "factor": "issues",
           "key": "factor-issues",
-          "margin_pm": 43
+          "margin_pm": 33
         }
       ]
     }
@@ -404,6 +404,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.S.S0.-.B2GE.BR43.-.CSIDL.NRB",
-  "build": "0.1.0 · 35b24863"
+  "code": "M1.S.S0.-.B2GE.BR43.-.6GZ78.CMH",
+  "build": "0.1.0 · 35ae9280"
 }

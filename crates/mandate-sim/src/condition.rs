@@ -472,8 +472,19 @@ fn plant_holds(
     };
     let found = match slot {
         Some(role) => match cx.arc.and_then(|r| r.actor(role)) {
+            // The plant at the place; asked for a closed one, the last
+            // there that closed, so old workings stay the shut works' even
+            // once a new firm has taken the site.
             Some(crate::arcs::ArcActor::Place { id }) => {
-                plants::at_place(econ, id).filter(|p| fits(p))
+                let closed_only = !status.is_empty()
+                    && status
+                        .iter()
+                        .all(|s| *s == mandate_content::condition::PlantState::Closed);
+                plants::at_place(econ, id).filter(|p| fits(p)).or_else(|| {
+                    closed_only
+                        .then(|| econ.plants.iter().rev().find(|p| p.place == id && fits(p)))
+                        .flatten()
+                })
             }
             _ => None,
         },

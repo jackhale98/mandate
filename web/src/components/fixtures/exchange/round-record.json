@@ -189,13 +189,13 @@
   "halves": 2,
   "available": false,
   "blocked_key": null,
-  "last_day": {
-    "day_number": 737591,
+  "before": {
+    "day_number": 737592,
     "year": 2020,
     "month": 10,
-    "day": 19
+    "day": 20
   },
-  "days_left": 5,
+  "days_left": 6,
   "other": {
     "id": 342,
     "ambient_slot": null,
