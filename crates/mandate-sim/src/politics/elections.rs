@@ -2437,6 +2437,7 @@ pub fn monthly(st: &mut PoliticsState, r: &Reads<'_>, _out: &mut Outs<'_>) {
             pop: r.population(),
             policy: r.policy(),
             finance: r.finance(),
+            since: crate::policy::delivery::play_began(r.meta, r.content),
         };
         let gain: f64 = books.sponsor(me).iter().map(|d| d.gain).sum();
         if gain > 0.0 {

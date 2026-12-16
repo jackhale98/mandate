@@ -121,9 +121,9 @@ pub const ALL: &[Requirement] = &[
         holds: primary_for_the_executive_within_30_turns,
     },
     Requirement {
-        name: "own_law_on_the_record_within_16_turns",
-        needs: "a small idle world where, within 16 turns, a law of the player's own is in force and Today lists it on their record of work with what it adds a month",
-        holds: own_law_on_the_record_within_16_turns,
+        name: "own_law_on_the_record_within_24_turns",
+        needs: "a small world where the player drafts the affordable housing programme at its defaults on the first turn and introduces it (routed as the town hall's panel does), and, idle after that, within 24 turns it is in force and Today lists it on their record of work with what it adds a month (only laws enacted in play count)",
+        holds: own_law_on_the_record_within_24_turns,
     },
     Requirement {
         name: "promises_reachable_by_skipping",
@@ -1571,14 +1571,41 @@ fn player_race_for_the_executive_within_30_turns(seed: u64) -> bool {
     false
 }
 
-fn own_law_on_the_record_within_16_turns(seed: u64) -> bool {
+fn own_law_on_the_record_within_24_turns(seed: u64) -> bool {
     let mut e = small(seed);
-    for _ in 0..16 {
-        if pocket_view(&e).is_some_and(|p| p.record_laws.iter().any(|l| l.per_month > 0.0)) {
-            return true;
-        }
-        if !end_turn(&mut e) {
+    let Some(params) = content()
+        .policies
+        .get("policy.affordable_housing")
+        .map(|t| t.params.iter().map(|p| (p.id.clone(), p.default)).collect())
+    else {
+        return false;
+    };
+    let draft = e.route(PlayerCommand::DraftPolicy {
+        template: "policy.affordable_housing".into(),
+        params,
+    });
+    let Some(id) = e
+        .apply(draft)
+        .ok()
+        .and_then(|r| r.result)
+        .and_then(|r| r.created)
+    else {
+        return false;
+    };
+    let introduce = e.route(PlayerCommand::IntroducePolicy { policy: id });
+    if e.apply(introduce).is_err() {
+        return false;
+    }
+    for _ in 0..24 {
+        if e.state().act.over() || !end_turn(&mut e) {
             return false;
+        }
+        if pocket_view(&e).is_some_and(|p| {
+            p.record_laws
+                .iter()
+                .any(|l| l.id == id && l.per_month > 0.0)
+        }) {
+            return true;
         }
     }
     false

@@ -76,18 +76,8 @@ pub const GATES: [&str; 11] = [
 /// (explorer less mixed 0.00998 against a margin of 0.01; informed less
 /// rote 0.0625 in wins; clause (b) fails), so they stay reported;
 /// `knowledge_matters` is not passed by tuning (the note says why).
-///
-/// 2026-12-16, a record weighted by delivery (owner decision 3;
-/// `docs/development/balance/2026-12-16-a-delivery-weighted-record.md`):
-/// `idle_cap` is report-only again until the tuning pass at the end of M6,
-/// which puts it back in this list at its threshold (`IDLE_CAP`, 0.15).
-/// Measured against the same build with delivery off
-/// (`--set career.delivery.per_month=0 --set career.delivery.presence_ceiling=1`):
-/// idle wins 0.125 → 0.1875 at 16 seeds and 0.125 → 0.219 at 32; every
-/// strategy's mean share rose at 32 (mixed 0.702 → 0.753, idle 0.292 →
-/// 0.359), the idle player's record on election day 0.117 → 0.150. Still
-/// computed and printed (`idle_cap`, the ladder's detail).
-pub const ENFORCED: [&str; 5] = [
+pub const ENFORCED: [&str; 6] = [
+    "idle_cap",
     "effort_matters",
     "exploring_alone_never_wins",
     "ladder_rote",

@@ -2,7 +2,8 @@
 //! record of work counts what the player's laws delivered, so knowing the
 //! town pays at the ballot box"; `career.delivery`).
 //!
-//! Each month each law its sponsor has in effect adds `per_month` ×
+//! Each month each law its sponsor has in effect, enacted since play
+//! began ([`play_began`]), adds `per_month` ×
 //! delivery to their record, where delivery (0..1) = how far the law runs
 //! ([`super::impact::scale`]: progress, funding, pilot size and a family
 //! option's effect) × how well it fit what the town needed as it passed
@@ -24,6 +25,7 @@ use crate::politics::PoliticianId;
 use crate::population::PopulationState;
 use crate::world::World;
 use mandate_content::ContentBundle;
+use mandate_core::SimDate;
 use mandate_core::math::{PortableFloat, clamp};
 
 /// One law's month in its sponsor's record.
@@ -48,6 +50,19 @@ pub struct Books<'a> {
     pub pop: &'a PopulationState,
     pub policy: &'a PolicyState,
     pub finance: &'a FinanceState,
+    /// The day play began: only laws enacted on it or since count
+    /// ([`play_began`]).
+    pub since: SimDate,
+}
+
+/// The day play began: the world's start and its burn-in years of history
+/// (`tuning.burn_in_years`). A law enacted before it, in the history the
+/// player inherits, adds nothing to the record: the record counts what the
+/// player's own work in play delivered (coordinator, 2026-12-16: an idle
+/// player was credited for laws from before play).
+pub fn play_began(meta: &crate::state::WorldMeta, content: &ContentBundle) -> SimDate {
+    meta.start_date
+        .add_days(u32::from(content.tuning.burn_in_years) * mandate_core::time::DAYS_PER_YEAR)
 }
 
 impl<'a> Books<'a> {
@@ -59,12 +74,13 @@ impl<'a> Books<'a> {
             pop: &state.population,
             policy: &state.policy,
             finance: &state.finance,
+            since: play_began(&state.meta, content),
         }
     }
 
-    /// One law's delivery, if it is in effect.
+    /// One law's delivery, if it is in effect and was enacted in play.
     pub fn law(&self, p: &PolicyInstance) -> Option<LawDelivery> {
-        if p.status != PolicyStatus::InEffect {
+        if p.status != PolicyStatus::InEffect || p.enacted_on.is_none_or(|d| d < self.since) {
             return None;
         }
         let t = resolve(self.content, self.policy, p)?;

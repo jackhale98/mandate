@@ -15,7 +15,7 @@ test.use({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
 // challenge. Decision 3: Today lists the player's laws in force with what
 // each adds to the record of work a month. Real worlds from tests/seeds.json
 // (`primary_for_the_executive_within_30_turns`,
-// `own_law_on_the_record_within_16_turns`); nothing here decides an outcome.
+// `own_law_on_the_record_within_24_turns`); nothing here decides an outcome.
 // PRIMARY_SHOTS=<dir> saves the phone screenshots there.
 
 const shot = (name: string, out: (n: string) => string) => (process.env.PRIMARY_SHOTS ? `${process.env.PRIMARY_SHOTS}/${name}` : out(name));
@@ -67,9 +67,22 @@ test("challenge the party's own mayor in a primary", async ({ page }, info) => {
 
 test("Today lists the player's laws on their record of work", async ({ page }, info) => {
   test.setTimeout(300_000);
-  await startRun(page, seedFor("own_law_on_the_record_within_16_turns"), false);
+  await startRun(page, seedFor("own_law_on_the_record_within_24_turns"), false);
+  // Only laws enacted in play count: draft the affordable housing programme
+  // at its defaults and introduce it, then end turns until it is in force.
+  await showPlaces(page);
+  await page.getByTestId("spot-town_hall").first().click();
+  const panel = page.getByTestId("place-panel");
+  const catalog = panel.getByTestId("catalog");
+  await catalog.getByRole("button", { name: /Affordable housing/ }).first().click();
+  await catalog.getByRole("button", { name: "Create draft" }).click();
+  await expect(page.getByTestId("toast")).toHaveText(/Draft created/);
+  await panel.getByTestId("bills").getByRole("button", { name: "Introduce to council" }).click();
+  await expect(page.getByTestId("toast")).toHaveText(/Bill introduced/);
+  await panel.getByRole("button", { name: "Close" }).first().click();
+  await expect(panel).toHaveCount(0);
   const laws = page.getByTestId("record-laws");
-  for (let i = 0; i < 16; i++) {
+  for (let i = 0; i <= 24; i++) {
     const pocket = await openPocket(page, "today");
     await openFold(pocket.getByTestId("pocket-standing"));
     if ((await laws.count()) > 0) break;
@@ -77,7 +90,7 @@ test("Today lists the player's laws on their record of work", async ({ page }, i
     await endTurnSettled(page);
   }
   await expect(laws).toBeVisible();
-  await expect(laws.getByTestId("record-law").first()).toHaveText(/^.+: \+\d+\.\d a month \((answers a pressing need|answers a real need|answers little need|names no worry), \d+% under way\)$/);
+  await expect(laws.getByTestId("record-law").first()).toHaveText(/^Affordable housing.*: \+\d+\.\d a month \((answers a pressing need|answers a real need|answers little need|names no worry), \d+% under way\)$/);
   await expect(laws).toContainText("Bills, votes and meetings alone lift it to");
   if (info.project.name === "phone") {
     await laws.scrollIntoViewIfNeeded();
