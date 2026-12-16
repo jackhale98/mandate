@@ -640,6 +640,17 @@ fn wanted_seat(
         && pl.home().index() == m
     {
         let me = pol.get(pl.politician)?;
+        // The race they are on the ballot in, first: a filing the party
+        // refused leaves them standing for another post (playtest
+        // 2026-12-15: "Your rival: Hal (mayor)" through a ward race).
+        if let Some(r) = pol
+            .elections
+            .races
+            .iter()
+            .find(|r| r.candidates.iter().any(|c| c.politician == me.id))
+        {
+            return Some((Some(me.id), r.seat));
+        }
         let seat = match (pl.filing, me.role.post()) {
             (Some(Filing::Retire), _) => return None,
             (Some(Filing::Stand { post }), _) => post,

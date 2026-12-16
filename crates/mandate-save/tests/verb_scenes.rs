@@ -262,6 +262,103 @@ fn a_vote_cast_the_way_the_room_leans_is_a_line() {
     assert!(found > 0, "no vote of the player's spoke in any room");
 }
 
+/// A law of the player's that has delivered speaks for itself (the
+/// playtest of 2026-12-15: the record never spoke): when the room asks
+/// about the worry it answers, its line is offered with what it did in its
+/// own measure, and no prompt attacks it as a law still waiting to deliver.
+#[test]
+fn a_delivered_law_answers_with_its_effect() {
+    let c = content();
+    let mut found = 0;
+    for seed in SEEDS {
+        let mut e = game(seed);
+        let st = e.state();
+        let me = st.player.as_ref().unwrap().politician;
+        let home = st.player.as_ref().unwrap().home();
+        let date = st.calendar.date;
+        let Some(mut law) = st.policy.in_municipality(home.0).next().cloned() else {
+            continue;
+        };
+        law.id = mandate_sim::policy::PolicyInstanceId(st.policy.instances.len() as u32);
+        law.sponsor = Some(me);
+        law.status = mandate_sim::policy::PolicyStatus::InEffect;
+        law.enacted_on = Some(mandate_core::SimDate(date.0.saturating_sub(200)));
+        law.progress = 1.0;
+        let pid = law.id.0;
+        let law_key = c
+            .policies
+            .get(&law.template)
+            .map(|t| t.name_key.clone())
+            .unwrap();
+        let h = hood(&e);
+        let s = open(
+            &mut e,
+            SceneVerb::TownHall {
+                neighborhood: h,
+                policy: None,
+            },
+        );
+        for _ in 0..3 {
+            let v = view(&e, &s);
+            if v.phase != Phase::UnderWay {
+                break;
+            }
+            // The law has delivered on the worry the room asks about: its
+            // measure, in full (a prefix's reading named in full).
+            let worry = v.prompt.as_ref().and_then(|pr| arg(&pr.args, "worry_key"));
+            let reading = c
+                .concerns
+                .iter()
+                .find(|x| Some(x.talk_key.as_deref().unwrap_or(&x.name_key)) == worry)
+                .and_then(|x| c.exchange.worries.iter().find(|w| w.concern == x.id))
+                .and_then(|w| w.readings.first())
+                .map(|r| r.key.trim_end_matches('_').to_string());
+            if let Some(reading) = &reading {
+                let mut l = law.clone();
+                l.ledger = [(reading.clone(), 1.0e6)].into_iter().collect();
+                e.setup(|st| {
+                    st.policy.instances.retain(|i| i.id.0 != pid);
+                    st.policy.instances.push(l);
+                });
+            }
+            let v = view(&e, &s);
+            // No prompt says this law has not delivered.
+            if let Some(pr) = &v.prompt {
+                assert!(
+                    !(pr.key.contains("failed_law")
+                        && arg(&pr.args, "law_key") == Some(law_key.as_str())),
+                    "seed {seed}: `{}` attacks a law that delivered",
+                    pr.key
+                );
+            }
+            if let Some(reading) = &reading {
+                let line = v
+                    .options
+                    .iter()
+                    .find(|o| o.id == format!("record:law.{pid}"))
+                    .unwrap_or_else(|| {
+                        panic!("seed {seed}: the law that answers `{reading}` is not offered")
+                    });
+                assert_eq!(line.kind, MoveKind::Record);
+                assert_eq!(
+                    arg(&line.args, "effect"),
+                    Some(reading.as_str()),
+                    "seed {seed}"
+                );
+                assert!(
+                    line.notes
+                        .iter()
+                        .any(|n| n.key == "exchange-note-record-effect")
+                );
+                found += 1;
+            }
+            let o = v.options[0].id.clone();
+            say(&mut e, &s, &o);
+        }
+    }
+    assert!(found > 0, "no room asked about a worry a law can answer");
+}
+
 #[test]
 fn the_press_conversation_offers_the_interview_and_it_opens_the_scene() {
     use mandate_sim::actions::verbs::{self, Verb};

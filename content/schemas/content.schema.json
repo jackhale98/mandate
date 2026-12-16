@@ -69,6 +69,18 @@
           },
           "type": "array"
         },
+        "hand_back": {
+          "$ref": "#/$defs/HandBackParams",
+          "default": {
+            "decisions": false,
+            "election_night": false,
+            "offers": false,
+            "own_votes": false,
+            "promises": false,
+            "upkeep_only": false
+          },
+          "description": "What a skip hands back to the player before a turn would settle it."
+        },
         "interrupts": {
           "items": {
             "$ref": "#/$defs/InterruptDef"
@@ -14302,6 +14314,43 @@
         "edge_estates"
       ],
       "type": "string"
+    },
+    "HandBackParams": {
+      "additionalProperties": false,
+      "description": "What a skip hands back to the player (DEC-102 clause 7, as the\n2026-12-15 playtest found it: a skip drafted bills, decided dilemmas,\nlet asks lapse, broke promises and played election night). Before each\nturn it plays, a skip stops when that turn would settle one of these\nwithout the player; each stops once (pressing Skip again lets it pass),\nexcept election night, which a skip never plays. With `upkeep_only`\nthe skip's proxy answers no decision and drafts no bill.",
+      "properties": {
+        "decisions": {
+          "default": false,
+          "description": "A decision of the player's reaching its deadline (its default).",
+          "type": "boolean"
+        },
+        "election_night": {
+          "default": false,
+          "description": "An election held where the player lives (election night).",
+          "type": "boolean"
+        },
+        "offers": {
+          "default": false,
+          "description": "An ask on offer whose last day to answer comes.",
+          "type": "boolean"
+        },
+        "own_votes": {
+          "default": false,
+          "description": "A vote on the player's own bill.",
+          "type": "boolean"
+        },
+        "promises": {
+          "default": false,
+          "description": "An ask or promise the player accepted coming due.",
+          "type": "boolean"
+        },
+        "upkeep_only": {
+          "default": false,
+          "description": "The skip's proxy does upkeep only: it answers no decision and\ndrafts no bill (the stand-ins, `ProxyTurn::with`, still do).",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
     },
     "HazardKey": {
       "oneOf": [

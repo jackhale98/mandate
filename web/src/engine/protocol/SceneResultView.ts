@@ -26,4 +26,11 @@ headline: TextView, groups: Array<SceneResultGroupView>, promises: Array<ScenePr
 /**
  * The closing event: "Why?" reads the rounds back from it.
  */
-event: number, };
+event: number, 
+/**
+ * What the scene did to the room's approval of the player, in net
+ * points (−100..100, the Notebook's scale), crowd-weighted, as the
+ * closing event records it (the playtest of 2026-12-15: the table's
+ * lean points read as approval). `None` before this was recorded.
+ */
+approval: number | null, };

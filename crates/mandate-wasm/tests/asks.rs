@@ -372,11 +372,23 @@ fn laws_in_force_never_fall_unexplained() {
     for seed in [lapsing, 4, 20] {
         let mut e = engine(&c, seed);
         e.apply(Command::EndTurn).unwrap();
-        e.apply(Command::Skip {
-            target: mandate_content::act::SkipTargetKind::NextSession,
-            limit: None,
-        })
-        .unwrap();
+        // A choice handed back stops a skip before it plays a turn (the
+        // playtest of 2026-12-15): skip again, as the player would.
+        for _ in 0..4 {
+            e.apply(Command::Skip {
+                target: mandate_content::act::SkipTargetKind::NextSession,
+                limit: None,
+            })
+            .unwrap();
+            if e.state()
+                .act
+                .last_skip
+                .as_ref()
+                .is_some_and(|s| s.turns > 0)
+            {
+                break;
+            }
+        }
         let s = skip_summary_view(&e).unwrap();
         let laws = s.changes.iter().find(|x| x.figure == "laws").unwrap();
         let ended = s

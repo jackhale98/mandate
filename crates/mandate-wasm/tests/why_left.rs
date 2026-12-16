@@ -207,10 +207,13 @@ fn a_summary_keeps_its_disasters_and_closures() {
 }
 
 /// A real skip through an election: the line of the player's race names
-/// the result's event.
+/// the result's event. A skip hands election night back by default (the
+/// playtest of 2026-12-15); the pack's switch lets this one run through it.
 #[test]
 fn a_summary_keeps_its_election() {
-    let mut e = world(2);
+    let mut c = (*content()).clone();
+    c.act_flow.hand_back.election_night = false;
+    let mut e = generate(&WorldConfig::new(2, WorldSize::Small), Arc::new(c)).unwrap();
     e.apply(Command::EndTurn).unwrap();
     let mut found = None;
     // A skip stops at each interrupt (a vote, a stage, a scene): skip again.

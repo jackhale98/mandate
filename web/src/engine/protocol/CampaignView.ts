@@ -3,6 +3,7 @@ import type { DateView } from "./DateView";
 import type { FilingView } from "./FilingView";
 import type { NominationView } from "./NominationView";
 import type { PartyView } from "./PartyView";
+import type { RaceStandingView } from "./RaceStandingView";
 import type { RaceView } from "./RaceView";
 import type { RefusalView } from "./RefusalView";
 import type { ResultView } from "./ResultView";
@@ -37,4 +38,10 @@ seat_outcome: SeatOutcomeView | null,
  * Why the player is not on the ballot they filed for this campaign
  * (`EventKind::NominationRefused`): a Fluent key with its arguments.
  */
-refusal: RefusalView | null, };
+refusal: RefusalView | null, 
+/**
+ * Where the player stands in their race, from the published polls
+ * (Today and the Notebook; the playtest of 2026-12-15: no poll or
+ * head-to-head before the vote). `None` when they are on no ballot.
+ */
+standing?: RaceStandingView, };

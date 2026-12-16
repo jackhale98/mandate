@@ -1597,10 +1597,35 @@ impl Checker<'_> {
 
 /// Arguments an exchange's sentences may use beside the arc's own: the
 /// thing a prompt or a line names, as names and keys (facts, never prose).
-pub const EXCHANGE_ARGS: [&str; 25] = [
-    "answer", "group", "worry", "law", "promise", "fact", "other", "second", "size", "n", "of",
-    "round", "outcome", "last_day", "record", "crisis", "outlet", "pct", "matter", "where",
-    "fault", "answered", "offer", "on_table", "bind",
+pub const EXCHANGE_ARGS: [&str; 28] = [
+    "answer",
+    "group",
+    "worry",
+    "law",
+    "promise",
+    "fact",
+    "other",
+    "second",
+    "size",
+    "n",
+    "of",
+    "round",
+    "outcome",
+    "last_day",
+    "record",
+    "crisis",
+    "outlet",
+    "pct",
+    "matter",
+    "where",
+    "fault",
+    "answered",
+    "offer",
+    "on_table",
+    "bind",
+    "law_state",
+    "effect",
+    "amount",
 ];
 
 /// The sentences every scene shares (`locale/en/exchange.ftl`): labels,

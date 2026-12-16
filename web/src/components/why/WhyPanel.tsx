@@ -49,6 +49,9 @@ export function WhyPanel() {
   const view = w?.view ?? null;
   const layout = useMemo(() => (view ? layoutWhy(tr, view) : null), [tr, view]);
   if (!w) return null;
+  // A race's factors: as the result card gave them, else the engine's for the result event (asked from a recap, a
+  // skip's summary or the record: playtest of 2026-12-15, "You won" cited only the calendar).
+  const factors: WhyFactors | null = w.factors ?? (view?.race ? { factors: view.race.factors, sign: view.race.sign < 0 ? -1 : 1 } : null);
   // On a wide screen it sits beside what it was opened from, so that list stays in view (./whyModel `placeWhy`).
   const place = w.place;
   const cls = ["sheet", "why-sheet", `why-at-${place.at}`, place.at === "start" && place.shift ? "why-shift" : "", closing ? "sheet-closing" : ""].filter(Boolean).join(" ");
@@ -122,7 +125,19 @@ export function WhyPanel() {
               )}
             </div>
           )}
-          {layout && w.factors && w.factors.factors.length > 0 && <Factors f={w.factors} />}
+          {layout && view && view.decided && view.decided.length > 0 && (
+            <section className="card" data-testid="why-decided">
+              <h3 className="sub">{tr.t("ui-why-decided")}</h3>
+              <ul className="plain-list small">
+                {view.decided.map((d, i) => (
+                  <li key={i} data-key={d.key}>
+                    {tr.t(d.key, d.args)}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+          {layout && factors && factors.factors.length > 0 && <Factors f={factors} />}
           {layout && view?.account && <Account a={view.account} />}
         </div>
       </aside>

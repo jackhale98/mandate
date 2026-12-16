@@ -284,7 +284,9 @@ pub fn daily(st: &mut PoliticsState, r: &Reads<'_>, out: &mut Outs<'_>) {
             campaign_week(st, r, out);
             broker_backing(st, r, out);
         }
-        if since.is_multiple_of(params.polls.every_days.max(1) as u32) && since > 0 {
+        // From the day the campaign opens (playtest 2026-12-15: the race
+        // had no poll to show until its third week).
+        if since.is_multiple_of(params.polls.every_days.max(1) as u32) {
             publish_polls(st, r, out, day);
         }
     }
@@ -791,6 +793,31 @@ fn open_campaign(
         EventKind::CampaignOpened { election_day: day },
         Cause::Process(Process::Elections),
     );
+    // The player's rival is their strongest opponent in the race they now
+    // stand in, from the day it opens (the playtest of 2026-12-15: "Your
+    // rival: Hal (mayor)" through a ward race until the month turned).
+    if let Some(pl) = r.player {
+        let m = pl.home().index();
+        let found = crate::characters::town::rival_why(st, world, Some(c), r.player, m);
+        if let Some(t) = st.characters.towns.get_mut(m) {
+            let was = t.rival;
+            t.rival = found.map(|(id, _)| id);
+            if let Some((now, why)) = found
+                && was != Some(now)
+            {
+                out.events.record(
+                    r.date,
+                    EventKind::RivalChanged {
+                        municipality: m as u32,
+                        rival: now.0,
+                        was: was.map(|w| w.0),
+                        why: why.word().into(),
+                    },
+                    Cause::Process(Process::Elections),
+                );
+            }
+        }
+    }
     if let Some((post, why, instead)) = refusal {
         // The party's rule, and what lay behind it: the holder's own choice
         // to stand again, or the player's Standing.

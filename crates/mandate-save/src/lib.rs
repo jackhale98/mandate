@@ -141,7 +141,12 @@ pub const MAGIC: &[u8; 4] = b"MNDT";
 /// `exposed_me`, the learned source `frame`, the actions, deeds and
 /// player acts `investigate` and `tip_press`, which an older build cannot
 /// read.
-pub const SAVE_FORMAT_VERSION: u16 = 65;
+/// v66: clarity (playtest of 2026-12-15): a skip's hand-back
+/// (`ActState::handed_back`, absent while empty), a skip snapshot's ward
+/// approval (`Snapshot::approval_home`), a scene round's strength
+/// (`RoundPlayed::strength`) and what decided a scene
+/// (`ArcExchangeEnded::decided`, absent while empty).
+pub const SAVE_FORMAT_VERSION: u16 = 66;
 /// Refuse to inflate payloads larger than this (corrupt or hostile files).
 /// A save is read whole into memory, inflated and parsed (into a
 /// `serde_json::Value` too when it is migrated, several times its text), on a
@@ -547,6 +552,7 @@ pub fn migrate(from: u16, value: serde_json::Value) -> Result<serde_json::Value,
         // `exposed_me` and the new acts are new and optional; an older save
         // has none.
         (64, secrets),
+        (65, clarity),
     ];
     let mut value = value;
     let mut v = from;
@@ -1560,6 +1566,14 @@ fn gossip_passed(value: serde_json::Value) -> Result<serde_json::Value, SaveErro
 /// `tip_press` are new and optional; nothing to carry (an older save's
 /// hidden facts are nobody's secret, and the next month seeds some).
 fn secrets(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
+    Ok(value)
+}
+
+/// v65 → v66 (clarity): `ActState::handed_back`, `Snapshot::approval_home`,
+/// `RoundPlayed::strength` and the round and ending facts' new fields are
+/// new and optional; nothing to carry (an older skip hands back what is
+/// due at its next step).
+fn clarity(value: serde_json::Value) -> Result<serde_json::Value, SaveError> {
     Ok(value)
 }
 

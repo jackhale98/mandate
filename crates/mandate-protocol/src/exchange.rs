@@ -317,6 +317,11 @@ pub struct SceneResultView {
     pub promises: Vec<ScenePromiseView>,
     /// The closing event: "Why?" reads the rounds back from it.
     pub event: u32,
+    /// What the scene did to the room's approval of the player, in net
+    /// points (−100..100, the Notebook's scale), crowd-weighted, as the
+    /// closing event records it (the playtest of 2026-12-15: the table's
+    /// lean points read as approval). `None` before this was recorded.
+    pub approval: Option<i32>,
 }
 
 /// What is on a negotiation's table (EXCHANGE_SCENES §2.4, §6.2): what
@@ -898,6 +903,17 @@ fn build(engine: &Engine, arc: u32, beat: &str, known: bool) -> Option<ArcSceneV
                 .collect(),
             promises: promises(engine, &rounds),
             event: r.event.0,
+            approval: engine
+                .state()
+                .events
+                .get(r.event)
+                .and_then(|e| match &e.kind {
+                    mandate_sim::events::EventKind::ArcExchangeEnded { decided, .. } => decided
+                        .iter()
+                        .find(|(k, _)| k == "approval")
+                        .map(|(_, n)| *n),
+                    _ => None,
+                }),
         }
     });
 

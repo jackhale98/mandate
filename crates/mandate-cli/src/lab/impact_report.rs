@@ -530,6 +530,11 @@ pub struct Race {
     pub post: String,
     pub won: bool,
     pub margin: f64,
+    /// The engine's decomposition of the margin (election night's "Why it
+    /// went this way"), in points, signed for the player: what each factor
+    /// gave the player over the other side (clarity pass, 2026-12-15:
+    /// how much of a race is party loyalty against the campaign).
+    pub factors: BTreeMap<String, f64>,
 }
 
 /// One style's term in one world.
@@ -794,6 +799,11 @@ fn play(
             post: r.post.clone(),
             won: r.player_won,
             margin: r3(r.margin),
+            factors: r
+                .decomposition
+                .iter()
+                .map(|(k, m)| (k.clone(), r3(if r.player_won { *m } else { -*m } * 100.0)))
+                .collect(),
         })
         .collect();
     let sp = &w.start.power;
@@ -1201,6 +1211,18 @@ pub fn run(content: &Arc<ContentBundle>, a: &ReportArgs) -> Result<Value, String
             }
         }
         let races: Vec<&Race> = ts.iter().flat_map(|t| &t.races).collect();
+        let mut f: BTreeMap<String, (f64, f64)> = BTreeMap::new();
+        for r in &races {
+            for (k, m) in &r.factors {
+                let e = f.entry(k.clone()).or_default();
+                e.0 += m / races.len() as f64;
+                e.1 += m.abs() / races.len() as f64;
+            }
+        }
+        let race_factors: serde_json::Map<String, Value> = f
+            .into_iter()
+            .map(|(k, (m, a))| (k, json!({ "mean": r3(m), "mean_size": r3(a) })))
+            .collect();
         let stories: Vec<f64> = ts.iter().map(|t| t.stories.len() as f64).collect();
         let quiet: Vec<f64> = ts
             .iter()
@@ -1223,6 +1245,9 @@ pub fn run(content: &Arc<ContentBundle>, a: &ReportArgs) -> Result<Value, String
                 "worlds_with_a_law_passed": share(ts.iter().filter(|t| !t.player_passed.is_empty()).count(), n),
                 "races": races.len(),
                 "races_won": races.iter().filter(|r| r.won).count(),
+                // Each factor's mean and mean size in the player's races, in
+                // points signed for the player.
+                "race_factors": race_factors,
                 "in_office_at_end": share(ts.iter().filter(|t| t.end.power.player_post.is_some()).count(), n),
                 "executive_party_changed": share(ts.iter().filter(|t| t.executive_party_changed).count(), n),
                 "largest_party_changed": share(ts.iter().filter(|t| t.largest_party_changed).count(), n),
@@ -1313,7 +1338,7 @@ pub fn run(content: &Arc<ContentBundle>, a: &ReportArgs) -> Result<Value, String
         // stand-in and the same with `/absent`) compared world by world.
         "terms": terms.iter().map(|t| json!({
             "seed": t.seed, "size": t.size, "style": t.style,
-            "races": t.races.iter().map(|r| json!([r.turn, r.won, r.margin])).collect::<Vec<_>>(),
+            "races": t.races.iter().map(|r| json!([r.turn, r.won, r.margin, r.factors])).collect::<Vec<_>>(),
             "in_office_at_end": t.end.power.player_post.is_some(),
             "career_over": t.career_over,
             "scenes_played": t.scenes.0, "scenes_absent": t.scenes.1,
@@ -1657,5 +1682,72 @@ mod tests {
         let d = divergence(&t, &opened.start, &t, &opened.start, true);
         assert_eq!(d["score"], 0.0, "{d}");
         assert!(style("nobody").is_err());
+    }
+
+    /// What the player does swings their race (the playtest of 2026-12-15,
+    /// FIX 6): over 32 small worlds from seed 101 (the CLI's default), a
+    /// term each, the engaged stand-in against the passive one (campaign and
+    /// record) and against itself leaving every scene to an empty chair (the
+    /// debate and the other scenes, where one was played). The player's
+    /// signed margin moves at least 5 points with each, the scenes' at most
+    /// 15 on average. Measured 2026-12-15: engaged − passive +60.9 points
+    /// (mean, the race goes the other way in 20 of 32), scenes +14.2 (26
+    /// worlds, 4 flips); party loyalty's share of a margin 20.7 points
+    /// (mean size; over 40 in 5 of 32 races). A release run, about three
+    /// minutes on 3 threads: `cargo test --release -p mandate-cli
+    /// the_player_swings_the_race -- --ignored --nocapture`.
+    #[test]
+    #[ignore]
+    fn the_player_swings_the_race() {
+        let c = content();
+        let a = ReportArgs {
+            worlds: ReportArgs::worlds(101, 32, 0),
+            styles: ["engaged", "engaged/absent", "passive"]
+                .map(str::to_string)
+                .to_vec(),
+            turns: None,
+            quick: false,
+        };
+        let v = run(&c, &a).unwrap_or_else(|e| panic!("{e}"));
+        let mut terms: BTreeMap<(u64, String), (f64, u64)> = BTreeMap::new();
+        for t in v["terms"].as_array().into_iter().flatten() {
+            let Some(r) = t["races"].as_array().and_then(|r| r.first()) else {
+                continue;
+            };
+            let won = r[1].as_bool().unwrap_or(false);
+            let m = r[2].as_f64().unwrap_or(0.0) * 100.0;
+            terms.insert(
+                (
+                    t["seed"].as_u64().unwrap_or(0),
+                    t["style"].as_str().unwrap_or("").to_string(),
+                ),
+                (
+                    if won { m } else { -m },
+                    t["scenes_played"].as_u64().unwrap_or(0),
+                ),
+            );
+        }
+        let swing = |a: &str, b: &str, scenes: bool| -> (f64, usize) {
+            let d: Vec<f64> = (101..133u64)
+                .filter_map(|s| {
+                    let x = terms.get(&(s, a.to_string()))?;
+                    let y = terms.get(&(s, b.to_string()))?;
+                    (!scenes || x.1 > 0).then_some(x.0 - y.0)
+                })
+                .collect();
+            (d.iter().sum::<f64>() / d.len().max(1) as f64, d.len())
+        };
+        let (effort, n) = swing("engaged", "passive", false);
+        let (scenes, k) = swing("engaged", "engaged/absent", true);
+        println!("engaged - passive {effort:.1} ({n} worlds); scenes {scenes:.1} ({k} worlds)");
+        assert!(n >= 24 && k >= 12, "{n} and {k} worlds compared");
+        assert!(
+            effort >= 5.0,
+            "campaign and record swing {effort:.1} points"
+        );
+        assert!(
+            (5.0..=15.0).contains(&scenes),
+            "scenes swing {scenes:.1} points"
+        );
     }
 }

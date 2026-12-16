@@ -772,6 +772,16 @@ impl Engine {
             if limit.is_some_and(|l| ran >= l) {
                 break None;
             }
+            // What the coming turn would settle without the player is
+            // handed back first (DEC-102 clause 7): election night, a
+            // decision's deadline, a promise or an offer falling due, a
+            // vote on their own bill.
+            let mut handed = std::mem::take(&mut self.state.act.handed_back);
+            let back = skip::hand_back_stop(&self.state, &self.content, &mut handed);
+            self.state.act.handed_back = handed;
+            if let Some(s) = back {
+                break Some(s);
+            }
             if !progress(&skip::SkipProgress::of(
                 &run,
                 self.state.calendar.date,

@@ -235,6 +235,8 @@ interface GameState {
   walkWorks: number | null;
   /** Shown after an election the player took part in. */
   electionNight: boolean;
+  /** The night's recap opens when the player leaves election night (it tells its own night first). */
+  recapAfterNight: boolean;
   /** The night between turns, while it is shown. */
   passage: Passage | null;
   /** The interior the player is in (DEC-088), or null in the street. */
@@ -660,6 +662,7 @@ export const useGame = create<GameState>((set, get) => {
     walking: null,
     walkWorks: null,
     electionNight: false,
+    recapAfterNight: false,
     passage: null,
     interior: null,
     interiorPlace: null,
@@ -895,7 +898,8 @@ export const useGame = create<GameState>((set, get) => {
     },
 
     closeElectionNight() {
-      set({ electionNight: false });
+      const recap = get().recapAfterNight;
+      set({ electionNight: false, recapAfterNight: false, ...(recap ? { recapOpen: true } : {}) });
     },
 
     async loadOffice() {
@@ -1609,10 +1613,12 @@ export const useGame = create<GameState>((set, get) => {
         // Election night whenever an election was held where the player
         // lives, on a ballot or not (play note 20).
         const night = lastDay !== null && lastDay !== before && (after?.results.length ?? 0) > 0;
-        // The night's recap: it opens after the passage when the night held something worth it (and the player
-        // has not turned it off); election night tells its own night first.
+        // The night's recap: it opens after the passage after every turn the player has not turned it off for
+        // (playtest of 2026-12-15: it opened only on a night that held something notable, so the debate's turn showed
+        // none); on election night it opens when the player leaves the night.
         await get().loadRecap();
-        const recap = !night && (get().recap?.notable ?? false) && useSettings.getState().recapAfterTurn;
+        const recap = !night && get().recap !== null && useSettings.getState().recapAfterTurn;
+        if (night) set({ recapAfterNight: get().recap !== null && useSettings.getState().recapAfterTurn });
         const p = get().passage;
         const ov = get().overview;
         // "N days later" counts between the two days the bar shows (the days played, DEC-114), not the turn's length

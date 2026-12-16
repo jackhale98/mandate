@@ -6,10 +6,18 @@ import type { TextView } from "./TextView";
  */
 export type RecapChangeView = { 
 /**
- * `approval` (points, −100..100), `standing`, `record`, `mandate`,
+ * `approval_home` (net points, −100..100, in the player's own
+ * district: the Notebook's "You, in your ward"), `approval` (the
+ * same, town-wide), `standing`, `record`, `mandate`,
  * `viability`, `legal_jeopardy`, `health` (0..100).
  */
-figure: string, label_key: string, before: number, after: number, 
+figure: string, label_key: string, 
+/**
+ * The figure's scale, said once (`recap-scale-approval`: net points,
+ * −100 to 100, as the Notebook shows them; `-track`, `-record`: out
+ * of 100).
+ */
+scale_key: string, before: number, after: number, 
 /**
  * What moved it, as far as the night's record says.
  */

@@ -98,6 +98,30 @@ exchange-risk-word = It rests on your word: as good as your name for keeping it.
 exchange-risk-figures = People here feel it less than the figures say. It may not land.
 exchange-risk-dodge = { $other } may call it a dodge.
 exchange-note-votes = You have the votes for it.
+## What a law of the player's has done, in its own measure (`$effect`: the
+## ledger reading; `$amount`: its amount, rounded).
+exchange-note-record-effect = { $effect ->
+        [homes_added] It has added { $amount } homes so far.
+        [homes_building] It has { $amount } homes being built.
+        [rent_held_pct] It holds rents { $amount }% below where they would be.
+        [jobs_added] It has added { $amount } jobs.
+        [service_gain_pct] It has improved the service by { $amount }%.
+        [damage_reduction_pct] It cuts flood damage by { $amount }%.
+        [paid_per_person] It has paid { $amount } to each person it covers.
+        [low_income_added_pct] It has raised low incomes by { $amount }%.
+       *[other] It is doing its work.
+    }
+exchange-note-record-effect-short = { $effect ->
+        [homes_added] { $amount } homes added
+        [homes_building] { $amount } homes being built
+        [rent_held_pct] Rents held { $amount }% lower
+        [jobs_added] { $amount } jobs added
+        [service_gain_pct] Service { $amount }% better
+        [damage_reduction_pct] Damage cut { $amount }%
+        [paid_per_person] { $amount } paid per person
+        [low_income_added_pct] Low incomes up { $amount }%
+       *[other] In force
+    }
 exchange-note-cools = It cools the room.
 
 ## How the room took it.
@@ -124,10 +148,55 @@ exchange-outcome-absent = Empty chair
 exchange-interrupt = You are expected somewhere. If you skip past the day, your chair is empty.
 
 ## A round in the event log and in "Why?".
+## `$room`: how the room took it (`well`, `some`, `flat`, `badly`;
+## empty in a round recorded before it was kept); `$strength`: `weak`,
+## `fair`, `strong`; `$answered`: the other side had an answer to it.
 event-arc-exchange-round = { $stood ->
-        [yes] Round { $round }: you said your piece, and it stood.
-       *[no] Round { $round }: you said your piece, and it did not stand up.
+        [no] Round { $round }: your line did not stand up, and the room knew it.
+       *[yes] Round { $round }: { $strength ->
+            [weak] a weak answer
+            [strong] a strong answer
+            [fair] a fair answer
+           *[other] you said your piece
+        }; { $room ->
+            [well] the room was with you
+            [some] some of the room nodded
+            [badly] the room turned against you
+            [flat] the room gave you nothing back
+           *[other] it stood
+        }{ $answered ->
+            [yes] , and the other side had an answer ready.
+           *[no] .
+        }
     }
+## What decided a scene ("Why?" on its result), most telling first.
+exchange-decided-unprepared = You came unprepared: no rehearsal, no backing, nothing read up on the other side.
+exchange-decided-prepared = Your preparation paid off.
+exchange-decided-weak_lines = { $n ->
+        [one] You had one weak answer, and it showed.
+       *[other] { $n } of your answers were weak, and it showed.
+    }
+exchange-decided-strong_lines = Your answers were strong.
+exchange-decided-answered = { $n ->
+        [one] The other side had an answer ready for one of your lines.
+       *[other] The other side had answers ready for { $n } of your lines.
+    }
+exchange-decided-fell = { $n ->
+        [one] One of your lines did not stand up.
+       *[other] { $n } of your lines did not stand up.
+    }
+exchange-decided-unanswered = { $n ->
+        [one] One round went unanswered.
+       *[other] { $n } rounds went unanswered.
+    }
+exchange-decided-room_with = The room ended up with you.
+exchange-decided-room_against = The other side won the room.
+exchange-decided-room_still = The room did not move.
+exchange-decided-approval = { $pts ->
+        [0] Their approval of you did not move.
+       *[other] Their approval of you moved { $pts } points (net approval, as the Notebook shows it).
+    }
+ui-why-decided = What decided it
 event-arc-exchange-unanswered = Round { $round } went unanswered.
 
 ## The debate (arc.rival, the showdown).
@@ -142,9 +211,15 @@ exchange-debate-prompt-broken_promise-3 = "'{ $promise }.' People here kept the 
 exchange-debate-prompt-vote_against_lean-1 = "You voted on { $law }. Ask { $group } what that vote did for them."
 exchange-debate-prompt-vote_against_lean-2 = "{ $group } wanted one thing from you on { $law }, and you gave them the other."
 exchange-debate-prompt-vote_against_lean-3 = "When { $law } came up, { $group } watched how you voted. They remember."
-exchange-debate-prompt-failed_law-1 = "{ $law } was yours. Where is it now, and what did anyone get from it?"
+exchange-debate-prompt-failed_law-1 = { $law_state ->
+        [in_force] "{ $law } was yours. It is on the books, so tell us: what did anyone get from it?"
+       *[ended] "{ $law } was yours. Where is it now, and what did anyone get from it?"
+    }
 exchange-debate-prompt-failed_law-2 = "You put your name to { $law }. Name one street that is better for it."
-exchange-debate-prompt-failed_law-3 = "{ $law } was meant to be your answer. People are still waiting for it to start."
+exchange-debate-prompt-failed_law-3 = { $law_state ->
+        [in_force] "{ $law } was meant to be your answer. It is in force, and it has done less than you said."
+       *[ended] "{ $law } was meant to be your answer. It never got going, and people are still waiting."
+    }
 exchange-debate-prompt-thin_record-1 = "What have you done? I have looked. There is a name on a door and very little behind it."
 exchange-debate-prompt-thin_record-2 = "You ask for votes on your record. So read it out. It will not take us long."
 exchange-debate-prompt-thin_record-3 = "People in this hall work for a living. What have you done with your time?"
@@ -295,7 +370,10 @@ exchange-flood-prompt-governing_record-2 = "{ $group } has watched your people i
 exchange-flood-prompt-governing_record-3 = "What is wrong in { $group } went wrong with your side in the chairs."
 exchange-flood-prompt-failed_law-1 = "{ $law } was yours. What has it done for anyone in this room?"
 exchange-flood-prompt-failed_law-2 = "You put your name to { $law }. Name one house in { $hood } it helped."
-exchange-flood-prompt-failed_law-3 = "{ $law } was meant to be the answer. We are still waiting for it."
+exchange-flood-prompt-failed_law-3 = { $law_state ->
+        [in_force] "{ $law } was meant to be the answer. It is law, and this room has barely felt it."
+       *[ended] "{ $law } was meant to be the answer. It never came."
+    }
 exchange-flood-prompt-top_worry-1 = "Since the water, people here have one thing on their minds, and it is { $worry }. What will you do?"
 exchange-flood-prompt-top_worry-2 = "There are hands up all over on { $worry }. What is your answer?"
 exchange-flood-prompt-top_worry-3 = "The question from the floor is { $worry }. What do you say to { $hood }?"
@@ -488,7 +566,10 @@ exchange-interview-prompt-vote_against_lean-1 = "You voted on { $law }, and { $g
 exchange-interview-prompt-vote_against_lean-2 = "{ $group } wanted the other vote on { $law }. Did you forget them?"
 exchange-interview-prompt-vote_against_lean-3 = "Your vote on { $law }: was it for { $group }, or against them?"
 exchange-interview-prompt-failed_law-1 = "{ $law } had your name on it. What became of it?"
-exchange-interview-prompt-failed_law-2 = "Our readers would like to know why { $law } went nowhere."
+exchange-interview-prompt-failed_law-2 = { $law_state ->
+        [in_force] "Our readers would like to know why { $law } has done so little."
+       *[ended] "Our readers would like to know why { $law } went nowhere."
+    }
 exchange-interview-prompt-failed_law-3 = "{ $law } was supposed to be your big idea. What went wrong?"
 exchange-interview-prompt-crisis_record-1 = "When { $crisis } hit, what did you actually pass? I looked, and I found nothing."
 exchange-interview-prompt-crisis_record-2 = "{ $crisis } is over. Is there one law of yours to show for it?"
@@ -576,7 +657,10 @@ exchange-townhall-prompt-vote_against_lean-1 = "You voted on { $law }. People li
 exchange-townhall-prompt-vote_against_lean-2 = "{ $group } is in this room. Tell us why you voted the way you did on { $law }."
 exchange-townhall-prompt-vote_against_lean-3 = "On { $law }, whose side were you on? Not ours."
 exchange-townhall-prompt-failed_law-1 = "{ $law } was yours. It did nothing for this neighborhood. Why?"
-exchange-townhall-prompt-failed_law-2 = "You came here last time talking about { $law }. Where is it?"
+exchange-townhall-prompt-failed_law-2 = { $law_state ->
+        [in_force] "You came here last time talking about { $law }. It passed. What has it done for us?"
+       *[ended] "You came here last time talking about { $law }. Where is it?"
+    }
 exchange-townhall-prompt-failed_law-3 = "What did { $law } ever do for us?"
 exchange-townhall-prompt-crisis_record-1 = "When { $crisis } hit us, where were you? What did you pass?"
 exchange-townhall-prompt-crisis_record-2 = "We got through { $crisis } on our own. What did you do?"
@@ -667,7 +751,10 @@ exchange-speech-prompt-broken_promise-3 = A heckler: "Promises! Like '{ $promise
 exchange-speech-prompt-vote_against_lean-1 = A voice from the back: "You voted the wrong way on { $law }! Ask { $group }!"
 exchange-speech-prompt-vote_against_lean-2 = Someone shouts: "{ $group } remembers your vote on { $law }!"
 exchange-speech-prompt-vote_against_lean-3 = A heckler: "What about { $law }? You let { $group } down!"
-exchange-speech-prompt-failed_law-1 = A voice from the back: "What happened to { $law }? Nothing!"
+exchange-speech-prompt-failed_law-1 = { $law_state ->
+        [in_force] A voice from the back: "{ $law }? What has it done? Not much!"
+       *[ended] A voice from the back: "What happened to { $law }? Nothing!"
+    }
 exchange-speech-prompt-failed_law-2 = Someone shouts: "{ $law } was a flop, and you know it!"
 exchange-speech-prompt-failed_law-3 = A heckler: "Tell them about { $law }! Go on!"
 exchange-speech-prompt-crisis_record-1 = A voice from the back: "Where were you when { $crisis } hit?"

@@ -59,6 +59,11 @@ pub struct ActState {
     /// written while empty).
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub recaps: Vec<crate::recap::Recap>,
+    /// What skips have handed back to the player and they let pass
+    /// (`skip::hand_back_stop`: each stops a skip once), sorted; dropped
+    /// once no longer due (save v66, not written while empty).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub handed_back: Vec<String>,
 }
 
 impl ActState {

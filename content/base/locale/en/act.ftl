@@ -30,7 +30,7 @@ directive-caution-bold = Bold: small risks, work on while tired
 skip-target-next_session = The next session
 skip-target-campaign = The campaign
 skip-target-election = Election week
-skip-target-end_of_term = The end of the term
+skip-target-end_of_term = Up to election night
 
 ## Interrupts: why a skip stopped
 interrupt-status = Your situation has changed.

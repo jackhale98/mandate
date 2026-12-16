@@ -25,6 +25,7 @@ import { placeName } from "../places/labels";
 import { useSheetClose } from "./useSheetClose";
 import { capital } from "./DecisionSheet";
 import { Legal } from "./Newspaper";
+import { RaceStanding } from "./CampaignCards";
 import { PocketTabs, pocketPanelId, pocketTabId } from "./PocketTabs";
 import { Notebook, NotebookTabs } from "./notebook/Notebook";
 import { AskRow } from "./asks/Asks";
@@ -425,6 +426,8 @@ function Today({ p }: { p: PocketView }) {
         </p>
       )}
       {p.legal && <Legal l={p.legal} />}
+      {/* From the day the campaign opens: you against the named opponents, in the published polls. */}
+      <RaceStanding compact />
       {p.needs_you.length > 0 ? (
         <Section id="today-needs" title={tr.t("ui-needs-you")} testId="pocket-needs">
           <RowList testId="pocket-needs-list">

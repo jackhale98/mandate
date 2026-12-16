@@ -311,3 +311,49 @@ export function ElectionNight() {
     </div>
   );
 }
+
+/**
+ * The player's race, as the published polls stand (Today and the Notebook, from the day the campaign opens;
+ * playtest of 2026-12-15: no poll or head-to-head before the vote). The engine's `CampaignView.standing`: the
+ * player against each named opponent, the lead and whether it is inside the polls' margin. Nothing is computed here.
+ */
+export function RaceStanding({ compact = false }: { compact?: boolean }) {
+  const tr = useGame((s) => s.tr);
+  const c = useGame((s) => s.campaign);
+  const s = c?.standing;
+  if (!c || !s) return null;
+  const lead = s.lead ?? 0;
+  return (
+    <section className={`race-standing${compact ? " race-standing-compact" : ""}`} aria-label={tr.t("race-standing-title")} data-testid="race-standing" data-status={s.status_key}>
+      <h3 className="sub">
+        {tr.t("race-standing-title")}: {postTitle(tr, s.post)}
+      </h3>
+      <p className="small race-standing-status" data-testid="race-standing-status">
+        {tr.t(s.status_key, { lead: Math.abs(lead), behind: Math.abs(lead) })}
+      </p>
+      <ul className="plain-list race-standing-rows">
+        {s.rows.map((r) => (
+          <li key={r.politician} className={r.is_player ? "race-standing-me" : undefined} data-testid="race-standing-row" data-player={r.is_player ? "1" : "0"}>
+            <span className="race-standing-name">
+              <strong>{r.is_player ? `${r.name} (${tr.t("race-standing-you")})` : r.name}</strong> <PartyChip parties={c.parties} party={r.party} />
+              {r.is_incumbent && <span className="muted small"> · {tr.t("ui-incumbent")}</span>}
+            </span>
+            <span className="race-standing-bar" aria-hidden="true">
+              <span className="meter-fill" style={{ width: `${Math.round((r.share ?? 0) * 100)}%` }} />
+            </span>
+            <span className="num">{r.share !== null ? `${Math.round(r.share * 100)}%` : "—"}</span>
+            {r.change !== null && r.change !== 0 && (
+              <span className="muted small race-standing-change">{tr.t("race-standing-change", { change: r.change > 0 ? `+${r.change}` : String(r.change) })}</span>
+            )}
+          </li>
+        ))}
+      </ul>
+      {s.polled && (
+        <p className="muted small" data-testid="race-standing-polled">
+          {tr.t("race-standing-polled", { polls: s.polls, date: formatDate(tr, s.polled) })}
+        </p>
+      )}
+      {!compact && <p className="hint">{tr.t("race-standing-help")}</p>}
+    </section>
+  );
+}

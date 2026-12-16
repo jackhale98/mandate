@@ -15,6 +15,12 @@
 //!   leaves climaxes and anything about a story or a case to the player.
 //!   Skipping is a convenience, not the best way to play (`bots`' `directed`
 //!   probe checks it stays below the informed styles).
+//! - **Upkeep only, in a skip** (`act_flow.hand_back.upkeep_only`, the
+//!   playtest of 2026-12-15): a skip's proxy answers no decision and drafts
+//!   no bill; it canvasses, raises funds, talks to the press and votes by
+//!   the directive. What would settle a choice of the player's stops the
+//!   skip first (`skip::hand_back`). The stand-ins (`ProxyTurn::with`) play
+//!   as before.
 //!
 //! Use: make a `ProxyTurn` at the start of a turn; ask `next` for a command,
 //! apply it, report with `result`; stop at `None`.
@@ -67,11 +73,18 @@ pub struct ProxyTurn {
     done: bool,
     /// A bill drafted this turn, to introduce next.
     drafted: Option<u32>,
+    /// Upkeep only (a time skip, `act_flow.hand_back.upkeep_only`): it
+    /// answers no decision and drafts no bill; those are the player's.
+    upkeep: bool,
 }
 
 impl ProxyTurn {
+    /// The proxy of a time skip: the player's standing directives, and
+    /// upkeep only where the content says so (DEC-102 clause 7).
     pub fn new(state: &crate::State, content: &ContentBundle) -> Self {
-        Self::with(crate::skip::settings(&state.act.directives, content))
+        let mut t = Self::with(crate::skip::settings(&state.act.directives, content));
+        t.upkeep = content.act_flow.hand_back.upkeep_only;
+        t
     }
 
     /// A turn by a directive set of the caller's (the stand-in players,
@@ -91,6 +104,7 @@ impl ProxyTurn {
             commands: 0,
             done: false,
             drafted: None,
+            upkeep: false,
         }
     }
 
@@ -237,6 +251,9 @@ impl ProxyTurn {
     }
 
     fn answer(&mut self, st: &crate::State, content: &ContentBundle) -> Option<PlayerCommand> {
+        if self.upkeep {
+            return None;
+        }
         let pending: Vec<&crate::narrative::Decision> = st
             .narrative
             .pending()
@@ -333,6 +350,8 @@ impl ProxyTurn {
                         policy: Some(bill),
                     }))
                 }
+                // A new bill is the player's to draft (upkeep only).
+                None if self.upkeep => None,
                 None => {
                     let t = best_template(st, content)?;
                     self.last = Some(Pending::Draft);

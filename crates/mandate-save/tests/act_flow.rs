@@ -62,6 +62,7 @@ fn hash_without_skip(e: &mut Engine) -> String {
     e.setup(|s| {
         s.act.skip = None;
         s.act.last_skip = None;
+        s.act.handed_back.clear();
     });
     e.state_hash()
 }
@@ -92,6 +93,12 @@ fn skip_on(e: &mut Engine, least: u32) -> u32 {
             .unwrap();
         assert!(out.skip.is_some_and(|p| p.done));
         assert!(e.state().act.last_skip.is_some(), "a summary");
+        // Election night is the player's: a skip hands it back every time.
+        if matches!(&e.state().act.last_skip.as_ref().unwrap().stop,
+            SkipStop::Interrupted { interrupt, .. } if interrupt == "hand_back.election_night")
+        {
+            e.apply(Command::EndTurn).unwrap();
+        }
     }
     e.state().calendar.turn - start
 }
@@ -335,6 +342,231 @@ fn each_interrupt_kind_stops_a_skip() {
     );
 }
 
+/// What the turn a skip is about to play would settle without the player
+/// is handed back before it plays (the playtest of 2026-12-15: a skip
+/// drafted bills, answered dilemmas, let asks lapse and played election
+/// night): a decision running out, a vote on their own bill, once each;
+/// election night every time. What falls due later is not.
+#[test]
+fn a_skip_hands_back_the_players_choices() {
+    use mandate_sim::skip::{hand_back, hand_back_stop};
+    let c = content();
+    let e = game(&c, 23);
+    let me = e.state().player.as_ref().unwrap().politician;
+    let date = e.state().calendar.date;
+    let base = e.state().clone();
+    // What is already due is handed back already.
+    let mut handed: Vec<String> = hand_back(&base, &c).into_iter().map(|h| h.key).collect();
+    let stop =
+        |s: &mandate_sim::State, handed: &mut Vec<String>| match hand_back_stop(s, &c, handed) {
+            Some(SkipStop::Interrupted {
+                interrupt,
+                key,
+                args,
+            }) => {
+                assert!(args.iter().any(|(k, _)| k == "more"), "{key}: {args:?}");
+                Some(interrupt)
+            }
+            None => None,
+            other => panic!("{other:?}"),
+        };
+    let decision = |days: u32| {
+        let v = serde_json::json!({
+            "id": 900, "template": "dilemma.x", "weight": "minor", "cast": [], "reasons": [],
+            "opened": date.0, "deadline": date.add_days(days).0, "chapter": 1, "relevance": 1.0,
+            "storyline": null, "goal": null, "place": null, "status": "pending", "resolution": null
+        });
+        serde_json::from_value::<mandate_sim::narrative::Decision>(v).unwrap()
+    };
+    // A decision that runs out in the coming turn: once.
+    let mut s = base.clone();
+    s.narrative.decisions.push(decision(3));
+    let mut h = handed.clone();
+    assert_eq!(stop(&s, &mut h).as_deref(), Some("hand_back.decision"));
+    assert!(h.contains(&"decision:900".to_string()));
+    assert_eq!(stop(&s, &mut h), None, "handed back once");
+    // One that runs out later: not yet.
+    let mut s = base.clone();
+    s.narrative.decisions.push(decision(90));
+    assert_eq!(stop(&s, &mut handed.clone()), None);
+    // A vote on the player's own bill in the coming turn, unless declared.
+    let mut s = base.clone();
+    let mut p = s.policy.instances.first().cloned().expect("a policy");
+    p.id = mandate_sim::policy::PolicyInstanceId(s.policy.instances.len() as u32);
+    p.sponsor = Some(me);
+    p.status = mandate_sim::policy::PolicyStatus::UnderConsideration;
+    p.next_stage_on = Some(date.add_days(5));
+    let pid = p.id.0;
+    s.policy.instances.push(p);
+    assert_eq!(
+        stop(&s, &mut handed.clone()).as_deref(),
+        Some("hand_back.own_vote")
+    );
+    s.politics.declared_votes.insert((me.0, pid), 1);
+    assert_eq!(
+        stop(&s, &mut handed.clone()),
+        None,
+        "declared: nothing to hand back"
+    );
+    // Election night in the coming turn: every time, before anything else.
+    let mut s = base.clone();
+    let post = mandate_sim::player::posts(&s)[0];
+    let v = serde_json::json!({
+        "seat": post, "opened": date.0, "election_day": date.add_days(3).0, "hoods": [],
+        "incumbent": me.0, "partisan": true, "shock": [], "poll_bias_z": [],
+        "candidates": [{ "politician": me.0, "party": null, "awareness": [],
+            "awareness_start": [], "persuasion": [], "mobilisation": [], "contacts": [], "spent": 0.0 }]
+    });
+    s.politics
+        .elections
+        .races
+        .push(serde_json::from_value(v).unwrap());
+    s.narrative.decisions.push(decision(3));
+    for _ in 0..2 {
+        assert_eq!(
+            stop(&s, &mut handed).as_deref(),
+            Some("hand_back.election_night")
+        );
+    }
+    // A content switch turns a kind off.
+    let mut off = (*c).clone();
+    off.act_flow.hand_back.election_night = false;
+    let mut h = Vec::new();
+    match hand_back_stop(&s, &off, &mut h) {
+        Some(SkipStop::Interrupted { interrupt, .. }) => {
+            assert_ne!(interrupt, "hand_back.election_night")
+        }
+        other => panic!("{other:?}"),
+    }
+}
+
+/// The rival is the strongest opponent in the race the player stands in,
+/// whatever they filed for (the playtest of 2026-12-15: a mayoral filing
+/// the party refused left "Your rival: Hal (mayor)" through a ward race).
+#[test]
+fn the_rival_is_from_the_race_the_player_stands_in() {
+    use mandate_sim::characters::town::{RivalWhy, rival_why};
+    use mandate_sim::politics::elections::Filing;
+    let c = content();
+    let e = game(&c, 23);
+    let mut s = e.state().clone();
+    let me = s.player.as_ref().unwrap().politician;
+    let home = s.player.as_ref().unwrap().home();
+    let cons = c.constitutions.get(&s.meta.constitution).unwrap();
+    let at = Jurisdiction::town(home);
+    let mayor = mandate_sim::politics::executive_post(cons, at).unwrap();
+    let ward =
+        mandate_sim::politics::legislature_seat(cons, at, s.player.as_ref().unwrap().district())
+            .unwrap();
+    let other = s
+        .politics
+        .politicians
+        .iter()
+        .find(|p| p.id != me && s.world.hoods_of(home).any(|h| h as u32 == p.home))
+        .map(|p| (p.id, p.character))
+        .unwrap();
+    s.player.as_mut().unwrap().filing = Some(Filing::Stand { post: mayor });
+    let date = s.calendar.date;
+    let cand = |id: u32| {
+        serde_json::json!({ "politician": id, "party": null, "awareness": [],
+            "awareness_start": [], "persuasion": [], "mobilisation": [], "contacts": [], "spent": 0.0 })
+    };
+    let v = serde_json::json!({
+        "seat": ward, "opened": date.0, "election_day": date.add_days(40).0, "hoods": [],
+        "incumbent": null, "partisan": true, "shock": [], "poll_bias_z": [],
+        "candidates": [cand(me.0), cand(other.0.0)]
+    });
+    s.politics
+        .elections
+        .races
+        .push(serde_json::from_value(v).unwrap());
+    let got = rival_why(
+        &s.politics,
+        &s.world,
+        Some(cons),
+        s.player.as_ref(),
+        home.index(),
+    );
+    assert_eq!(got, Some((other.1, RivalWhy::Race)));
+}
+
+/// A real skip to the end of the term stops before election night and
+/// never plays it: the player's race has no result when it stops, and the
+/// vote falls in the turn the player plays by hand.
+#[test]
+fn a_skip_to_the_end_of_term_stops_before_election_night() {
+    let c = content();
+    let mut e = game(&c, 24);
+    e.apply(directives()).unwrap();
+    // Results of the races that are the player's: theirs, or in their focus.
+    let held = |e: &Engine| {
+        let st = e.state();
+        let pl = st.player.as_ref().unwrap();
+        let focus = pl.focus();
+        st.politics
+            .elections
+            .results
+            .iter()
+            .filter(|r| {
+                r.candidates.iter().any(|c| c.politician == pl.politician)
+                    || focus.contains(&r.seat.at())
+            })
+            .count()
+    };
+    let mut night = false;
+    let mut stops = Vec::new();
+    for _ in 0..80 {
+        let before = held(&e);
+        let r = e.apply(Command::Skip {
+            target: SkipTargetKind::EndOfTerm,
+            limit: None,
+        });
+        if r.is_err() {
+            e.apply(Command::EndTurn).unwrap();
+            continue;
+        }
+        assert_eq!(held(&e), before, "a skip held no election");
+        let stop = e.state().act.last_skip.clone().unwrap().stop;
+        if matches!(&stop, SkipStop::Interrupted { interrupt, .. } if interrupt == "hand_back.election_night")
+        {
+            night = true;
+            break;
+        }
+        stops.push(stop);
+    }
+    assert!(night, "{stops:?}");
+    // Its day falls in the coming turn, which the player plays (the
+    // result is counted then; the player's focus may change with it).
+    let day = mandate_sim::skip::hand_back(e.state(), e.content())
+        .into_iter()
+        .find(|h| h.kind == "election_night")
+        .and_then(|h| {
+            h.key
+                .strip_prefix("election:")
+                .and_then(|d| d.parse::<u32>().ok())
+        })
+        .expect("election night handed back");
+    assert!(
+        e.state()
+            .politics
+            .elections
+            .results
+            .iter()
+            .all(|r| r.date.0 != day),
+        "not held yet"
+    );
+    e.apply(Command::EndTurn).unwrap();
+    assert!(
+        e.state()
+            .politics
+            .elections
+            .results
+            .iter()
+            .any(|r| r.date.0 == day),
+        "election night was the player's turn"
+    );
+}
+
 /// A real skip to the end of the term is stopped when the campaign the
 /// player stands in opens (unless something else stops it first), with a
 /// summary of what happened; the world went on meanwhile.
@@ -344,12 +576,23 @@ fn a_skip_is_called_back_for_the_campaign() {
     let mut e = game(&c, 24);
     let start = e.state().calendar.date;
     let npc_bills = e.state().policy.instances.len();
-    e.apply(Command::Skip {
-        target: SkipTargetKind::EndOfTerm,
-        limit: None,
-    })
-    .unwrap();
-    let s = e.state().act.last_skip.clone().unwrap();
+    // A choice of the player's handed back stops it first (once each):
+    // skip on from those (2026-12-15).
+    let mut turns = 0;
+    let s = loop {
+        e.apply(Command::Skip {
+            target: SkipTargetKind::EndOfTerm,
+            limit: None,
+        })
+        .unwrap();
+        let s = e.state().act.last_skip.clone().unwrap();
+        turns += s.turns;
+        match &s.stop {
+            SkipStop::Interrupted { interrupt, .. } if interrupt.starts_with("hand_back.") => {}
+            _ => break s,
+        }
+    };
+    assert!(turns > 0);
     assert!(s.turns > 0);
     assert!(e.state().calendar.date > start);
     match &s.stop {

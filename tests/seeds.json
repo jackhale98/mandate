@@ -156,7 +156,7 @@
     "needs": "a medium world with a bill before the player's body at the start that the executive must sign, where filing for the executive office puts the player in its race within 30 turns"
   },
   "promises_reachable_by_skipping": {
-    "seed": 33,
+    "seed": 45,
     "needs": "a small world where the campaign promise picker opens within six rounds of skips"
   },
   "proposal_at_the_desk_and_the_mine": {
@@ -188,7 +188,7 @@
     "needs": "a small idle world where, within 24 turns, the ground gives way under a neighbourhood of the player's town: its town state view shows a sinkhole there at the end of a turn"
   },
   "skip_names_a_disaster_closure_or_election": {
-    "seed": 22,
+    "seed": 32,
     "needs": "a small world where, one turn in, at most six NextSession skips (skipping again at each stop) list a disaster, a plant closure or the player's election at home, with its event (M6 note 24)"
   },
   "town_with_a_factory": {

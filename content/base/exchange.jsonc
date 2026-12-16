@@ -139,9 +139,18 @@
     // sets `full` so that a typical good law gives a strength near 0.6.
     "worries": [
       { "concern": "concern.jobs", "readings": [ { "key": "jobs_added_", "full": 8.0, "per_thousand": true } ] },
+      // Homes under way count at half a finished home's worth (playtest
+      // 2026-12-15: a housing law spoke for nothing until its homes were
+      // finished); what a transfer or a wage floor puts in pockets answers
+      // the cost of living (the hardship fund was attacked as "still
+      // waiting" seven months into paying out).
       { "concern": "concern.housing", "readings": [
           { "key": "homes_added", "full": 6.0, "per_thousand": true },
+          { "key": "homes_building", "full": 12.0, "per_thousand": true },
           { "key": "rent_held_pct", "full": 10.0 } ] },
+      { "concern": "concern.cost_of_living", "readings": [
+          { "key": "paid_per_person", "full": 300.0 },
+          { "key": "low_income_added_pct", "full": 10.0 } ] },
       { "concern": "concern.services", "readings": [ { "key": "service_gain_pct", "full": 10.0 } ] },
       { "concern": "concern.recovery", "readings": [ { "key": "damage_reduction_pct", "full": 40.0 } ] },
     ],

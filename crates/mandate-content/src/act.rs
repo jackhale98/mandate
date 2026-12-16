@@ -329,6 +329,37 @@ pub struct ProxyParams {
     pub learns: bool,
 }
 
+/// What a skip hands back to the player (DEC-102 clause 7, as the
+/// 2026-12-15 playtest found it: a skip drafted bills, decided dilemmas,
+/// let asks lapse, broke promises and played election night). Before each
+/// turn it plays, a skip stops when that turn would settle one of these
+/// without the player; each stops once (pressing Skip again lets it pass),
+/// except election night, which a skip never plays. With `upkeep_only`
+/// the skip's proxy answers no decision and drafts no bill.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct HandBackParams {
+    /// An election held where the player lives (election night).
+    #[serde(default)]
+    pub election_night: bool,
+    /// A decision of the player's reaching its deadline (its default).
+    #[serde(default)]
+    pub decisions: bool,
+    /// An ask or promise the player accepted coming due.
+    #[serde(default)]
+    pub promises: bool,
+    /// An ask on offer whose last day to answer comes.
+    #[serde(default)]
+    pub offers: bool,
+    /// A vote on the player's own bill.
+    #[serde(default)]
+    pub own_votes: bool,
+    /// The skip's proxy does upkeep only: it answers no decision and
+    /// drafts no bill (the stand-ins, `ProxyTurn::with`, still do).
+    #[serde(default)]
+    pub upkeep_only: bool,
+}
+
 /// The Legacy record's settings (DEC-006, DEC-100: a record only).
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
@@ -363,6 +394,9 @@ pub struct ActFlowParams {
     pub max_turns: u16,
     pub proxy: ProxyParams,
     pub legacy: LegacyParams,
+    /// What a skip hands back to the player before a turn would settle it.
+    #[serde(default)]
+    pub hand_back: HandBackParams,
 }
 
 impl Default for ActFlowParams {
@@ -384,6 +418,7 @@ impl Default for ActFlowParams {
                 max_entries: 0,
                 rating_plays: default_rating_plays(),
             },
+            hand_back: HandBackParams::default(),
         }
     }
 }

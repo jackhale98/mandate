@@ -15,9 +15,11 @@ import { seedFor } from "./seeds";
 // and in the Notebook's Town tab. Nothing here decides a line: they are the
 // engine's (`crates/mandate-protocol/src/recap.rs`).
 //
-// The sheet opens by itself after a turn only when the player asks for it
-// under automation (the setting defaults off for a webdriver, so the other
-// specs' End turn is unchanged); this spec opts in. On the phone project the
+// The sheet opens by itself after every turn unless the player turns it off
+// (playtest of 2026-12-15: it was off under automation and on quiet nights).
+// The suite turns it off for the other specs (`playwright.config.ts`), so
+// their End turn is unchanged; this spec turns it on again, or clears it to
+// see the default. On the phone project the
 // game runs at 390 × 844, touch, device scale 2. `RECAP_SHOTS=<dir>` saves
 // the sheets.
 
@@ -37,6 +39,17 @@ async function recapAfterTurn(page: Page) {
   await page.addInitScript(() => {
     try {
       localStorage.setItem("mandate.recapAfterTurn", "1");
+    } catch {
+      // Storage blocked: the default applies.
+    }
+  });
+}
+
+/** The player's own default: no setting stored (the suite's "0" cleared). */
+async function recapByDefault(page: Page) {
+  await page.addInitScript(() => {
+    try {
+      localStorage.removeItem("mandate.recapAfterTurn");
     } catch {
       // Storage blocked: the default applies.
     }
@@ -160,7 +173,7 @@ test("an ordinary night: the recap is in the newspaper and the Notebook", async 
   const shot = (name: string) => (SHOTS ? page.screenshot({ path: `${SHOTS}/${info.project.name}-${name}.png` }) : Promise.resolve(Buffer.alloc(0)));
   await begin(page, seedFor("player_homes_bill_builds_early"));
 
-  // Under automation, without the setting, End turn opens nothing more.
+  // With the setting off (as the suite sets it), End turn opens nothing more.
   expect(await endTurn(page)).toBe(false);
 
   // The Notebook's Town tab offers it.
@@ -188,4 +201,21 @@ test("an ordinary night: the recap is in the newspaper and the Notebook", async 
   await expect(front).not.toContainText(RAW);
   await front.getByTestId("recap-open").click();
   await readable(page);
+});
+
+test("by default the recap opens after every End turn, quiet nights too", async ({ browser, page: first }, info) => {
+  test.setTimeout(300_000);
+  const page = await pageFor(browser, first, info);
+  await recapByDefault(page);
+  await quickMode(page);
+  await begin(page, seedFor("player_homes_bill_builds_early"));
+  const sheet = page.getByTestId("recap");
+  for (let t = 0; t < 2; t++) {
+    expect(await endTurn(page), `the recap opened after turn ${t + 1}`).toBe(true);
+    await readable(page);
+    await expect(sheet).toContainText("While you were away");
+    if (SHOTS) await page.screenshot({ path: `${SHOTS}/${info.project.name}-default-${t + 1}.png` });
+    await sheet.getByTestId("recap-close").click();
+    await expect(sheet).toHaveCount(0);
+  }
 });

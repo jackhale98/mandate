@@ -135,7 +135,10 @@
       "house_sd": 0.012,
       "shared_sd": 0.02,
       "early_multiplier": 2.0,
-      "every_days": 14,
+      // Weekly from the day the campaign opens (playtest 2026-12-15: a
+      // campaign turn is a week, and a debate lost should show in the next
+      // poll the player reads in Today).
+      "every_days": 7,
     },
     "campaign": {
       "persuasion_half_life_days": 60,

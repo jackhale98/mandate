@@ -1771,3 +1771,43 @@ fn a_worked_debate() {
         marks(&e)
     );
 }
+
+/// What decided a debate is on its closing fact, most telling first (the
+/// playtest of 2026-12-15: a lost debate said only "you said your piece,
+/// and it stood"): the player came unprepared, how the room ended, what it
+/// did to the room's approval; and each round says how strong the answer
+/// was and where the room went.
+#[test]
+fn what_decided_a_debate_is_recorded() {
+    for seed in SEEDS.into_iter().take(3) {
+        let (mut e, d) = at_debate(seed);
+        begin(&mut e, &d);
+        blank(&mut e);
+        for _ in 0..3 {
+            let v = scene(&e, &d);
+            if v.phase != Phase::UnderWay {
+                break;
+            }
+            let o = best(&v);
+            say(&mut e, &d, &o);
+        }
+        let done = played(&e).expect("played");
+        let ev = e.state().events.get(done.event).expect("its closing fact");
+        let EventKind::ArcExchangeEnded { decided, .. } = &ev.kind else {
+            panic!("seed {seed}: {:?}", ev.kind);
+        };
+        let keys: Vec<&str> = decided.iter().map(|(k, _)| k.as_str()).collect();
+        assert!(keys.contains(&"unprepared"), "seed {seed}: {keys:?}");
+        assert!(
+            keys.iter().any(|k| k.starts_with("room_")),
+            "seed {seed}: {keys:?}"
+        );
+        assert!(keys.contains(&"approval"), "seed {seed}: {keys:?}");
+        for r in &done.rounds {
+            let round = e.state().events.get(r.event).expect("the round's fact");
+            if let EventKind::ArcExchange { room, strength, .. } = &round.kind {
+                assert!(!room.is_empty() && !strength.is_empty(), "seed {seed}");
+            }
+        }
+    }
+}

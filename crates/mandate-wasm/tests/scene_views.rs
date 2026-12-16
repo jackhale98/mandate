@@ -512,3 +512,117 @@ fn today_drops_the_alerts_its_rows_already_say() {
     }
     panic!("no decision in forty turns");
 }
+
+/// A law of the player's that has delivered on a worry answers it with what
+/// it did (playtest 2026-12-15): the round's record line names the effect in
+/// the law's own measure. The fixture is the debate's first round with such
+/// a law in force (the screenshot of the clarity pass swaps it in).
+#[test]
+fn a_debate_answers_with_a_law_that_delivered() {
+    let mut s = session(SEED, false);
+    let (arc, beat, _) = to_scene(&mut s);
+    let base = s.engine().unwrap();
+    let content = base.content_arc();
+    let st = base.state();
+    let me = st.player.as_ref().unwrap().politician;
+    let home = st.player.as_ref().unwrap().home();
+    let date = st.calendar.date;
+    let law = st
+        .policy
+        .in_municipality(home.0)
+        .next()
+        .cloned()
+        .expect("a law in the player's town");
+    let mut tried = Vec::new();
+    for w in &content.exchange.worries {
+        let Some(r) = w.readings.first() else {
+            continue;
+        };
+        let reading = r.key.trim_end_matches('_').to_string();
+        // Its full measure for a place that size: a law that did what the
+        // worry needs, no more.
+        let amount = if r.per_thousand {
+            r.full * 10.0
+        } else {
+            r.full
+        };
+        let mut e =
+            mandate_sim::Engine::from_state(base.state().clone(), base.content_arc()).unwrap();
+        let mut l = law.clone();
+        l.id = mandate_sim::policy::PolicyInstanceId(st.policy.instances.len() as u32);
+        l.sponsor = Some(me);
+        l.status = mandate_sim::policy::PolicyStatus::InEffect;
+        l.enacted_on = Some(mandate_core::SimDate(date.0.saturating_sub(200)));
+        l.progress = 1.0;
+        l.ledger = [(reading.clone(), amount)].into_iter().collect();
+        // A law that pays out is a fund (the playtest's hardship fund).
+        if reading == "paid_per_person" && content.policies.contains_key("policy.hardship_fund") {
+            l.template = "policy.hardship_fund".into();
+        }
+        let pid = l.id.0;
+        // A law that delivered is visible work (DEC-076): the record the
+        // passing of it would have left.
+        e.setup(|st| {
+            st.policy.instances.push(l);
+            mandate_sim::politics::add_record(&mut st.politics, me, 1.0);
+        });
+        let v = scene_view(&e, arc, &beat).unwrap();
+        let to = v
+            .route
+            .as_ref()
+            .and_then(|r| r.to.clone())
+            .unwrap()
+            .location;
+        e.apply(mandate_sim::Command::Player(
+            mandate_sim::actions::PlayerCommand::Go {
+                location: to.to_sim(),
+                then: Some(Box::new(mandate_sim::actions::PlayerCommand::Exchange {
+                    run: arc,
+                    beat: beat.clone(),
+                    act: SceneActDto::Begin.to_sim(),
+                })),
+            },
+        ))
+        .unwrap();
+        for _ in 1..=3u8 {
+            let v = scene_view(&e, arc, &beat).unwrap();
+            if v.phase != "under_way" {
+                break;
+            }
+            let line = v.options.iter().find(|o| {
+                o.id == format!("record:law.{pid}")
+                    && o.notes
+                        .iter()
+                        .any(|n| n.key == "exchange-note-record-effect")
+            });
+            if let Some(line) = line {
+                assert!(
+                    line.notes
+                        .iter()
+                        .any(|n| n.args.iter().any(|(k, x)| k == "effect" && *x == reading)),
+                    "the line names the law's effect, {reading}"
+                );
+                assert_in_locale(&s, &v);
+                fixture("round-record", &v);
+                return;
+            }
+            let pass = v
+                .options
+                .iter()
+                .find(|o| o.id == "pass")
+                .unwrap()
+                .id
+                .clone();
+            e.apply(mandate_sim::Command::Player(
+                mandate_sim::actions::PlayerCommand::Exchange {
+                    run: arc,
+                    beat: beat.clone(),
+                    act: SceneActDto::Say { option: pass }.to_sim(),
+                },
+            ))
+            .unwrap();
+        }
+        tried.push(reading);
+    }
+    panic!("no worry's law was offered as a record line: tried {tried:?}");
+}

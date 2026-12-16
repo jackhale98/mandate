@@ -468,6 +468,16 @@ pub enum EventKind {
         source: String,
         option: String,
         stood: bool,
+        /// How the room took it (`well`, `some`, `flat`, `badly`,
+        /// `failed`; empty when unanswered), how strong the line was
+        /// (`weak`, `fair`, `strong`), and whether the other side had an
+        /// answer to it: what "Why?" says of the round (save v66).
+        #[serde(default, skip_serializing_if = "String::is_empty")]
+        room: String,
+        #[serde(default, skip_serializing_if = "String::is_empty")]
+        strength: String,
+        #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+        answered: bool,
     },
     /// An exchange scene ended: `won`, `split`, `lost` or `absent`, with
     /// the weighted change in lean in thousandths.
@@ -480,6 +490,11 @@ pub enum EventKind {
         outcome: String,
         result_pm: i32,
         facts: Vec<(String, String)>,
+        /// What decided it, most telling first (`unprepared`,
+        /// `weak_lines`, `answered`, ...: `arcs::exchange::play::decided`),
+        /// each with its count where it has one (save v66).
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        decided: Vec<(String, i32)>,
     },
     /// A fault on a neighbourhood's streets (DEC-114, upkeep): opened,
     /// moved up the repair queue, paid for and being repaired (`other`: the

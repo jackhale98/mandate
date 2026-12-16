@@ -362,6 +362,17 @@ html:has(.game), html:has(.game) body { overflow: hidden; overscroll-behavior: n
 .candidate-list { list-style: none; margin: 0 0 8px; padding: 0; }
 .candidate-list li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); }
 .candidate-list li:last-child { border-bottom: 0; }
+/* The race as the polls stand (Today, the Notebook): name, bar, share; the change wraps under on a phone. */
+.race-standing { margin: 8px 0; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; }
+.race-standing h3.sub { margin: 0 0 4px; }
+.race-standing-status { margin: 0 0 6px; }
+.race-standing-rows li { display: grid; grid-template-columns: minmax(0, 1fr) 72px 3.2em; align-items: center; gap: 4px 8px; padding: 4px 0; }
+.race-standing-name { min-width: 0; overflow-wrap: anywhere; }
+.race-standing-bar { display: block; height: 8px; background: color-mix(in srgb, var(--accent) 18%, var(--surface-2)); border-radius: 4px; overflow: hidden; }
+.race-standing-rows .num { text-align: right; }
+.race-standing-change { grid-column: 1 / -1; }
+.race-standing-me .race-standing-bar .meter-fill { background: var(--accent); }
+.race-standing-rows li:not(.race-standing-me) .meter-fill { background: var(--muted); }
 .big { font-size: 1.3rem; font-weight: 700; }
 .poll-chart { position: relative; }
 .poll-chart svg { width: 100%; height: auto; display: block; overflow: visible; }

@@ -95,11 +95,19 @@ function Item({ item, go, tr }: { item: RecapItemView; go: (to: RecapTargetDto) 
   );
 }
 
+/** A figure on its own scale: approval as signed net points (the Notebook's), the rest out of 100. */
+function fig(figure: string, v: number): string {
+  return figure.startsWith("approval") && v > 0 ? `+${formatWhole(v)}` : formatWhole(v);
+}
+
 function Change({ c, tr }: { c: RecapChangeView; tr: Translator }) {
   return (
     <li className="recap-change" data-testid="recap-change" data-figure={c.figure}>
       <span>
-        {tr.t(c.label_key)}: {formatWhole(c.before)} → <strong>{formatWhole(c.after)}</strong>
+        {tr.t(c.label_key)}: {fig(c.figure, c.before)} → <strong>{fig(c.figure, c.after)}</strong>{" "}
+        <span className="muted small" data-testid="recap-scale">
+          ({tr.t(c.scale_key)})
+        </span>
       </span>
       {c.reasons.length > 0 && (
         <ul className="plain-list recap-why small">
