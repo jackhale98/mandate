@@ -290,6 +290,14 @@ Merged without an item of their own here: the debate's screen, X2 (7c94f0d; `web
 - **Refresh the landing page** with the walkable town (DEC-083). **Done 2026-11-20** (`progress/2026-11-20-m6-landing-page-refresh.md`). The rewrite before the checkpoint (IMPLEMENTATION_PLAN W6, owner 2026-11-24) is **open** (Open (b), needs Open (a) 10).
 - **The tester checkpoint:** the owner plus 3–5 testers, with the §29.3 questions. M7 starts only on approval. **Open** (Open (c)).
 
+## Owner decisions of 2026-12-16 ("I agree with all of your recommendations")
+After the 2026-12-15 iPhone playtest (`playtest2/REPORT.md` in the lead's scratchpad) and the decision-tuning agents' reports. **Open**, each to build:
+1. **A silent signer is absent.** A player holding a signing office (a veto, a signature) who declares nothing by the deadline is treated as absent, as with votes (owner, 2026-12-15: "If you don't vote you should just be absent"): the bill goes on without their signature or veto, by the constitution's rule for an unsigned bill.
+2. **Need adds to a police law's approval** (DEC-092, amended 2026-12-16): the town's need for policing adds support, not only scales it.
+3. **A delivery-weighted record** (knowledge_matters): the record of work counts what the player's laws delivered, so knowing the town pays at the ballot box. Option B, a ballot-moving knowledge choice, is not built.
+4. **A primary to reach the top job** when the player's own party holds it: the player can challenge the incumbent through the constitution's candidate selection (DEC-015: open primaries, party members, party leadership), read from the constitution.
+5. **Gossip pays sometimes** (DEC-091, amended 2026-12-16): passing gossip on succeeds about a third of the time; its small cost stays.
+
 ## The order of 2026-11-21 ("Next when tokens refresh", owner): done but V1
 0. **Order** (owner, 2026-11-21):
    1. the owner's play notes (items 1–11 below): **done** but notes 10 and 11 in part (below);
