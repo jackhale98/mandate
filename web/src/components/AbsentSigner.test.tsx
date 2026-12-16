@@ -63,8 +63,8 @@ describe("a silent signer is absent", () => {
   it("words the recap's line and its Why? as the absent vote's are", () => {
     const tr = englishTranslator();
     expect(tr.t("recap-you-absent-signer")).toBe("You were absent: you had neither signed nor vetoed it.");
-    expect(tr.event("recap-vote-unsigned", { stage: "Mayor's signature", policy: "Parks" })).toBe("Mayor's signature: Parks became law without a signature.");
-    expect(tr.event("recap-vote-pocket-veto", { stage: "Mayor's signature", policy: "Parks" })).toBe("Mayor's signature: Parks died unsigned (a pocket veto).");
+    expect(tr.event("recap-vote-unsigned", { stage: "Final signature", policy: "Parks" })).toBe("Final signature: Parks became law without a signature.");
+    expect(tr.event("recap-vote-pocket-veto", { stage: "Final signature", policy: "Parks" })).toBe("Final signature: Parks died unsigned (a pocket veto).");
     expect(tr.t("signer-absent")).toBe("absent until you sign or veto it");
   });
 });

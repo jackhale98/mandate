@@ -121,13 +121,13 @@ export function YourVote({ bill }: { bill: BillView }) {
         {bill.owe_sponsor && <li>{tr.t("ui-owe-sponsor", { name: personName(tr, bill.sponsor_name) })}</li>}
       </ul>
       {bill.my_vote ? (
-        <p className="chip">{tr.t(`${signs ? "ui-signed" : "ui-voted"}-${bill.my_vote}`)}</p>
+        <p className="chip">{signs ? tr.t(`ui-signed-${bill.my_vote}`) : tr.t(`ui-voted-${bill.my_vote}`)}</p>
       ) : (
         <>
           <div className="bill-actions">
             {(["yes", "no", "abstain"] as VoteDto[]).map((v) => (
               <button key={v} type="button" className={v === "yes" ? "btn btn-sm btn-primary" : "btn btn-sm"} disabled={busy} onClick={() => void perform({ type: "cast_vote", policy: bill.id, vote: v })}>
-                {tr.t(`${signs ? "ui-sign" : "ui-vote"}-${v}`)}
+                {signs ? tr.t(`ui-sign-${v}`) : tr.t(`ui-vote-${v}`)}
               </button>
             ))}
           </div>
