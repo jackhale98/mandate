@@ -1,5 +1,5 @@
 import { mkdirSync } from "node:fs";
-import { expect, test, type Page } from "@playwright/test";
+import { devices, expect, test, type Page } from "@playwright/test";
 import { pocketMenu } from "./pocket";
 
 // Skip ahead hands back the player's choices (playtest of 2026-12-15): it
@@ -7,7 +7,7 @@ import { pocketMenu } from "./pocket";
 // the player ends by hand. On the way it stops once for what the coming
 // turn would settle without the player (a decision running out, a promise
 // falling due, a vote on their own bill); Skip again lets it pass.
-// `SKIP_SHOTS=<dir>` saves the stop.
+// `SKIP_SHOTS=<dir>` saves the stop (on the phone project at 390 × 844, 2x).
 
 const SHOTS = process.env.SKIP_SHOTS;
 
@@ -32,9 +32,15 @@ async function endTurn(page: Page): Promise<boolean> {
   return (await night.count()) > 0;
 }
 
-test("Skip ahead stops before election night, and the player ends that turn", async ({ page }, info) => {
+test("Skip ahead stops before election night, and the player ends that turn", async ({ page: given, browser }, info) => {
   test.setTimeout(900_000);
   if (SHOTS) mkdirSync(SHOTS, { recursive: true });
+  let page = given;
+  if (SHOTS && info.project.name === "phone") {
+    const { defaultBrowserType: _b, ...iphone } = devices["iPhone 13"];
+    const ctx = await browser.newContext({ ...iphone, viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, baseURL: info.project.use.baseURL });
+    page = await ctx.newPage();
+  }
   await start(page, "2027");
   await endTurn(page);
   const summary = page.getByTestId("skip-summary");

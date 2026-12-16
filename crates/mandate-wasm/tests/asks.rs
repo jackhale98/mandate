@@ -380,7 +380,12 @@ fn laws_in_force_never_fall_unexplained() {
                 limit: None,
             })
             .unwrap();
-            if e.state().act.last_skip.as_ref().is_some_and(|s| s.turns > 0) {
+            if e.state()
+                .act
+                .last_skip
+                .as_ref()
+                .is_some_and(|s| s.turns > 0)
+            {
                 break;
             }
         }

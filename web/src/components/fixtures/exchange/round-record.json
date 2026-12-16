@@ -1,0 +1,1198 @@
+{
+  "arc": 3,
+  "beat": "showdown.debate",
+  "phase": "under_way",
+  "layout": "crowd",
+  "title": {
+    "key": "exchange-debate-title",
+    "args": {
+      "ally": "Arlo Teagueer",
+      "ally_cast": "yes",
+      "ally_role_key": "occupation-retiree",
+      "backer": "Ewan Novakley",
+      "backer_cast": "yes",
+      "backer_role_key": "occupation-business_leader",
+      "chair": "Mirela Blackley",
+      "chair_cast": "yes",
+      "chair_role_key": "occupation-journalist",
+      "chamber_key": "talk-body-council",
+      "clock_day": "20",
+      "clock_month_key": "month-10",
+      "crisis_key": "crisis-plant_closure",
+      "day": "20",
+      "hall": "Hillwood",
+      "month_key": "month-9",
+      "nation_chamber_key": "talk-body-house",
+      "nation_office_key": "talk-office-president",
+      "office_key": "talk-office-mayor",
+      "other": "Leif Haddadley",
+      "paper": "The Calenstead Gazette",
+      "paper_cast": "yes",
+      "place": "Calenstead",
+      "player": "Wim Garrow",
+      "region": "Dorland",
+      "region_chamber_key": "talk-body-regional-assembly",
+      "region_office_key": "talk-office-governor",
+      "rival": "Leif Haddadley",
+      "rival_role_key": "role-candidate",
+      "second": "Ewan Novakley",
+      "town": "Calenstead",
+      "ward": "Calenstead",
+      "ward_cast": "yes",
+      "weeks": "2",
+      "year": "2020"
+    }
+  },
+  "offer": {
+    "key": "exchange-debate-offer",
+    "args": {
+      "ally": "Arlo Teagueer",
+      "ally_cast": "yes",
+      "ally_role_key": "occupation-retiree",
+      "backer": "Ewan Novakley",
+      "backer_cast": "yes",
+      "backer_role_key": "occupation-business_leader",
+      "chair": "Mirela Blackley",
+      "chair_cast": "yes",
+      "chair_role_key": "occupation-journalist",
+      "chamber_key": "talk-body-council",
+      "clock_day": "20",
+      "clock_month_key": "month-10",
+      "crisis_key": "crisis-plant_closure",
+      "day": "20",
+      "hall": "Hillwood",
+      "month_key": "month-9",
+      "nation_chamber_key": "talk-body-house",
+      "nation_office_key": "talk-office-president",
+      "office_key": "talk-office-mayor",
+      "other": "Leif Haddadley",
+      "paper": "The Calenstead Gazette",
+      "paper_cast": "yes",
+      "place": "Calenstead",
+      "player": "Wim Garrow",
+      "region": "Dorland",
+      "region_chamber_key": "talk-body-regional-assembly",
+      "region_office_key": "talk-office-governor",
+      "rival": "Leif Haddadley",
+      "rival_role_key": "role-candidate",
+      "second": "Ewan Novakley",
+      "town": "Calenstead",
+      "ward": "Calenstead",
+      "ward_cast": "yes",
+      "weeks": "2",
+      "year": "2020"
+    }
+  },
+  "opening": {
+    "key": "exchange-debate-open",
+    "args": {
+      "ally": "Arlo Teagueer",
+      "ally_cast": "yes",
+      "ally_role_key": "occupation-retiree",
+      "backer": "Ewan Novakley",
+      "backer_cast": "yes",
+      "backer_role_key": "occupation-business_leader",
+      "chair": "Mirela Blackley",
+      "chair_cast": "yes",
+      "chair_role_key": "occupation-journalist",
+      "chamber_key": "talk-body-council",
+      "clock_day": "20",
+      "clock_month_key": "month-10",
+      "crisis_key": "crisis-plant_closure",
+      "day": "20",
+      "hall": "Hillwood",
+      "month_key": "month-9",
+      "nation_chamber_key": "talk-body-house",
+      "nation_office_key": "talk-office-president",
+      "office_key": "talk-office-mayor",
+      "other": "Leif Haddadley",
+      "paper": "The Calenstead Gazette",
+      "paper_cast": "yes",
+      "place": "Calenstead",
+      "player": "Wim Garrow",
+      "region": "Dorland",
+      "region_chamber_key": "talk-body-regional-assembly",
+      "region_office_key": "talk-office-governor",
+      "rival": "Leif Haddadley",
+      "rival_role_key": "role-candidate",
+      "second": "Ewan Novakley",
+      "town": "Calenstead",
+      "ward": "Calenstead",
+      "ward_cast": "yes",
+      "weeks": "2",
+      "year": "2020"
+    }
+  },
+  "args": {
+    "ally": "Arlo Teagueer",
+    "ally_cast": "yes",
+    "ally_role_key": "occupation-retiree",
+    "backer": "Ewan Novakley",
+    "backer_cast": "yes",
+    "backer_role_key": "occupation-business_leader",
+    "chair": "Mirela Blackley",
+    "chair_cast": "yes",
+    "chair_role_key": "occupation-journalist",
+    "chamber_key": "talk-body-council",
+    "clock_day": "20",
+    "clock_month_key": "month-10",
+    "crisis_key": "crisis-plant_closure",
+    "day": "20",
+    "hall": "Hillwood",
+    "month_key": "month-9",
+    "nation_chamber_key": "talk-body-house",
+    "nation_office_key": "talk-office-president",
+    "office_key": "talk-office-mayor",
+    "other": "Leif Haddadley",
+    "paper": "The Calenstead Gazette",
+    "paper_cast": "yes",
+    "place": "Calenstead",
+    "player": "Wim Garrow",
+    "region": "Dorland",
+    "region_chamber_key": "talk-body-regional-assembly",
+    "region_office_key": "talk-office-governor",
+    "rival": "Leif Haddadley",
+    "rival_role_key": "role-candidate",
+    "second": "Ewan Novakley",
+    "town": "Calenstead",
+    "ward": "Calenstead",
+    "ward_cast": "yes",
+    "weeks": "2",
+    "year": "2020"
+  },
+  "place": {
+    "location": {
+      "type": "place",
+      "place": 124
+    },
+    "kind_key": "community_centre",
+    "name": "",
+    "neighborhood": 94,
+    "neighborhood_name": "Hillwood"
+  },
+  "route": {
+    "action": "visit",
+    "late_night": false,
+    "neighborhood": 94,
+    "to": {
+      "location": {
+        "type": "place",
+        "place": 124
+      },
+      "kind_key": "community_centre",
+      "name": "",
+      "neighborhood": 94,
+      "neighborhood_name": "Hillwood"
+    },
+    "here": true
+  },
+  "halves": 2,
+  "available": false,
+  "blocked_key": null,
+  "last_day": {
+    "day_number": 737591,
+    "year": 2020,
+    "month": 10,
+    "day": 19
+  },
+  "days_left": 5,
+  "other": {
+    "id": 342,
+    "ambient_slot": null,
+    "name": "Leif Haddadley",
+    "role_key": "role-candidate",
+    "tier": "principal",
+    "level": "unknown",
+    "rumoured": false,
+    "can_talk": false,
+    "has_news": true
+  },
+  "chair": {
+    "id": 1303,
+    "ambient_slot": null,
+    "name": "Mirela Blackley",
+    "role_key": "occupation-journalist",
+    "tier": "named",
+    "level": "heard",
+    "rumoured": false,
+    "can_talk": false,
+    "has_news": true
+  },
+  "second": {
+    "id": 1304,
+    "ambient_slot": null,
+    "name": "Ewan Novakley",
+    "role_key": "occupation-business_leader",
+    "tier": "principal",
+    "level": "heard",
+    "rumoured": false,
+    "can_talk": false,
+    "has_news": true
+  },
+  "groups": [
+    {
+      "key": "hood.94.c0",
+      "label": {
+        "key": "exchange-group-class",
+        "args": {
+          "class_key": "exchange-class-0",
+          "name": "Hillwood"
+        }
+      },
+      "short": {
+        "key": "exchange-class-0",
+        "args": {}
+      },
+      "person": null,
+      "size": 2,
+      "lean": {
+        "step": -1,
+        "points": -7,
+        "key": "exchange-lean-against-1"
+      },
+      "lean_key": "exchange-lean-against-1",
+      "moved_steps": -1,
+      "moved_points": -9
+    },
+    {
+      "key": "hood.94.c1",
+      "label": {
+        "key": "exchange-group-class",
+        "args": {
+          "class_key": "exchange-class-1",
+          "name": "Hillwood"
+        }
+      },
+      "short": {
+        "key": "exchange-class-1",
+        "args": {}
+      },
+      "person": null,
+      "size": 3,
+      "lean": {
+        "step": -1,
+        "points": -7,
+        "key": "exchange-lean-against-1"
+      },
+      "lean_key": "exchange-lean-against-1",
+      "moved_steps": -1,
+      "moved_points": -9
+    },
+    {
+      "key": "hood.94.c2",
+      "label": {
+        "key": "exchange-group-class",
+        "args": {
+          "class_key": "exchange-class-2",
+          "name": "Hillwood"
+        }
+      },
+      "short": {
+        "key": "exchange-class-2",
+        "args": {}
+      },
+      "person": null,
+      "size": 3,
+      "lean": {
+        "step": -1,
+        "points": -7,
+        "key": "exchange-lean-against-1"
+      },
+      "lean_key": "exchange-lean-against-1",
+      "moved_steps": -1,
+      "moved_points": -9
+    }
+  ],
+  "room": [
+    {
+      "id": 1300,
+      "ambient_slot": null,
+      "name": "Leif Quillwell",
+      "role_key": "occupation-organiser",
+      "tier": "named",
+      "level": "heard",
+      "rumoured": false,
+      "can_talk": true,
+      "has_news": false
+    },
+    {
+      "id": 1301,
+      "ambient_slot": null,
+      "name": "Tariq Wren",
+      "role_key": "occupation-clergy",
+      "tier": "named",
+      "level": "heard",
+      "rumoured": false,
+      "can_talk": true,
+      "has_news": false
+    },
+    {
+      "id": 1753,
+      "ambient_slot": null,
+      "name": "Agnes Moreauwood",
+      "role_key": "occupation-resident",
+      "tier": "named",
+      "level": "unknown",
+      "rumoured": false,
+      "can_talk": false,
+      "has_news": false
+    },
+    {
+      "id": 1754,
+      "ambient_slot": null,
+      "name": "Aldo Vaneby",
+      "role_key": "occupation-retiree",
+      "tier": "named",
+      "level": "unknown",
+      "rumoured": false,
+      "can_talk": false,
+      "has_news": false
+    }
+  ],
+  "round": 2,
+  "rounds": 3,
+  "prompt": {
+    "speaker": {
+      "id": 342,
+      "ambient_slot": null,
+      "name": "Leif Haddadley",
+      "role_key": "role-candidate",
+      "tier": "principal",
+      "level": "unknown",
+      "rumoured": false,
+      "can_talk": false,
+      "has_news": true
+    },
+    "by": "other",
+    "source": "top_worry",
+    "text": {
+      "key": "exchange-debate-prompt-top_worry-2",
+      "args": {
+        "ally": "Arlo Teagueer",
+        "ally_cast": "yes",
+        "ally_role_key": "occupation-retiree",
+        "backer": "Ewan Novakley",
+        "backer_cast": "yes",
+        "backer_role_key": "occupation-business_leader",
+        "chair": "Mirela Blackley",
+        "chair_cast": "yes",
+        "chair_role_key": "occupation-journalist",
+        "chamber_key": "talk-body-council",
+        "clock_day": "20",
+        "clock_month_key": "month-10",
+        "crisis_key": "crisis-plant_closure",
+        "day": "20",
+        "hall": "Hillwood",
+        "month_key": "month-9",
+        "nation_chamber_key": "talk-body-house",
+        "nation_office_key": "talk-office-president",
+        "office_key": "talk-office-mayor",
+        "other": "Leif Haddadley",
+        "paper": "The Calenstead Gazette",
+        "paper_cast": "yes",
+        "place": "Calenstead",
+        "player": "Wim Garrow",
+        "region": "Dorland",
+        "region_chamber_key": "talk-body-regional-assembly",
+        "region_office_key": "talk-office-governor",
+        "rival": "Leif Haddadley",
+        "rival_role_key": "role-candidate",
+        "second": "Ewan Novakley",
+        "size": "30",
+        "town": "Calenstead",
+        "ward": "Calenstead",
+        "ward_cast": "yes",
+        "weeks": "2",
+        "worry_key": "talk-concern-cost-of-living",
+        "year": "2020"
+      }
+    },
+    "event": null,
+    "stood": true,
+    "bites": [
+      {
+        "group": "hood.94.c0",
+        "lo": -5,
+        "hi": -5,
+        "exact": true,
+        "lo_steps": -1,
+        "hi_steps": -1
+      },
+      {
+        "group": "hood.94.c1",
+        "lo": -5,
+        "hi": -5,
+        "exact": true,
+        "lo_steps": -1,
+        "hi_steps": -1
+      },
+      {
+        "group": "hood.94.c2",
+        "lo": -5,
+        "hi": -5,
+        "exact": true,
+        "lo_steps": -1,
+        "hi_steps": -1
+      }
+    ]
+  },
+  "options": [
+    {
+      "id": "record:law.672",
+      "kind": "record",
+      "label": {
+        "key": "exchange-label-record",
+        "args": {
+          "ally": "Arlo Teagueer",
+          "ally_cast": "yes",
+          "ally_role_key": "occupation-retiree",
+          "amount": "300",
+          "backer": "Ewan Novakley",
+          "backer_cast": "yes",
+          "backer_role_key": "occupation-business_leader",
+          "chair": "Mirela Blackley",
+          "chair_cast": "yes",
+          "chair_role_key": "occupation-journalist",
+          "chamber_key": "talk-body-council",
+          "clock_day": "20",
+          "clock_month_key": "month-10",
+          "crisis_key": "crisis-plant_closure",
+          "day": "20",
+          "effect": "paid_per_person",
+          "hall": "Hillwood",
+          "law_key": "policy-hardship",
+          "month_key": "month-9",
+          "nation_chamber_key": "talk-body-house",
+          "nation_office_key": "talk-office-president",
+          "office_key": "talk-office-mayor",
+          "other": "Leif Haddadley",
+          "paper": "The Calenstead Gazette",
+          "paper_cast": "yes",
+          "place": "Calenstead",
+          "player": "Wim Garrow",
+          "record": "law",
+          "region": "Dorland",
+          "region_chamber_key": "talk-body-regional-assembly",
+          "region_office_key": "talk-office-governor",
+          "rival": "Leif Haddadley",
+          "rival_role_key": "role-candidate",
+          "second": "Ewan Novakley",
+          "town": "Calenstead",
+          "ward": "Calenstead",
+          "ward_cast": "yes",
+          "weeks": "2",
+          "worry_key": "talk-concern-cost-of-living",
+          "year": "2020"
+        }
+      },
+      "args": {
+        "amount": "300",
+        "effect": "paid_per_person",
+        "law_key": "policy-hardship",
+        "record": "law",
+        "worry_key": "talk-concern-cost-of-living"
+      },
+      "answers": true,
+      "safe": false,
+      "prep": false,
+      "target": null,
+      "chance": null,
+      "stands": [
+        {
+          "group": "hood.94.c0",
+          "lo": 6,
+          "hi": 15,
+          "exact": false,
+          "lo_steps": 1,
+          "hi_steps": 2
+        },
+        {
+          "group": "hood.94.c1",
+          "lo": 6,
+          "hi": 15,
+          "exact": false,
+          "lo_steps": 1,
+          "hi_steps": 2
+        },
+        {
+          "group": "hood.94.c2",
+          "lo": 6,
+          "hi": 15,
+          "exact": false,
+          "lo_steps": 1,
+          "hi_steps": 2
+        }
+      ],
+      "fails": [],
+      "tags": [
+        {
+          "group": "hood.94.c0",
+          "lo": 6,
+          "hi": 15,
+          "exact": false,
+          "lo_steps": 1,
+          "hi_steps": 2
+        },
+        {
+          "group": "hood.94.c1",
+          "lo": 6,
+          "hi": 15,
+          "exact": false,
+          "lo_steps": 1,
+          "hi_steps": 2
+        },
+        {
+          "group": "hood.94.c2",
+          "lo": 6,
+          "hi": 15,
+          "exact": false,
+          "lo_steps": 1,
+          "hi_steps": 2
+        }
+      ],
+      "notes": [
+        {
+          "key": "exchange-note-record-effect",
+          "args": {
+            "ally": "Arlo Teagueer",
+            "ally_cast": "yes",
+            "ally_role_key": "occupation-retiree",
+            "amount": "300",
+            "backer": "Ewan Novakley",
+            "backer_cast": "yes",
+            "backer_role_key": "occupation-business_leader",
+            "chair": "Mirela Blackley",
+            "chair_cast": "yes",
+            "chair_role_key": "occupation-journalist",
+            "chamber_key": "talk-body-council",
+            "clock_day": "20",
+            "clock_month_key": "month-10",
+            "crisis_key": "crisis-plant_closure",
+            "day": "20",
+            "effect": "paid_per_person",
+            "hall": "Hillwood",
+            "month_key": "month-9",
+            "nation_chamber_key": "talk-body-house",
+            "nation_office_key": "talk-office-president",
+            "office_key": "talk-office-mayor",
+            "other": "Leif Haddadley",
+            "paper": "The Calenstead Gazette",
+            "paper_cast": "yes",
+            "place": "Calenstead",
+            "player": "Wim Garrow",
+            "region": "Dorland",
+            "region_chamber_key": "talk-body-regional-assembly",
+            "region_office_key": "talk-office-governor",
+            "rival": "Leif Haddadley",
+            "rival_role_key": "role-candidate",
+            "second": "Ewan Novakley",
+            "town": "Calenstead",
+            "ward": "Calenstead",
+            "ward_cast": "yes",
+            "weeks": "2",
+            "year": "2020"
+          }
+        }
+      ],
+      "answer": "maybe",
+      "answer_key": "exchange-answer-maybe"
+    },
+    {
+      "id": "heard:hood.94.c1",
+      "kind": "heard",
+      "label": {
+        "key": "exchange-label-heard",
+        "args": {
+          "ally": "Arlo Teagueer",
+          "ally_cast": "yes",
+          "ally_role_key": "occupation-retiree",
+          "backer": "Ewan Novakley",
+          "backer_cast": "yes",
+          "backer_role_key": "occupation-business_leader",
+          "chair": "Mirela Blackley",
+          "chair_cast": "yes",
+          "chair_role_key": "occupation-journalist",
+          "chamber_key": "talk-body-council",
+          "class_key": "exchange-class-1",
+          "clock_day": "20",
+          "clock_month_key": "month-10",
+          "crisis_key": "crisis-plant_closure",
+          "day": "20",
+          "group": "Hillwood",
+          "hall": "Hillwood",
+          "month_key": "month-9",
+          "nation_chamber_key": "talk-body-house",
+          "nation_office_key": "talk-office-president",
+          "office_key": "talk-office-mayor",
+          "other": "Leif Haddadley",
+          "paper": "The Calenstead Gazette",
+          "paper_cast": "yes",
+          "part": "class",
+          "place": "Calenstead",
+          "player": "Wim Garrow",
+          "region": "Dorland",
+          "region_chamber_key": "talk-body-regional-assembly",
+          "region_office_key": "talk-office-governor",
+          "rival": "Leif Haddadley",
+          "rival_role_key": "role-candidate",
+          "second": "Ewan Novakley",
+          "town": "Calenstead",
+          "ward": "Calenstead",
+          "ward_cast": "yes",
+          "weeks": "2",
+          "worry_key": "talk-concern-cost-of-living",
+          "year": "2020"
+        }
+      },
+      "args": {
+        "class_key": "exchange-class-1",
+        "group": "Hillwood",
+        "part": "class",
+        "worry_key": "talk-concern-cost-of-living"
+      },
+      "answers": true,
+      "safe": false,
+      "prep": false,
+      "target": "hood.94.c1",
+      "chance": null,
+      "stands": [
+        {
+          "group": "hood.94.c0",
+          "lo": -3,
+          "hi": -3,
+          "exact": true,
+          "lo_steps": -1,
+          "hi_steps": -1
+        },
+        {
+          "group": "hood.94.c1",
+          "lo": 0,
+          "hi": 0,
+          "exact": true,
+          "lo_steps": 0,
+          "hi_steps": 0
+        },
+        {
+          "group": "hood.94.c2",
+          "lo": -3,
+          "hi": -3,
+          "exact": true,
+          "lo_steps": -1,
+          "hi_steps": -1
+        }
+      ],
+      "fails": [],
+      "tags": [
+        {
+          "group": "hood.94.c0",
+          "lo": -3,
+          "hi": -3,
+          "exact": true,
+          "lo_steps": -1,
+          "hi_steps": -1
+        },
+        {
+          "group": "hood.94.c2",
+          "lo": -3,
+          "hi": -3,
+          "exact": true,
+          "lo_steps": -1,
+          "hi_steps": -1
+        }
+      ],
+      "notes": [],
+      "answer": "never",
+      "answer_key": null
+    },
+    {
+      "id": "promise:promise.clean_politics",
+      "kind": "promise",
+      "label": {
+        "key": "exchange-label-promise",
+        "args": {
+          "ally": "Arlo Teagueer",
+          "ally_cast": "yes",
+          "ally_role_key": "occupation-retiree",
+          "backer": "Ewan Novakley",
+          "backer_cast": "yes",
+          "backer_role_key": "occupation-business_leader",
+          "chair": "Mirela Blackley",
+          "chair_cast": "yes",
+          "chair_role_key": "occupation-journalist",
+          "chamber_key": "talk-body-council",
+          "clock_day": "20",
+          "clock_month_key": "month-10",
+          "crisis_key": "crisis-plant_closure",
+          "day": "20",
+          "hall": "Hillwood",
+          "month_key": "month-9",
+          "nation_chamber_key": "talk-body-house",
+          "nation_office_key": "talk-office-president",
+          "office_key": "talk-office-mayor",
+          "other": "Leif Haddadley",
+          "paper": "The Calenstead Gazette",
+          "paper_cast": "yes",
+          "place": "Calenstead",
+          "player": "Wim Garrow",
+          "promise_key": "promise-clean-politics",
+          "region": "Dorland",
+          "region_chamber_key": "talk-body-regional-assembly",
+          "region_office_key": "talk-office-governor",
+          "rival": "Leif Haddadley",
+          "rival_role_key": "role-candidate",
+          "second": "Ewan Novakley",
+          "town": "Calenstead",
+          "ward": "Calenstead",
+          "ward_cast": "yes",
+          "weeks": "2",
+          "worry_key": "",
+          "year": "2020"
+        }
+      },
+      "args": {
+        "promise_key": "promise-clean-politics",
+        "worry_key": ""
+      },
+      "answers": false,
+      "safe": false,
+      "prep": false,
+      "target": null,
+      "chance": null,
+      "stands": [
+        {
+          "group": "hood.94.c0",
+          "lo": 2,
+          "hi": 11,
+          "exact": false,
+          "lo_steps": 0,
+          "hi_steps": 2
+        },
+        {
+          "group": "hood.94.c1",
+          "lo": 2,
+          "hi": 11,
+          "exact": false,
+          "lo_steps": 0,
+          "hi_steps": 2
+        },
+        {
+          "group": "hood.94.c2",
+          "lo": 2,
+          "hi": 11,
+          "exact": false,
+          "lo_steps": 0,
+          "hi_steps": 2
+        }
+      ],
+      "fails": [],
+      "tags": [
+        {
+          "group": "hood.94.c0",
+          "lo": 2,
+          "hi": 11,
+          "exact": false,
+          "lo_steps": 0,
+          "hi_steps": 2
+        },
+        {
+          "group": "hood.94.c1",
+          "lo": 2,
+          "hi": 11,
+          "exact": false,
+          "lo_steps": 0,
+          "hi_steps": 2
+        },
+        {
+          "group": "hood.94.c2",
+          "lo": 2,
+          "hi": 11,
+          "exact": false,
+          "lo_steps": 0,
+          "hi_steps": 2
+        }
+      ],
+      "notes": [
+        {
+          "key": "exchange-cost-promise",
+          "args": {
+            "ally": "Arlo Teagueer",
+            "ally_cast": "yes",
+            "ally_role_key": "occupation-retiree",
+            "backer": "Ewan Novakley",
+            "backer_cast": "yes",
+            "backer_role_key": "occupation-business_leader",
+            "chair": "Mirela Blackley",
+            "chair_cast": "yes",
+            "chair_role_key": "occupation-journalist",
+            "chamber_key": "talk-body-council",
+            "clock_day": "20",
+            "clock_month_key": "month-10",
+            "crisis_key": "crisis-plant_closure",
+            "day": "20",
+            "hall": "Hillwood",
+            "month_key": "month-9",
+            "n": "1",
+            "nation_chamber_key": "talk-body-house",
+            "nation_office_key": "talk-office-president",
+            "of": "3",
+            "office_key": "talk-office-mayor",
+            "other": "Leif Haddadley",
+            "paper": "The Calenstead Gazette",
+            "paper_cast": "yes",
+            "place": "Calenstead",
+            "player": "Wim Garrow",
+            "region": "Dorland",
+            "region_chamber_key": "talk-body-regional-assembly",
+            "region_office_key": "talk-office-governor",
+            "rival": "Leif Haddadley",
+            "rival_role_key": "role-candidate",
+            "second": "Ewan Novakley",
+            "town": "Calenstead",
+            "ward": "Calenstead",
+            "ward_cast": "yes",
+            "weeks": "2",
+            "year": "2020"
+          }
+        }
+      ],
+      "answer": "maybe",
+      "answer_key": "exchange-answer-maybe"
+    },
+    {
+      "id": "promise:promise.town_halls",
+      "kind": "promise",
+      "label": {
+        "key": "exchange-label-promise",
+        "args": {
+          "ally": "Arlo Teagueer",
+          "ally_cast": "yes",
+          "ally_role_key": "occupation-retiree",
+          "backer": "Ewan Novakley",
+          "backer_cast": "yes",
+          "backer_role_key": "occupation-business_leader",
+          "chair": "Mirela Blackley",
+          "chair_cast": "yes",
+          "chair_role_key": "occupation-journalist",
+          "chamber_key": "talk-body-council",
+          "clock_day": "20",
+          "clock_month_key": "month-10",
+          "crisis_key": "crisis-plant_closure",
+          "day": "20",
+          "hall": "Hillwood",
+          "month_key": "month-9",
+          "nation_chamber_key": "talk-body-house",
+          "nation_office_key": "talk-office-president",
+          "office_key": "talk-office-mayor",
+          "other": "Leif Haddadley",
+          "paper": "The Calenstead Gazette",
+          "paper_cast": "yes",
+          "place": "Calenstead",
+          "player": "Wim Garrow",
+          "promise_key": "promise-town-halls",
+          "region": "Dorland",
+          "region_chamber_key": "talk-body-regional-assembly",
+          "region_office_key": "talk-office-governor",
+          "rival": "Leif Haddadley",
+          "rival_role_key": "role-candidate",
+          "second": "Ewan Novakley",
+          "town": "Calenstead",
+          "ward": "Calenstead",
+          "ward_cast": "yes",
+          "weeks": "2",
+          "worry_key": "",
+          "year": "2020"
+        }
+      },
+      "args": {
+        "promise_key": "promise-town-halls",
+        "worry_key": ""
+      },
+      "answers": false,
+      "safe": false,
+      "prep": false,
+      "target": null,
+      "chance": null,
+      "stands": [
+        {
+          "group": "hood.94.c0",
+          "lo": 2,
+          "hi": 11,
+          "exact": false,
+          "lo_steps": 0,
+          "hi_steps": 2
+        },
+        {
+          "group": "hood.94.c1",
+          "lo": 2,
+          "hi": 11,
+          "exact": false,
+          "lo_steps": 0,
+          "hi_steps": 2
+        },
+        {
+          "group": "hood.94.c2",
+          "lo": 2,
+          "hi": 11,
+          "exact": false,
+          "lo_steps": 0,
+          "hi_steps": 2
+        }
+      ],
+      "fails": [],
+      "tags": [
+        {
+          "group": "hood.94.c0",
+          "lo": 2,
+          "hi": 11,
+          "exact": false,
+          "lo_steps": 0,
+          "hi_steps": 2
+        },
+        {
+          "group": "hood.94.c1",
+          "lo": 2,
+          "hi": 11,
+          "exact": false,
+          "lo_steps": 0,
+          "hi_steps": 2
+        },
+        {
+          "group": "hood.94.c2",
+          "lo": 2,
+          "hi": 11,
+          "exact": false,
+          "lo_steps": 0,
+          "hi_steps": 2
+        }
+      ],
+      "notes": [
+        {
+          "key": "exchange-cost-promise",
+          "args": {
+            "ally": "Arlo Teagueer",
+            "ally_cast": "yes",
+            "ally_role_key": "occupation-retiree",
+            "backer": "Ewan Novakley",
+            "backer_cast": "yes",
+            "backer_role_key": "occupation-business_leader",
+            "chair": "Mirela Blackley",
+            "chair_cast": "yes",
+            "chair_role_key": "occupation-journalist",
+            "chamber_key": "talk-body-council",
+            "clock_day": "20",
+            "clock_month_key": "month-10",
+            "crisis_key": "crisis-plant_closure",
+            "day": "20",
+            "hall": "Hillwood",
+            "month_key": "month-9",
+            "n": "1",
+            "nation_chamber_key": "talk-body-house",
+            "nation_office_key": "talk-office-president",
+            "of": "3",
+            "office_key": "talk-office-mayor",
+            "other": "Leif Haddadley",
+            "paper": "The Calenstead Gazette",
+            "paper_cast": "yes",
+            "place": "Calenstead",
+            "player": "Wim Garrow",
+            "region": "Dorland",
+            "region_chamber_key": "talk-body-regional-assembly",
+            "region_office_key": "talk-office-governor",
+            "rival": "Leif Haddadley",
+            "rival_role_key": "role-candidate",
+            "second": "Ewan Novakley",
+            "town": "Calenstead",
+            "ward": "Calenstead",
+            "ward_cast": "yes",
+            "weeks": "2",
+            "year": "2020"
+          }
+        }
+      ],
+      "answer": "maybe",
+      "answer_key": "exchange-answer-maybe"
+    },
+    {
+      "id": "pass",
+      "kind": "pass",
+      "label": {
+        "key": "exchange-label-pass",
+        "args": {
+          "ally": "Arlo Teagueer",
+          "ally_cast": "yes",
+          "ally_role_key": "occupation-retiree",
+          "backer": "Ewan Novakley",
+          "backer_cast": "yes",
+          "backer_role_key": "occupation-business_leader",
+          "chair": "Mirela Blackley",
+          "chair_cast": "yes",
+          "chair_role_key": "occupation-journalist",
+          "chamber_key": "talk-body-council",
+          "clock_day": "20",
+          "clock_month_key": "month-10",
+          "crisis_key": "crisis-plant_closure",
+          "day": "20",
+          "hall": "Hillwood",
+          "month_key": "month-9",
+          "nation_chamber_key": "talk-body-house",
+          "nation_office_key": "talk-office-president",
+          "office_key": "talk-office-mayor",
+          "other": "Leif Haddadley",
+          "paper": "The Calenstead Gazette",
+          "paper_cast": "yes",
+          "place": "Calenstead",
+          "player": "Wim Garrow",
+          "region": "Dorland",
+          "region_chamber_key": "talk-body-regional-assembly",
+          "region_office_key": "talk-office-governor",
+          "rival": "Leif Haddadley",
+          "rival_role_key": "role-candidate",
+          "second": "Ewan Novakley",
+          "town": "Calenstead",
+          "ward": "Calenstead",
+          "ward_cast": "yes",
+          "weeks": "2",
+          "year": "2020"
+        }
+      },
+      "args": {},
+      "answers": true,
+      "safe": true,
+      "prep": false,
+      "target": null,
+      "chance": null,
+      "stands": [
+        {
+          "group": "hood.94.c0",
+          "lo": -4,
+          "hi": -4,
+          "exact": true,
+          "lo_steps": -1,
+          "hi_steps": -1
+        },
+        {
+          "group": "hood.94.c1",
+          "lo": -4,
+          "hi": -4,
+          "exact": true,
+          "lo_steps": -1,
+          "hi_steps": -1
+        },
+        {
+          "group": "hood.94.c2",
+          "lo": -4,
+          "hi": -4,
+          "exact": true,
+          "lo_steps": -1,
+          "hi_steps": -1
+        }
+      ],
+      "fails": [],
+      "tags": [
+        {
+          "group": "hood.94.c0",
+          "lo": -4,
+          "hi": -4,
+          "exact": true,
+          "lo_steps": -1,
+          "hi_steps": -1
+        },
+        {
+          "group": "hood.94.c1",
+          "lo": -4,
+          "hi": -4,
+          "exact": true,
+          "lo_steps": -1,
+          "hi_steps": -1
+        },
+        {
+          "group": "hood.94.c2",
+          "lo": -4,
+          "hi": -4,
+          "exact": true,
+          "lo_steps": -1,
+          "hi_steps": -1
+        }
+      ],
+      "notes": [],
+      "answer": "never",
+      "answer_key": null
+    }
+  ],
+  "locked": {
+    "kind": "act",
+    "text": {
+      "key": "exchange-locked-act",
+      "args": {
+        "ally": "Arlo Teagueer",
+        "ally_cast": "yes",
+        "ally_role_key": "occupation-retiree",
+        "backer": "Ewan Novakley",
+        "backer_cast": "yes",
+        "backer_role_key": "occupation-business_leader",
+        "chair": "Mirela Blackley",
+        "chair_cast": "yes",
+        "chair_role_key": "occupation-journalist",
+        "chamber_key": "talk-body-council",
+        "clock_day": "20",
+        "clock_month_key": "month-10",
+        "crisis_key": "crisis-plant_closure",
+        "day": "20",
+        "hall": "Hillwood",
+        "month_key": "month-9",
+        "nation_chamber_key": "talk-body-house",
+        "nation_office_key": "talk-office-president",
+        "office_key": "talk-office-mayor",
+        "other": "Leif Haddadley",
+        "paper": "The Calenstead Gazette",
+        "paper_cast": "yes",
+        "place": "Calenstead",
+        "player": "Wim Garrow",
+        "region": "Dorland",
+        "region_chamber_key": "talk-body-regional-assembly",
+        "region_office_key": "talk-office-governor",
+        "rival": "Leif Haddadley",
+        "rival_role_key": "role-candidate",
+        "second": "Ewan Novakley",
+        "town": "Calenstead",
+        "ward": "Calenstead",
+        "ward_cast": "yes",
+        "weeks": "2",
+        "year": "2020"
+      }
+    }
+  },
+  "played": [
+    {
+      "round": 1,
+      "prompt_key": "exchange-debate-prompt-top_worry-1",
+      "said_key": "exchange-debate-say-pass-2",
+      "option": "pass",
+      "kind": "pass",
+      "reply_key": null,
+      "room_key": "exchange-room-badly",
+      "stood": true,
+      "moved": [
+        {
+          "group": "hood.94.c0",
+          "steps": -1,
+          "points": -9
+        },
+        {
+          "group": "hood.94.c1",
+          "steps": -1,
+          "points": -9
+        },
+        {
+          "group": "hood.94.c2",
+          "steps": -1,
+          "points": -9
+        }
+      ],
+      "event": 3946
+    }
+  ],
+  "result": null,
+  "table": null,
+  "count": null
+}
