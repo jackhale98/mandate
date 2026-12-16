@@ -1729,6 +1729,10 @@ pub fn opinion(pop: &mut PopulationState, r: &Reads<'_>, _out: &mut Outs<'_>) {
         let mut player_vec = vec![vec![0.0f64; na]; nh];
         let mut gov_waste = vec![0.0f64; nh];
         let mut player_waste = vec![0.0f64; nh];
+        // What need adds of its own (DEC-092, amended 2026-12-16), whatever
+        // the cohort's values, in the same units as waste.
+        let mut gov_need = vec![0.0f64; nh];
+        let mut player_need = vec![0.0f64; nh];
         let mut n_gov = 0usize;
         let mut grievance = [[0.0f64; CLASSES]; AGE_BANDS];
         let mut player_grievance = [[0.0f64; CLASSES]; AGE_BANDS];
@@ -1764,6 +1768,8 @@ pub fn opinion(pop: &mut PopulationState, r: &Reads<'_>, _out: &mut Outs<'_>) {
                 // of its norm: waste is stated in alignment's units.
                 let waste =
                     op.policy_reaction * p.awareness as f64 * need.waste_unit(h.index()) / 2.0;
+                let own =
+                    op.policy_reaction * p.awareness as f64 * need.support_unit(h.index()) / 2.0;
                 for k in 0..na.min(sig.len()) {
                     if gov {
                         gov_vec[hi][k] += w * f * sig[k];
@@ -1774,9 +1780,11 @@ pub fn opinion(pop: &mut PopulationState, r: &Reads<'_>, _out: &mut Outs<'_>) {
                 }
                 if gov {
                     gov_waste[hi] += waste;
+                    gov_need[hi] += own;
                 }
                 if mine {
                     player_waste[hi] += waste;
+                    player_need[hi] += own;
                 }
             }
             if p.status != PolicyStatus::UnderConsideration {
@@ -1845,8 +1853,8 @@ pub fn opinion(pop: &mut PopulationState, r: &Reads<'_>, _out: &mut Outs<'_>) {
                 let aversion = tax_attitude
                     .and_then(|i| c.attitudes.get(i))
                     .map_or(0.0, |a| (-f64::from(*a)).pmax(0.0));
-                let mut gov_react = -gov_waste[hi] * aversion;
-                let mut player_react = -player_waste[hi] * aversion;
+                let mut gov_react = gov_need[hi] - gov_waste[hi] * aversion;
+                let mut player_react = player_need[hi] - player_waste[hi] * aversion;
                 for (k, a) in c.attitudes.iter().enumerate().take(na) {
                     gov_react += gov_vec[hi][k] * *a as f64;
                     player_react += player_vec[hi][k] * *a as f64;

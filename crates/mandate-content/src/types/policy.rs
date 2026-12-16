@@ -327,6 +327,10 @@ fn one() -> f64 {
     1.0
 }
 
+fn is_zero(x: &f64) -> bool {
+    *x == 0.0
+}
+
 /// Concern registry indices and normalised weights of `addresses`
 /// (resolved at load; unknown concerns are dropped and reported by
 /// validation). Weights sum to 1 when any are given.
@@ -381,6 +385,13 @@ pub struct PolicyTemplate {
     #[serde(skip)]
     #[schemars(skip)]
     pub address_weights: Vec<(usize, f64)>,
+    /// Need adds support of its own (DEC-092, amended 2026-12-16): a
+    /// group's reaction gains this × its need (its neighbourhood's level of
+    /// the worries in `addresses`, 0..1), whatever its values, so a place
+    /// that badly needs what the law delivers rewards it. 0, the default:
+    /// need only scales value alignment (`opinion.need`). In [0, 2].
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub need_support: f64,
     /// Fluent keys for at least one secondary effect (REQ-006).
     pub secondary_keys: Vec<String>,
     /// What backs each secondary line (audit fix 8): a mechanism or side

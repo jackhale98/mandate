@@ -95,9 +95,11 @@ export function YourVote({ bill }: { bill: BillView }) {
   const busy = useGame((s) => s.busy);
   const perform = useGame((s) => s.perform);
   if (!bill.can_vote && !bill.my_vote) return null;
+  // Holding the office that signs it, the player's vote is a signature or a veto (owner, 2026-12-16).
+  const signs = bill.player_signs === true;
   return (
     <div className="your-vote" data-testid="your-vote">
-      <h4 className="sub">{tr.t("ui-your-vote")}</h4>
+      <h4 className="sub">{tr.t(signs ? "ui-your-signature" : "ui-your-vote")}</h4>
       <ul className="plain small">
         <li>
           {tr.t(`ui-party-line-${bill.party_line}`)}
@@ -119,17 +121,17 @@ export function YourVote({ bill }: { bill: BillView }) {
         {bill.owe_sponsor && <li>{tr.t("ui-owe-sponsor", { name: personName(tr, bill.sponsor_name) })}</li>}
       </ul>
       {bill.my_vote ? (
-        <p className="chip">{tr.t(`ui-voted-${bill.my_vote}`)}</p>
+        <p className="chip">{tr.t(`${signs ? "ui-signed" : "ui-voted"}-${bill.my_vote}`)}</p>
       ) : (
         <>
           <div className="bill-actions">
             {(["yes", "no", "abstain"] as VoteDto[]).map((v) => (
               <button key={v} type="button" className={v === "yes" ? "btn btn-sm btn-primary" : "btn btn-sm"} disabled={busy} onClick={() => void perform({ type: "cast_vote", policy: bill.id, vote: v })}>
-                {tr.t(`ui-vote-${v}`)}
+                {tr.t(`${signs ? "ui-sign" : "ui-vote"}-${v}`)}
               </button>
             ))}
           </div>
-          <p className="hint">{tr.t("ui-vote-help")}</p>
+          <p className="hint">{tr.t(signs ? "ui-sign-help" : "ui-vote-help")}</p>
         </>
       )}
     </div>

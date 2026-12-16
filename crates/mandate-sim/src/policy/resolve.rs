@@ -166,6 +166,9 @@ pub fn compose<'a>(
         signature_weights,
         address_weights: mandate_content::address_weights(&addresses, &content.concerns),
         addresses,
+        // Families' need only scales alignment (DEC-092's amendment of
+        // 2026-12-16 names the police law, a template).
+        need_support: 0.0,
         secondary_keys,
         // A family's lines are validated with the family (policy_family).
         secondary_backing: Default::default(),

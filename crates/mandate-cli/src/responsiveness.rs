@@ -590,4 +590,41 @@ mod tests {
         assert!((units("high") / h - units("low") / l).abs() < 1e-9, "{r}");
         assert!(!text(&a).is_empty());
     }
+
+    /// Need adds to a police law's approval (DEC-092, amended 2026-12-16):
+    /// with the template's `need_support` the high-need town's approval
+    /// beats the low-need town's by the margin; with it at 0 (need only
+    /// scaling a value alignment that is negative on average) it does not.
+    /// 16 seeds, approval high / low need: −0.73 / −0.90 at 0, +0.16 /
+    /// −0.86 at the content's 0.75 (32 seeds: −0.91 / −0.92, +0.18 /
+    /// −0.89).
+    #[test]
+    fn need_adds_to_a_police_laws_approval() {
+        let content = crate::lab::load(&crate::lab::runner::content_root(), &[]).expect("content");
+        let police = "policy.police_staffing";
+        assert!(content.policies[police].need_support > 0.0);
+        let cfg = Config {
+            seeds: 8,
+            only: vec![police.into()],
+            ..Config::default()
+        };
+        let approval = |v: &Value| {
+            let p = &v["policies"][0];
+            p["high"]["approval_pts"].as_f64().unwrap_or(0.0)
+                - p["low"]["approval_pts"].as_f64().unwrap_or(0.0)
+        };
+        let (with, failing) = run(&content, &cfg).expect("runs");
+        assert!(failing.is_empty(), "{failing:?}: {}", text(&with));
+        let mut scaled = (*content).clone();
+        if let Some(t) = scaled.policies.get_mut(police) {
+            t.need_support = 0.0;
+        }
+        let (without, _) = run(&Arc::new(scaled), &cfg).expect("runs");
+        assert!(
+            approval(&with) > approval(&without) + cfg.margin_approval,
+            "{}\n{}",
+            text(&with),
+            text(&without)
+        );
+    }
 }

@@ -20858,6 +20858,11 @@
         "name_key": {
           "type": "string"
         },
+        "need_support": {
+          "description": "Need adds support of its own (DEC-092, amended 2026-12-16): a\ngroup's reaction gains this × its need (its neighbourhood's level of\nthe worries in `addresses`, 0..1), whatever its values, so a place\nthat badly needs what the law delivers rewards it. 0, the default:\nneed only scales value alignment (`opinion.need`). In [0, 2].",
+          "format": "double",
+          "type": "number"
+        },
         "params": {
           "items": {
             "$ref": "#/$defs/ParamDef"
@@ -24221,6 +24226,11 @@
             "type": {
               "const": "sign",
               "type": "string"
+            },
+            "unsigned": {
+              "$ref": "#/$defs/Unsigned",
+              "default": "becomes_law",
+              "description": "What becomes of a bill its signer neither signs nor vetoes by\nthe stage's day ([`Unsigned`]; default: it becomes law)."
             }
           },
           "required": [
@@ -25633,9 +25643,15 @@
     },
     "TellParams": {
       "additionalProperties": false,
-      "description": "How far someone who knows a secret goes with the player: cool or\nneutral, a rumour (`heard`); warm (their opinion of the player at least\n`known_opinion`), what they know up to `known`; trusting (trust at least\n`detailed_trust`), all they know. Never past the kind's `knows` level.",
+      "description": "How far someone who knows a secret goes with the player: cool or\nneutral, a rumour (`heard`); warm (their opinion of the player at least\n`known_opinion`), what they know up to `known`; trusting (trust at least\n`detailed_trust`), all they know. Never past the kind's `knows` level.\n\nSomeone with no secret to tell may still pass on gossip about a person\nthey know (DEC-091, amended 2026-12-16: \"gossip pays sometimes\"), with\nthe chance `gossip`: a keyed draw on them and the week, so asking again\nthat week hears the same.",
       "properties": {
         "detailed_trust": {
+          "format": "double",
+          "type": "number"
+        },
+        "gossip": {
+          "default": 0.0,
+          "description": "The chance someone with no secret to tell passes on what they\nbelieve of a person they know (0..1; 0, the default, never).",
           "format": "double",
           "type": "number"
         },
@@ -26795,6 +26811,21 @@
         }
       },
       "type": "object"
+    },
+    "Unsigned": {
+      "description": "What becomes of a bill the signing office's holder neither signs nor\nvetoes by the stage's day (owner, 2026-12-16: a player who holds the\noffice and declares nothing is absent, as with votes; the bill goes on\nby the constitution's rule for an unsigned bill).",
+      "oneOf": [
+        {
+          "const": "becomes_law",
+          "description": "It becomes law without the signature.",
+          "type": "string"
+        },
+        {
+          "const": "pocket_veto",
+          "description": "It dies (a pocket veto), and no override is possible.",
+          "type": "string"
+        }
+      ]
     },
     "UpkeepDef": {
       "additionalProperties": false,

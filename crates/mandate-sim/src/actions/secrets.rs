@@ -27,9 +27,9 @@
 //! Facts and Fluent keys only (DEC-054); every draw keyed (DEC-041).
 
 use super::*;
+use crate::characters::knows;
 use crate::characters::{CharacterId, MemoryKind};
 use crate::narrative::HiddenFact;
-use crate::characters::knows;
 use crate::narrative::secrets::{self, KEY_DIG, KEY_EXPOSED};
 use crate::player::knowledge::{self, ClaimValue, GossipFact, Level, Source, Subject};
 use crate::scheduler::{Effect, Request};
@@ -236,9 +236,9 @@ pub fn gossip_to_tell(
         .is_some_and(|e| {
             e.claims.iter().any(|c| {
                 c.value == (ClaimValue::Gossip { fact })
-                    && c.sources.iter().any(|x| {
-                        matches!(x.source, Source::Talk { person, .. } if person == speaker)
-                    })
+                    && c.sources.iter().any(
+                        |x| matches!(x.source, Source::Talk { person, .. } if person == speaker),
+                    )
             })
         });
     (!told).then_some((about, fact))

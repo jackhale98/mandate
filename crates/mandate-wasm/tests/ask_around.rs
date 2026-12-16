@@ -113,7 +113,10 @@ fn rate(
                     match a.outcome.as_str() {
                         "outcome-secret-nothing" => assert!(!a.claim_held),
                         "outcome-secret-gossip" => {
-                            assert!(a.claim_held, "seed {seed}: the gossip is held as their claim");
+                            assert!(
+                                a.claim_held,
+                                "seed {seed}: the gossip is held as their claim"
+                            );
                             gossip += 1;
                         }
                         k => {
@@ -176,7 +179,11 @@ fn asking_the_same_person_again_hears_nothing_new() {
                 .outcome_key
             };
             assert_eq!(say(&mut f), "outcome-secret-gossip");
-            assert_eq!(say(&mut f), "outcome-secret-nothing", "seed {seed}: nothing new");
+            assert_eq!(
+                say(&mut f),
+                "outcome-secret-nothing",
+                "seed {seed}: nothing new"
+            );
             return;
         }
     }

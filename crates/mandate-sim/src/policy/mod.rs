@@ -12,6 +12,7 @@ use crate::world::{ConstituencyId, Jurisdiction, World};
 use mandate_content::{
     BudgetCategory, ClassKey, ConstitutionDef, ContentBundle, DecisionRule, HazardKey,
     LegislatureParams, MechanismDef, PartyLineParams, PolicyTemplate, RuleBase, StageDef, TierKey,
+    Unsigned,
 };
 use mandate_core::CollectBTree;
 use mandate_core::math::{clamp, sigmoid};
@@ -100,7 +101,10 @@ pub struct VoteRecord {
     /// having declared no vote, or abstaining as they declared (owner,
     /// 2026-12-15: "If you don't vote you should just be absent"). Counted
     /// neither yes nor no: `yes + no` are the ballots cast. Kept for every
-    /// vote; false before.
+    /// vote; false before. On a signature stage (no tally: `yes + no` 0),
+    /// the player held the signing office and neither signed nor vetoed by
+    /// the day, so the constitution's rule for an unsigned bill decided it
+    /// (owner, 2026-12-16; `StageDef::Sign::unsigned`).
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub absent: bool,
 }
@@ -127,7 +131,9 @@ fn is_zero(x: &i8) -> bool {
 type Ballots = Vec<(PoliticianId, bool, f64)>;
 
 /// Whether a member casts a ballot in a vote of a body on a bill (owner,
-/// 2026-12-15: "If you don't vote you should just be absent"). Every
+/// 2026-12-15: "If you don't vote you should just be absent"), or the
+/// holder of the signing office signs (owner, 2026-12-16: a silent signer
+/// is absent too). Every
 /// member does, drawn from their lean, but the player: their seat votes
 /// only as they declared (`politics.declared_votes`). Undeclared, they are
 /// absent; a declared abstention casts no ballot either. Their own bill
@@ -1630,6 +1636,7 @@ pub fn procedures(st: &mut PolicyState, r: &Reads<'_>, out: &mut Outs<'_>) {
                 office,
                 override_body,
                 override_rule,
+                unsigned,
             } => {
                 let holder = crate::politics::holder_of(pol, office, at);
                 let need = need_of(r, pop, &t, Some(&inst), at);
@@ -1658,7 +1665,34 @@ pub fn procedures(st: &mut PolicyState, r: &Reads<'_>, out: &mut Outs<'_>) {
                     player: None,
                     absent: false,
                 };
-                if rng.chance(sign_probability(k, lean)) {
+                // The holder's draw, always (one each, as ever, so the
+                // stream stays in step whoever holds the office). The
+                // player signs or vetoes only as they declared: silent by
+                // the day (or abstaining), they are absent, and the bill
+                // goes on by the constitution's rule for an unsigned bill
+                // (owner, 2026-12-16; `StageDef::Sign::unsigned`).
+                let drawn = rng.chance(sign_probability(k, lean));
+                let ballot = holder.map_or(Ballot::Drawn, |h| ballot_of(pol, h, &inst));
+                let signs = match ballot {
+                    Ballot::Drawn => Some(drawn),
+                    Ballot::Declared(yes) => Some(yes),
+                    Ballot::Absent | Ballot::Abstains => None,
+                };
+                if signs.is_none() {
+                    // Neither signed nor vetoed: no tally, no override.
+                    let law = *unsigned == Unsigned::BecomesLaw;
+                    (
+                        law,
+                        VoteRecord {
+                            yes: 0,
+                            no: 0,
+                            passed: law,
+                            veto: !law,
+                            absent: true,
+                            ..signed(law)
+                        },
+                    )
+                } else if signs == Some(true) {
                     (true, signed(true))
                 } else if let Some(rule) = override_rule {
                     let body = override_body.as_deref().or(first_body);
@@ -1674,10 +1708,12 @@ pub fn procedures(st: &mut PolicyState, r: &Reads<'_>, out: &mut Outs<'_>) {
         };
         // A signature or veto is personal: the sponsor remembers the
         // signer (DEC-031; the politics domain applies it).
+        // An absent signer's bill that became law unsigned was neither.
         if let StageDef::Sign { office, .. } = stage
             && let (Some(sponsor), Some(holder)) =
                 (inst.sponsor, crate::politics::holder_of(pol, office, at))
             && sponsor != holder
+            && !(record.absent && record.yes + record.no == 0 && record.passed)
         {
             out.effects.push(
                 crate::scheduler::Effect::Memory {
