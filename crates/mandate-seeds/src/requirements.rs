@@ -41,6 +41,11 @@ pub const ALL: &[Requirement] = &[
         holds: act_skip_spans_two_turns,
     },
     Requirement {
+        name: "first_skip_plays_a_turn_medium",
+        needs: "a medium world (the title screen's default) where the first NextSession skip, one turn in, plays at least one turn before it stops (nothing is handed back at once)",
+        holds: first_skip_plays_a_turn_medium,
+    },
+    Requirement {
         name: "councillor_and_regular_at_a_place",
         needs: "a non-player councillor, and a regular whose own place is one in the town, there at the start",
         holds: councillor_and_regular_at_a_place,
@@ -1240,6 +1245,21 @@ fn act_skip_spans_two_turns(seed: u64) -> bool {
         .last_skip
         .as_ref()
         .is_some_and(|s| s.turns >= 2)
+}
+
+/// The time-skip spec's world: Skip, one turn in, plays on (since the
+/// skip hands back the player's choices, 2026-12-15, a world with one due
+/// in the first turn stops before it plays any).
+fn first_skip_plays_a_turn_medium(seed: u64) -> bool {
+    let mut e = world(seed, WorldSize::Medium);
+    if !(end_turn(&mut e) && skip_next_session(&mut e)) {
+        return false;
+    }
+    e.state()
+        .act
+        .last_skip
+        .as_ref()
+        .is_some_and(|s| s.turns >= 1)
 }
 
 fn councillor_and_regular_at_a_place(seed: u64) -> bool {

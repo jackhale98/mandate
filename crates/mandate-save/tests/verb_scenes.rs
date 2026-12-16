@@ -312,10 +312,23 @@ fn a_delivered_law_answers_with_its_effect() {
                 .find(|x| Some(x.talk_key.as_deref().unwrap_or(&x.name_key)) == worry)
                 .and_then(|x| c.exchange.worries.iter().find(|w| w.concern == x.id))
                 .and_then(|w| w.readings.first())
-                .map(|r| r.key.trim_end_matches('_').to_string());
-            if let Some(reading) = &reading {
+                .map(|r| r.key.clone());
+            // A prefix's reading (`jobs_added_`) sums the ledger's keys under
+            // it (`jobs_added_retail`, as the impact writes them) and is named
+            // without its `_` (2026-12-16: the ledger was written under the
+            // bare name, which no prefix reads, and owner decisions 1, 2 and 5
+            // moved seed 2's room onto jobs, a prefix's worry).
+            let ledger_key = reading.as_ref().map(|k| {
+                if k.ends_with('_') {
+                    format!("{k}retail")
+                } else {
+                    k.clone()
+                }
+            });
+            let reading = reading.map(|k| k.trim_end_matches('_').to_string());
+            if let (Some(_), Some(key)) = (&reading, &ledger_key) {
                 let mut l = law.clone();
-                l.ledger = [(reading.clone(), 1.0e6)].into_iter().collect();
+                l.ledger = [(key.clone(), 1.0e6)].into_iter().collect();
                 e.setup(|st| {
                     st.policy.instances.retain(|i| i.id.0 != pid);
                     st.policy.instances.push(l);

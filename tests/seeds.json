@@ -71,6 +71,10 @@
     "seed": 14,
     "needs": "a small idle world where, within 12 turns, the first scene on offer is a favour's table at home (EXCHANGE_SCENES §6.2: a called favour, the negotiation table)"
   },
+  "first_skip_plays_a_turn_medium": {
+    "seed": 1,
+    "needs": "a medium world (the title screen's default) where the first NextSession skip, one turn in, plays at least one turn before it stops (nothing is handed back at once)"
+  },
   "fiscal_arc_early": {
     "seed": 20,
     "needs": "a small world with local knowledge where, within four turns, the town's debts (arc.fiscal_hole, DEC-115) are a live arc in the player's home town"

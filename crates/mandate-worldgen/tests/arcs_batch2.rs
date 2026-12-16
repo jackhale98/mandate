@@ -92,9 +92,10 @@ const BUYER: &str = "arc.buyer";
 /// 120, 11 raise the buyer, and 114 was the first that held every test
 /// until the law-impact and elections tuning, 2026-12-15, moved the worlds:
 /// of seeds 115 to 137, 137 is the first that holds every test on the
-/// law-impact side, 198 on the elections side, and 137 still holds every
-/// test after the merge of both).
-const BUYER_SEED: u64 = 137;
+/// law-impact side, 198 on the elections side, and 137 still held every
+/// test after the merge of both until the clarity and owner decisions
+/// merge, 2026-12-16, moved the worlds (owner decisions 1, 2 and 5; a rumour corrected once): of 138 and 139, 139 is the first that holds every test).
+const BUYER_SEED: u64 = 139;
 
 #[test]
 fn a_firm_looks_at_a_closed_works_with_its_own_people() {
@@ -141,11 +142,13 @@ fn a_firm_looks_at_a_closed_works_with_its_own_people() {
 /// the I3 merge; re-picked after the I3/vote-impact/sifting merges (2026-12-09): the first pair, by seed and town, that holds; town 2
 /// until power shapes, 2026-12-10, moved the worlds: town 0 is the first that held until the
 /// merge of the law-impact and elections tuning, 2026-12-15, moved the worlds (each side alone
-/// kept it), where the buyer no longer opens there: town 2 is the first that holds now) where
-/// the buyer opens in a town (town 2) whose region has another works
+/// kept it), where the buyer no longer opens there: town 2 is the first that held until the
+/// clarity and owner decisions merge, 2026-12-16, moved the worlds (owner decisions 1, 2 and
+/// 5; a rumour corrected once): of towns 0 to 10, 10 is the first that holds now) where
+/// the buyer opens in a town (town 10) whose region has another works
 /// waiting, with more gathered toward it: the other town's bid can land.
 /// Played from the opening's frame, as the real game starts there.
-const BUYER_FRAMED: (u64, u32) = (2, 2);
+const BUYER_FRAMED: (u64, u32) = (2, 10);
 
 /// The place a role of the last run of the buyer was cast to.
 fn cast_place(e: &Engine, role: &str) -> mandate_sim::world::PlaceId {

@@ -280,9 +280,10 @@ const ROW_SEED: u64 = 3;
 /// was the first that held until the law-impact and elections tuning,
 /// 2026-12-15, moved the worlds: 9 on the law-impact side (of seeds 6 to 9,
 /// the first that held) and 1 on the elections side; re-picked after the
-/// merge of both (2026-12-15): of seeds 10 to 32, 32 is the first that
-/// holds).
-const BRANCH_SEED: u64 = 32;
+/// merge of both (2026-12-15): of seeds 10 to 32, 32 was the first that
+/// held until the clarity and owner decisions merge, 2026-12-16, moved the worlds (owner decisions 1, 2 and 5; a rumour corrected once):
+/// of seeds 33 to 51, 51 is the first that holds).
+const BRANCH_SEED: u64 = 51;
 
 /// A colleague of the player's party with a secret fated to come out; its
 /// subject.
@@ -335,9 +336,10 @@ fn a_secret_fated_to_come_out_raises_the_row_with_its_own_people() {
 /// again; seed 11 was the first after it that had one until the law-impact
 /// tuning, 2026-12-15, moved the worlds: of seeds 12 to 25, 25 was the
 /// first that held (11 still did on the elections tuning's side) until the
-/// merge of both, 2026-12-15, moved them: of 26 and 27, 27 is the first
-/// that holds).
-const LEANS_SEED: u64 = 27;
+/// merge of both, 2026-12-15, moved them: of 26 and 27, 27 was the first
+/// that held until the clarity and owner decisions merge, 2026-12-16, moved the worlds (owner decisions 1, 2 and 5; a rumour corrected once):
+/// 28 is the next, and holds).
+const LEANS_SEED: u64 = 28;
 
 #[test]
 fn a_group_that_leans_one_way_still_has_two_sides() {

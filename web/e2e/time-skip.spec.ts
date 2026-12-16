@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { pocketMenu } from "./pocket";
+import { seedFor } from "./seeds";
 
 // Time skips (DEC-012, M6): Term in review from the pocket: set directives,
 // pick a point the engine offers, Skip; progress with Cancel; then the
@@ -15,7 +16,9 @@ const start = async (page: Page, seed: string) => {
 };
 
 test("set directives, skip ahead, and read what happened while away", async ({ page }) => {
-  await start(page, "2027");
+  // A world where the first skip plays on: since Skip hands back the player's choices (2026-12-15), a world with
+  // one due in the coming turn stops before playing any (2027 did after owner decisions 1, 2 and 5, 2026-12-16).
+  await start(page, seedFor("first_skip_plays_a_turn_medium"));
   // One turn in, the first chapter has begun (a session to skip to the end of).
   await page.getByRole("button", { name: "End turn" }).click();
   await expect(page.getByRole("button", { name: "End turn" })).toBeEnabled({ timeout: 20_000 });

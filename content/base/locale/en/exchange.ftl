@@ -356,6 +356,7 @@ exchange-risk-dodge-short = May read as a dodge
 ## The meeting after the water (arc.flood, the meeting): the floor, in the
 ## organizer's voice. Arguments beside the shared set: `$organiser`, `$hall`,
 ## `$hood`.
+exchange-flood-title = The meeting about the flood at { $hall }
 exchange-flood-offer = { $organiser } has called a meeting at { $hall }, to be held before { $clock_month } { $clock_day }. People from { $hood } will be there, with or without you.
 exchange-flood-open = You come into { $hall }. Every chair is taken, people are standing at the back, and { $organiser } has the floor.
 exchange-flood-left = You left { $hall } with hands still up.
@@ -417,6 +418,7 @@ exchange-flood-headline-absent = Empty chair at { $hall } as { $hood } asks for 
 ## The members' meeting (arc.plant_closure, the hall): the floor, in the
 ## steward's voice. Arguments beside the shared set: `$steward`, `$owner`,
 ## `$hall`, `$hood`.
+exchange-plant-title = The members' meeting at { $hall }
 exchange-plant-offer = { $steward } has called the members to { $hall }, to meet before { $clock_month } { $clock_day }. If you have not come by then, they will notice.
 exchange-plant-open = You come into { $hall }. The members fill the chairs in their work clothes, and { $steward } has the floor.
 exchange-plant-left = You left { $hall } before the members had finished with you.

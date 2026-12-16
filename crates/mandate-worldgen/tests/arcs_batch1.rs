@@ -86,8 +86,10 @@ const INSTITUTION: &str = "arc.institution";
 /// law-impact and elections tuning, 2026-12-15, moved the worlds: 7 on the
 /// law-impact side (of 6 and 7, the first that held them) and 1 on the
 /// elections side; re-picked after the merge of both (2026-12-15): of 8
-/// and 9, 9 is the first that holds them now).
-const INSTITUTION_SEED: u64 = 9;
+/// and 9, 9 is the first that held them until the clarity and owner
+/// decisions merge, 2026-12-16, moved the worlds (owner decisions 1, 2 and 5; a rumour corrected once): of 10 and 11, 11 is the first that holds them
+/// now).
+const INSTITUTION_SEED: u64 = 11;
 
 #[test]
 fn services_cut_put_a_hall_on_the_list_with_its_regulars() {
@@ -297,8 +299,9 @@ const NEWCOMERS: &str = "arc.newcomers";
 /// newcomers, 18 is the first after it that held every newcomers test
 /// until the merge of the law-impact and elections tuning, 2026-12-15,
 /// moved the worlds (each side alone kept it): of 19 to 22, 22 is the
-/// first that holds them now).
-const NEWCOMERS_SEED: u64 = 22;
+/// first that held them until the clarity and owner decisions merge,
+/// 2026-12-16, moved the worlds (owner decisions 1, 2 and 5; a rumour corrected once): of 23 to 26, 26 is the first that holds them now).
+const NEWCOMERS_SEED: u64 = 26;
 
 #[test]
 fn arrivals_that_outrun_the_homes_raise_the_waits() {
