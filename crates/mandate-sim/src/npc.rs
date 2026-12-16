@@ -743,7 +743,7 @@ pub fn take_turn(state: &mut State, content: &ContentBundle, m: u32, full: bool)
                 AiAction::Lobby | AiAction::Broker => g.lobby as f32,
                 _ => 0.0,
             };
-            crate::politics::add_record(&mut state.politics, id, rec);
+            crate::politics::add_presence(content, &mut state.politics, id, rec);
             left = left.saturating_sub(content.tuning.action_cost(cost_key(action)).slots.max(1));
             match action {
                 AiAction::ProposeBill => {
@@ -1074,6 +1074,7 @@ fn act(
                 family: None,
                 estimate: None,
                 claims: None,
+                need: None,
             });
             deed(state, id, NpcDeedKind::File, None, |d| d.policy(pid.0));
         }

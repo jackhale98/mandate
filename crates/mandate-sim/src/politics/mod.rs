@@ -8,6 +8,7 @@ pub mod deeds;
 pub mod elections;
 pub mod parties;
 pub mod party_line;
+pub mod primary;
 pub mod recount;
 
 pub use parties::{Party, PartyId};
@@ -360,10 +361,29 @@ pub enum Vote {
     Abstain,
 }
 
-/// Add visible work to a politician's record (DEC-076: inactivity is punished).
+/// Add delivered work to a politician's record (DEC-076: inactivity is
+/// punished): a kept word, a law that delivers. Up to a full record.
 pub fn add_record(st: &mut PoliticsState, id: PoliticianId, amount: f32) {
     if let Some(p) = st.get_mut(id) {
         p.record = (p.record + amount).pmin(1.0);
+    }
+}
+
+/// Add presence to a politician's record (bills tabled, votes, meetings,
+/// the press): it lifts the record no higher than
+/// `career.delivery.presence_ceiling`, and never lowers one above it
+/// (owner, 2026-12-16: delivery fills the rest).
+pub fn add_presence(
+    content: &mandate_content::ContentBundle,
+    st: &mut PoliticsState,
+    id: PoliticianId,
+    amount: f32,
+) {
+    let ceiling = content.career.delivery.presence_ceiling as f32;
+    if let Some(p) = st.get_mut(id)
+        && p.record < ceiling
+    {
+        p.record = (p.record + amount).pmin(ceiling);
     }
 }
 

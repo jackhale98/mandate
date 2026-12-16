@@ -10,6 +10,9 @@
 // `cast`, a majority of those voting, so a member who casts no ballot (the
 // player, until they declare a vote; owner, 2026-12-15) is absent and counts
 // neither way; `seats` (the default), a majority of the whole body.
+// An office's `candidate_selection` (DEC-015) says who decides when a member
+// challenges their party's sitting holder: archetype 1 holds open primaries,
+// the party's voters at the ballot box (owner, 2026-12-16, decision 4).
 {
   "kind": "constitution",
   "value": {
@@ -40,6 +43,7 @@
           {
             "id": "mayor", "name_key": "office-mayor", "works_at": "town_hall",
             "selection": { "type": "election", "rule": "plurality", "constituency": "at_large" },
+            "candidate_selection": "open_primary",
             "term_years": 4, "term_limit": 2,
             "powers": ["propose_ordinance", "veto", "propose_budget", "appoint"],
           },
@@ -80,6 +84,7 @@
           {
             "id": "governor", "name_key": "office-governor", "works_at": "regional_assembly",
             "selection": { "type": "election", "rule": "plurality", "constituency": "at_large" },
+            "candidate_selection": "open_primary",
             "term_years": 4, "term_limit": 2,
             "powers": ["propose_ordinance", "veto", "propose_budget", "appoint"],
           },
@@ -125,6 +130,7 @@
           {
             "id": "president", "name_key": "office-president", "works_at": "executive_residence",
             "selection": { "type": "election", "rule": "plurality", "constituency": "at_large" },
+            "candidate_selection": "open_primary",
             "term_years": 4, "term_limit": 2,
             "powers": ["veto", "propose_budget", "appoint"],
           },

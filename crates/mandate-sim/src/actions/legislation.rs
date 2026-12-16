@@ -55,7 +55,7 @@ pub(super) fn amend(
     }
     if status == PolicyStatus::UnderConsideration {
         spend(state, content, "amend", false)?;
-        crate::politics::add_record(
+        crate::politics::add_presence(content, 
             &mut state.politics,
             pl.politician,
             content.career.record_gain.amend as f32,
@@ -114,7 +114,7 @@ pub(super) fn introduce(
         .map(|p| p.deliberation_days)
         .unwrap_or(21);
     spend(state, content, "introduce", false)?;
-    crate::politics::add_record(
+    crate::politics::add_presence(content, 
         &mut state.politics,
         pl.politician,
         content.career.record_gain.introduce as f32,
@@ -237,7 +237,7 @@ pub(crate) fn declare_vote(
         },
     );
     let fx = &content.actions.vote;
-    crate::politics::add_record(
+    crate::politics::add_presence(content, 
         &mut state.politics,
         pl.politician,
         content.career.record_gain.vote as f32,
@@ -463,6 +463,7 @@ pub(crate) fn draft(
         family: None,
         estimate: None,
         claims: None,
+        need: None,
     });
     Ok(id.0)
 }

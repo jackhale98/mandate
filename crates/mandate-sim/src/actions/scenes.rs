@@ -68,7 +68,7 @@ pub(crate) fn scene(
     let gain = &content.career.record_gain;
     match verb {
         SceneVerb::Interview { policy, .. } => {
-            crate::politics::add_record(&mut state.politics, pl.politician, gain.press as f32);
+            crate::politics::add_presence(content, &mut state.politics, pl.politician, gain.press as f32);
             let fx = &content.actions.press;
             bill_heard(state, *policy, fx.bill_awareness);
             campaign_contact(state, content, None, fx.contact);
@@ -86,7 +86,7 @@ pub(crate) fn scene(
             neighborhood,
             policy,
         } => {
-            crate::politics::add_record(&mut state.politics, pl.politician, gain.town_hall as f32);
+            crate::politics::add_presence(content, &mut state.politics, pl.politician, gain.town_hall as f32);
             let fx = &content.actions.town_hall;
             bill_heard(state, *policy, fx.bill_awareness * (0.5 + oratory));
             campaign_contact(

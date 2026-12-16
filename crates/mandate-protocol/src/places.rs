@@ -140,6 +140,61 @@ pub struct PocketBillView {
     pub note: Option<crate::pocket::TextView>,
 }
 
+/// One of the player's laws in effect, by what it adds to their record of
+/// work each month (`policy::delivery`: the figures the month applies).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct RecordLawView {
+    pub id: u32,
+    pub name_key: String,
+    pub name_args: BTreeMap<String, String>,
+    /// How far it runs (progress, funding, size), in per cent.
+    pub running: u32,
+    /// The need it answers where it applies, in words:
+    /// `ui-record-need-high`, `-some`, `-low`, or `-none` (it names no worry).
+    pub need_key: String,
+    /// Record of work it adds a month, on the 0–100 scale (one decimal).
+    pub per_month: f64,
+}
+
+/// The player's laws in effect and what each adds to their record a month,
+/// the most first.
+pub fn record_laws(engine: &Engine) -> Vec<RecordLawView> {
+    let st = engine.state();
+    let content = engine.content();
+    let Some(pl) = st.player.as_ref() else {
+        return Vec::new();
+    };
+    let books = mandate_sim::policy::delivery::Books::of(st, content);
+    let mut out: Vec<RecordLawView> = books
+        .sponsor(pl.politician)
+        .into_iter()
+        .filter_map(|d| {
+            let p = st.policy.get(d.policy)?;
+            let t = mandate_sim::policy::resolve(content, &st.policy, p)?;
+            let need = if d.blind {
+                "none"
+            } else if d.need >= 0.5 {
+                "high"
+            } else if d.need >= 0.25 {
+                "some"
+            } else {
+                "low"
+            };
+            Some(RecordLawView {
+                id: p.id.0,
+                name_key: t.name_key.clone(),
+                name_args: crate::office::bill_name_args(engine, p),
+                running: (d.running * 100.0).round().pmax(0.0) as u32,
+                need_key: format!("ui-record-need-{need}"),
+                per_month: (d.gain * 1000.0).round() / 10.0,
+            })
+        })
+        .collect();
+    out.stable_sort_by(|a, b| b.per_month.pcmp(&a.per_month).then(a.id.cmp(&b.id)));
+    out
+}
+
 /// Headline numbers in coarse form: rounded, as of the last monthly update.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
 #[ts(export)]
@@ -180,6 +235,12 @@ pub struct PocketView {
     pub tracks: TracksView,
     /// Visible work in office (0..100), DEC-076.
     pub record: f64,
+    /// The player's laws in effect, each with what it adds to their record
+    /// a month (owner, 2026-12-16: the record counts what the laws deliver).
+    pub record_laws: Vec<RecordLawView>,
+    /// Presence alone (bills, votes, meetings) lifts the record no higher
+    /// than this (0..100; `career.delivery.presence_ceiling`).
+    pub record_presence_ceiling: f64,
     pub renomination_standing: f64,
     pub alerts: Vec<AlertView>,
     /// The player's live bills, then bills awaiting the player's vote.
@@ -1042,6 +1103,8 @@ pub fn pocket_view(engine: &Engine) -> Option<PocketView> {
             health: pl.tracks.health as f64,
         },
         record: me.record as f64 * 100.0,
+        record_laws: record_laws(engine),
+        record_presence_ceiling: engine.content().career.delivery.presence_ceiling * 100.0,
         renomination_standing: renom,
         alerts,
         bills,

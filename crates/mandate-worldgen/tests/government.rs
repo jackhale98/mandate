@@ -416,6 +416,7 @@ fn the_players_vote_has_consequences() {
             ledger: Default::default(),
             estimate: None,
             claims: None,
+            need: None,
         });
     });
     let standing = e.state().player.as_ref().unwrap().tracks.standing;

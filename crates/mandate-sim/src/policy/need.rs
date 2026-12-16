@@ -129,6 +129,22 @@ impl<'a> Need<'a> {
         Some(clamp(need.pmax(risk), 0.0, 1.0))
     }
 
+    /// The need a law answers where it applies (0..1; owner, 2026-12-16):
+    /// its worries' level in each of `hoods`, weighted by residents. `None`
+    /// for a policy that names no worry.
+    pub fn answered(&self, hoods: &[usize]) -> Option<f64> {
+        if !self.applies() {
+            return None;
+        }
+        let (mut acc, mut w) = (0.0, 0.0);
+        for &h in hoods {
+            let n = self.pop.hood_total(h) as f64;
+            acc += n * self.level(h).unwrap_or(0.0);
+            w += n;
+        }
+        Some(if w > 0.0 { acc / w } else { 0.0 })
+    }
+
     /// The neighbourhood's risk of the hazards the policy protects
     /// against, as a worry level (0..1; 0 for other policies).
     pub fn risk(&self, hood: usize) -> f64 {

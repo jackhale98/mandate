@@ -862,6 +862,28 @@ pub fn event_view(e: &DomainEvent, engine: &Engine) -> EventView {
             *instead,
             &mut args,
         ),
+        EventKind::PrimaryHeld {
+            post,
+            how,
+            holder,
+            won,
+            odds,
+            share,
+        } => {
+            put("post_key", crate::post::post_dto(engine, *post).label_key);
+            put("how_key", format!("primary-method-{how}"));
+            put(
+                "holder",
+                crate::campaign::name_of(engine, mandate_sim::politics::PoliticianId(*holder)),
+            );
+            put("odds", odds.to_string());
+            put("share", share.to_string());
+            if *won {
+                "event-primary-won"
+            } else {
+                "event-primary-lost"
+            }
+        }
         EventKind::DecisionOpened { template, .. } => {
             let t = engine.content().dilemma(template);
             put(
