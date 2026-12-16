@@ -137,6 +137,19 @@ fn truth(e: &Engine, d: &Debate) -> SceneView {
     exchange::view_known(e.state(), e.content(), d.run, &d.beat).unwrap()
 }
 
+/// Idle turns (at most four) until the debate the player let pass is
+/// recorded. Not a set number: since the race's end ends the rival's run the
+/// morning after the vote (playtest 2026-12-15), idling past the election
+/// files the run, and its played debate with it, among the past.
+fn idle_past_debate(e: &mut Engine) {
+    for _ in 0..4 {
+        if played(e).is_some() {
+            return;
+        }
+        e.apply(Command::EndTurn).unwrap();
+    }
+}
+
 /// The run's finished debate.
 fn played(e: &Engine) -> Option<&exchange::ExchangePlayed> {
     let st = e.state();
@@ -620,9 +633,7 @@ fn passive_engaged_and_contrarian_reach_different_ends() {
     for seed in [1, 7, 2026] {
         // Passive: never begins. An empty chair.
         let (mut p, d) = at_debate(seed);
-        for _ in 0..4 {
-            p.apply(Command::EndTurn).unwrap();
-        }
+        idle_past_debate(&mut p);
         let ducked = played(&p).expect("an empty chair is recorded").clone();
         assert_eq!(ducked.outcome, Outcome::Absent);
         assert!(marks(&p).contains(&"debate_ducked".to_string()));
@@ -1016,9 +1027,7 @@ fn the_unprepared_can_still_carry_a_room() {
     for seed in SEEDS {
         let (mut e, d) = at_debate(seed);
         let (mut chair, _) = at_debate(seed);
-        for _ in 0..4 {
-            chair.apply(Command::EndTurn).unwrap();
-        }
+        idle_past_debate(&mut chair);
         let empty = played(&chair).unwrap().result;
         // The same unprepared player twice: once choosing blind, on the
         // previews (`best`), and once choosing among the same lines shown
@@ -1243,9 +1252,7 @@ fn the_rounds_and_the_result_are_on_the_spine_with_their_causes() {
     }
     // An empty chair: the arcs' process and the player letting it pass.
     let (mut p, _) = at_debate(99);
-    for _ in 0..4 {
-        p.apply(Command::EndTurn).unwrap();
-    }
+    idle_past_debate(&mut p);
     let ducked = played(&p).unwrap();
     let ev = p.state().events.get(ducked.event).unwrap();
     assert!(ev.causes.contains(&Cause::Player(PlayerAct::LetPass)));
@@ -1554,9 +1561,7 @@ fn a_secret_the_rival_holds_is_aired_unless_a_truce_bars_it() {
             since: on,
         });
     });
-    for _ in 0..4 {
-        chair.apply(Command::EndTurn).unwrap();
-    }
+    idle_past_debate(&mut chair);
     assert_eq!(played(&chair).unwrap().outcome, Outcome::Absent);
     assert!(!chair.state().media.discovered.contains(&9001));
 }

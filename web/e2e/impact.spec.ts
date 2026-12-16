@@ -29,8 +29,9 @@ test("a draft says what it will do, and the lines fit a phone", async ({ page })
   const impact = panel.getByTestId("bills").getByTestId("impact").first();
   await expect(impact).toBeVisible();
   await expect(impact).toContainText("What it does");
-  // The bill's own count, by arithmetic; its cost; when; how sure.
-  await expect(impact.getByTestId("impact-lines").locator("li").first()).toHaveText(/homes started\.$/);
+  // The bill's own count, by arithmetic, unless the card's result for homes reads flat: then the result leads and the
+  // count stays on the full sheet (one estimate on the card since the 2026-12-15 playtest); its cost; when; how sure.
+  await expect(impact.getByTestId("impact-lines").locator("li").first()).toHaveText(/homes started\.$|^No clear change in the number of homes\.$/);
   await expect(impact.getByTestId("impact-cost")).toHaveText(/^Costs .+ a year, .+% of the budget\./);
   // At the town hall the player reads the statistician's note, dated (IMPACT_ESTIMATE §4, §14; 2026-12-09).
   await expect(impact.getByTestId("impact-when")).toContainText(/Fair estimate\. The statistician's note, read \w+ \d+\./);

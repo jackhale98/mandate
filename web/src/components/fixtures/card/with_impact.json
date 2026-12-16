@@ -126,7 +126,7 @@
       "decisions": "0",
       "elections_won": "0",
       "laws_passed": "0",
-      "months": "2",
+      "months": "3",
       "posts_held": "1",
       "span": "months",
       "years": "0"
@@ -161,5 +161,5 @@
     "over_pm": 0
   },
   "code": null,
-  "build": "0.1.0 · aa9cfeed"
+  "build": "0.1.0 · 35b24863"
 }
