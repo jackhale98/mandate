@@ -31,6 +31,7 @@ import { Notebook, NotebookTabs } from "./notebook/Notebook";
 import { AskRow } from "./asks/Asks";
 import { WorksNews } from "./works/WorksNews";
 import { BillRow } from "./notebook/Bills";
+import { billName } from "./BillCard";
 import { Fold, Row, RowList, Section, When, shortDate, useFold } from "./notebook/rows";
 import { useSettings } from "../state/settings";
 
@@ -68,6 +69,25 @@ function Tracks({ p }: { p: PocketView }) {
         );
       })}
     </ul>
+  );
+}
+
+/** The player's laws in force and what each adds to the record of work a month (owner, 2026-12-16): the engine's figures (`PocketView.record_laws`). */
+function RecordLaws({ p }: { p: PocketView }) {
+  const tr = useGame((s) => s.tr);
+  if (p.record_laws.length === 0) return null;
+  return (
+    <div className="record-laws" data-testid="record-laws">
+      <h3 className="sub">{tr.t("ui-record-laws-title")}</h3>
+      <ul className="plain-list">
+        {p.record_laws.map((l) => (
+          <li key={l.id} className="small" data-testid="record-law">
+            {tr.t("ui-record-law", { name: billName(tr, l), pts: l.per_month.toFixed(1), need: tr.t(l.need_key), running: l.running })}
+          </li>
+        ))}
+      </ul>
+      <p className="hint">{tr.t("ui-record-laws-help", { ceiling: Math.round(p.record_presence_ceiling) })}</p>
+    </div>
   );
 }
 
@@ -466,6 +486,7 @@ function Today({ p }: { p: PocketView }) {
         >
           <div className="rw-pad">
             <Tracks p={p} />
+            <RecordLaws p={p} />
           </div>
         </Fold>
       </section>

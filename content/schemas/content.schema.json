@@ -3552,6 +3552,26 @@
       ],
       "type": "object"
     },
+    "CandidateSelection": {
+      "description": "Candidate selection (DEC-015): who chooses a party's candidate when a\nmember challenges its sitting holder (owner, 2026-12-16, decision 4).",
+      "oneOf": [
+        {
+          "const": "open_primary",
+          "description": "The party's voters in the jurisdiction, at the ballot box.",
+          "type": "string"
+        },
+        {
+          "const": "party_members",
+          "description": "The party's members.",
+          "type": "string"
+        },
+        {
+          "const": "party_leadership",
+          "description": "The party's leadership.",
+          "type": "string"
+        }
+      ]
+    },
     "CanvassEffects": {
       "additionalProperties": false,
       "properties": {
@@ -3672,6 +3692,10 @@
         "awareness_keep_invisible": {
           "format": "double",
           "type": "number"
+        },
+        "delivery": {
+          "$ref": "#/$defs/DeliveryParams",
+          "description": "The player's laws, by what they deliver (owner, 2026-12-16)."
         },
         "diligence_ambition": {
           "format": "double",
@@ -3799,6 +3823,7 @@
       },
       "required": [
         "record_gain",
+        "delivery",
         "record_fade",
         "npc_diligence_rate",
         "diligence_integrity",
@@ -8873,6 +8898,30 @@
         "jobs",
         "income",
         "homes"
+      ],
+      "type": "object"
+    },
+    "DeliveryParams": {
+      "additionalProperties": false,
+      "description": "A record weighted by delivery (owner, 2026-12-16, decision 3: \"the\nrecord of work counts what the player's laws delivered, so knowing the\ntown pays at the ballot box\"). Each month, each of the player's own laws\nin effect adds `per_month` × its delivery to their record, where\ndelivery (0..1) = how far it runs (progress × funding × pilot × the\noption's effect, `policy::impact::scale`) × the need it answered where\nit applies (the worries it addresses, as its neighbourhoods felt them\nwhen it passed, weighted by residents; `policy::need`). A law that\nnames no worry counts `blind_need`. Presence (bills introduced, votes,\nmeetings, the press: `record_gain` but the asks') lifts a record no\nhigher than `presence_ceiling`; delivery and kept word fill the rest.",
+      "properties": {
+        "blind_need": {
+          "format": "double",
+          "type": "number"
+        },
+        "per_month": {
+          "format": "double",
+          "type": "number"
+        },
+        "presence_ceiling": {
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "per_month",
+        "blind_need",
+        "presence_ceiling"
       ],
       "type": "object"
     },
@@ -19424,6 +19473,17 @@
           ],
           "description": "Its own election calendar (an office elected off the tier's cycle);\ndefault: the tier's."
         },
+        "candidate_selection": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CandidateSelection"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "How a party chooses its candidate for the office (DEC-015): who\ndecides when a member challenges the party's sitting holder. None:\nthe party backs its holder and takes no challenge."
+        },
         "id": {
           "description": "Unique across the constitution's tiers; at most [`PostKey::MAX`] bytes.",
           "type": "string"
@@ -21342,6 +21402,67 @@
         }
       ]
     },
+    "PrimaryParams": {
+      "additionalProperties": false,
+      "description": "A challenge to the party's sitting holder for an office, decided by the\noffice's candidate selection (DEC-015, `OfficeDef::candidate_selection`)\nthe day the campaign opens. The challenger's chance is the logistic of\n`edge` + `record` × (their record − the holder's) + `standing` ×\n(their Standing − 50) ÷ 100 + `discontent` × (the nation's approval of\nlocal government − the jurisdiction's) + `scandal` × (the holder's\nscandal − theirs): the odds shown are the odds rolled. A challenger who\nloses pays `loss_standing` with the party.",
+      "properties": {
+        "loss_standing": {
+          "format": "double",
+          "type": "number"
+        },
+        "open_primary": {
+          "$ref": "#/$defs/PrimaryWeights"
+        },
+        "party_leadership": {
+          "$ref": "#/$defs/PrimaryWeights"
+        },
+        "party_members": {
+          "$ref": "#/$defs/PrimaryWeights"
+        }
+      },
+      "required": [
+        "open_primary",
+        "party_members",
+        "party_leadership",
+        "loss_standing"
+      ],
+      "type": "object"
+    },
+    "PrimaryWeights": {
+      "additionalProperties": false,
+      "description": "What one selectorate weighs in a challenge ([`PrimaryParams`]).",
+      "properties": {
+        "discontent": {
+          "format": "double",
+          "type": "number"
+        },
+        "edge": {
+          "description": "The holder's edge (negative: the challenger starts behind).",
+          "format": "double",
+          "type": "number"
+        },
+        "record": {
+          "format": "double",
+          "type": "number"
+        },
+        "scandal": {
+          "format": "double",
+          "type": "number"
+        },
+        "standing": {
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "edge",
+        "record",
+        "standing",
+        "discontent",
+        "scandal"
+      ],
+      "type": "object"
+    },
     "ProcedureDef": {
       "additionalProperties": false,
       "properties": {
@@ -21726,7 +21847,7 @@
           "type": "number"
         },
         "ask_kept": {
-          "description": "Delivery (ENGAGEMENT §2.2): an ask kept, a campaign promise kept and\nan ask broken (negative), read by the asks domain (E6); the player's\nown bill becoming law, credited with V1.",
+          "description": "Delivery (ENGAGEMENT §2.2): an ask kept, a campaign promise kept and\nan ask broken (negative), read by the asks domain (E6). The player's\nown laws count by what they deliver ([`DeliveryParams`]).",
           "format": "double",
           "type": "number"
         },
@@ -21736,10 +21857,6 @@
           "type": "number"
         },
         "introduce": {
-          "format": "double",
-          "type": "number"
-        },
-        "law_enacted": {
           "format": "double",
           "type": "number"
         },
@@ -21774,8 +21891,7 @@
         "press",
         "ask_kept",
         "promise_kept",
-        "ask_broken",
-        "law_enacted"
+        "ask_broken"
       ],
       "type": "object"
     },
@@ -27537,6 +27653,10 @@
           "format": "double",
           "type": "number"
         },
+        "primary": {
+          "$ref": "#/$defs/PrimaryParams",
+          "description": "A member's challenge to their own party's holder (DEC-015; owner,\n2026-12-16, decision 4)."
+        },
         "race_shock_sd": {
           "description": "Per-candidate race shock (utility units).",
           "format": "double",
@@ -27649,7 +27769,8 @@
         "change_grace_terms",
         "change_cap_terms",
         "coattail_weight",
-        "challenger"
+        "challenger",
+        "primary"
       ],
       "type": "object"
     },

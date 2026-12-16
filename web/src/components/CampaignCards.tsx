@@ -23,7 +23,7 @@ export function Calendar({ c }: { c: CampaignView }) {
     const post = postTitle(tr, n.post);
     return {
       id: `post-${i}`,
-      label: tr.t(n.held ? "ui-file-defend" : "ui-file-post", { post }),
+      label: tr.t(n.held ? "ui-file-defend" : n.primary ? "ui-file-challenge" : "ui-file-post", { post }),
       disabled: !n.held && !n.open,
       on: n.chosen,
       command: { type: "file", post: n.post, retire: false },
@@ -101,11 +101,30 @@ function NominationNotes({ n, c }: { n: NominationView; c: CampaignView }) {
           tr.t("ui-nomination-vacant")
         )}
       </p>
-      {n.holder_same_party && <p className="small">{tr.t("ui-nomination-backs-holder")}</p>}
+      {n.holder_same_party && !n.primary && <p className="small">{tr.t("ui-nomination-backs-holder")}</p>}
       {n.warning_key && (
         <p className="small">
           <strong>{tr.t(n.warning_key, { holder })}</strong>
         </p>
+      )}
+      {n.primary && (
+        <div className="primary-odds" data-testid="primary">
+          <h4 className="sub">{tr.t("ui-primary-title")}</h4>
+          <p className="small">{tr.t("ui-primary-how", { how: tr.t(n.primary.method_key) })}</p>
+          <p className="small" data-testid="primary-odds">
+            <strong>{tr.t("ui-primary-odds", { holder, odds: Math.round(n.primary.odds * 100) })}</strong>
+          </p>
+          {n.primary.part_keys.length > 0 && (
+            <ul className="plain-list">
+              {n.primary.part_keys.map((k) => (
+                <li key={k} className="small">
+                  {tr.t(k)}
+                </li>
+              ))}
+            </ul>
+          )}
+          <p className="small muted">{tr.t("ui-primary-loss", { n: Math.round(n.primary.loss_standing) })}</p>
+        </div>
       )}
       {n.gate_standing !== null && (
         <p className="small">{tr.t("ui-nomination-gate", { min: Math.round(n.gate_standing), standing: Math.round(n.standing) })}</p>

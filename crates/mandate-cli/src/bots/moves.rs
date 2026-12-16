@@ -228,7 +228,91 @@ pub(super) fn known_proposals(e: &Engine, content: &ContentBundle) -> Vec<(f64, 
     out
 }
 
+/// How `legislate` chooses a bill (the delivery probes, 2026-12-16;
+/// `bots --detail mixed_need,mixed_any`; lab only, never a gated style).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(super) enum Pick {
+    /// By the ward support the player knows (every style).
+    Known,
+    /// The standard bill answering the most need where it would apply (the
+    /// truth: a probe of what delivery is worth, not a way of playing).
+    Need,
+    /// A standard bill regardless of need: the first in an order keyed by
+    /// the seed and the template.
+    Any,
+}
+
+thread_local! {
+    static PICK: std::cell::Cell<Pick> = const { std::cell::Cell::new(Pick::Known) };
+}
+
+/// The strategy a delivery probe plays (`mixed`), its pick set for this
+/// thread; any other strategy as it is, picking by what it knows.
+pub(super) fn set_pick(strategy: &str) -> &str {
+    let (s, pick) = match strategy {
+        "mixed_need" => ("mixed", Pick::Need),
+        "mixed_any" => ("mixed", Pick::Any),
+        s => (s, Pick::Known),
+    };
+    PICK.with(|p| p.set(pick));
+    s
+}
+
+/// A delivery probe's bill: the standard template it drafts, if any.
+fn probe_pick(e: &Engine, content: &ContentBundle, pick: Pick) -> Option<String> {
+    let st = e.state();
+    let pl = st.player.as_ref()?;
+    let at = mandate_sim::world::Jurisdiction::town(pl.home());
+    let hoods = at.hoods(&st.world);
+    let taken: Vec<&str> = st
+        .policy
+        .in_municipality(pl.home().0)
+        .filter(|p| !matches!(p.status, PolicyStatus::Ended))
+        .map(|p| p.template.as_str())
+        .collect();
+    let blind = content.career.delivery.blind_need;
+    content
+        .policies
+        .values()
+        .filter(|t| {
+            t.tier == mandate_content::TierKey::Local
+                && !t.retired
+                && !taken.contains(&t.id.as_str())
+                && mandate_sim::policy::unlocked(st, content, t, pl.home().0)
+        })
+        .map(|t| {
+            let score = match pick {
+                Pick::Need => mandate_sim::policy::need_in(st, content, t, None, at)
+                    .answered(&hoods)
+                    .unwrap_or(blind),
+                _ => {
+                    let h = t.id.bytes().fold(st.meta.seed ^ 0x9e37_79b9, |a, b| {
+                        a.wrapping_mul(0x100_0000_01b3).wrapping_add(u64::from(b))
+                    });
+                    (h % 1_000_000) as f64
+                }
+            };
+            (score, t.id.clone())
+        })
+        .max_by(|a, b| a.0.total_cmp(&b.0).then(b.1.cmp(&a.1)))
+        .map(|(_, id)| id)
+}
+
 pub(super) fn legislate(e: &mut Engine, content: &ContentBundle) {
+    let pick = PICK.with(|p| p.get());
+    if pick != Pick::Known && own_bill(e).is_none() {
+        if let Some(template) = probe_pick(e, content, pick) {
+            let cmd = e.route(PlayerCommand::DraftPolicy {
+                template,
+                params: BTreeMap::new(),
+            });
+            let r = apply(e, cmd);
+            if let Some(id) = r.ok().and_then(|r| r.result).and_then(|x| x.created) {
+                let cmd = e.route(PlayerCommand::IntroducePolicy { policy: id });
+                let _ = apply(e, cmd);
+            }
+        }
+    }
     if own_bill(e).is_none() {
         // The best open proposal the player knows (DEC-092), drafted at its
         // defaults when it beats the best of the standard menu.
