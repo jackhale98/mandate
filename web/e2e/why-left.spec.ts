@@ -51,7 +51,17 @@ async function captureMatterOpened(page: Page, panel: Locator, name: string) {
 /** Nothing in `el` reaches past the viewport's width, and the page does not scroll sideways. */
 async function expectFits(page: Page, el: Locator) {
   const width = page.viewportSize()?.width ?? 0;
-  await expect.poll(() => el.evaluate((n) => n.getAnimations().filter((a) => a.playState === "running").length)).toBe(0);
+  // Measured at rest: no animation running on `el`, inside it, or on what holds it (the sheet it is in slides
+  // in from the side on a desktop; measured mid-slide its rows were off the left edge, 2026-12-16).
+  await expect
+    .poll(() =>
+      el.evaluate((n) => {
+        const holders: Element[] = [];
+        for (let p = n.parentElement; p; p = p.parentElement) holders.push(p);
+        return [...n.getAnimations({ subtree: true }), ...holders.flatMap((p) => p.getAnimations())].filter((a) => a.playState === "running" && a.effect?.getComputedTiming().iterations !== Infinity).length;
+      }),
+    )
+    .toBe(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   const out = await el.evaluate((root, w) => {
     const bad: string[] = [];

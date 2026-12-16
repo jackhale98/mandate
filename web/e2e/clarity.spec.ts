@@ -41,7 +41,9 @@ async function challenger(page: Page) {
   await page.goto("./");
   const fold = page.getByTestId("setup");
   if (!(await fold.evaluate((d) => (d as HTMLDetailsElement).open))) await fold.locator("summary").click();
-  await page.getByPlaceholder("e.g. 20260").fill(seedFor("draft_challenger_outright"));
+  // A world whose challenger wins the race (a lost one ends the act on election night): the race outright's world
+  // lost it after the delivery-weighted record (2026-12-16), a plain seat race, no primary.
+  await page.getByPlaceholder("e.g. 20260").fill(seedFor("challenger_outright_wins_after_the_debate"));
   await page.getByText("Small", { exact: true }).click();
   await page.getByRole("button", { name: "Begin a career" }).click();
   await expect(page.getByTestId("draft-challenger")).toBeVisible({ timeout: 180_000 });

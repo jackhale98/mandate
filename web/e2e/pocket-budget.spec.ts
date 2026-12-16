@@ -24,8 +24,10 @@ import { useWideFont } from "./wide-font";
 const W = 393;
 const H = 793;
 const SCREEN = Math.floor(H * 0.85);
-// The budget round's positions on turn 10, from tests/seeds.json (`budget_round_positions_on_turn_ten`, found again when the world moves).
-const SEED = seedFor("budget_round_positions_on_turn_ten");
+// The budget round's positions on turn 10, with the run's size that turn (20 people, 10 places and neighbourhoods),
+// from tests/seeds.json (`budget_round_mid_run_on_turn_ten`, found again when the world moves). The budget round's
+// seed alone kept its positions but showed nine places after the delivery-weighted record (2026-12-16).
+const SEED = seedFor("budget_round_mid_run_on_turn_ten");
 const MID_CAREER = path.join(path.dirname(fileURLToPath(import.meta.url)), "fixtures", "mid-career.mandate");
 
 test.describe.configure({ mode: "serial" });

@@ -11,9 +11,17 @@
     "seed": 50,
     "needs": "a town-hall ask and one other are offered within the first four turns (small world)"
   },
+  "budget_round_mid_run_on_turn_ten": {
+    "seed": 103,
+    "needs": "the budget round's positions on turn 10 (budget_round_positions_on_turn_ten), where the pocket's mid-run counts hold on turn 10: at least 20 people known on the People tab, and at least 10 places and neighbourhoods on the Places tab (the places that matter now, every neighbourhood, and the places shown in the open one, the one the player is in)"
+  },
   "budget_round_positions_on_turn_ten": {
     "seed": 102,
     "needs": "a small world with local knowledge where, idle, on turn 9 the budget round (arc.budget_round) runs in the player's town with a visit the player can take and a talk, and on turn 10 its ask is offered to the player and its decision waits (the pocket lists an offer and a decision)"
+  },
+  "challenger_outright_wins_after_the_debate": {
+    "seed": 4,
+    "needs": "a small world whose opening draft (no recent openings) finds the challenger's race outright under three papers, where the challenger chosen meets a scene in Needs you within 10 turns, plays it through on the first line each round, and, ending turns, has the seat they ran for within 12 turns more (election night, and the act goes on)"
   },
   "chamber_decides_a_law_early": {
     "seed": 2,

@@ -226,6 +226,11 @@ pub const ALL: &[Requirement] = &[
         holds: budget_round_positions_on_turn_ten,
     },
     Requirement {
+        name: "budget_round_mid_run_on_turn_ten",
+        needs: BUDGET_MID_RUN_NEEDS,
+        holds: budget_round_mid_run_on_turn_ten,
+    },
+    Requirement {
         name: "decision_waits_early",
         needs: DECISION_NEEDS,
         holds: decision_waits_early,
@@ -259,6 +264,11 @@ pub const ALL: &[Requirement] = &[
         name: "draft_challenger_outright",
         needs: "a small world whose opening draft (no recent openings) prints three front pages, none of them the challenger's start, and finds the race to choose outright under them",
         holds: draft_challenger_outright,
+    },
+    Requirement {
+        name: "challenger_outright_wins_after_the_debate",
+        needs: CHALLENGER_WINS_NEEDS,
+        holds: challenger_outright_wins_after_the_debate,
     },
     Requirement {
         name: "layoffs_recovered_or_retrained",
@@ -773,6 +783,115 @@ fn draft_challenger_outright(seed: u64) -> bool {
     })
 }
 
+const CHALLENGER_WINS_NEEDS: &str = "a small world whose opening draft (no recent openings) finds the challenger's race outright under three papers, where the challenger chosen meets a scene in Needs you within 10 turns, plays it through on the first line each round, and, ending turns, has the seat they ran for within 12 turns more (election night, and the act goes on)";
+
+/// The clarity spec's campaign (`web/e2e/clarity.spec.ts`): the race chosen
+/// outright, the first scene Needs you lists (the debate) begun as its sheet
+/// begins it and played on the first line each round, then turns ended to
+/// election night, which the player must win for the act to go on (a lost
+/// race ends it: `ending.not_elected`). Since the delivery-weighted record
+/// (2026-12-16) the world of `draft_challenger_outright` loses its race.
+fn challenger_outright_wins_after_the_debate(seed: u64) -> bool {
+    use mandate_protocol::{NeedKind, NeedTargetDto, exchange::scene_view};
+    use mandate_sim::arcs::audition::{self, Params};
+    use mandate_sim::arcs::exchange::ExchangeAct;
+    use mandate_sim::arcs::opening::{self, OpeningChoice};
+    let mut e = small(seed);
+    let Ok(d) = audition::audition(e.state(), &content(), Params::for_state(e.state())) else {
+        return false;
+    };
+    if d.offered().count() != 3 || d.challenger_offered() {
+        return false;
+    }
+    let Some(a) = d.challenger() else {
+        return false;
+    };
+    let choice = OpeningChoice {
+        months_ahead: d.months_ahead,
+        town: a.candidate.town.0,
+        template: a.candidate.template.clone(),
+    };
+    if opening::open(&mut e, &choice).is_err() {
+        return false;
+    }
+    let scene = |e: &Engine| {
+        mandate_protocol::needs_you(e)
+            .into_iter()
+            .filter(|n| n.kind == NeedKind::Scene)
+            .find_map(|n| match n.target {
+                NeedTargetDto::Scene { arc, beat, .. } => Some((arc, beat)),
+                _ => None,
+            })
+    };
+    let mut found = None;
+    for i in 0..10 {
+        if i > 0 && !end_turn(&mut e) {
+            return false;
+        }
+        found = scene(&e);
+        if found.is_some() {
+            break;
+        }
+    }
+    let Some((arc, beat)) = found else {
+        return false;
+    };
+    let exchange = |act| PlayerCommand::Exchange {
+        run: arc,
+        beat: beat.clone(),
+        act,
+    };
+    // Begun as the sheet begins it: at its place, gone to in the same request.
+    let Some(v) = scene_view(&e, arc, &beat) else {
+        return false;
+    };
+    let to = v
+        .route
+        .as_ref()
+        .and_then(|r| r.to.clone())
+        .or(v.place.clone());
+    let here = v.route.as_ref().is_some_and(|r| r.here);
+    let begin = exchange(ExchangeAct::Begin);
+    let cmd = match to {
+        Some(to) if !here => PlayerCommand::Go {
+            location: to.location.to_sim(),
+            then: Some(Box::new(begin)),
+        },
+        _ => begin,
+    };
+    if e.apply(Command::Player(cmd)).is_err() {
+        return false;
+    }
+    for _ in 0..3 {
+        let Some(v) = scene_view(&e, arc, &beat) else {
+            return false;
+        };
+        let Some(o) = v.options.first().filter(|_| v.phase == "under_way") else {
+            return false;
+        };
+        let say = exchange(ExchangeAct::Say {
+            option: o.id.clone(),
+        });
+        if e.apply(Command::Player(say)).is_err() {
+            return false;
+        }
+    }
+    if !scene_view(&e, arc, &beat).is_some_and(|v| v.result.is_some()) {
+        return false;
+    }
+    for _ in 0..12 {
+        if !mandate_sim::standin::campaigning(e.state()) {
+            break;
+        }
+        if !end_turn(&mut e) {
+            return false;
+        }
+    }
+    !mandate_sim::standin::campaigning(e.state())
+        && !e.state().act.over()
+        && !mandate_sim::player::posts(e.state()).is_empty()
+}
+
 fn fiscal_arc_early(seed: u64) -> bool {
     let mut e = small(seed);
     if e.set_knowledge_start(None, true).is_err() {
@@ -1016,6 +1135,69 @@ fn budget_round_positions_on_turn_ten(seed: u64) -> bool {
         && needs
             .iter()
             .any(|n| n.kind == mandate_protocol::NeedKind::Decision)
+}
+
+const BUDGET_MID_RUN_NEEDS: &str = "the budget round's positions on turn 10 (budget_round_positions_on_turn_ten), where the pocket's mid-run counts hold on turn 10: at least 20 people known on the People tab, and at least 10 places and neighbourhoods on the Places tab (the places that matter now, every neighbourhood, and the places shown in the open one, the one the player is in)";
+
+/// The pocket budget spec's run (`web/e2e/pocket-budget.spec.ts`): the
+/// budget round's positions on turn 10, and the run's size that turn as the
+/// spec counts it (`expectMidRun`). Since the delivery-weighted record
+/// (2026-12-16) seed 102 has the positions but nine places.
+fn budget_round_mid_run_on_turn_ten(seed: u64) -> bool {
+    use mandate_protocol::people::{PersonGroup, people_view};
+    use mandate_protocol::places::town_places_view;
+    if !budget_round_positions_on_turn_ten(seed) {
+        return false;
+    }
+    let mut e = small(seed);
+    if e.set_knowledge_start(None, true).is_err() {
+        return false;
+    }
+    for _ in 0..10 {
+        if !end_turn(&mut e) {
+            return false;
+        }
+    }
+    // People: those that matter now as shown, and every other section's count.
+    let Some(people) = people_view(&e) else {
+        return false;
+    };
+    let known: u32 = people
+        .groups
+        .iter()
+        .map(|g| {
+            if g.group == PersonGroup::Now {
+                g.count.min(g.show)
+            } else {
+                g.count
+            }
+        })
+        .sum();
+    // Places (`PlaceList`): those that matter now, each neighbourhood, and
+    // in the one the player is in, the first six others with something to do.
+    let Some(town) = town_places_view(&e) else {
+        return false;
+    };
+    let now = town
+        .neighborhoods
+        .iter()
+        .flat_map(|h| &h.spots)
+        .filter(|s| !s.now.is_empty())
+        .count();
+    let open: usize = town
+        .neighborhoods
+        .iter()
+        .filter(|h| h.spots.iter().any(|s| s.here))
+        .map(|h| {
+            h.spots
+                .iter()
+                .filter(|s| s.now.is_empty())
+                .filter(|s| s.actions.len() + s.services.len() + s.verbs.len() > 0)
+                .count()
+                .min(6)
+        })
+        .sum();
+    known >= 20 && now + town.neighborhoods.len() + open >= 10
 }
 
 /// Turns the decisions spec (`web/e2e/decisions.spec.ts`) ends at most.
