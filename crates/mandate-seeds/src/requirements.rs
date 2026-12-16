@@ -112,7 +112,7 @@ pub const ALL: &[Requirement] = &[
     },
     Requirement {
         name: "player_race_for_the_executive_within_30_turns",
-        needs: "a medium world with a bill before the player's body at the start that the executive must sign, where filing for the executive office puts the player in its race within 30 turns",
+        needs: "a medium world with a bill before the player's body at the start that the executive must sign, where the executive office is open to the player without a primary (its holder is not of their party; the form says Run for, not Challenge for) and filing for it puts the player in its race within 30 turns",
         holds: player_race_for_the_executive_within_30_turns,
     },
     Requirement {
@@ -1545,7 +1545,9 @@ fn player_race_for_the_executive_within_30_turns(seed: u64) -> bool {
     let Some(post) = cv
         .nominations
         .iter()
-        .find(|n| n.post.kind == PostKindDto::Office)
+        // A plain run, not a challenge to a holder of the player's party
+        // (2026-12-16: the spec files for it as "Run for").
+        .find(|n| n.post.kind == PostKindDto::Office && n.primary.is_none())
         .and_then(|n| campaign::fileable(&e, &n.post))
     else {
         return false;

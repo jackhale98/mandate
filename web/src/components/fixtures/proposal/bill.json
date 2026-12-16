@@ -4,7 +4,7 @@
   "clauses": [],
   "counts": "cast",
   "end_reason": null,
-  "est_annual_cost": 1735574.5254300132,
+  "est_annual_cost": 1739308.0547101428,
   "expected_yes": 5.0,
   "family": {
     "area": [],
@@ -46,17 +46,17 @@
       "paid_key": "impact-paid-rates",
       "raised": 0.0,
       "room": {
-        "funded": 1735574.5254300132,
+        "funded": 1739308.0547101428,
         "funded_pct": 100,
         "gap_key": null,
         "key": "impact-room",
         "later_pct": 100,
-        "needs": 1735574.5254300132,
+        "needs": 1739308.0547101428,
         "paid_by": null,
-        "room": 52484116.15731248,
+        "room": 44874907.85702517,
         "unfunded": 0.0
       },
-      "yearly": 1735574.5254300132
+      "yearly": 1739308.0547101428
     },
     "groups": [
       {
@@ -670,7 +670,7 @@
     }
   ],
   "signer": {
-    "lean": "lean_veto",
+    "lean": "undecided",
     "office": {
       "at": {
         "id": 8,
@@ -701,11 +701,11 @@
   "tabled_before_play": false,
   "template": "family.living_wage_deal",
   "votes": [],
-  "ward_against_pct": 35,
+  "ward_against_pct": 50,
   "ward_certainty": "rough",
-  "ward_for_pct": 65,
-  "ward_lean": "leans_for",
-  "ward_support": 0.25,
+  "ward_for_pct": 50,
+  "ward_lean": "split",
+  "ward_support": 0.0,
   "whip": [],
   "whip_exact": false
 }

@@ -225,6 +225,8 @@ ask-crisis-plant_closure = the job losses
 ask-crisis-disaster_recovery = the recovery from the disaster
 ask-crisis-housing_squeeze = the housing squeeze
 ask-crisis-fiscal_hole = the hole in the town's finances
+# A crisis the town no longer has (an ask or promise that outlived it).
+ask-crisis-over = the crisis
 
 ## A place to go when it has no name of its own (`$place`), by place kind
 ask-place-union_hall = the union hall

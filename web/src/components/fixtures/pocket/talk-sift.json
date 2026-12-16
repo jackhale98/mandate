@@ -2,19 +2,17 @@
   "cost_halves": 1,
   "greeting": {
     "args": {
-      "asker": "Agnes Roweby",
-      "body_key": "talk-body-council",
+      "asker": "Anders Reed",
       "chamber_key": "talk-body-council",
       "days": "1",
-      "here": "Fen's",
+      "here_key": "talk-place-park",
       "office_key": "talk-office-mayor",
       "player": "Kasia Elm",
-      "post_key": "talk-body-council-member",
       "sift_key": "talk-sift-word-kept",
       "sift_pattern": "sift.word_kept",
-      "speaker": "Agnes Roweby",
+      "speaker": "Anders Reed",
       "town": "Mireenwick",
-      "work_key": "talk-place-council_chamber"
+      "work": "Mireenwick"
     },
     "key": "talk-sift-word-kept",
     "part": "opener"
@@ -22,20 +20,20 @@
   "half_slot_left": false,
   "here": true,
   "late_night": false,
-  "late_night_possible": true,
+  "late_night_possible": false,
   "moved_on": false,
   "opinion_band": "neutral",
   "out_of_time": false,
   "person": {
     "ambient_slot": null,
     "can_talk": true,
-    "has_news": true,
-    "id": 98,
+    "has_news": false,
+    "id": 1778,
     "level": "known",
-    "name": "Agnes Roweby",
-    "role_key": "role-councillor",
+    "name": "Anders Reed",
+    "role_key": "occupation-retiree",
     "rumoured": false,
-    "tier": "principal"
+    "tier": "named"
   },
   "route": null,
   "slots_left": 3,
@@ -68,6 +66,19 @@
       "about": [
         {
           "about": {
+            "hood": 102,
+            "type": "hood"
+          },
+          "available": true,
+          "kind": "hood",
+          "label": "Marketheath",
+          "label_key": null,
+          "likely": true,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
             "id": 8,
             "tier": "local",
             "type": "jurisdiction"
@@ -76,19 +87,6 @@
           "kind": "jurisdiction",
           "label": "",
           "label_key": "talk-whole-local",
-          "likely": true,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
-            "hood": 101,
-            "type": "hood"
-          },
-          "available": true,
-          "kind": "hood",
-          "label": "Westend",
-          "label_key": null,
           "likely": true,
           "odds": null,
           "unavailable_key": null
@@ -105,7 +103,7 @@
             "centre_town": "Mireenwick"
           },
           "label_key": "ui-hood-centre",
-          "likely": true,
+          "likely": false,
           "odds": null,
           "unavailable_key": null
         },
@@ -118,7 +116,7 @@
           "kind": "hood",
           "label": "Quarryrow",
           "label_key": null,
-          "likely": true,
+          "likely": false,
           "odds": null,
           "unavailable_key": null
         },
@@ -131,20 +129,20 @@
           "kind": "hood",
           "label": "Harbourgate",
           "label_key": null,
-          "likely": true,
+          "likely": false,
           "odds": null,
           "unavailable_key": null
         },
         {
           "about": {
-            "hood": 102,
+            "hood": 101,
             "type": "hood"
           },
           "available": true,
           "kind": "hood",
-          "label": "Marketheath",
+          "label": "Westend",
           "label_key": null,
-          "likely": true,
+          "likely": false,
           "odds": null,
           "unavailable_key": null
         },
@@ -157,7 +155,7 @@
           "kind": "hood",
           "label": "Castlelands",
           "label_key": null,
-          "likely": true,
+          "likely": false,
           "odds": null,
           "unavailable_key": null
         },
@@ -170,7 +168,7 @@
           "kind": "hood",
           "label": "Market Hill",
           "label_key": null,
-          "likely": true,
+          "likely": false,
           "odds": null,
           "unavailable_key": null
         }
@@ -199,26 +197,26 @@
       "about": [
         {
           "about": {
-            "place": 137,
-            "type": "place"
+            "hood": 102,
+            "type": "hood"
           },
           "available": true,
-          "kind": "place",
-          "label": "",
-          "label_key": "place-council_chamber",
+          "kind": "hood",
+          "label": "Marketheath",
+          "label_key": null,
           "likely": true,
           "odds": null,
           "unavailable_key": null
         },
         {
           "about": {
-            "hood": 101,
-            "type": "hood"
+            "place": 139,
+            "type": "place"
           },
           "available": true,
-          "kind": "hood",
-          "label": "Westend",
-          "label_key": null,
+          "kind": "place",
+          "label": "Fen's",
+          "label_key": "place-diner",
           "likely": true,
           "odds": null,
           "unavailable_key": null
@@ -238,26 +236,13 @@
         },
         {
           "about": {
-            "person": 93,
+            "person": 98,
             "type": "person"
           },
           "available": true,
           "kind": "person",
-          "label": "Linus Marshley",
-          "label_key": "occupation-journalist",
-          "likely": true,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
-            "person": 95,
-            "type": "person"
-          },
-          "available": true,
-          "kind": "person",
-          "label": "Nico Bakr",
-          "label_key": "occupation-park_keeper",
+          "label": "Agnes Roweby",
+          "label_key": "role-councillor",
           "likely": true,
           "odds": null,
           "unavailable_key": null
@@ -277,20 +262,7 @@
         },
         {
           "about": {
-            "person": 765,
-            "type": "person"
-          },
-          "available": true,
-          "kind": "person",
-          "label": "Ida Reedwell",
-          "label_key": "occupation-organiser",
-          "likely": true,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
-            "person": 930,
+            "person": 933,
             "type": "person"
           },
           "available": true,
@@ -303,7 +275,7 @@
         },
         {
           "about": {
-            "person": 932,
+            "person": 935,
             "type": "person"
           },
           "available": true,
@@ -316,7 +288,7 @@
         },
         {
           "about": {
-            "person": 933,
+            "person": 936,
             "type": "person"
           },
           "available": true,
@@ -329,246 +301,13 @@
         },
         {
           "about": {
-            "person": 935,
-            "type": "person"
-          },
-          "available": true,
-          "kind": "person",
-          "label": "Cora Esker",
-          "label_key": "occupation-park_keeper",
-          "likely": true,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
-            "person": 936,
+            "person": 939,
             "type": "person"
           },
           "available": true,
           "kind": "person",
           "label": "Dita Orme",
           "label_key": "role-councillor",
-          "likely": true,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
-            "hood": 98,
-            "type": "hood"
-          },
-          "available": true,
-          "kind": "hood",
-          "label": "Mireenwick",
-          "label_args": {
-            "centre_town": "Mireenwick"
-          },
-          "label_key": "ui-hood-centre",
-          "likely": true,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
-            "hood": 99,
-            "type": "hood"
-          },
-          "available": true,
-          "kind": "hood",
-          "label": "Quarryrow",
-          "label_key": null,
-          "likely": true,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
-            "hood": 100,
-            "type": "hood"
-          },
-          "available": true,
-          "kind": "hood",
-          "label": "Harbourgate",
-          "label_key": null,
-          "likely": true,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
-            "hood": 102,
-            "type": "hood"
-          },
-          "available": true,
-          "kind": "hood",
-          "label": "Marketheath",
-          "label_key": null,
-          "likely": true,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
-            "hood": 103,
-            "type": "hood"
-          },
-          "available": true,
-          "kind": "hood",
-          "label": "Castlelands",
-          "label_key": null,
-          "likely": true,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
-            "hood": 104,
-            "type": "hood"
-          },
-          "available": true,
-          "kind": "hood",
-          "label": "Market Hill",
-          "label_key": null,
-          "likely": true,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
-            "policy": 414,
-            "type": "bill"
-          },
-          "available": true,
-          "kind": "bill",
-          "label": "",
-          "label_key": "policy-parks",
-          "likely": true,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
-            "policy": 471,
-            "type": "bill"
-          },
-          "available": true,
-          "kind": "bill",
-          "label": "",
-          "label_key": "policy-property-tax",
-          "likely": true,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
-            "policy": 489,
-            "type": "bill"
-          },
-          "available": true,
-          "kind": "bill",
-          "label": "",
-          "label_key": "policy-affordable-housing",
-          "likely": true,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
-            "policy": 513,
-            "type": "bill"
-          },
-          "available": true,
-          "kind": "bill",
-          "label": "",
-          "label_key": "policy-transit",
-          "likely": true,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
-            "policy": 586,
-            "type": "bill"
-          },
-          "available": true,
-          "kind": "bill",
-          "label": "",
-          "label_args": {
-            "hood": "Quarryrow",
-            "industry_key": "industry-metals",
-            "owner": "Jasper Garrow",
-            "plant_key": "plant-name-place",
-            "product_key": "product-steel",
-            "residents": "Senna Raskufield",
-            "stem": "Mireenwick",
-            "works_key": "works-steelworks"
-          },
-          "label_key": "family-clean-air",
-          "likely": true,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
-            "policy": 587,
-            "type": "bill"
-          },
-          "available": true,
-          "kind": "bill",
-          "label": "",
-          "label_key": "policy-upzoning",
-          "likely": true,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
-            "policy": 588,
-            "type": "bill"
-          },
-          "available": true,
-          "kind": "bill",
-          "label": "",
-          "label_key": "policy-hardship",
-          "likely": true,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
-            "type": "rival"
-          },
-          "available": true,
-          "kind": "rival",
-          "label": "Rania Wrenfield",
-          "label_key": "ui-your-rival",
-          "likely": true,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
-            "place": 149,
-            "type": "place"
-          },
-          "available": true,
-          "kind": "place",
-          "label": "",
-          "label_key": "place-mine",
-          "likely": true,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
-            "place": 150,
-            "type": "place"
-          },
-          "available": true,
-          "kind": "place",
-          "label": "",
-          "label_key": "place-mill",
           "likely": true,
           "odds": null,
           "unavailable_key": null
@@ -582,6 +321,19 @@
           "kind": "place",
           "label": "",
           "label_key": "place-town_hall",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "place": 137,
+            "type": "place"
+          },
+          "available": true,
+          "kind": "place",
+          "label": "",
+          "label_key": "place-council_chamber",
           "likely": false,
           "odds": null,
           "unavailable_key": null
@@ -653,19 +405,6 @@
         },
         {
           "about": {
-            "place": 144,
-            "type": "place"
-          },
-          "available": true,
-          "kind": "place",
-          "label": "",
-          "label_key": "place-park",
-          "likely": false,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
             "place": 145,
             "type": "place"
           },
@@ -718,6 +457,32 @@
         },
         {
           "about": {
+            "place": 149,
+            "type": "place"
+          },
+          "available": true,
+          "kind": "place",
+          "label": "",
+          "label_key": "place-mine",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "place": 150,
+            "type": "place"
+          },
+          "available": true,
+          "kind": "place",
+          "label": "",
+          "label_key": "place-mill",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
             "place": 489,
             "type": "place"
           },
@@ -757,72 +522,7 @@
         },
         {
           "about": {
-            "person": 345,
-            "type": "person"
-          },
-          "available": true,
-          "kind": "person",
-          "label": "Anders Vanefield",
-          "label_key": "occupation-teacher",
-          "likely": false,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
-            "person": 586,
-            "type": "person"
-          },
-          "available": true,
-          "kind": "person",
-          "label": "Ines Rook",
-          "label_key": "occupation-park_keeper",
-          "likely": false,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
-            "person": 589,
-            "type": "person"
-          },
-          "available": true,
-          "kind": "person",
-          "label": "Senna Kader",
-          "label_key": "occupation-teacher",
-          "likely": false,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
-            "person": 934,
-            "type": "person"
-          },
-          "available": true,
-          "kind": "person",
-          "label": "Noor Lark",
-          "label_key": "occupation-nurse",
-          "likely": false,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
-            "person": 1304,
-            "type": "person"
-          },
-          "available": true,
-          "kind": "person",
-          "label": "Anouk Carr",
-          "label_key": "occupation-party_chair",
-          "likely": false,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
-            "person": 1305,
+            "person": 1306,
             "type": "person"
           },
           "available": true,
@@ -840,6 +540,19 @@
           },
           "available": true,
           "kind": "person",
+          "label": "Jonah Ash",
+          "label_key": "occupation-shopkeeper",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 1308,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
           "label": "Ivo Tamsin",
           "label_key": "occupation-teacher",
           "likely": false,
@@ -848,7 +561,7 @@
         },
         {
           "about": {
-            "person": 1308,
+            "person": 1309,
             "type": "person"
           },
           "available": true,
@@ -866,6 +579,19 @@
           },
           "available": true,
           "kind": "person",
+          "label": "Mara Orme",
+          "label_key": "occupation-editor",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 1311,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
           "label": "Wilma Hale",
           "label_key": "occupation-business_leader",
           "likely": false,
@@ -879,6 +605,19 @@
           },
           "available": true,
           "kind": "person",
+          "label": "Cosmo Stone",
+          "label_key": "occupation-union_steward",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 1313,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
           "label": "Jasper Garrow",
           "label_key": "occupation-plant_manager",
           "likely": false,
@@ -887,7 +626,7 @@
         },
         {
           "about": {
-            "person": 1545,
+            "person": 1546,
             "type": "person"
           },
           "available": true,
@@ -905,6 +644,19 @@
           },
           "available": true,
           "kind": "person",
+          "label": "Benno Nash",
+          "label_key": "occupation-head_teacher",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 1618,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
           "label": "Nell Yates",
           "label_key": "occupation-gp",
           "likely": false,
@@ -918,6 +670,19 @@
           },
           "available": true,
           "kind": "person",
+          "label": "Cosmo Roweby",
+          "label_key": "occupation-park_keeper",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 1620,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
           "label": "Goran Kader",
           "label_key": "occupation-shop_steward",
           "likely": false,
@@ -926,7 +691,7 @@
         },
         {
           "about": {
-            "person": 1757,
+            "person": 1758,
             "type": "person"
           },
           "available": true,
@@ -939,12 +704,12 @@
         },
         {
           "about": {
-            "person": 1768,
+            "person": 1779,
             "type": "person"
           },
           "available": true,
           "kind": "person",
-          "label": "Jonah Sotofield",
+          "label": "Nico Hale",
           "label_key": "occupation-resident",
           "likely": false,
           "odds": null,
@@ -952,39 +717,186 @@
         },
         {
           "about": {
-            "person": 1769,
-            "type": "person"
+            "hood": 98,
+            "type": "hood"
           },
           "available": true,
-          "kind": "person",
-          "label": "Olek Cobb",
-          "label_key": "occupation-retiree",
+          "kind": "hood",
+          "label": "Mireenwick",
+          "label_args": {
+            "centre_town": "Mireenwick"
+          },
+          "label_key": "ui-hood-centre",
           "likely": false,
           "odds": null,
           "unavailable_key": null
         },
         {
           "about": {
-            "person": 1771,
-            "type": "person"
+            "hood": 99,
+            "type": "hood"
           },
           "available": true,
-          "kind": "person",
-          "label": "Goran Fennson",
-          "label_key": "occupation-retiree",
+          "kind": "hood",
+          "label": "Quarryrow",
+          "label_key": null,
           "likely": false,
           "odds": null,
           "unavailable_key": null
         },
         {
           "about": {
-            "person": 1778,
-            "type": "person"
+            "hood": 100,
+            "type": "hood"
           },
           "available": true,
-          "kind": "person",
-          "label": "Cora Tallis",
-          "label_key": "occupation-resident",
+          "kind": "hood",
+          "label": "Harbourgate",
+          "label_key": null,
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "hood": 101,
+            "type": "hood"
+          },
+          "available": true,
+          "kind": "hood",
+          "label": "Westend",
+          "label_key": null,
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "hood": 103,
+            "type": "hood"
+          },
+          "available": true,
+          "kind": "hood",
+          "label": "Castlelands",
+          "label_key": null,
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "hood": 104,
+            "type": "hood"
+          },
+          "available": true,
+          "kind": "hood",
+          "label": "Market Hill",
+          "label_key": null,
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "policy": 400,
+            "type": "bill"
+          },
+          "available": true,
+          "kind": "bill",
+          "label": "",
+          "label_key": "policy-hardship",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "policy": 412,
+            "type": "bill"
+          },
+          "available": true,
+          "kind": "bill",
+          "label": "",
+          "label_key": "policy-parks",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "policy": 466,
+            "type": "bill"
+          },
+          "available": true,
+          "kind": "bill",
+          "label": "",
+          "label_key": "policy-property-tax",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "policy": 511,
+            "type": "bill"
+          },
+          "available": true,
+          "kind": "bill",
+          "label": "",
+          "label_key": "policy-transit",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "policy": 586,
+            "type": "bill"
+          },
+          "available": true,
+          "kind": "bill",
+          "label": "",
+          "label_args": {
+            "hood": "Quarryrow",
+            "industry_key": "industry-metals",
+            "owner": "Jasper Garrow",
+            "plant_key": "plant-name-place",
+            "product_key": "product-steel",
+            "residents": "Sabine Reed",
+            "stem": "Mireenwick",
+            "works_key": "works-steelworks"
+          },
+          "label_key": "family-clean-air",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "policy": 587,
+            "type": "bill"
+          },
+          "available": true,
+          "kind": "bill",
+          "label": "",
+          "label_args": {
+            "builders": "Wilma Hale",
+            "hood": "Quarryrow"
+          },
+          "label_key": "family-park",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "policy": 588,
+            "type": "bill"
+          },
+          "available": true,
+          "kind": "bill",
+          "label": "",
+          "label_key": "policy-affordable-housing",
           "likely": false,
           "odds": null,
           "unavailable_key": null
@@ -1092,6 +1004,18 @@
           "likely": false,
           "odds": null,
           "unavailable_key": null
+        },
+        {
+          "about": {
+            "type": "rival"
+          },
+          "available": true,
+          "kind": "rival",
+          "label": "Rania Wrenfield",
+          "label_key": "ui-your-rival",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
         }
       ],
       "about_required": true,
@@ -1107,53 +1031,53 @@
       "about": [
         {
           "about": {
-            "policy": 414,
+            "policy": 400,
+            "type": "bill"
+          },
+          "available": true,
+          "kind": "bill",
+          "label": "",
+          "label_key": "policy-hardship",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "policy": 412,
             "type": "bill"
           },
           "available": true,
           "kind": "bill",
           "label": "",
           "label_key": "policy-parks",
-          "likely": true,
+          "likely": false,
           "odds": null,
           "unavailable_key": null
         },
         {
           "about": {
-            "policy": 471,
+            "policy": 466,
             "type": "bill"
           },
           "available": true,
           "kind": "bill",
           "label": "",
           "label_key": "policy-property-tax",
-          "likely": true,
+          "likely": false,
           "odds": null,
           "unavailable_key": null
         },
         {
           "about": {
-            "policy": 489,
-            "type": "bill"
-          },
-          "available": true,
-          "kind": "bill",
-          "label": "",
-          "label_key": "policy-affordable-housing",
-          "likely": true,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
-            "policy": 513,
+            "policy": 511,
             "type": "bill"
           },
           "available": true,
           "kind": "bill",
           "label": "",
           "label_key": "policy-transit",
-          "likely": true,
+          "likely": false,
           "odds": null,
           "unavailable_key": null
         },
@@ -1171,12 +1095,12 @@
             "owner": "Jasper Garrow",
             "plant_key": "plant-name-place",
             "product_key": "product-steel",
-            "residents": "Senna Raskufield",
+            "residents": "Sabine Reed",
             "stem": "Mireenwick",
             "works_key": "works-steelworks"
           },
           "label_key": "family-clean-air",
-          "likely": true,
+          "likely": false,
           "odds": null,
           "unavailable_key": null
         },
@@ -1188,8 +1112,12 @@
           "available": true,
           "kind": "bill",
           "label": "",
-          "label_key": "policy-upzoning",
-          "likely": true,
+          "label_args": {
+            "builders": "Wilma Hale",
+            "hood": "Quarryrow"
+          },
+          "label_key": "family-park",
+          "likely": false,
           "odds": null,
           "unavailable_key": null
         },
@@ -1201,8 +1129,8 @@
           "available": true,
           "kind": "bill",
           "label": "",
-          "label_key": "policy-hardship",
-          "likely": true,
+          "label_key": "policy-affordable-housing",
+          "likely": false,
           "odds": null,
           "unavailable_key": null
         },
@@ -1324,54 +1252,54 @@
       "about": [
         {
           "about": {
-            "policy": 414,
+            "policy": 400,
+            "type": "bill"
+          },
+          "available": true,
+          "kind": "bill",
+          "label": "",
+          "label_key": "policy-hardship",
+          "likely": false,
+          "odds": 0.36140379376696463,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "policy": 412,
             "type": "bill"
           },
           "available": true,
           "kind": "bill",
           "label": "",
           "label_key": "policy-parks",
-          "likely": true,
-          "odds": 0.3700523671870375,
+          "likely": false,
+          "odds": 0.36140379376696463,
           "unavailable_key": null
         },
         {
           "about": {
-            "policy": 471,
+            "policy": 466,
             "type": "bill"
           },
           "available": true,
           "kind": "bill",
           "label": "",
           "label_key": "policy-property-tax",
-          "likely": true,
-          "odds": 0.3700523671870375,
+          "likely": false,
+          "odds": 0.36140379376696463,
           "unavailable_key": null
         },
         {
           "about": {
-            "policy": 489,
-            "type": "bill"
-          },
-          "available": true,
-          "kind": "bill",
-          "label": "",
-          "label_key": "policy-affordable-housing",
-          "likely": true,
-          "odds": 0.3700523671870375,
-          "unavailable_key": null
-        },
-        {
-          "about": {
-            "policy": 513,
+            "policy": 511,
             "type": "bill"
           },
           "available": true,
           "kind": "bill",
           "label": "",
           "label_key": "policy-transit",
-          "likely": true,
-          "odds": 0.3700523671870375,
+          "likely": false,
+          "odds": 0.36140379376696463,
           "unavailable_key": null
         },
         {
@@ -1388,13 +1316,13 @@
             "owner": "Jasper Garrow",
             "plant_key": "plant-name-place",
             "product_key": "product-steel",
-            "residents": "Senna Raskufield",
+            "residents": "Sabine Reed",
             "stem": "Mireenwick",
             "works_key": "works-steelworks"
           },
           "label_key": "family-clean-air",
-          "likely": true,
-          "odds": 0.3700523671870375,
+          "likely": false,
+          "odds": 0.36140379376696463,
           "unavailable_key": null
         },
         {
@@ -1405,9 +1333,13 @@
           "available": true,
           "kind": "bill",
           "label": "",
-          "label_key": "policy-upzoning",
-          "likely": true,
-          "odds": 0.3700523671870375,
+          "label_args": {
+            "builders": "Wilma Hale",
+            "hood": "Quarryrow"
+          },
+          "label_key": "family-park",
+          "likely": false,
+          "odds": 0.36140379376696463,
           "unavailable_key": null
         },
         {
@@ -1418,9 +1350,9 @@
           "available": true,
           "kind": "bill",
           "label": "",
-          "label_key": "policy-hardship",
-          "likely": true,
-          "odds": 0.3700523671870375,
+          "label_key": "policy-affordable-housing",
+          "likely": false,
+          "odds": 0.36140379376696463,
           "unavailable_key": null
         }
       ],
@@ -1430,121 +1362,8 @@
       "id": "topic.support",
       "mechanic": "ask_support",
       "name_key": "talk-topic-support",
-      "odds": 0.3700523671870375,
+      "odds": 0.36140379376696463,
       "unavailable_key": null
-    },
-    {
-      "about": [
-        {
-          "about": {
-            "policy": 414,
-            "type": "bill"
-          },
-          "available": true,
-          "kind": "bill",
-          "label": "",
-          "label_key": "policy-parks",
-          "likely": true,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
-            "policy": 471,
-            "type": "bill"
-          },
-          "available": true,
-          "kind": "bill",
-          "label": "",
-          "label_key": "policy-property-tax",
-          "likely": true,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
-            "policy": 489,
-            "type": "bill"
-          },
-          "available": true,
-          "kind": "bill",
-          "label": "",
-          "label_key": "policy-affordable-housing",
-          "likely": true,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
-            "policy": 513,
-            "type": "bill"
-          },
-          "available": true,
-          "kind": "bill",
-          "label": "",
-          "label_key": "policy-transit",
-          "likely": true,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
-            "policy": 586,
-            "type": "bill"
-          },
-          "available": true,
-          "kind": "bill",
-          "label": "",
-          "label_args": {
-            "hood": "Quarryrow",
-            "industry_key": "industry-metals",
-            "owner": "Jasper Garrow",
-            "plant_key": "plant-name-place",
-            "product_key": "product-steel",
-            "residents": "Senna Raskufield",
-            "stem": "Mireenwick",
-            "works_key": "works-steelworks"
-          },
-          "label_key": "family-clean-air",
-          "likely": true,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
-            "policy": 587,
-            "type": "bill"
-          },
-          "available": true,
-          "kind": "bill",
-          "label": "",
-          "label_key": "policy-upzoning",
-          "likely": true,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
-            "policy": 588,
-            "type": "bill"
-          },
-          "available": true,
-          "kind": "bill",
-          "label": "",
-          "label_key": "policy-hardship",
-          "likely": true,
-          "odds": null,
-          "unavailable_key": null
-        }
-      ],
-      "about_required": true,
-      "asked_this_week": false,
-      "available": false,
-      "id": "topic.favour",
-      "mechanic": "favour",
-      "name_key": "talk-topic-favour",
-      "odds": null,
-      "unavailable_key": "talk-why-needs-subject"
     },
     {
       "about": [],
@@ -1559,5 +1378,5 @@
     }
   ],
   "trust_band": "some",
-  "voice": "voice.folksy"
+  "voice": "voice.blunt"
 }

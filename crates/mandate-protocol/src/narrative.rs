@@ -304,6 +304,31 @@ pub fn cast_args(engine: &Engine, cast: &[CastEntry]) -> BTreeMap<String, String
     a
 }
 
+/// Whether an ask's or promise's own text names the town's crisis (`$crisis`).
+fn ask_names_crisis(content: &mandate_content::ContentBundle, template: &str) -> bool {
+    let Some(name) = content
+        .ask(template)
+        .map(|d| d.name_key.as_str())
+        .or_else(|| content.promise(template).map(|d| d.name_key.as_str()))
+    else {
+        return false;
+    };
+    let Some(files) = content.locales.get("en") else {
+        return false;
+    };
+    [name.to_string(), format!("{name}-detail")]
+        .iter()
+        .any(|k| {
+            let head = format!("{k} =");
+            files.values().any(|t| {
+                t.lines()
+                    .skip_while(|l| !l.starts_with(&head))
+                    .take_while(|l| l.starts_with(&head) || l.starts_with(' '))
+                    .any(|l| l.contains("$crisis"))
+            })
+        })
+}
+
 /// Fluent arguments for an ask or a promise (DEC-097 §2; the seam for E7's
 /// `AskView`): its cast's (`cast_args`), `$<role>_occupation` for a person
 /// (their occupation id without its prefix, for variants), `history` (how
@@ -356,6 +381,11 @@ pub fn ask_args(engine: &Engine, a: &mandate_sim::asks::Ask) -> BTreeMap<String,
         }) {
             put(&mut args, "crisis_key", key);
         }
+    } else if ask_names_crisis(content, &a.template) {
+        // An ask or promise about a crisis the town no longer has (a promise
+        // runs the term; a resolved ask stays listed): it names the crisis
+        // in general words, never a raw `$crisis`.
+        put(&mut args, "crisis_key", "ask-crisis-over".into());
     }
     for n in &a.needs {
         match n {
