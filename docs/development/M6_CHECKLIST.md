@@ -291,11 +291,11 @@ Merged without an item of their own here: the debate's screen, X2 (7c94f0d; `web
 - **The tester checkpoint:** the owner plus 3–5 testers, with the §29.3 questions. M7 starts only on approval. **Open** (Open (c)).
 
 ## Owner decisions of 2026-12-16 ("I agree with all of your recommendations")
-After the 2026-12-15 iPhone playtest (`playtest2/REPORT.md` in the lead's scratchpad) and the decision-tuning agents' reports. **Open**, each to build:
-1. **A silent signer is absent.** A player holding a signing office (a veto, a signature) who declares nothing by the deadline is treated as absent, as with votes (owner, 2026-12-15: "If you don't vote you should just be absent"): the bill goes on without their signature or veto, by the constitution's rule for an unsigned bill.
+After the 2026-12-15 iPhone playtest (`playtest2/REPORT.md` in the lead's scratchpad) and the decision-tuning agents' reports. **Done 2026-12-16**, all five live (main 4cf90fa; 1, 2 and 5 at dbeb356):
+1. **A silent signer is absent.** A player holding a signing office (a veto, a signature) who declares nothing by the deadline is treated as absent, as with votes (owner, 2026-12-15: "If you don't vote you should just be absent"): the bill goes on without their signature or veto, by the constitution's rule for an unsigned bill. **Done** (the signer is unreachable in M6 play while `ending.executive` ends the act on winning a veto office).
 2. **Need adds to a police law's approval** (DEC-092, amended 2026-12-16): the town's need for policing adds support, not only scales it.
-3. **A delivery-weighted record** (knowledge_matters): the record of work counts what the player's laws delivered, so knowing the town pays at the ballot box. Option B, a ballot-moving knowledge choice, is not built.
-4. **A primary to reach the top job** when the player's own party holds it: the player can challenge the incumbent through the constitution's candidate selection (DEC-015: open primaries, party members, party leadership), read from the constitution.
+3. **A delivery-weighted record** (knowledge_matters): the record of work counts what the player's laws delivered, so knowing the town pays at the ballot box. Option B, a ballot-moving knowledge choice, is not built. **Done** for laws enacted in play (`balance/2026-12-16-a-delivery-weighted-record.md`); `knowledge_matters` still short of its bar. Open for the owner: whether the 0.6 presence ceiling holds for NPC officeholders too (built so).
+4. **A primary to reach the top job** when the player's own party holds it: the player can challenge the incumbent through the constitution's candidate selection (DEC-015: open primaries, party members, party leadership), read from the constitution. **Done** (save v67).
 5. **Gossip pays sometimes** (DEC-091, amended 2026-12-16): passing gossip on succeeds about a third of the time; its small cost stays.
 
 ## The order of 2026-11-21 ("Next when tokens refresh", owner): done but V1
