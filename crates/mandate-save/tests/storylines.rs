@@ -245,8 +245,14 @@ fn a_save_with_running_storylines_loads_at_the_matching_stages_and_plays_on() {
 fn a_folded_storylines_decision_can_be_let_pass() {
     let c = content();
     let mut e = Engine::from_state(old_state("v27_storylines.mndt", &c), c.clone()).unwrap();
+    // Until the offer defaults (at most five turns): idling on past the vote
+    // ends the rival's run the morning after (playtest 2026-12-15).
     for _ in 0..5 {
         e.apply(Command::EndTurn).unwrap();
+        let d = e.state().narrative.decision(DecisionId(3)).unwrap();
+        if d.status == DecisionStatus::Defaulted {
+            break;
+        }
     }
     let st = e.state();
     let d = st.narrative.decision(DecisionId(3)).unwrap();
