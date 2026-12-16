@@ -1230,6 +1230,8 @@ subject-office = the post of { $post }
 subject-ward = Ward { $n }
 favour-bill = Support on { $subject }
 favour-support = Backing you asked for
+# A favor between someone and whoever runs things (actions/broker.rs), with or without a bill.
+favour-broker = A word from the one who runs things
 personality-ambition-high = Ambitious
 personality-ambition-low = Content where they are
 personality-integrity-high = Principled
