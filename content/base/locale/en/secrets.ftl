@@ -34,10 +34,15 @@ talk-secret-told-heard = It's only talk, and you didn't hear it from me.
 talk-secret-told-known = Between us? I know it for a fact.
 talk-secret-told-detailed = I'll tell you all of it, because it's you.
 talk-secret-told-nothing = Nothing worth repeating.
+# No secret to tell, but gossip about someone they know (DEC-091, amended
+# 2026-12-16). It may be wrong: it is one person's word ($fact from $fact_key:
+# `gossip-fact-close-to|owes|hides`, with $other).
+talk-secret-told-gossip = Only what's going round: { $about } { $fact }.
 outcome-secret-told-heard = A rumor from { $name }: { $line }.
 outcome-secret-told-known = { $name } told you: { $line }. { $detail }
 outcome-secret-told-detailed = { $name } told you all of it. { $detail }
 outcome-secret-nothing = { $name } had nothing to tell you.
+outcome-secret-gossip = { $name } passed on some gossip: { $about } { $fact }. It's one person's word.
 
 ## Digging into it (one slot, at the town hall's records, the newspaper's
 ## files, the union hall's archive).

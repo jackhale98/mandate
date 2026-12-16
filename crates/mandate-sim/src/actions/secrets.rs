@@ -7,6 +7,12 @@
 //!   player's focus tells as much as they are warm enough to
 //!   (`secrets::tells`), preferring one the player has heard of, then the
 //!   oldest. What they say is in the outcome line, never in the menu.
+//!   Someone with no secret to tell may pass on gossip instead (DEC-091,
+//!   amended 2026-12-16: "gossip pays sometimes"; [`gossip_to_tell`]): what
+//!   they believe of a person they know, at `secrets.tell.gossip` by a keyed
+//!   draw on them and the week. It may be wrong (FALLIBLE_ANSWERS): the
+//!   player holds it as a claim with them as its source, which is all it
+//!   does (K4: beliefs never gate what happens).
 //! - **Digging** (`Action::Investigate`, a slot where `investigate` is
 //!   offered: the town hall's records, the paper's files, the union hall):
 //!   a keyed draw at the odds shown (`secrets::dig_odds`, DEC-073); a find
@@ -23,8 +29,9 @@
 use super::*;
 use crate::characters::{CharacterId, MemoryKind};
 use crate::narrative::HiddenFact;
+use crate::characters::knows;
 use crate::narrative::secrets::{self, KEY_DIG, KEY_EXPOSED};
-use crate::player::knowledge::{self, Level, Source, Subject};
+use crate::player::knowledge::{self, ClaimValue, GossipFact, Level, Source, Subject};
 use crate::scheduler::{Effect, Request};
 use crate::spine::{Cause, PlayerAct};
 use crate::talk::hooks::{self, Choice, ChoiceCost, Done, Hook, Reply};
@@ -46,6 +53,10 @@ pub const TIP: Hook = Hook {
 
 /// The action key of a tip (`tuning.action_costs`, places).
 pub const TIP_KEY: &str = "tip_press";
+
+/// Keyed-RNG tag of whether someone asked around passes on gossip, and
+/// about whom (DEC-041): never reused.
+pub const KEY_ASK_GOSSIP: u64 = 0x5EC2_E705;
 
 /// `choice.secrets.ask`.
 pub fn ask_id() -> String {
@@ -169,6 +180,70 @@ pub fn would_tell(
     best.map(|(_, id, l)| (id, l))
 }
 
+/// The gossip `speaker` would pass on when asked around and they have no
+/// secret to tell (DEC-091, amended 2026-12-16): with the chance
+/// `secrets.tell.gossip`, what they believe of someone in their town they
+/// know plainly who has something gossip could tell (never themselves or
+/// the player), one of them; both a keyed draw on the speaker and the week
+/// (DEC-041: no stream moves), so asking again that week hears the same.
+/// `None` when the draw fails, there is no one, or the player already has
+/// it from them. What they say may be wrong (`knows::belief`). Read-only.
+pub fn gossip_to_tell(
+    state: &State,
+    content: &ContentBundle,
+    speaker: CharacterId,
+) -> Option<(CharacterId, GossipFact)> {
+    let chance = content.secrets.tell.gossip;
+    let me = characters::player_character(state)?;
+    if chance <= 0.0 || speaker == me {
+        return None;
+    }
+    let week = crate::talk::week_of(state.calendar.date);
+    let mut rng = mandate_core::rng::keyed(
+        state.meta.seed,
+        Stream::Dialogue,
+        &[KEY_ASK_GOSSIP, u64::from(speaker.0), u64::from(week)],
+    );
+    if !rng.chance(chance) {
+        return None;
+    }
+    let pol = &state.politics;
+    let town = characters::municipality_of(pol, &state.world, speaker)?;
+    let pool: Vec<CharacterId> = (0..pol.characters.people.len())
+        .map(|i| CharacterId(i as u32))
+        .filter(|c| *c != speaker && *c != me)
+        .filter(|c| characters::municipality_of(pol, &state.world, *c) == Some(town))
+        .filter(|c| knows::gossip_truth(state, *c).is_some())
+        .filter(|c| {
+            knows::speaker_knows(state, content, speaker, &Subject::Person { person: *c })
+                >= Level::Known
+        })
+        .collect();
+    if pool.is_empty() {
+        return None;
+    }
+    let i = ((rng.next_f64() * pool.len() as f64) as usize).min(pool.len() - 1);
+    let about = pool[i];
+    let s = Subject::Person { person: about };
+    let Some(ClaimValue::Gossip { fact }) = knows::belief(state, content, speaker, &s) else {
+        return None;
+    };
+    // Nothing new: they told the player this before.
+    let told = state
+        .player
+        .as_ref()
+        .and_then(|pl| pl.knowledge.entry(&s))
+        .is_some_and(|e| {
+            e.claims.iter().any(|c| {
+                c.value == (ClaimValue::Gossip { fact })
+                    && c.sources.iter().any(|x| {
+                        matches!(x.source, Source::Talk { person, .. } if person == speaker)
+                    })
+            })
+        });
+    (!told).then_some((about, fact))
+}
+
 fn chosen_ask(
     state: &mut State,
     content: &ContentBundle,
@@ -178,6 +253,44 @@ fn chosen_ask(
 ) -> Done {
     let mut args = vec![("name".to_string(), name(state, speaker))];
     let Some((id, level)) = would_tell(state, content, speaker) else {
+        // No secret to tell: gossip, sometimes (DEC-091, amended 2026-12-16).
+        if let Some((about, fact)) = gossip_to_tell(state, content, speaker) {
+            let s = Subject::Person { person: about };
+            let value = ClaimValue::Gossip { fact };
+            // Gossip the player passed on to them, heard back, keeps the
+            // circle of whoever first told the player (FALLIBLE_ANSWERS §4).
+            let circle = knows::echo_circle(state, speaker, &s, &value)
+                .unwrap_or_else(|| knowledge::circle_of(&state.politics, speaker));
+            let on = state.calendar.date;
+            if let Some(pl) = state.player.as_mut() {
+                pl.knowledge.claim(
+                    s,
+                    value,
+                    knowledge::ClaimSource {
+                        on,
+                        source: Source::Talk {
+                            person: speaker,
+                            topic: choice.id.clone(),
+                        },
+                        circle,
+                        first_hand: false,
+                    },
+                );
+            }
+            args.push(("about".into(), name(state, about)));
+            args.push((
+                "fact_key".into(),
+                format!("gossip-fact-{}", fact.key().replace('_', "-")),
+            ));
+            if let GossipFact::CloseTo { other } | GossipFact::Owes { other } = fact {
+                args.push(("other".into(), name(state, other)));
+            }
+            return Done {
+                outcome_key: "outcome-secret-gossip".into(),
+                args,
+                reply_key: Some("talk-secret-told-gossip".into()),
+            };
+        }
         return Done {
             outcome_key: "outcome-secret-nothing".into(),
             args,
