@@ -4,7 +4,7 @@
   "clauses": [],
   "counts": "cast",
   "end_reason": null,
-  "est_annual_cost": 1789011.6140886506,
+  "est_annual_cost": 1735574.5254300132,
   "expected_yes": 5.0,
   "family": {
     "area": [],
@@ -26,7 +26,7 @@
     "sponsor": null
   },
   "funded_pct": 0.0,
-  "id": 573,
+  "id": 584,
   "impact": {
     "at": {
       "id": 8,
@@ -38,7 +38,7 @@
     "claims": [],
     "cost": {
       "borrowed_pct": 0,
-      "budget_pct": 0.42,
+      "budget_pct": 0.41000000000000003,
       "funded_first_pct": 100,
       "funded_later_pct": 100,
       "key": "impact-cost",
@@ -46,17 +46,17 @@
       "paid_key": "impact-paid-rates",
       "raised": 0.0,
       "room": {
-        "funded": 1789011.6140886506,
+        "funded": 1735574.5254300132,
         "funded_pct": 100,
         "gap_key": null,
         "key": "impact-room",
         "later_pct": 100,
-        "needs": 1789011.6140886506,
+        "needs": 1735574.5254300132,
         "paid_by": null,
-        "room": 41995701.45394902,
+        "room": 52484116.15731248,
         "unfunded": 0.0
       },
-      "yearly": 1789011.6140886506
+      "yearly": 1735574.5254300132
     },
     "groups": [
       {
@@ -670,7 +670,7 @@
     }
   ],
   "signer": {
-    "lean": "sign",
+    "lean": "lean_veto",
     "office": {
       "at": {
         "id": 8,
@@ -687,7 +687,7 @@
     }
   },
   "sponsor_is_player": true,
-  "sponsor_name": "Wilma Fair",
+  "sponsor_name": "Kasia Elm",
   "status": "draft",
   "support": {
     "band": "divisive",
@@ -701,11 +701,11 @@
   "tabled_before_play": false,
   "template": "family.living_wage_deal",
   "votes": [],
-  "ward_against_pct": 50,
+  "ward_against_pct": 35,
   "ward_certainty": "rough",
-  "ward_for_pct": 50,
-  "ward_lean": "split",
-  "ward_support": 0.0,
+  "ward_for_pct": 65,
+  "ward_lean": "leans_for",
+  "ward_support": 0.25,
   "whip": [],
   "whip_exact": false
 }

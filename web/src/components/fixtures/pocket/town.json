@@ -25,7 +25,7 @@
       "id": "sector.retail",
       "name_key": "sector-retail"
     },
-    "industry_share": 0.25,
+    "industry_share": 0.30000000000000004,
     "priorities": [
       {
         "id": "concern.recovery",
@@ -33,13 +33,13 @@
         "weight": 0.6000000000000001
       },
       {
-        "id": "concern.environment",
-        "name_key": "concern-environment",
+        "id": "concern.development",
+        "name_key": "concern-development",
         "weight": 0.5
       },
       {
-        "id": "concern.housing",
-        "name_key": "concern-housing",
+        "id": "concern.environment",
+        "name_key": "concern-environment",
         "weight": 0.5
       }
     ],
@@ -53,10 +53,10 @@
       "ambient_slot": null,
       "can_talk": false,
       "has_news": false,
-      "id": 1036,
-      "level": "detailed",
-      "name": "Oona Harrow",
-      "role_key": "occupation-teacher",
+      "id": 1218,
+      "level": "heard",
+      "name": "Selma Rookley",
+      "role_key": "occupation-clergy",
       "rumoured": false,
       "tier": "named"
     },
@@ -465,7 +465,7 @@
                   "official_role_key": "role-mayor",
                   "organiser": "Sana Vargawell",
                   "organiser_role_key": "occupation-shopkeeper",
-                  "player": "Selma Rookley",
+                  "player": "Mara Whit",
                   "region": "Loreshire",
                   "region_chamber_key": "talk-body-regional-assembly",
                   "region_office_key": "talk-office-governor",
@@ -759,14 +759,14 @@
               "title": {
                 "args": {
                   "above": "Loreshire",
-                  "away": "376",
+                  "away": "375",
                   "chamber_key": "talk-body-council",
                   "clock_day": "4",
                   "clock_month_key": "month-3",
                   "crisis_key": "crisis-disaster_recovery",
                   "day": "1",
                   "hall": "Bridgegate",
-                  "homes": "277",
+                  "homes": "279",
                   "hood": "Orchardfield",
                   "month_key": "month-2",
                   "nation_chamber_key": "talk-body-house",
@@ -778,7 +778,7 @@
                   "organiser": "Sana Vargawell",
                   "organiser_role_key": "occupation-shopkeeper",
                   "place": "Halobridge",
-                  "player": "Selma Rookley",
+                  "player": "Mara Whit",
                   "region": "Loreshire",
                   "region_chamber_key": "talk-body-regional-assembly",
                   "region_office_key": "talk-office-governor",
@@ -810,7 +810,7 @@
           ]
         }
       ],
-      "top_concern_key": "concern-housing",
+      "top_concern_key": "concern-development",
       "ward_number": 2
     },
     {

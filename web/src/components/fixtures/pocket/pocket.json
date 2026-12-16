@@ -4,14 +4,14 @@
     {
       "args": {
         "above": "Loreshire",
-        "away": "376",
+        "away": "375",
         "chamber_key": "talk-body-council",
         "clock_day": "4",
         "clock_month_key": "month-3",
         "crisis_key": "crisis-disaster_recovery",
         "day": "1",
         "hall": "Bridgegate",
-        "homes": "277",
+        "homes": "279",
         "hood": "Orchardfield",
         "month_key": "month-2",
         "nation_chamber_key": "talk-body-house",
@@ -23,7 +23,7 @@
         "organiser": "Sana Vargawell",
         "organiser_role_key": "occupation-shopkeeper",
         "place": "Halobridge",
-        "player": "Selma Rookley",
+        "player": "Mara Whit",
         "region": "Loreshire",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
@@ -60,14 +60,14 @@
       "stage": {
         "args": {
           "above": "Loreshire",
-          "away": "376",
+          "away": "375",
           "chamber_key": "talk-body-council",
           "clock_day": "4",
           "clock_month_key": "month-3",
           "crisis_key": "crisis-disaster_recovery",
           "day": "1",
           "hall": "Bridgegate",
-          "homes": "277",
+          "homes": "279",
           "hood": "Orchardfield",
           "month_key": "month-2",
           "nation_chamber_key": "talk-body-house",
@@ -79,7 +79,7 @@
           "organiser": "Sana Vargawell",
           "organiser_role_key": "occupation-shopkeeper",
           "place": "Halobridge",
-          "player": "Selma Rookley",
+          "player": "Mara Whit",
           "region": "Loreshire",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
@@ -109,7 +109,7 @@
         "office_key": "talk-office-mayor",
         "official": "Nadia Gallowaywood",
         "official_role_key": "role-mayor",
-        "player": "Selma Rookley",
+        "player": "Mara Whit",
         "region": "Loreshire",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
@@ -120,7 +120,7 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": true,
-          "id": 1404,
+          "id": 1409,
           "level": "heard",
           "name": "Sana Vargawell",
           "role_key": "occupation-shopkeeper",
@@ -220,7 +220,7 @@
         "ambient_slot": null,
         "can_talk": false,
         "has_news": true,
-        "id": 1031,
+        "id": 1032,
         "level": "known",
         "name": "Nadia Gallowaywood",
         "role_key": "role-mayor",
@@ -258,7 +258,7 @@
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
-        "player": "Selma Rookley",
+        "player": "Mara Whit",
         "region": "Loreshire",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
@@ -269,7 +269,7 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": false,
-          "id": 1408,
+          "id": 1413,
           "level": "known",
           "name": "Imre Rasku",
           "role_key": "occupation-journalist",
@@ -307,7 +307,7 @@
         "year": 2020
       },
       "due_this_turn": false,
-      "event": 3533,
+      "event": 3605,
       "history": "none",
       "how": null,
       "id": 1,
@@ -364,21 +364,18 @@
     },
     {
       "args": {
-        "asker": "Goran Brackenwood",
-        "asker_hood": "Bridgegate",
-        "asker_occupation": "business_leader",
-        "asker_role_key": "occupation-business_leader",
+        "asker": "Delphine Harrow",
+        "asker_hood": "Churchfield",
+        "asker_occupation": "organiser",
+        "asker_role_key": "occupation-organiser",
         "chamber_key": "talk-body-council",
         "crisis_key": "ask-crisis-disaster_recovery",
-        "days": "0",
+        "days": "17",
         "history": "none",
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
-        "newcomer": "Anders Nashwell",
-        "newcomer_occupation": "plant_manager",
-        "newcomer_role_key": "occupation-plant_manager",
         "office_key": "talk-office-mayor",
-        "player": "Selma Rookley",
+        "player": "Mara Whit",
         "region": "Loreshire",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
@@ -387,14 +384,14 @@
       "asker": {
         "person": {
           "ambient_slot": null,
-          "can_talk": false,
+          "can_talk": true,
           "has_news": false,
-          "id": 1409,
+          "id": 1411,
           "level": "detailed",
-          "name": "Goran Brackenwood",
-          "role_key": "occupation-business_leader",
+          "name": "Delphine Harrow",
+          "role_key": "occupation-organiser",
           "rumoured": false,
-          "tier": "principal"
+          "tier": "named"
         },
         "type": "person"
       },
@@ -402,49 +399,57 @@
       "break_lines": [
         {
           "args": {
-            "delta": "−8",
-            "name": "Goran Brackenwood"
+            "delta": "−10",
+            "name": "Delphine Harrow"
           },
           "key": "effect-opinion",
+          "tone": "cost"
+        },
+        {
+          "args": {
+            "delta": "−0.6",
+            "hood": "Churchfield"
+          },
+          "key": "effect-approval-hood",
           "tone": "cost"
         }
       ],
       "days_left": 0,
       "decline_lines": [],
-      "detail_key": "ask-meet-the-newcomer-detail",
+      "detail_key": "ask-town-hall-here-detail",
       "due": {
-        "day": 24,
-        "day_number": 737354,
-        "month": 2,
+        "day": 3,
+        "day_number": 737361,
+        "month": 3,
         "year": 2020
       },
       "due_this_turn": false,
-      "event": 3532,
+      "event": 3604,
       "history": "none",
       "how": null,
       "id": 0,
       "keep_lines": [
         {
           "args": {
-            "delta": "+6",
-            "name": "Goran Brackenwood"
+            "delta": "+8",
+            "name": "Delphine Harrow"
           },
           "key": "effect-opinion",
           "tone": "gain"
         },
         {
           "args": {
-            "delta": "+5",
-            "name": "Anders Nashwell"
+            "delta": "+1",
+            "hood": "Churchfield"
           },
-          "key": "effect-opinion",
+          "key": "effect-approval-hood",
           "tone": "gain"
         }
       ],
-      "need_key": "ask-meet-the-newcomer-need",
+      "need_key": "ask-town-hall-here-need",
       "needs": [
         {
-          "kind": "talk",
+          "kind": "town_hall",
           "progress": null,
           "state": "current",
           "watch": false
@@ -461,7 +466,7 @@
       "person": null,
       "progress": null,
       "promise": false,
-      "public": false,
+      "public": true,
       "resolved_on": {
         "day": 9,
         "day_number": 737339,
@@ -470,8 +475,8 @@
       },
       "respond_by": null,
       "status": "declined",
-      "template": "ask.meet_the_newcomer",
-      "title_key": "ask-meet-the-newcomer",
+      "template": "ask.town_hall_here",
+      "title_key": "ask-town-hall-here",
       "unanswered": true
     }
   ],
@@ -498,7 +503,7 @@
         "official_role_key": "role-mayor",
         "organiser": "Sana Vargawell",
         "organiser_role_key": "occupation-shopkeeper",
-        "player": "Selma Rookley",
+        "player": "Mara Whit",
         "region": "Loreshire",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
@@ -629,7 +634,7 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": true,
-          "id": 1404,
+          "id": 1409,
           "level": "heard",
           "name": "Sana Vargawell",
           "role_key": "occupation-shopkeeper",
@@ -640,7 +645,7 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": true,
-          "id": 1031,
+          "id": 1032,
           "level": "known",
           "name": "Nadia Gallowaywood",
           "role_key": "role-mayor",
@@ -657,14 +662,14 @@
         {
           "args": {
             "above": "Loreshire",
-            "away": "376",
+            "away": "375",
             "chamber_key": "talk-body-council",
             "clock_day": "4",
             "clock_month_key": "month-3",
             "crisis_key": "crisis-disaster_recovery",
             "day": "1",
             "hall": "Bridgegate",
-            "homes": "277",
+            "homes": "279",
             "hood": "Orchardfield",
             "month_key": "month-2",
             "nation_chamber_key": "talk-body-house",
@@ -676,7 +681,7 @@
             "organiser": "Sana Vargawell",
             "organiser_role_key": "occupation-shopkeeper",
             "place": "Halobridge",
-            "player": "Selma Rookley",
+            "player": "Mara Whit",
             "region": "Loreshire",
             "region_chamber_key": "talk-body-regional-assembly",
             "region_office_key": "talk-office-governor",
@@ -708,14 +713,14 @@
       "status": "pending",
       "storyline_args": {
         "above": "Loreshire",
-        "away": "376",
+        "away": "375",
         "chamber_key": "talk-body-council",
         "clock_day": "4",
         "clock_month_key": "month-3",
         "crisis_key": "crisis-disaster_recovery",
         "day": "1",
         "hall": "Bridgegate",
-        "homes": "277",
+        "homes": "279",
         "hood": "Orchardfield",
         "month_key": "month-2",
         "nation_chamber_key": "talk-body-house",
@@ -727,7 +732,7 @@
         "organiser": "Sana Vargawell",
         "organiser_role_key": "occupation-shopkeeper",
         "place": "Halobridge",
-        "player": "Selma Rookley",
+        "player": "Mara Whit",
         "region": "Loreshire",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
@@ -793,11 +798,11 @@
       "level": "known",
       "stale": false
     },
-    "gov_approval": 0.5,
-    "monthly_rent": 1020.0,
+    "gov_approval": 0.55,
+    "monthly_rent": 1050.0,
     "top_concern_keys": [
       "concern-recovery",
-      "concern-environment"
+      "concern-development"
     ],
     "unemployment": 0.06
   },
@@ -825,7 +830,7 @@
     "neighborhood": 104,
     "neighborhood_name": "Bridgegate"
   },
-  "mandate": 66.78978729248047,
+  "mandate": 100.0,
   "money": 5000.0,
   "needs_count": 2,
   "needs_you": [
@@ -842,7 +847,7 @@
         "official_role_key": "role-mayor",
         "organiser": "Sana Vargawell",
         "organiser_role_key": "occupation-shopkeeper",
-        "player": "Selma Rookley",
+        "player": "Mara Whit",
         "region": "Loreshire",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
@@ -878,7 +883,7 @@
         "office_key": "talk-office-mayor",
         "official": "Nadia Gallowaywood",
         "official_role_key": "role-mayor",
-        "player": "Selma Rookley",
+        "player": "Mara Whit",
         "region": "Loreshire",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
@@ -904,7 +909,7 @@
       "about_you": false,
       "args": {
         "above": "Loreshire",
-        "away": "376",
+        "away": "375",
         "chamber_key": "talk-body-council",
         "clock_day": "4",
         "clock_month_key": "month-3",
@@ -912,7 +917,7 @@
         "day": "1",
         "hall": "Bridgegate",
         "headline_key": "headline-arc-flood-struck",
-        "homes": "277",
+        "homes": "279",
         "hood": "Orchardfield",
         "month_key": "month-2",
         "nation_chamber_key": "talk-body-house",
@@ -925,7 +930,7 @@
         "organiser": "Sana Vargawell",
         "organiser_role_key": "occupation-shopkeeper",
         "place": "Halobridge",
-        "player": "Selma Rookley",
+        "player": "Mara Whit",
         "region": "Loreshire",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
@@ -940,10 +945,10 @@
         "month": 2,
         "year": 2020
       },
-      "event": 3528,
+      "event": 3600,
       "framing": "straight",
       "headline_key": "headline-arc-flood-struck",
-      "id": 18,
+      "id": 20,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -965,10 +970,10 @@
         "month": 2,
         "year": 2020
       },
-      "event": 3497,
+      "event": 3571,
       "framing": "straight",
       "headline_key": "headline-disaster",
-      "id": 5,
+      "id": 9,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -981,7 +986,7 @@
       "about_you": false,
       "args": {
         "no": "0",
-        "policy_key": "policy-parks",
+        "policy_key": "policy-affordable-housing",
         "town": "Halobridge",
         "yes": "5"
       },
@@ -991,10 +996,10 @@
         "month": 2,
         "year": 2020
       },
-      "event": 3474,
+      "event": 3547,
       "framing": "straight",
       "headline_key": "headline-policy-enacted",
-      "id": 4,
+      "id": 8,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -1028,14 +1033,14 @@
     "title": {
       "args": {
         "above": "Loreshire",
-        "away": "376",
+        "away": "375",
         "chamber_key": "talk-body-council",
         "clock_day": "4",
         "clock_month_key": "month-3",
         "crisis_key": "crisis-disaster_recovery",
         "day": "1",
         "hall": "Bridgegate",
-        "homes": "277",
+        "homes": "279",
         "hood": "Orchardfield",
         "month_key": "month-2",
         "nation_chamber_key": "talk-body-house",
@@ -1047,7 +1052,7 @@
         "organiser": "Sana Vargawell",
         "organiser_role_key": "occupation-shopkeeper",
         "place": "Halobridge",
-        "player": "Selma Rookley",
+        "player": "Mara Whit",
         "region": "Loreshire",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
@@ -1807,7 +1812,7 @@
     "legal_jeopardy": 0.0,
     "standing": 65.0,
     "threat": 5.0,
-    "viability": 60.33554458618164
+    "viability": 60.33555221557617
   },
   "turn": 3,
   "turn_days": 14,
@@ -1820,7 +1825,7 @@
         "ambient_slot": null,
         "can_talk": false,
         "has_news": false,
-        "id": 1407,
+        "id": 1412,
         "level": "heard",
         "name": "Felix Hollisley",
         "role_key": "occupation-editor",
@@ -1851,7 +1856,7 @@
         "ambient_slot": null,
         "can_talk": false,
         "has_news": false,
-        "id": 1402,
+        "id": 1407,
         "level": "known",
         "name": "Noor Fennwood",
         "role_key": "occupation-party_chair",
@@ -1882,7 +1887,7 @@
         "ambient_slot": null,
         "can_talk": false,
         "has_news": false,
-        "id": 1402,
+        "id": 1407,
         "level": "known",
         "name": "Noor Fennwood",
         "role_key": "occupation-party_chair",
@@ -1913,7 +1918,7 @@
         "ambient_slot": null,
         "can_talk": false,
         "has_news": false,
-        "id": 1409,
+        "id": 1414,
         "level": "detailed",
         "name": "Goran Brackenwood",
         "role_key": "occupation-business_leader",
@@ -1944,7 +1949,7 @@
         "ambient_slot": null,
         "can_talk": false,
         "has_news": false,
-        "id": 1407,
+        "id": 1412,
         "level": "heard",
         "name": "Felix Hollisley",
         "role_key": "occupation-editor",
