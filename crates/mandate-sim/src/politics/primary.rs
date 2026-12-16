@@ -58,8 +58,8 @@ pub fn odds(
     let h = pol.get(holder)?;
     let w = content.politics.vote.primary.weights(how);
     let hoods: Vec<u32> = post.hoods(world).into_iter().map(|h| h as u32).collect();
-    let discontent = super::elections::national_approval(pop)
-        - super::elections::approval_in(pop, &hoods);
+    let discontent =
+        super::elections::national_approval(pop) - super::elections::approval_in(pop, &hoods);
     let parts = [
         w.edge,
         w.record * (f64::from(me.record) - f64::from(h.record)),

@@ -1584,9 +1584,11 @@ fn primary_for_the_executive_within_30_turns(seed: u64) -> bool {
         return false;
     }
     for _ in 0..30 {
-        if e.state().events.iter().any(|ev| {
-            matches!(ev.kind, mandate_sim::events::EventKind::PrimaryHeld { .. })
-        }) {
+        if e.state()
+            .events
+            .iter()
+            .any(|ev| matches!(ev.kind, mandate_sim::events::EventKind::PrimaryHeld { .. }))
+        {
             return true;
         }
         if !e.state().politics.elections.races.is_empty() || !end_turn(&mut e) {

@@ -4,7 +4,7 @@
     "needs": "a small idle world where, within six turns, End turn names a vote of the player's body held before the next turn that they have declared no vote on, and the night's recap after it says they were absent (owner, 2026-12-15)"
   },
   "act_skip_spans_two_turns": {
-    "seed": 23,
+    "seed": 24,
     "needs": "the first NextSession skip, one turn in, spans at least two turns"
   },
   "ask_town_hall_and_another_offered": {
@@ -16,7 +16,7 @@
     "needs": "a small world with local knowledge where, idle, on turn 9 the budget round (arc.budget_round) runs in the player's town with a visit the player can take and a talk, and on turn 10 its ask is offered to the player and its decision waits (the pocket lists an offer and a decision)"
   },
   "chamber_decides_a_law_early": {
-    "seed": 2,
+    "seed": 4,
     "needs": "a small idle world where, within four turns, the chamber lists a bill passed or voted down at home lately, with the vote's event (M6 note 24)"
   },
   "councillor_and_regular_at_a_place": {
@@ -32,7 +32,7 @@
     "needs": "a small idle world where, within 10 turns, the pocket lists a decision waiting, the first of which has an option that names what it costs"
   },
   "draft_challenger_outright": {
-    "seed": 5,
+    "seed": 6,
     "needs": "a small world whose opening draft (no recent openings) prints three front pages, none of them the challenger's start, and finds the race to choose outright under them"
   },
   "draft_offers_the_challenger": {
@@ -40,7 +40,7 @@
     "needs": "a small world whose opening draft (no recent openings) offers the challenger's start (no seat, running for one) as one of its front pages"
   },
   "draft_paper_with_five_people": {
-    "seed": 263,
+    "seed": 268,
     "needs": "a small world whose opening draft (no recent openings) offers a front page with five people in its cast"
   },
   "drought_hard_or_carried": {
@@ -92,7 +92,7 @@
     "needs": "the Notebook's key figures as listed at the start, each asked \"What's on your mind?\" twice in turn until the next one is offered a piece of gossip to pass on (within the first four)"
   },
   "grants_law_mark_at_home_early": {
-    "seed": 110,
+    "seed": 130,
     "needs": "a small idle world where, within 16 turns, business grants passed since play began dress shop fronts (a `grants` mark) in the player's town (its town state view at the end of a turn)"
   },
   "hearing_after_an_envelope": {
@@ -112,7 +112,7 @@
     "needs": "a small idle world where, within six turns, the overview lists a law passed or voted down and the town's paper a story, each with what led to it"
   },
   "law_lapses_in_first_skip": {
-    "seed": 93,
+    "seed": 99,
     "needs": "the first NextSession skip lists a lapsed law, with its policy named"
   },
   "law_mark_at_home_early": {
@@ -135,6 +135,10 @@
     "seed": 7312,
     "needs": "the first key figure answers topic.who_runs with a spoken reply"
   },
+  "own_law_on_the_record_within_16_turns": {
+    "seed": 2,
+    "needs": "a small idle world where, within 16 turns, a law of the player's own is in force and Today lists it on their record of work with what it adds a month"
+  },
   "plant_closure_crisis_starts_clean": {
     "seed": 14,
     "needs": "a town with an industry and no closure crisis at the start, one after a shock and none three years on"
@@ -155,8 +159,12 @@
     "seed": 43,
     "needs": "a medium world with a bill before the player's body at the start that the executive must sign, where filing for the executive office puts the player in its race within 30 turns"
   },
+  "primary_for_the_executive_within_30_turns": {
+    "seed": 2,
+    "needs": "a small world where the player's own party holds the executive office, the filing form offers a challenge to its holder by the office's candidate selection, and filing for it holds that primary within 30 turns"
+  },
   "promises_reachable_by_skipping": {
-    "seed": 45,
+    "seed": 68,
     "needs": "a small world where the campaign promise picker opens within six rounds of skips"
   },
   "proposal_at_the_desk_and_the_mine": {

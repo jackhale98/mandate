@@ -172,7 +172,8 @@ pub(super) fn town_hall(
     }
     let risk = town_hall_risk(state, content, *neighborhood);
     spend(state, content, "town_hall", false)?;
-    crate::politics::add_presence(content, 
+    crate::politics::add_presence(
+        content,
         &mut state.politics,
         pl.politician,
         content.career.record_gain.town_hall as f32,
@@ -691,7 +692,8 @@ fn canvass_effect(
     // worry fits, and how fresh the doorsteps are (DEC-097 §1).
     let fit = canvass_match(state, content, hood, issue.map(|s| s.as_str()));
     let curve = crate::player::ground::canvass_curve(state, fx, hood);
-    crate::politics::add_presence(content, 
+    crate::politics::add_presence(
+        content,
         &mut state.politics,
         politician,
         content.career.record_gain.canvass as f32,

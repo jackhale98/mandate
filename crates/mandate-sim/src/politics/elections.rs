@@ -513,8 +513,7 @@ fn open_campaign(
                             && gate
                             && st.get(h).and_then(|p| p.party).is_some()
                             && st.get(me).is_some_and(|p| {
-                                p.party == st.get(h).and_then(|x| x.party)
-                                    && lives_in(world, p, at)
+                                p.party == st.get(h).and_then(|x| x.party) && lives_in(world, p, at)
                             }) =>
                     {
                         match super::primary::odds(
