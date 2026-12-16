@@ -88,8 +88,8 @@
     "needs": "a council colleague with no edge to the player, and a bill before the council they have not settled their vote on"
   },
   "gossip_to_pass_on": {
-    "seed": 36,
-    "needs": "the Notebook's key figures as listed at the start, each asked \"What's on your mind?\" twice in turn until the next one is offered a piece of gossip to pass on (within the first four)"
+    "seed": 51,
+    "needs": "the Notebook's key figures as listed at the start, each asked \"What's on your mind?\" twice in turn until the next one is offered a piece of gossip to pass on (within the first four), with time left to talk to them where they are"
   },
   "grants_law_mark_at_home_early": {
     "seed": 131,
