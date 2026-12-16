@@ -317,6 +317,13 @@ pub struct VoteView {
     #[ts(as = "Option<bool>", optional)]
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub absent: bool,
+    /// A signature stage the player, holding the signing office, neither
+    /// signed nor vetoed by the day (owner, 2026-12-16): the constitution's
+    /// rule for an unsigned bill decided it (`passed`: it became law; else
+    /// a pocket veto). `absent` is set too.
+    #[ts(as = "Option<bool>", optional)]
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub unsigned: bool,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
@@ -413,6 +420,19 @@ pub struct BillView {
     pub my_vote: Option<String>,
     /// Whether the player may declare a vote now.
     pub can_vote: bool,
+    /// The player holds the office that signs this bill (not its
+    /// sponsor): their declared vote is a signature (`yes`) or a veto
+    /// (`no`), and an abstention leaves it unsigned.
+    #[ts(as = "Option<bool>", optional)]
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub player_signs: bool,
+    /// Pending, and the player who signs it has neither signed nor vetoed:
+    /// they are absent, and by the day it goes on by the constitution's
+    /// rule for an unsigned bill (owner, 2026-12-16): `becomes_law` |
+    /// `pocket_veto`.
+    #[ts(optional)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub signer_absent: Option<String>,
     /// The party line for the player: `yes` | `no` | `free`.
     pub party_line: String,
     /// Why the line is what it is: Fluent key `party-reason-<why>` and its
@@ -534,7 +554,9 @@ pub fn ward_words(level: Level, net: f64) -> (&'static str, u32, u32, &'static s
 pub struct SignerView {
     pub office: crate::post::PostDto,
     /// `sign` | `lean_sign` | `undecided` | `lean_veto` | `veto` (Fluent
-    /// `signer-<lean>`).
+    /// `signer-<lean>`). When the player holds the office and the bill is
+    /// pending: what they declared (`sign`, `veto`), else `absent` (owner,
+    /// 2026-12-16: a silent signer is absent).
     pub lean: String,
 }
 
@@ -1326,6 +1348,42 @@ pub(crate) fn bill_view(engine: &Engine, p: &PolicyInstance) -> Option<BillView>
         && my_vote.is_none()
         && (powers.contains(&mandate_content::Power::ApproveOrdinance)
             || powers.contains(&mandate_content::Power::Veto));
+    // The player holds the office of the procedure's signature (owner,
+    // 2026-12-16): their vote signs or vetoes, and silent by the day they
+    // are absent, as the procedure takes it (`policy::ballot_of`).
+    let sign_stage = stages.iter().find_map(|s| match s {
+        mandate_content::StageDef::Sign {
+            office, unsigned, ..
+        } => Some((office.as_str(), *unsigned)),
+        mandate_content::StageDef::Vote { .. } => None,
+    });
+    let player_signs = me.is_some_and(|pl| {
+        p.sponsor != Some(pl.politician)
+            && sign_stage.is_some_and(|(office, _)| {
+                mandate_sim::politics::holder_of(&st.politics, office, p.at())
+                    == Some(pl.politician)
+            })
+    });
+    let my_ballot = me.map(|pl| ballot_of(&st.politics, pl.politician, p));
+    let signer_absent = sign_stage
+        .filter(|_| {
+            player_signs
+                && p.status == PolicyStatus::UnderConsideration
+                && matches!(my_ballot, Some(Ballot::Absent | Ballot::Abstains))
+        })
+        .map(|(_, unsigned)| unsigned.key().to_string());
+    // The signer's lean, when it is the player: what they declared.
+    let signer = signer.map(|mut s| {
+        if player_signs && p.status == PolicyStatus::UnderConsideration {
+            s.lean = match my_ballot {
+                Some(Ballot::Declared(true)) => "sign",
+                Some(Ballot::Declared(false)) => "veto",
+                _ => "absent",
+            }
+            .into();
+        }
+        s
+    });
     let support_level = gate.support(town, &t.id);
     // The district of the player's seat in the bill's jurisdiction; without
     // one there (an office, no post), the jurisdiction's own figure.
@@ -1369,6 +1427,8 @@ pub(crate) fn bill_view(engine: &Engine, p: &PolicyInstance) -> Option<BillView>
         side_effects: side_effects_view(t, p),
         my_vote,
         can_vote,
+        player_signs,
+        signer_absent,
         party_line: match party_stance.as_ref().map_or(0, |s| s.line) {
             1 => "yes",
             -1 => "no",
@@ -1479,6 +1539,12 @@ pub(crate) fn bill_view(engine: &Engine, p: &PolicyInstance) -> Option<BillView>
                 passed: v.passed,
                 veto: v.veto,
                 absent: v.absent,
+                unsigned: v.absent
+                    && v.yes + v.no == 0
+                    && matches!(
+                        stages.get(v.stage as usize),
+                        Some(mandate_content::StageDef::Sign { .. })
+                    ),
             })
             .collect(),
         ledger: p

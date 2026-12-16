@@ -31,6 +31,15 @@ import { placeName } from "../places/labels";
  */
 export function ForecastAbsent({ bill }: { bill: BillView }) {
   const tr = useGame((s) => s.tr);
+  if (bill.signer_absent) {
+    // The player holds the office that signs it and has neither signed nor vetoed (owner, 2026-12-16): by the day it
+    // goes on by the constitution's rule for an unsigned bill (`becomes_law` | `pocket_veto`).
+    return (
+      <p className="hint" data-testid="signer-absent">
+        {tr.t(`ui-signer-absent-${bill.signer_absent}`)}
+      </p>
+    );
+  }
   if (!bill.player_absent) return null;
   return (
     <p className="hint" data-testid="forecast-absent">
@@ -713,23 +722,30 @@ export function BillCard({
             <>
               <h4 className="sub">{tr.t("ui-votes")}</h4>
               <ul className="plain">
-                {bill.votes.map((v, i) => (
-                  <li key={i}>
-                    {formatDate(tr, v.date)}:{" "}
-                    {tr.t("ui-vote-record", {
-                      yes: v.yes,
-                      no: v.no,
-                      result: tr.t(
-                        v.veto
-                          ? "ui-vetoed"
-                          : v.passed
-                            ? "ui-passed"
-                            : "ui-failed",
-                      ),
-                    })}
-                    {v.absent && <span className="muted"> {tr.t("ui-vote-record-you-absent")}</span>}
-                  </li>
-                ))}
+                {bill.votes.map((v, i) =>
+                  v.unsigned ? (
+                    // The player held the signing office and neither signed nor vetoed it (owner, 2026-12-16).
+                    <li key={i} data-testid="vote-unsigned">
+                      {formatDate(tr, v.date)}: {tr.t(v.passed ? "ui-vote-record-unsigned-law" : "ui-vote-record-unsigned-veto")}
+                    </li>
+                  ) : (
+                    <li key={i}>
+                      {formatDate(tr, v.date)}:{" "}
+                      {tr.t("ui-vote-record", {
+                        yes: v.yes,
+                        no: v.no,
+                        result: tr.t(
+                          v.veto
+                            ? "ui-vetoed"
+                            : v.passed
+                              ? "ui-passed"
+                              : "ui-failed",
+                        ),
+                      })}
+                      {v.absent && <span className="muted"> {tr.t("ui-vote-record-you-absent")}</span>}
+                    </li>
+                  ),
+                )}
               </ul>
             </>
           )}

@@ -50,9 +50,9 @@
         "framing": "straight",
         "hood": "Green Hill",
         "industry_key": "industry-metals",
-        "name": "Wilma Fair",
+        "name": "Kasia Elm",
         "no": "2",
-        "owner": "Farah Nash",
+        "owner": "Karim Gold",
         "plant_key": "plant-name-place",
         "policy_key": "family-clean-air",
         "product_key": "product-metal",
@@ -64,7 +64,7 @@
       "framing": "straight",
       "about_you": true,
       "text_key": "story-work-law-voted",
-      "event": 3588
+      "event": 3676
     }
   ]
 }

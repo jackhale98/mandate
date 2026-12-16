@@ -3,14 +3,17 @@
 //! answers are where the group lives, and a policy aimed at a need its
 //! neighbourhood does not have reads as waste to those who mind the tax.
 //!
-//! A cohort's reaction = alignment × (`need.base` + `need.weight` × need)
-//! − waste, clamped to −1..1, where need (0..1) is its neighbourhood's
-//! level of the concerns the policy `addresses` (weighted; for hazard
+//! A cohort's reaction = alignment × (`need.base` + `need.weight` × need) +
+//! support × need − waste, clamped to −1..1, where need (0..1) is its
+//! neighbourhood's level of the concerns the policy `addresses` (weighted; for hazard
 //! protection, at least the neighbourhood's risk of the hazard: its
 //! exposure × `need.hazard`). Waste = `waste.weight` × aversion to tax ×
 //! yearly cost per resident ÷ `waste.per_head` ÷ (1 + need), fading to
-//! nothing as need reaches `waste.below`. A policy that names no worries
-//! (an administrative one) reacts as alignment alone.
+//! nothing as need reaches `waste.below`. Support is the template's
+//! `need_support` (DEC-092, amended 2026-12-16: need adds support of its
+//! own, whatever the group's values; 0 by default, so need only scales
+//! alignment). A policy that names no worries (an administrative one)
+//! reacts as alignment alone.
 //!
 //! Every reader of a policy's anticipated support (`public_support`, the
 //! votes, the monthly law reactions, previews and "Why?") goes through
@@ -39,6 +42,8 @@ pub struct Need<'a> {
     exposure: &'a [HoodExposure],
     /// Yearly cost per resident of the jurisdiction, at price level 1.
     pub per_head: f64,
+    /// What need adds of its own per unit (the template's `need_support`).
+    pub support: f64,
     /// The attitude whose negative side is aversion to tax.
     tax: Option<usize>,
 }
@@ -83,6 +88,7 @@ impl<'a> Need<'a> {
             } else {
                 0.0
             },
+            support: t.need_support,
             tax: content.attitude_index(&params.waste.attitude),
         }
     }
@@ -97,6 +103,7 @@ impl<'a> Need<'a> {
             hazards: Vec::new(),
             exposure: &[],
             per_head: 0.0,
+            support: 0.0,
             tax: None,
         }
     }
@@ -158,6 +165,13 @@ impl<'a> Need<'a> {
         }
     }
 
+    /// The support need adds of its own in a neighbourhood (reaction
+    /// units, whatever the group's values): `support` × its need; 0 for a
+    /// policy that names no worry.
+    pub fn support_unit(&self, hood: usize) -> f64 {
+        self.level(hood).map_or(0.0, |n| self.support * n)
+    }
+
     /// The waste a neighbourhood sees in the policy per unit of aversion
     /// to tax ("why spend on this?"): 0 where it is needed, or where the
     /// policy names no worry.
@@ -192,7 +206,8 @@ impl<'a> Need<'a> {
             return alignment;
         }
         clamp(
-            alignment * self.factor(hood) - self.waste_unit(hood) * self.aversion(attitudes),
+            alignment * self.factor(hood) + self.support_unit(hood)
+                - self.waste_unit(hood) * self.aversion(attitudes),
             -1.0,
             1.0,
         )
@@ -316,6 +331,7 @@ mod tests {
             hazards: Vec::new(),
             exposure: &[],
             per_head,
+            support: 0.0,
             tax: Some(0),
         }
     }
@@ -354,6 +370,32 @@ mod tests {
         // Where the need is pressing, no one sees waste.
         assert_eq!(n.waste_unit(1), 0.0);
         assert_eq!(n.react(0.2, 1, &[-0.8]), n.react(0.2, 1, &[0.0]));
+    }
+
+    /// Need adds support of its own (DEC-092, amended 2026-12-16): a law
+    /// the values dislike a little still wins more where it is needed
+    /// than where it is not, which scaling alignment alone cannot do.
+    #[test]
+    fn need_adds_support_of_its_own() {
+        let p = params();
+        let pop = pop(&[0.1, 0.7]);
+        let scaled = need(&p, &pop, 0.0);
+        let (low, high) = (
+            scaled.react(-0.13, 0, &[0.0]),
+            scaled.react(-0.13, 1, &[0.0]),
+        );
+        assert!(high < low, "scaled alone, the dislike grows with need");
+        let n = Need {
+            support: 0.5,
+            ..need(&p, &pop, 0.0)
+        };
+        let (low2, high2) = (n.react(-0.13, 0, &[0.0]), n.react(-0.13, 1, &[0.0]));
+        assert!(high2 > low2, "{low2} {high2}");
+        assert!((n.support_unit(1) - 0.35).abs() < 1e-6);
+        assert!((high2 - high - 0.35).abs() < 1e-6);
+        // A policy that names no worry gains nothing.
+        let blind = Need::blind(&p, &pop);
+        assert_eq!(blind.support_unit(1), 0.0);
     }
 
     #[test]

@@ -64,8 +64,11 @@ const SEED: u64 = 3;
 /// Since the law-impact and elections tuning (2026-12-15: 1001 on the
 /// law-impact side, 731 on the elections side) seed 1001 drafts as play
 /// begins there; seed 1242 is the first after it to look ahead (six months
-/// on).
-const AHEAD: u64 = 1242;
+/// on). Since need added to a police law's approval (2026-12-16, owner
+/// decision 2) seed 1242 drafts as play begins; of seeds 1243 to 1377 and
+/// 1401 to 1428 none looks ahead, and of 1701 on seed 1727 is the first to
+/// (two months on).
+const AHEAD: u64 = 1727;
 
 /// Step a world's audition a message at a time: the draft, the furthest
 /// month the scan reached, and the messages taken.

@@ -10,6 +10,12 @@
 // `cast`, a majority of those voting, so a member who casts no ballot (the
 // player, until they declare a vote; owner, 2026-12-15) is absent and counts
 // neither way; `seats` (the default), a majority of the whole body.
+// A `sign` stage's `unsigned` says what becomes of a bill its office's holder
+// neither signs nor vetoes by the stage's day (the player, who is absent
+// until they sign or veto; owner, 2026-12-16): `becomes_law` (the default)
+// or `pocket_veto` (it dies, with no override). Here every tier's is
+// `becomes_law`, the presidential rule while the legislature sits (it never
+// adjourns in the game) and the usual one for governors and mayors.
 {
   "kind": "constitution",
   "value": {
@@ -49,14 +55,14 @@
             "id": "ordinance", "deliberation_days": 21,
             "stages": [
               { "type": "vote", "body": "council", "rule": { "type": "majority" } },
-              { "type": "sign", "office": "mayor", "override_body": "council", "override_rule": { "type": "supermajority", "num": 2, "den": 3 } },
+              { "type": "sign", "office": "mayor", "override_body": "council", "override_rule": { "type": "supermajority", "num": 2, "den": 3 }, "unsigned": "becomes_law" },
             ],
           },
           {
             "id": "budget", "deliberation_days": 14,
             "stages": [
               { "type": "vote", "body": "council", "rule": { "type": "majority" } },
-              { "type": "sign", "office": "mayor", "override_body": "council", "override_rule": { "type": "supermajority", "num": 2, "den": 3 } },
+              { "type": "sign", "office": "mayor", "override_body": "council", "override_rule": { "type": "supermajority", "num": 2, "den": 3 }, "unsigned": "becomes_law" },
             ],
           },
         ],
@@ -89,14 +95,14 @@
             "id": "ordinance", "deliberation_days": 42,
             "stages": [
               { "type": "vote", "body": "assembly", "rule": { "type": "majority" } },
-              { "type": "sign", "office": "governor", "override_body": "assembly", "override_rule": { "type": "supermajority", "num": 2, "den": 3 } },
+              { "type": "sign", "office": "governor", "override_body": "assembly", "override_rule": { "type": "supermajority", "num": 2, "den": 3 }, "unsigned": "becomes_law" },
             ],
           },
           {
             "id": "budget", "deliberation_days": 28,
             "stages": [
               { "type": "vote", "body": "assembly", "rule": { "type": "majority" } },
-              { "type": "sign", "office": "governor", "override_body": "assembly", "override_rule": { "type": "supermajority", "num": 2, "den": 3 } },
+              { "type": "sign", "office": "governor", "override_body": "assembly", "override_rule": { "type": "supermajority", "num": 2, "den": 3 }, "unsigned": "becomes_law" },
             ],
           },
         ],
@@ -135,7 +141,7 @@
             "stages": [
               { "type": "vote", "body": "house", "rule": { "type": "majority" } },
               { "type": "vote", "body": "senate", "rule": { "type": "majority" } },
-              { "type": "sign", "office": "president", "override_body": "house", "override_rule": { "type": "supermajority", "num": 2, "den": 3 } },
+              { "type": "sign", "office": "president", "override_body": "house", "override_rule": { "type": "supermajority", "num": 2, "den": 3 }, "unsigned": "becomes_law" },
             ],
           },
           {
@@ -143,7 +149,7 @@
             "stages": [
               { "type": "vote", "body": "house", "rule": { "type": "majority" } },
               { "type": "vote", "body": "senate", "rule": { "type": "majority" } },
-              { "type": "sign", "office": "president", "override_body": "house", "override_rule": { "type": "supermajority", "num": 2, "den": 3 } },
+              { "type": "sign", "office": "president", "override_body": "house", "override_rule": { "type": "supermajority", "num": 2, "den": 3 }, "unsigned": "becomes_law" },
             ],
           },
         ],

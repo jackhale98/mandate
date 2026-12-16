@@ -10,6 +10,11 @@ recap-vote-signed = { $stage }: { $name } signed { $policy }.
 recap-vote-vetoed = { $stage }: { $name } vetoed { $policy }.
 recap-vote-overridden = The veto of { $policy } was overridden, { $yes } to { $no }.
 recap-vote-veto-held = The veto of { $policy } held: the override failed, { $yes } to { $no }.
+# The player held the signing office and neither signed nor vetoed the bill
+# by the day (owner, 2026-12-16): the constitution's rule for an unsigned
+# bill decided it.
+recap-vote-unsigned = { $stage }: { $policy } became law without a signature.
+recap-vote-pocket-veto = { $stage }: { $policy } died unsigned (a pocket veto).
 
 ## How a vote was decided
 recap-how-yours = Your vote decided it.
@@ -39,6 +44,7 @@ recap-you-voted = You voted { $vote ->
 }.
 # The player's seat casts no ballot until they declare a vote (owner, 2026-12-15).
 recap-you-absent = You were absent: you had not declared a vote.
+recap-you-absent-signer = You were absent: you had neither signed nor vetoed it.
 recap-you-abstained = You abstained.
 recap-absent-would-turn = One vote either way would have turned it.
 recap-you-lobbied = { $n ->

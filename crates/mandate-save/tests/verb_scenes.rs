@@ -565,7 +565,10 @@ fn an_answers_odds_come_from_state() {
     // The player's word: a stance stands as far as their name for
     // integrity goes.
     let mut compared = 0;
-    for seed in 1..=8u64 {
+    // Seeds 1 to 8 until need added to a police law's approval (2026-12-16,
+    // owner decision 2) moved the worlds: none of them offers a stance as
+    // play begins now; 9 and 12 do.
+    for seed in 1..=12u64 {
         let chance = |integrity: f32| {
             let mut e = game(seed);
             e.setup(|st| {

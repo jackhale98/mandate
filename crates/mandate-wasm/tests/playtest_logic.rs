@@ -309,7 +309,10 @@ fn the_whip_names_a_members_own_view_and_the_lobbying() {
     // Seed 31 until power shapes (2026-12-10): its world moved; of seeds
     // 31 to 38, 37 was the first where both whip tests held until the
     // elections tuning pass (2026-12-15) moved the worlds: 32 is now.
-    let mut e = world(&no_arcs(), 32);
+    // 33 for this one from 2026-12-16: need adding to a police law's
+    // approval (owner decision 2) moved the worlds, and in 32 the member it
+    // leaves unknown is one the player already knows.
+    let mut e = world(&no_arcs(), 33);
     let bill = table(&mut e);
     kit::end_turn(&mut e);
     let people: Vec<_> = whip_parts(&e, bill)

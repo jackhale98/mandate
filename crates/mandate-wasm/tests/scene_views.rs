@@ -137,8 +137,10 @@ fn say(s: &mut Session, v: &ArcSceneView, option: &str) {
 /// until the law-impact and elections tuning (2026-12-15) moved the worlds:
 /// a favour debt now leads its campaign chapter, and a chapter holds only
 /// its lead's scene (DEC-112), so the debate is never on offer; 4243 is
-/// the next, its debate on turn 22 as before.
-const SEED: u64 = 4243;
+/// the next, its debate on turn 22 as before. 4245 from 2026-12-16: need
+/// adding to a police law's approval (owner decision 2) moved the worlds,
+/// and 4243 and 4244 hold no debate in eighty turns; 4245 debates on turn 22.
+const SEED: u64 = 4245;
 
 /// Every key a scene view names, with the keys its arguments name.
 fn keys(v: &ArcSceneView) -> BTreeSet<String> {

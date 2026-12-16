@@ -1,7 +1,7 @@
 {
   "pocket_asks": [
     {
-      "id": 12,
+      "id": 11,
       "template": "ask.casework",
       "promise": false,
       "title_key": "ask-casework",
@@ -28,7 +28,7 @@
       "asker": {
         "type": "person",
         "person": {
-          "id": 1284,
+          "id": 1299,
           "ambient_slot": null,
           "name": "Noor Elm",
           "role_key": "occupation-party_chair",
@@ -144,7 +144,7 @@
       ]
     },
     {
-      "id": 11,
+      "id": 10,
       "template": "ask.casework",
       "promise": false,
       "title_key": "ask-casework",
@@ -171,7 +171,7 @@
       "asker": {
         "type": "person",
         "person": {
-          "id": 1284,
+          "id": 1299,
           "ambient_slot": null,
           "name": "Noor Elm",
           "role_key": "occupation-party_chair",
@@ -275,7 +275,7 @@
   ],
   "asks_recent": [
     {
-      "id": 10,
+      "id": 9,
       "template": "ask.casework",
       "promise": false,
       "title_key": "ask-casework",
@@ -302,7 +302,7 @@
       "asker": {
         "type": "person",
         "person": {
-          "id": 1284,
+          "id": 1299,
           "ambient_slot": null,
           "name": "Noor Elm",
           "role_key": "occupation-party_chair",
@@ -393,6 +393,56 @@
   "asks_due_soon": 1,
   "menu": {
     "options": [
+      {
+        "template": "promise.no_tax_rise",
+        "answer": null,
+        "concern": "concern.taxes",
+        "title_key": "promise-no-tax-rise",
+        "detail_key": "promise-no-tax-rise-detail",
+        "need_key": "promise-no-tax-rise-need",
+        "args": {
+          "chamber_key": "talk-body-council",
+          "constituency_key": "ask-constituency",
+          "history": "none",
+          "nation_chamber_key": "talk-body-house",
+          "nation_office_key": "talk-office-president",
+          "number": "1",
+          "office_key": "talk-office-mayor",
+          "player": "Hugo Ibarrafield",
+          "region": "Loroward",
+          "region_chamber_key": "talk-body-regional-assembly",
+          "region_office_key": "talk-office-governor",
+          "town": "Vellenbridge"
+        },
+        "due_key": "ui-promise-due-budget-year",
+        "keep_lines": [
+          {
+            "key": "effect-approval",
+            "args": {
+              "delta": "+2",
+              "who_key": "effect-who-ward"
+            },
+            "tone": "gain"
+          }
+        ],
+        "break_lines": [
+          {
+            "key": "effect-approval",
+            "args": {
+              "delta": "−3",
+              "who_key": "effect-who-ward"
+            },
+            "tone": "cost"
+          },
+          {
+            "key": "effect-standing",
+            "args": {
+              "delta": "−1"
+            },
+            "tone": "cost"
+          }
+        ]
+      },
       {
         "template": "promise.town_halls",
         "answer": null,
@@ -520,7 +570,7 @@
   "asks": {
     "open": [
       {
-        "id": 12,
+        "id": 11,
         "template": "ask.casework",
         "promise": false,
         "title_key": "ask-casework",
@@ -547,7 +597,7 @@
         "asker": {
           "type": "person",
           "person": {
-            "id": 1284,
+            "id": 1299,
             "ambient_slot": null,
             "name": "Noor Elm",
             "role_key": "occupation-party_chair",
@@ -663,7 +713,7 @@
         ]
       },
       {
-        "id": 11,
+        "id": 10,
         "template": "ask.casework",
         "promise": false,
         "title_key": "ask-casework",
@@ -690,7 +740,7 @@
         "asker": {
           "type": "person",
           "person": {
-            "id": 1284,
+            "id": 1299,
             "ambient_slot": null,
             "name": "Noor Elm",
             "role_key": "occupation-party_chair",
@@ -794,7 +844,7 @@
     ],
     "recent": [
       {
-        "id": 10,
+        "id": 9,
         "template": "ask.casework",
         "promise": false,
         "title_key": "ask-casework",
@@ -821,7 +871,7 @@
         "asker": {
           "type": "person",
           "person": {
-            "id": 1284,
+            "id": 1299,
             "ambient_slot": null,
             "name": "Noor Elm",
             "role_key": "occupation-party_chair",
@@ -911,13 +961,13 @@
     ],
     "promises": [],
     "tally": {
-      "offered": 10,
+      "offered": 9,
       "accepted": 0,
-      "declined": 9,
-      "lapsed": 9,
+      "declined": 8,
+      "lapsed": 8,
       "kept": 0,
       "broken": 0,
-      "void": 1,
+      "void": 0,
       "promises_made": 0,
       "promises_kept": 0,
       "promises_broken": 0,

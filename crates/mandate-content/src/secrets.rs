@@ -81,6 +81,7 @@ impl Default for SecretsDef {
             tell: TellParams {
                 known_opinion: 0.0,
                 detailed_trust: 1.0,
+                gossip: 0.0,
             },
             source_exposed: 0.0,
             kinds: Vec::new(),
@@ -118,11 +119,20 @@ pub struct DigParams {
 /// neutral, a rumour (`heard`); warm (their opinion of the player at least
 /// `known_opinion`), what they know up to `known`; trusting (trust at least
 /// `detailed_trust`), all they know. Never past the kind's `knows` level.
+///
+/// Someone with no secret to tell may still pass on gossip about a person
+/// they know (DEC-091, amended 2026-12-16: "gossip pays sometimes"), with
+/// the chance `gossip`: a keyed draw on them and the week, so asking again
+/// that week hears the same.
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct TellParams {
     pub known_opinion: f64,
     pub detailed_trust: f64,
+    /// The chance someone with no secret to tell passes on what they
+    /// believe of a person they know (0..1; 0, the default, never).
+    #[serde(default)]
+    pub gossip: f64,
 }
 
 /// A kind of secret.
@@ -303,10 +313,14 @@ pub(crate) fn validate(b: &ContentBundle, issues: &mut Vec<Issue>) {
             "dig: base, intrigue, known and max are in [0, 1]".into(),
         );
     }
-    if !pct(s.source_exposed) || !pct(s.tell.detailed_trust) || !pct(s.evidence) {
+    if !pct(s.source_exposed)
+        || !pct(s.tell.detailed_trust)
+        || !pct(s.tell.gossip)
+        || !pct(s.evidence)
+    {
         err(
             "secrets",
-            "source_exposed, evidence and tell.detailed_trust are in [0, 1]".into(),
+            "source_exposed, evidence, tell.detailed_trust and tell.gossip are in [0, 1]".into(),
         );
     }
     if !(-100.0..=100.0).contains(&s.tell.known_opinion) {

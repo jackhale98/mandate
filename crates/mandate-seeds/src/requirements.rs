@@ -1583,7 +1583,7 @@ fn notebook_talk_reply_has_an_outcome(seed: u64) -> bool {
     say(&mut e, figure, "topic.who_runs").is_some_and(|x| !x.parts.is_empty())
 }
 
-const GOSSIP_NEEDS: &str = "the Notebook's key figures as listed at the start, each asked \"What's on your mind?\" twice in turn until the next one is offered a piece of gossip to pass on (within the first four)";
+const GOSSIP_NEEDS: &str = "the Notebook's key figures as listed at the start, each asked \"What's on your mind?\" twice in turn until the next one is offered a piece of gossip to pass on (within the first four), with time left to talk to them where they are";
 
 /// [`GOSSIP_NEEDS`]: the key figures as the Notebook lists them at the
 /// start (People, "In office", by character id), and the index of the one
@@ -1602,7 +1602,11 @@ pub fn gossip_to_pass_on_at(seed: u64) -> Option<(Engine, Vec<CharacterId>, usiz
         say(&mut e, figures[i], "topic.open")?;
         let next = figures[i + 1];
         if !mandate_sim::actions::gossip::pieces(e.state(), e.content(), next).is_empty() {
-            return Some((e, figures, i + 1));
+            // Gone to them, the player still has the time to talk (the
+            // browser walks there; 2026-12-16, seed 36 ran out of time).
+            find(&mut e, next);
+            let open = talk::check(e.state(), e.content(), next, "topic.open", None, false);
+            return open.is_ok().then_some((e, figures, i + 1));
         }
     }
     None

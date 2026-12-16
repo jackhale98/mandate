@@ -717,6 +717,11 @@ fn a_flood_wall_carries_its_site_on_the_bank_by_its_stage() {
 fn a_transit_service_posts_a_timetable_at_the_stops_it_serves() {
     // Town-wide: a new timetable at a stop of every district, on the stop
     // slot after every fault's.
+    // Seed 4, not SEED, from 2026-12-16: need adding to a police law's
+    // approval (owner decision 2) moved the worlds, and in SEED's town the
+    // council passes a transit service of its own, whose timetables stay up
+    // when this one's money stops. 4 is the first after it that holds.
+    let game = || world(&no_arcs(), 4);
     let mut e = game();
     let id = law(&mut e, "policy.transit_frequency", &[("level", 2.0)], None);
     assert!(until(&mut e, id, WAIT, |e| !with(e, MARK_TRANSIT).is_empty()));

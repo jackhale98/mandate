@@ -25,7 +25,7 @@
         "risk": null,
         "shady": null,
         "with": {
-          "id": 1294,
+          "id": 1310,
           "ambient_slot": null,
           "name": "Wilma Hale",
           "role_key": "occupation-business_leader",
@@ -63,7 +63,7 @@
     "newspaper": null,
     "people": [
       {
-        "id": 1294,
+        "id": 1310,
         "ambient_slot": null,
         "name": "Wilma Hale",
         "role_key": "occupation-business_leader",
@@ -74,7 +74,7 @@
         "has_news": false
       },
       {
-        "id": 1288,
+        "id": 1304,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-party_chair",
@@ -85,7 +85,7 @@
         "has_news": false
       },
       {
-        "id": 1296,
+        "id": 1312,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-plant_manager",
@@ -96,7 +96,7 @@
         "has_news": false
       },
       {
-        "id": 1297,
+        "id": 1313,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-plant_manager",
@@ -107,7 +107,18 @@
         "has_news": false
       },
       {
-        "id": 1298,
+        "id": 1314,
+        "ambient_slot": null,
+        "name": "",
+        "role_key": "occupation-plant_manager",
+        "tier": "principal",
+        "level": "unknown",
+        "rumoured": false,
+        "can_talk": true,
+        "has_news": false
+      },
+      {
+        "id": 1545,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-plant_manager",
@@ -120,6 +131,7 @@
     ],
     "here_as": [
       "presiding",
+      "visitor",
       "visitor",
       "visitor",
       "visitor",
@@ -830,7 +842,7 @@
     "newspaper": null,
     "people": [
       {
-        "id": 1601,
+        "id": 1617,
         "ambient_slot": null,
         "name": "Nell Yates",
         "role_key": "occupation-gp",
@@ -1472,7 +1484,7 @@
     "newspaper": null,
     "people": [
       {
-        "id": 1291,
+        "id": 1307,
         "ambient_slot": null,
         "name": "Ivo Tamsin",
         "role_key": "occupation-teacher",
@@ -1483,7 +1495,7 @@
         "has_news": false
       },
       {
-        "id": 1600,
+        "id": 1616,
         "ambient_slot": null,
         "name": "Benno Nash",
         "role_key": "occupation-head_teacher",
@@ -2343,7 +2355,7 @@
         "late_night": false,
         "available": true,
         "blocked_key": null,
-        "risk": 0.135705392186196
+        "risk": 0.13785530208332228
       }
     ],
     "town_data": null,
@@ -2353,7 +2365,7 @@
     "newspaper": null,
     "people": [
       {
-        "id": 1296,
+        "id": 1312,
         "ambient_slot": null,
         "name": "Jasper Garrow",
         "role_key": "occupation-plant_manager",
@@ -2362,10 +2374,22 @@
         "rumoured": false,
         "can_talk": true,
         "has_news": false
+      },
+      {
+        "id": 1619,
+        "ambient_slot": null,
+        "name": "Goran Kader",
+        "role_key": "occupation-shop_steward",
+        "tier": "named",
+        "level": "heard",
+        "rumoured": false,
+        "can_talk": true,
+        "has_news": false
       }
     ],
     "here_as": [
-      "presiding"
+      "presiding",
+      "works"
     ],
     "interior": {
       "also": [

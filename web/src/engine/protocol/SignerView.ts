@@ -7,6 +7,8 @@ import type { PostDto } from "./PostDto";
 export type SignerView = { office: PostDto, 
 /**
  * `sign` | `lean_sign` | `undecided` | `lean_veto` | `veto` (Fluent
- * `signer-<lean>`).
+ * `signer-<lean>`). When the player holds the office and the bill is
+ * pending: what they declared (`sign`, `veto`), else `absent` (owner,
+ * 2026-12-16: a silent signer is absent).
  */
 lean: string, };
