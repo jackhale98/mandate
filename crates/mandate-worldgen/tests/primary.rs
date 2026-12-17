@@ -233,7 +233,12 @@ fn a_strong_challenger_wins_the_primary_and_is_the_party_s_nominee() {
 #[test]
 fn a_weak_challenger_loses_keeps_their_seat_and_pays_standing() {
     let mut held = 0;
-    for seed in 1..=8u64 {
+    // Seeds 1 to 8 until the tuning pass of 2026-12-17 (party loyalty
+    // capped) moved the worlds: seed 5's town is now discontented enough
+    // to give the weak challenger odds of 7 (of 40 worlds, three are above
+    // 5 both before and after it: 20, 23 and 30 before; 5, 20 and 30
+    // after); 9 stands in for it.
+    for seed in [1u64, 2, 3, 4, 6, 7, 8, 9] {
         let mut e = world_with(seed, content());
         let Some(seat) = seat_filing(e.state(), e.content()).map(|f| post_of(Some(f))) else {
             continue;

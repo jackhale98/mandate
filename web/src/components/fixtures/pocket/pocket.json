@@ -3,88 +3,88 @@
   "arcs": [
     {
       "args": {
-        "above": "Ferreland",
-        "away": "320",
+        "above": "Loreshire",
+        "away": "375",
         "chamber_key": "talk-body-council",
-        "clock_day": "5",
+        "clock_day": "4",
         "clock_month_key": "month-3",
         "crisis_key": "crisis-disaster_recovery",
         "day": "1",
-        "hall": "Queens Cross",
-        "homes": "264",
-        "hood": "East Hill",
+        "hall": "Bridgegate",
+        "homes": "279",
+        "hood": "Orchardfield",
         "month_key": "month-2",
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
-        "official": "Jory Ormeley",
+        "official": "Nadia Gallowaywood",
         "official_cast": "yes",
         "official_role_key": "role-mayor",
-        "organiser": "Hedda Thatchson",
+        "organiser": "Sana Vargawell",
         "organiser_role_key": "occupation-shopkeeper",
-        "place": "Belenwick",
-        "player": "Ilse Brackenson",
-        "region": "Ferreland",
+        "place": "Halobridge",
+        "player": "Selma Rookley",
+        "region": "Loreshire",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
         "repaired": "0",
-        "town": "Belenwick",
+        "town": "Halobridge",
         "weeks": "1",
         "year": "2020"
       },
       "at": {
-        "id": 7,
+        "id": 8,
         "kind": "municipality",
-        "name": "Belenwick",
+        "name": "Halobridge",
         "name_key": "jurisdiction-municipality",
         "tier": "local"
       },
       "clock": {
-        "days_left": 8,
+        "days_left": 18,
         "due": {
-          "day": 5,
-          "day_number": 737363,
+          "day": 4,
+          "day_number": 737362,
           "month": 3,
           "year": 2020
         },
         "text": {
           "args": {
-            "days": "8"
+            "days": "18"
           },
           "key": "now-clock-days"
         }
       },
       "id": 0,
       "open_beats": 3,
-      "place": "Belenwick",
+      "place": "Halobridge",
       "stage": {
         "args": {
-          "above": "Ferreland",
-          "away": "320",
+          "above": "Loreshire",
+          "away": "375",
           "chamber_key": "talk-body-council",
-          "clock_day": "5",
+          "clock_day": "4",
           "clock_month_key": "month-3",
           "crisis_key": "crisis-disaster_recovery",
           "day": "1",
-          "hall": "Queens Cross",
-          "homes": "264",
-          "hood": "East Hill",
+          "hall": "Bridgegate",
+          "homes": "279",
+          "hood": "Orchardfield",
           "month_key": "month-2",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
-          "official": "Jory Ormeley",
+          "official": "Nadia Gallowaywood",
           "official_cast": "yes",
           "official_role_key": "role-mayor",
-          "organiser": "Hedda Thatchson",
+          "organiser": "Sana Vargawell",
           "organiser_role_key": "occupation-shopkeeper",
-          "place": "Belenwick",
-          "player": "Ilse Brackenson",
-          "region": "Ferreland",
+          "place": "Halobridge",
+          "player": "Selma Rookley",
+          "region": "Loreshire",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
           "repaired": "0",
-          "town": "Belenwick",
+          "town": "Halobridge",
           "weeks": "1",
           "year": "2020"
         },
@@ -96,148 +96,8 @@
   "asks": [
     {
       "args": {
-        "asker": "Bram Pikewell",
-        "asker_hood": "Queens Cross",
-        "asker_occupation": "organiser",
-        "asker_role_key": "occupation-organiser",
-        "chamber_key": "talk-body-council",
-        "crisis_key": "ask-crisis-disaster_recovery",
-        "days": "0",
-        "history": "none",
-        "nation_chamber_key": "talk-body-house",
-        "nation_office_key": "talk-office-president",
-        "office_key": "talk-office-mayor",
-        "player": "Ilse Brackenson",
-        "region": "Ferreland",
-        "region_chamber_key": "talk-body-regional-assembly",
-        "region_office_key": "talk-office-governor",
-        "town": "Belenwick"
-      },
-      "asker": {
-        "person": {
-          "ambient_slot": null,
-          "can_talk": true,
-          "has_news": true,
-          "id": 1420,
-          "level": "heard",
-          "name": "Bram Pikewell",
-          "role_key": "occupation-organiser",
-          "rumoured": false,
-          "tier": "named"
-        },
-        "type": "person"
-      },
-      "big": false,
-      "break_lines": [
-        {
-          "args": {
-            "delta": "−10",
-            "name": "Bram Pikewell"
-          },
-          "key": "effect-opinion",
-          "tone": "cost"
-        },
-        {
-          "args": {
-            "delta": "−0.6",
-            "hood": "Queens Cross"
-          },
-          "key": "effect-approval-hood",
-          "tone": "cost"
-        }
-      ],
-      "days_left": 0,
-      "decline_lines": [
-        {
-          "args": {
-            "delta": "−3",
-            "name": "Bram Pikewell"
-          },
-          "key": "effect-opinion",
-          "tone": "cost"
-        }
-      ],
-      "detail_key": "ask-town-hall-here-detail",
-      "due": {
-        "day": 12,
-        "day_number": 737370,
-        "month": 3,
-        "year": 2020
-      },
-      "due_this_turn": true,
-      "history": "none",
-      "how": {
-        "action": "town_hall",
-        "here": true,
-        "late_night": false,
-        "neighborhood": 94,
-        "to": {
-          "kind_key": "community_centre",
-          "location": {
-            "place": 128,
-            "type": "place"
-          },
-          "name": "",
-          "neighborhood": 94,
-          "neighborhood_name": "Queens Cross"
-        }
-      },
-      "id": 1,
-      "keep_lines": [
-        {
-          "args": {
-            "delta": "+8",
-            "name": "Bram Pikewell"
-          },
-          "key": "effect-opinion",
-          "tone": "gain"
-        },
-        {
-          "args": {
-            "delta": "+1",
-            "hood": "Queens Cross"
-          },
-          "key": "effect-approval-hood",
-          "tone": "gain"
-        }
-      ],
-      "need_key": "ask-town-hall-here-need",
-      "needs": [
-        {
-          "kind": "town_hall",
-          "progress": null,
-          "state": "current",
-          "watch": false
-        }
-      ],
-      "odds": null,
-      "opened": {
-        "day": 1,
-        "day_number": 737331,
-        "month": 2,
-        "year": 2020
-      },
-      "outcome_key": null,
-      "person": null,
-      "progress": null,
-      "promise": false,
-      "public": true,
-      "resolved_on": null,
-      "respond_by": {
-        "day": 25,
-        "day_number": 737355,
-        "month": 2,
-        "year": 2020
-      },
-      "status": "offered",
-      "template": "ask.town_hall_here",
-      "title_key": "ask-town-hall-here",
-      "unanswered": false
-    },
-    {
-      "args": {
-        "asker": "Hedda Thatchson",
-        "asker_hood": "East Hill",
+        "asker": "Sana Vargawell",
+        "asker_hood": "Orchardfield",
         "asker_occupation": "shopkeeper",
         "asker_role_key": "occupation-shopkeeper",
         "chamber_key": "talk-body-council",
@@ -247,22 +107,22 @@
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
-        "official": "Jory Ormeley",
+        "official": "Nadia Gallowaywood",
         "official_role_key": "role-mayor",
-        "player": "Ilse Brackenson",
-        "region": "Ferreland",
+        "player": "Selma Rookley",
+        "region": "Loreshire",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
-        "town": "Belenwick"
+        "town": "Halobridge"
       },
       "asker": {
         "person": {
           "ambient_slot": null,
           "can_talk": false,
           "has_news": true,
-          "id": 1418,
-          "level": "known",
-          "name": "Hedda Thatchson",
+          "id": 1402,
+          "level": "heard",
+          "name": "Sana Vargawell",
           "role_key": "occupation-shopkeeper",
           "rumoured": false,
           "tier": "named"
@@ -274,7 +134,7 @@
         {
           "args": {
             "delta": "−10",
-            "name": "Hedda Thatchson"
+            "name": "Sana Vargawell"
           },
           "key": "effect-opinion",
           "tone": "cost"
@@ -285,7 +145,7 @@
         {
           "args": {
             "delta": "−4",
-            "name": "Hedda Thatchson"
+            "name": "Sana Vargawell"
           },
           "key": "effect-opinion",
           "tone": "cost"
@@ -293,8 +153,8 @@
       ],
       "detail_key": "ask-flood-shelter-detail",
       "due": {
-        "day": 25,
-        "day_number": 737355,
+        "day": 14,
+        "day_number": 737344,
         "month": 2,
         "year": 2020
       },
@@ -304,20 +164,20 @@
         "action": "talk",
         "here": false,
         "late_night": false,
-        "neighborhood": 90,
+        "neighborhood": 100,
         "to": {
-          "kind_key": "market",
+          "kind_key": "town_hall",
           "location": {
-            "place": 125,
+            "place": 132,
             "type": "place"
           },
           "name": "",
-          "neighborhood": 90,
+          "neighborhood": 100,
           "neighborhood_args": {
-            "centre_town": "Belenwick"
+            "centre_town": "Halobridge"
           },
           "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Belenwick"
+          "neighborhood_name": "Halobridge"
         }
       },
       "id": 2,
@@ -325,7 +185,7 @@
         {
           "args": {
             "delta": "+10",
-            "name": "Hedda Thatchson"
+            "name": "Sana Vargawell"
           },
           "key": "effect-opinion",
           "tone": "gain"
@@ -333,7 +193,7 @@
         {
           "args": {
             "delta": "+1",
-            "hood": "East Hill"
+            "hood": "Orchardfield"
           },
           "key": "effect-approval-hood",
           "tone": "gain"
@@ -360,9 +220,9 @@
         "ambient_slot": null,
         "can_talk": false,
         "has_news": true,
-        "id": 85,
+        "id": 1028,
         "level": "known",
-        "name": "Jory Ormeley",
+        "name": "Nadia Gallowaywood",
         "role_key": "role-mayor",
         "rumoured": false,
         "tier": "principal"
@@ -372,8 +232,8 @@
       "public": false,
       "resolved_on": null,
       "respond_by": {
-        "day": 25,
-        "day_number": 737355,
+        "day": 14,
+        "day_number": 737344,
         "month": 2,
         "year": 2020
       },
@@ -383,12 +243,129 @@
       "unanswered": false
     }
   ],
-  "asks_due_soon": 2,
+  "asks_due_soon": 1,
   "asks_recent": [
     {
       "args": {
-        "asker": "Jonah Holliswood",
-        "asker_hood": "East Hill",
+        "asker": "Imre Rasku",
+        "asker_hood": "Churchfield",
+        "asker_occupation": "journalist",
+        "asker_role_key": "occupation-journalist",
+        "chamber_key": "talk-body-council",
+        "crisis_key": "ask-crisis-disaster_recovery",
+        "days": "0",
+        "history": "none",
+        "nation_chamber_key": "talk-body-house",
+        "nation_office_key": "talk-office-president",
+        "office_key": "talk-office-mayor",
+        "player": "Selma Rookley",
+        "region": "Loreshire",
+        "region_chamber_key": "talk-body-regional-assembly",
+        "region_office_key": "talk-office-governor",
+        "town": "Halobridge"
+      },
+      "asker": {
+        "person": {
+          "ambient_slot": null,
+          "can_talk": false,
+          "has_news": false,
+          "id": 1406,
+          "level": "known",
+          "name": "Imre Rasku",
+          "role_key": "occupation-journalist",
+          "rumoured": false,
+          "tier": "named"
+        },
+        "type": "person"
+      },
+      "big": false,
+      "break_lines": [
+        {
+          "args": {
+            "delta": "−10",
+            "name": "Imre Rasku"
+          },
+          "key": "effect-opinion",
+          "tone": "cost"
+        },
+        {
+          "args": {
+            "delta": "−0.4",
+            "who_key": "effect-who-town"
+          },
+          "key": "effect-approval",
+          "tone": "cost"
+        }
+      ],
+      "days_left": 0,
+      "decline_lines": [],
+      "detail_key": "ask-say-something-detail",
+      "due": {
+        "day": 11,
+        "day_number": 737341,
+        "month": 2,
+        "year": 2020
+      },
+      "due_this_turn": false,
+      "event": 3565,
+      "history": "none",
+      "how": null,
+      "id": 1,
+      "keep_lines": [
+        {
+          "args": {
+            "delta": "+6",
+            "name": "Imre Rasku"
+          },
+          "key": "effect-opinion",
+          "tone": "gain"
+        },
+        {
+          "args": {
+            "delta": "+0.4",
+            "who_key": "effect-who-town"
+          },
+          "key": "effect-approval",
+          "tone": "gain"
+        }
+      ],
+      "need_key": "ask-say-something-need",
+      "needs": [
+        {
+          "kind": "statement",
+          "progress": null,
+          "state": "current",
+          "watch": false
+        }
+      ],
+      "odds": null,
+      "opened": {
+        "day": 1,
+        "day_number": 737331,
+        "month": 2,
+        "year": 2020
+      },
+      "outcome_key": null,
+      "person": null,
+      "progress": null,
+      "promise": false,
+      "public": true,
+      "resolved_on": {
+        "day": 12,
+        "day_number": 737342,
+        "month": 2,
+        "year": 2020
+      },
+      "respond_by": null,
+      "status": "declined",
+      "template": "ask.say_something",
+      "title_key": "ask-say-something",
+      "unanswered": true
+    },
+    {
+      "args": {
+        "asker": "Goran Brackenwood",
+        "asker_hood": "Bridgegate",
         "asker_occupation": "business_leader",
         "asker_role_key": "occupation-business_leader",
         "chamber_key": "talk-body-council",
@@ -397,24 +374,24 @@
         "history": "none",
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
-        "newcomer": "Sunniva Okafor",
+        "newcomer": "Anders Nashwell",
         "newcomer_occupation": "plant_manager",
         "newcomer_role_key": "occupation-plant_manager",
         "office_key": "talk-office-mayor",
-        "player": "Ilse Brackenson",
-        "region": "Ferreland",
+        "player": "Selma Rookley",
+        "region": "Loreshire",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
-        "town": "Belenwick"
+        "town": "Halobridge"
       },
       "asker": {
         "person": {
           "ambient_slot": null,
           "can_talk": false,
           "has_news": false,
-          "id": 1423,
-          "level": "heard",
-          "name": "Jonah Holliswood",
+          "id": 1407,
+          "level": "detailed",
+          "name": "Goran Brackenwood",
           "role_key": "occupation-business_leader",
           "rumoured": false,
           "tier": "principal"
@@ -426,7 +403,7 @@
         {
           "args": {
             "delta": "−8",
-            "name": "Jonah Holliswood"
+            "name": "Goran Brackenwood"
           },
           "key": "effect-opinion",
           "tone": "cost"
@@ -436,13 +413,13 @@
       "decline_lines": [],
       "detail_key": "ask-meet-the-newcomer-detail",
       "due": {
-        "day": 10,
-        "day_number": 737340,
+        "day": 24,
+        "day_number": 737354,
         "month": 2,
         "year": 2020
       },
       "due_this_turn": false,
-      "event": 3594,
+      "event": 3564,
       "history": "none",
       "how": null,
       "id": 0,
@@ -450,7 +427,7 @@
         {
           "args": {
             "delta": "+6",
-            "name": "Jonah Holliswood"
+            "name": "Goran Brackenwood"
           },
           "key": "effect-opinion",
           "tone": "gain"
@@ -458,7 +435,7 @@
         {
           "args": {
             "delta": "+5",
-            "name": "Sunniva Okafor"
+            "name": "Anders Nashwell"
           },
           "key": "effect-opinion",
           "tone": "gain"
@@ -475,8 +452,8 @@
       ],
       "odds": null,
       "opened": {
-        "day": 11,
-        "day_number": 737310,
+        "day": 25,
+        "day_number": 737324,
         "month": 1,
         "year": 2020
       },
@@ -486,9 +463,9 @@
       "promise": false,
       "public": false,
       "resolved_on": {
-        "day": 26,
-        "day_number": 737325,
-        "month": 1,
+        "day": 9,
+        "day_number": 737339,
+        "month": 2,
         "year": 2020
       },
       "respond_by": null,
@@ -506,31 +483,31 @@
     "month": 2,
     "year": 2020
   },
-  "days_to_election": 251,
+  "days_to_election": 262,
   "decisions": [
     {
       "aftermath": null,
       "args": {
         "chamber_key": "talk-body-council",
         "crisis_key": "crisis-disaster_recovery",
-        "hood": "East Hill",
+        "hood": "Orchardfield",
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
-        "official": "Jory Ormeley",
+        "official": "Nadia Gallowaywood",
         "official_role_key": "role-mayor",
-        "organiser": "Hedda Thatchson",
+        "organiser": "Sana Vargawell",
         "organiser_role_key": "occupation-shopkeeper",
-        "player": "Ilse Brackenson",
-        "region": "Ferreland",
+        "player": "Selma Rookley",
+        "region": "Loreshire",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
-        "town": "Belenwick"
+        "town": "Halobridge"
       },
       "days_left": 0,
       "deadline": {
-        "day": 25,
-        "day_number": 737355,
+        "day": 14,
+        "day_number": 737344,
         "month": 2,
         "year": 2020
       },
@@ -559,7 +536,7 @@
             {
               "args": {
                 "delta": "+8",
-                "name": "Hedda Thatchson"
+                "name": "Sana Vargawell"
               },
               "key": "effect-opinion",
               "tone": "gain"
@@ -567,7 +544,7 @@
             {
               "args": {
                 "delta": "+2",
-                "hood": "East Hill"
+                "hood": "Orchardfield"
               },
               "key": "effect-approval-hood",
               "tone": "gain"
@@ -593,7 +570,7 @@
             {
               "args": {
                 "delta": "+3",
-                "name": "Hedda Thatchson"
+                "name": "Sana Vargawell"
               },
               "key": "effect-opinion",
               "tone": "gain"
@@ -601,7 +578,7 @@
             {
               "args": {
                 "delta": "+1",
-                "hood": "East Hill"
+                "hood": "Orchardfield"
               },
               "key": "effect-approval-hood",
               "tone": "gain"
@@ -617,7 +594,7 @@
             {
               "args": {
                 "delta": "−6",
-                "name": "Hedda Thatchson"
+                "name": "Sana Vargawell"
               },
               "key": "effect-opinion",
               "tone": "cost"
@@ -625,7 +602,7 @@
             {
               "args": {
                 "delta": "−1",
-                "hood": "East Hill"
+                "hood": "Orchardfield"
               },
               "key": "effect-approval-hood",
               "tone": "cost"
@@ -652,9 +629,9 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": true,
-          "id": 1418,
-          "level": "known",
-          "name": "Hedda Thatchson",
+          "id": 1402,
+          "level": "heard",
+          "name": "Sana Vargawell",
           "role_key": "occupation-shopkeeper",
           "rumoured": false,
           "tier": "named"
@@ -663,9 +640,9 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": true,
-          "id": 85,
+          "id": 1028,
           "level": "known",
-          "name": "Jory Ormeley",
+          "name": "Nadia Gallowaywood",
           "role_key": "role-mayor",
           "rumoured": false,
           "tier": "principal"
@@ -679,33 +656,33 @@
         },
         {
           "args": {
-            "above": "Ferreland",
-            "away": "320",
+            "above": "Loreshire",
+            "away": "375",
             "chamber_key": "talk-body-council",
-            "clock_day": "5",
+            "clock_day": "4",
             "clock_month_key": "month-3",
             "crisis_key": "crisis-disaster_recovery",
             "day": "1",
-            "hall": "Queens Cross",
-            "homes": "264",
-            "hood": "East Hill",
+            "hall": "Bridgegate",
+            "homes": "279",
+            "hood": "Orchardfield",
             "month_key": "month-2",
             "nation_chamber_key": "talk-body-house",
             "nation_office_key": "talk-office-president",
             "office_key": "talk-office-mayor",
-            "official": "Jory Ormeley",
+            "official": "Nadia Gallowaywood",
             "official_cast": "yes",
             "official_role_key": "role-mayor",
-            "organiser": "Hedda Thatchson",
+            "organiser": "Sana Vargawell",
             "organiser_role_key": "occupation-shopkeeper",
-            "place": "Belenwick",
-            "player": "Ilse Brackenson",
-            "region": "Ferreland",
+            "place": "Halobridge",
+            "player": "Selma Rookley",
+            "region": "Loreshire",
             "region_chamber_key": "talk-body-regional-assembly",
             "region_office_key": "talk-office-governor",
             "repaired": "0",
             "title_key": "arc-flood",
-            "town": "Belenwick",
+            "town": "Halobridge",
             "weeks": "1",
             "year": "2020"
           },
@@ -719,43 +696,43 @@
         "place": {
           "kind_key": "streets",
           "location": {
-            "neighborhood": 91,
+            "neighborhood": 101,
             "type": "street"
           },
           "name": "",
-          "neighborhood": 91,
-          "neighborhood_name": "East Hill"
+          "neighborhood": 101,
+          "neighborhood_name": "Orchardfield"
         }
       },
       "situation_key": "dilemma-flood-money-situation",
       "status": "pending",
       "storyline_args": {
-        "above": "Ferreland",
-        "away": "320",
+        "above": "Loreshire",
+        "away": "375",
         "chamber_key": "talk-body-council",
-        "clock_day": "5",
+        "clock_day": "4",
         "clock_month_key": "month-3",
         "crisis_key": "crisis-disaster_recovery",
         "day": "1",
-        "hall": "Queens Cross",
-        "homes": "264",
-        "hood": "East Hill",
+        "hall": "Bridgegate",
+        "homes": "279",
+        "hood": "Orchardfield",
         "month_key": "month-2",
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
-        "official": "Jory Ormeley",
+        "official": "Nadia Gallowaywood",
         "official_cast": "yes",
         "official_role_key": "role-mayor",
-        "organiser": "Hedda Thatchson",
+        "organiser": "Sana Vargawell",
         "organiser_role_key": "occupation-shopkeeper",
-        "place": "Belenwick",
-        "player": "Ilse Brackenson",
-        "region": "Ferreland",
+        "place": "Halobridge",
+        "player": "Selma Rookley",
+        "region": "Loreshire",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
         "repaired": "0",
-        "town": "Belenwick",
+        "town": "Halobridge",
         "weeks": "1",
         "year": "2020"
       },
@@ -769,8 +746,8 @@
       "attended": false,
       "cost": null,
       "date": {
-        "day": 25,
-        "day_number": 737355,
+        "day": 14,
+        "day_number": 737344,
         "month": 2,
         "year": 2020
       },
@@ -780,7 +757,7 @@
       "main": false,
       "name": {
         "args": {
-          "town": "Belenwick"
+          "town": "Halobridge"
         },
         "key": "cal-market-day"
       },
@@ -790,19 +767,19 @@
       "place": {
         "kind_key": "market",
         "location": {
-          "place": 125,
+          "place": 136,
           "type": "place"
         },
         "name": "",
-        "neighborhood": 90,
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Belenwick"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Belenwick"
+        "neighborhood_name": "Halobridge"
       },
       "today": true,
-      "weekday_key": "weekday-tue"
+      "weekday_key": "weekday-fri"
     }
   ],
   "half_slot_left": false,
@@ -816,13 +793,13 @@
       "level": "known",
       "stale": false
     },
-    "gov_approval": 0.55,
-    "monthly_rent": 820.0,
+    "gov_approval": 0.6000000000000001,
+    "monthly_rent": 1040.0,
     "top_concern_keys": [
-      "concern-young-leaving",
-      "concern-recovery"
+      "concern-recovery",
+      "concern-development"
     ],
-    "unemployment": 0.03
+    "unemployment": 0.05
   },
   "in_campaign": false,
   "late_night_available": true,
@@ -841,110 +818,40 @@
   "location": {
     "kind_key": "community_centre",
     "location": {
-      "place": 128,
+      "place": 139,
       "type": "place"
     },
     "name": "",
-    "neighborhood": 94,
-    "neighborhood_name": "Queens Cross"
+    "neighborhood": 104,
+    "neighborhood_name": "Bridgegate"
   },
-  "mandate": 73.9205551147461,
+  "mandate": 67.15321350097656,
   "money": 5000.0,
-  "needs_count": 3,
+  "needs_count": 2,
   "needs_you": [
-    {
-      "arc": null,
-      "args": {
-        "asker": "Bram Pikewell",
-        "asker_hood": "Queens Cross",
-        "asker_occupation": "organiser",
-        "asker_role_key": "occupation-organiser",
-        "chamber_key": "talk-body-council",
-        "crisis_key": "ask-crisis-disaster_recovery",
-        "days": "0",
-        "history": "none",
-        "nation_chamber_key": "talk-body-house",
-        "nation_office_key": "talk-office-president",
-        "office_key": "talk-office-mayor",
-        "player": "Ilse Brackenson",
-        "region": "Ferreland",
-        "region_chamber_key": "talk-body-regional-assembly",
-        "region_office_key": "talk-office-governor",
-        "town": "Belenwick"
-      },
-      "days_left": 0,
-      "due": {
-        "day": 25,
-        "day_number": 737355,
-        "month": 2,
-        "year": 2020
-      },
-      "kind": "ask_offer",
-      "target": {
-        "id": 1,
-        "type": "ask"
-      },
-      "title_key": "ask-town-hall-here"
-    },
-    {
-      "arc": 0,
-      "args": {
-        "asker": "Hedda Thatchson",
-        "asker_hood": "East Hill",
-        "asker_occupation": "shopkeeper",
-        "asker_role_key": "occupation-shopkeeper",
-        "chamber_key": "talk-body-council",
-        "crisis_key": "ask-crisis-disaster_recovery",
-        "days": "0",
-        "history": "none",
-        "nation_chamber_key": "talk-body-house",
-        "nation_office_key": "talk-office-president",
-        "office_key": "talk-office-mayor",
-        "official": "Jory Ormeley",
-        "official_role_key": "role-mayor",
-        "player": "Ilse Brackenson",
-        "region": "Ferreland",
-        "region_chamber_key": "talk-body-regional-assembly",
-        "region_office_key": "talk-office-governor",
-        "town": "Belenwick"
-      },
-      "days_left": 0,
-      "due": {
-        "day": 25,
-        "day_number": 737355,
-        "month": 2,
-        "year": 2020
-      },
-      "kind": "ask_offer",
-      "target": {
-        "id": 2,
-        "type": "ask"
-      },
-      "title_key": "ask-flood-shelter"
-    },
     {
       "arc": 0,
       "args": {
         "chamber_key": "talk-body-council",
         "crisis_key": "crisis-disaster_recovery",
-        "hood": "East Hill",
+        "hood": "Orchardfield",
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
-        "official": "Jory Ormeley",
+        "official": "Nadia Gallowaywood",
         "official_role_key": "role-mayor",
-        "organiser": "Hedda Thatchson",
+        "organiser": "Sana Vargawell",
         "organiser_role_key": "occupation-shopkeeper",
-        "player": "Ilse Brackenson",
-        "region": "Ferreland",
+        "player": "Selma Rookley",
+        "region": "Loreshire",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
-        "town": "Belenwick"
+        "town": "Halobridge"
       },
       "days_left": 0,
       "due": {
-        "day": 25,
-        "day_number": 737355,
+        "day": 14,
+        "day_number": 737344,
         "month": 2,
         "year": 2020
       },
@@ -954,40 +861,76 @@
         "type": "decision"
       },
       "title_key": "dilemma-flood-money"
+    },
+    {
+      "arc": 0,
+      "args": {
+        "asker": "Sana Vargawell",
+        "asker_hood": "Orchardfield",
+        "asker_occupation": "shopkeeper",
+        "asker_role_key": "occupation-shopkeeper",
+        "chamber_key": "talk-body-council",
+        "crisis_key": "ask-crisis-disaster_recovery",
+        "days": "0",
+        "history": "none",
+        "nation_chamber_key": "talk-body-house",
+        "nation_office_key": "talk-office-president",
+        "office_key": "talk-office-mayor",
+        "official": "Nadia Gallowaywood",
+        "official_role_key": "role-mayor",
+        "player": "Selma Rookley",
+        "region": "Loreshire",
+        "region_chamber_key": "talk-body-regional-assembly",
+        "region_office_key": "talk-office-governor",
+        "town": "Halobridge"
+      },
+      "days_left": 0,
+      "due": {
+        "day": 14,
+        "day_number": 737344,
+        "month": 2,
+        "year": 2020
+      },
+      "kind": "ask_offer",
+      "target": {
+        "id": 2,
+        "type": "ask"
+      },
+      "title_key": "ask-flood-shelter"
     }
   ],
   "news": [
     {
       "about_you": false,
       "args": {
-        "above": "Ferreland",
-        "away": "320",
+        "above": "Loreshire",
+        "away": "375",
         "chamber_key": "talk-body-council",
-        "clock_day": "5",
+        "clock_day": "4",
         "clock_month_key": "month-3",
         "crisis_key": "crisis-disaster_recovery",
         "day": "1",
-        "hall": "Queens Cross",
+        "hall": "Bridgegate",
         "headline_key": "headline-arc-flood-struck",
-        "homes": "264",
-        "hood": "East Hill",
+        "homes": "279",
+        "hood": "Orchardfield",
         "month_key": "month-2",
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
-        "official": "Jory Ormeley",
+        "official": "Nadia Gallowaywood",
         "official_cast": "yes",
         "official_role_key": "role-mayor",
         "ok": "yes",
-        "organiser": "Hedda Thatchson",
+        "organiser": "Sana Vargawell",
         "organiser_role_key": "occupation-shopkeeper",
-        "place": "Belenwick",
-        "player": "Ilse Brackenson",
-        "region": "Ferreland",
+        "place": "Halobridge",
+        "player": "Selma Rookley",
+        "region": "Loreshire",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
         "repaired": "0",
-        "town": "Belenwick",
+        "town": "Halobridge",
         "weeks": "1",
         "year": "2020"
       },
@@ -997,16 +940,16 @@
         "month": 2,
         "year": 2020
       },
-      "event": 3631,
+      "event": 3560,
       "framing": "straight",
       "headline_key": "headline-arc-flood-struck",
-      "id": 16,
+      "id": 20,
       "outlet": {
-        "credibility": "medium",
-        "id": 7,
+        "credibility": "high",
+        "id": 8,
         "kind": "town",
         "name_key": "outlet-local_paper",
-        "place": "The Belenwick Herald"
+        "place": "The Halobridge Herald"
       }
     },
     {
@@ -1014,7 +957,7 @@
       "args": {
         "hazard_key": "hazard-flood",
         "severity": "90",
-        "town": "Belenwick"
+        "town": "Halobridge"
       },
       "date": {
         "day": 1,
@@ -1022,16 +965,42 @@
         "month": 2,
         "year": 2020
       },
-      "event": 3619,
+      "event": 3536,
       "framing": "straight",
       "headline_key": "headline-disaster",
-      "id": 9,
+      "id": 13,
       "outlet": {
-        "credibility": "medium",
-        "id": 7,
+        "credibility": "high",
+        "id": 8,
         "kind": "town",
         "name_key": "outlet-local_paper",
-        "place": "The Belenwick Herald"
+        "place": "The Halobridge Herald"
+      }
+    },
+    {
+      "about_you": false,
+      "args": {
+        "no": "0",
+        "policy_key": "policy-affordable-housing",
+        "town": "Halobridge",
+        "yes": "5"
+      },
+      "date": {
+        "day": 1,
+        "day_number": 737331,
+        "month": 2,
+        "year": 2020
+      },
+      "event": 3513,
+      "framing": "straight",
+      "headline_key": "headline-policy-enacted",
+      "id": 12,
+      "outlet": {
+        "credibility": "high",
+        "id": 8,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Halobridge Herald"
       }
     }
   ],
@@ -1048,49 +1017,49 @@
     "ask": null,
     "bill": null,
     "date": {
-      "day": 5,
-      "day_number": 737363,
+      "day": 4,
+      "day_number": 737362,
       "month": 3,
       "year": 2020
     },
-    "days_left": 8,
+    "days_left": 18,
     "key": "now-next-arc",
     "kind": "arc",
     "title": {
       "args": {
-        "above": "Ferreland",
-        "away": "320",
+        "above": "Loreshire",
+        "away": "375",
         "chamber_key": "talk-body-council",
-        "clock_day": "5",
+        "clock_day": "4",
         "clock_month_key": "month-3",
         "crisis_key": "crisis-disaster_recovery",
         "day": "1",
-        "hall": "Queens Cross",
-        "homes": "264",
-        "hood": "East Hill",
+        "hall": "Bridgegate",
+        "homes": "279",
+        "hood": "Orchardfield",
         "month_key": "month-2",
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
-        "official": "Jory Ormeley",
+        "official": "Nadia Gallowaywood",
         "official_cast": "yes",
         "official_role_key": "role-mayor",
-        "organiser": "Hedda Thatchson",
+        "organiser": "Sana Vargawell",
         "organiser_role_key": "occupation-shopkeeper",
-        "place": "Belenwick",
-        "player": "Ilse Brackenson",
-        "region": "Ferreland",
+        "place": "Halobridge",
+        "player": "Selma Rookley",
+        "region": "Loreshire",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
         "repaired": "0",
-        "town": "Belenwick",
+        "town": "Halobridge",
         "weeks": "1",
         "year": "2020"
       },
       "key": "arc-flood"
     }
   },
-  "notebook_new": 70,
+  "notebook_new": 63,
   "record": 27.60000228881836,
   "record_laws": [],
   "record_presence_ceiling": 60.0,
@@ -1100,348 +1069,300 @@
       "action": "canvass",
       "here": false,
       "late_night": false,
-      "neighborhood": 90,
+      "neighborhood": 100,
       "to": {
         "kind_key": "streets",
         "location": {
-          "neighborhood": 90,
+          "neighborhood": 100,
           "type": "street"
         },
         "name": "",
-        "neighborhood": 90,
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Belenwick"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Belenwick"
+        "neighborhood_name": "Halobridge"
       }
     },
     {
       "action": "canvass",
       "here": false,
       "late_night": false,
-      "neighborhood": 91,
+      "neighborhood": 101,
       "to": {
         "kind_key": "streets",
         "location": {
-          "neighborhood": 91,
+          "neighborhood": 101,
           "type": "street"
         },
         "name": "",
-        "neighborhood": 91,
-        "neighborhood_name": "East Hill"
+        "neighborhood": 101,
+        "neighborhood_name": "Orchardfield"
       }
     },
     {
       "action": "canvass",
       "here": false,
       "late_night": false,
-      "neighborhood": 92,
+      "neighborhood": 102,
       "to": {
         "kind_key": "streets",
         "location": {
-          "neighborhood": 92,
+          "neighborhood": 102,
           "type": "street"
         },
         "name": "",
-        "neighborhood": 92,
-        "neighborhood_name": "Castle Green"
+        "neighborhood": 102,
+        "neighborhood_name": "Abbey Green"
       }
     },
     {
       "action": "canvass",
       "here": false,
       "late_night": false,
-      "neighborhood": 93,
+      "neighborhood": 103,
       "to": {
         "kind_key": "streets",
         "location": {
-          "neighborhood": 93,
+          "neighborhood": 103,
           "type": "street"
         },
         "name": "",
-        "neighborhood": 93,
-        "neighborhood_name": "Westwood"
+        "neighborhood": 103,
+        "neighborhood_name": "Wharfvale"
       }
     },
     {
       "action": "canvass",
       "here": false,
       "late_night": false,
-      "neighborhood": 94,
+      "neighborhood": 104,
       "to": {
         "kind_key": "streets",
         "location": {
-          "neighborhood": 94,
+          "neighborhood": 104,
           "type": "street"
         },
         "name": "",
-        "neighborhood": 94,
-        "neighborhood_name": "Queens Cross"
+        "neighborhood": 104,
+        "neighborhood_name": "Bridgegate"
       }
     },
     {
       "action": "canvass",
       "here": false,
       "late_night": false,
-      "neighborhood": 95,
+      "neighborhood": 105,
       "to": {
         "kind_key": "streets",
         "location": {
-          "neighborhood": 95,
+          "neighborhood": 105,
           "type": "street"
         },
         "name": "",
-        "neighborhood": 95,
-        "neighborhood_name": "Orchardrow"
-      }
-    },
-    {
-      "action": "canvass",
-      "here": false,
-      "late_night": false,
-      "neighborhood": 96,
-      "to": {
-        "kind_key": "streets",
-        "location": {
-          "neighborhood": 96,
-          "type": "street"
-        },
-        "name": "",
-        "neighborhood": 96,
-        "neighborhood_name": "Greentown"
+        "neighborhood": 105,
+        "neighborhood_name": "Churchfield"
       }
     },
     {
       "action": "speech",
       "here": false,
       "late_night": false,
-      "neighborhood": 90,
+      "neighborhood": 100,
       "to": {
         "kind_key": "streets",
         "location": {
-          "neighborhood": 90,
+          "neighborhood": 100,
           "type": "street"
         },
         "name": "",
-        "neighborhood": 90,
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Belenwick"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Belenwick"
+        "neighborhood_name": "Halobridge"
       }
     },
     {
       "action": "speech",
       "here": false,
       "late_night": false,
-      "neighborhood": 91,
+      "neighborhood": 101,
       "to": {
         "kind_key": "streets",
         "location": {
-          "neighborhood": 91,
+          "neighborhood": 101,
           "type": "street"
         },
         "name": "",
-        "neighborhood": 91,
-        "neighborhood_name": "East Hill"
+        "neighborhood": 101,
+        "neighborhood_name": "Orchardfield"
       }
     },
     {
       "action": "speech",
       "here": false,
       "late_night": false,
-      "neighborhood": 92,
+      "neighborhood": 102,
       "to": {
         "kind_key": "streets",
         "location": {
-          "neighborhood": 92,
+          "neighborhood": 102,
           "type": "street"
         },
         "name": "",
-        "neighborhood": 92,
-        "neighborhood_name": "Castle Green"
+        "neighborhood": 102,
+        "neighborhood_name": "Abbey Green"
       }
     },
     {
       "action": "speech",
       "here": false,
       "late_night": false,
-      "neighborhood": 93,
+      "neighborhood": 103,
       "to": {
         "kind_key": "streets",
         "location": {
-          "neighborhood": 93,
+          "neighborhood": 103,
           "type": "street"
         },
         "name": "",
-        "neighborhood": 93,
-        "neighborhood_name": "Westwood"
+        "neighborhood": 103,
+        "neighborhood_name": "Wharfvale"
       }
     },
     {
       "action": "speech",
       "here": false,
       "late_night": false,
-      "neighborhood": 94,
+      "neighborhood": 104,
       "to": {
         "kind_key": "streets",
         "location": {
-          "neighborhood": 94,
+          "neighborhood": 104,
           "type": "street"
         },
         "name": "",
-        "neighborhood": 94,
-        "neighborhood_name": "Queens Cross"
+        "neighborhood": 104,
+        "neighborhood_name": "Bridgegate"
       }
     },
     {
       "action": "speech",
       "here": false,
       "late_night": false,
-      "neighborhood": 95,
+      "neighborhood": 105,
       "to": {
         "kind_key": "streets",
         "location": {
-          "neighborhood": 95,
+          "neighborhood": 105,
           "type": "street"
         },
         "name": "",
-        "neighborhood": 95,
-        "neighborhood_name": "Orchardrow"
-      }
-    },
-    {
-      "action": "speech",
-      "here": false,
-      "late_night": false,
-      "neighborhood": 96,
-      "to": {
-        "kind_key": "streets",
-        "location": {
-          "neighborhood": 96,
-          "type": "street"
-        },
-        "name": "",
-        "neighborhood": 96,
-        "neighborhood_name": "Greentown"
+        "neighborhood": 105,
+        "neighborhood_name": "Churchfield"
       }
     },
     {
       "action": "town_hall",
       "here": false,
       "late_night": false,
-      "neighborhood": 90,
+      "neighborhood": 100,
       "to": {
         "kind_key": "streets",
         "location": {
-          "neighborhood": 90,
+          "neighborhood": 100,
           "type": "street"
         },
         "name": "",
-        "neighborhood": 90,
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Belenwick"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Belenwick"
+        "neighborhood_name": "Halobridge"
       }
     },
     {
       "action": "town_hall",
       "here": false,
       "late_night": false,
-      "neighborhood": 91,
+      "neighborhood": 101,
       "to": {
         "kind_key": "streets",
         "location": {
-          "neighborhood": 91,
+          "neighborhood": 101,
           "type": "street"
         },
         "name": "",
-        "neighborhood": 91,
-        "neighborhood_name": "East Hill"
+        "neighborhood": 101,
+        "neighborhood_name": "Orchardfield"
       }
     },
     {
       "action": "town_hall",
       "here": false,
       "late_night": false,
-      "neighborhood": 92,
+      "neighborhood": 102,
       "to": {
         "kind_key": "streets",
         "location": {
-          "neighborhood": 92,
+          "neighborhood": 102,
           "type": "street"
         },
         "name": "",
-        "neighborhood": 92,
-        "neighborhood_name": "Castle Green"
+        "neighborhood": 102,
+        "neighborhood_name": "Abbey Green"
       }
     },
     {
       "action": "town_hall",
       "here": false,
       "late_night": false,
-      "neighborhood": 93,
+      "neighborhood": 103,
       "to": {
         "kind_key": "streets",
         "location": {
-          "neighborhood": 93,
+          "neighborhood": 103,
           "type": "street"
         },
         "name": "",
-        "neighborhood": 93,
-        "neighborhood_name": "Westwood"
+        "neighborhood": 103,
+        "neighborhood_name": "Wharfvale"
       }
     },
     {
       "action": "town_hall",
       "here": true,
       "late_night": false,
-      "neighborhood": 94,
+      "neighborhood": 104,
       "to": {
         "kind_key": "community_centre",
         "location": {
-          "place": 128,
+          "place": 139,
           "type": "place"
         },
         "name": "",
-        "neighborhood": 94,
-        "neighborhood_name": "Queens Cross"
+        "neighborhood": 104,
+        "neighborhood_name": "Bridgegate"
       }
     },
     {
       "action": "town_hall",
       "here": false,
       "late_night": false,
-      "neighborhood": 95,
+      "neighborhood": 105,
       "to": {
         "kind_key": "streets",
         "location": {
-          "neighborhood": 95,
+          "neighborhood": 105,
           "type": "street"
         },
         "name": "",
-        "neighborhood": 95,
-        "neighborhood_name": "Orchardrow"
-      }
-    },
-    {
-      "action": "town_hall",
-      "here": false,
-      "late_night": false,
-      "neighborhood": 96,
-      "to": {
-        "kind_key": "streets",
-        "location": {
-          "neighborhood": 96,
-          "type": "street"
-        },
-        "name": "",
-        "neighborhood": 96,
-        "neighborhood_name": "Greentown"
+        "neighborhood": 105,
+        "neighborhood_name": "Churchfield"
       }
     },
     {
@@ -1452,16 +1373,16 @@
       "to": {
         "kind_key": "news_office",
         "location": {
-          "place": 130,
+          "place": 141,
           "type": "place"
         },
-        "name": "The Belenwick Herald",
-        "neighborhood": 90,
+        "name": "The Halobridge Herald",
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Belenwick"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Belenwick"
+        "neighborhood_name": "Halobridge"
       }
     },
     {
@@ -1472,16 +1393,16 @@
       "to": {
         "kind_key": "party_office",
         "location": {
-          "place": 123,
+          "place": 134,
           "type": "place"
         },
         "name": "",
-        "neighborhood": 90,
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Belenwick"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Belenwick"
+        "neighborhood_name": "Halobridge"
       }
     },
     {
@@ -1492,16 +1413,16 @@
       "to": {
         "kind_key": "party_office",
         "location": {
-          "place": 123,
+          "place": 134,
           "type": "place"
         },
         "name": "",
-        "neighborhood": 90,
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Belenwick"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Belenwick"
+        "neighborhood_name": "Halobridge"
       }
     },
     {
@@ -1512,16 +1433,16 @@
       "to": {
         "kind_key": "council_chamber",
         "location": {
-          "place": 122,
+          "place": 133,
           "type": "place"
         },
         "name": "",
-        "neighborhood": 90,
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Belenwick"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Belenwick"
+        "neighborhood_name": "Halobridge"
       }
     },
     {
@@ -1532,16 +1453,16 @@
       "to": {
         "kind_key": "diner",
         "location": {
-          "place": 124,
+          "place": 135,
           "type": "place"
         },
-        "name": "Aldo's",
-        "neighborhood": 90,
+        "name": "Rolf's",
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Belenwick"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Belenwick"
+        "neighborhood_name": "Halobridge"
       }
     },
     {
@@ -1552,16 +1473,16 @@
       "to": {
         "kind_key": "council_chamber",
         "location": {
-          "place": 122,
+          "place": 133,
           "type": "place"
         },
         "name": "",
-        "neighborhood": 90,
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Belenwick"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Belenwick"
+        "neighborhood_name": "Halobridge"
       }
     },
     {
@@ -1572,16 +1493,16 @@
       "to": {
         "kind_key": "diner",
         "location": {
-          "place": 124,
+          "place": 135,
           "type": "place"
         },
-        "name": "Aldo's",
-        "neighborhood": 90,
+        "name": "Rolf's",
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Belenwick"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Belenwick"
+        "neighborhood_name": "Halobridge"
       }
     },
     {
@@ -1592,16 +1513,16 @@
       "to": {
         "kind_key": "news_office",
         "location": {
-          "place": 130,
+          "place": 141,
           "type": "place"
         },
-        "name": "The Belenwick Herald",
-        "neighborhood": 90,
+        "name": "The Halobridge Herald",
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Belenwick"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Belenwick"
+        "neighborhood_name": "Halobridge"
       }
     },
     {
@@ -1615,8 +1536,8 @@
           "type": "home"
         },
         "name": "",
-        "neighborhood": 95,
-        "neighborhood_name": "Orchardrow"
+        "neighborhood": 103,
+        "neighborhood_name": "Wharfvale"
       }
     },
     {
@@ -1627,16 +1548,16 @@
       "to": {
         "kind_key": "council_chamber",
         "location": {
-          "place": 122,
+          "place": 133,
           "type": "place"
         },
         "name": "",
-        "neighborhood": 90,
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Belenwick"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Belenwick"
+        "neighborhood_name": "Halobridge"
       }
     },
     {
@@ -1647,16 +1568,16 @@
       "to": {
         "kind_key": "council_chamber",
         "location": {
-          "place": 122,
+          "place": 133,
           "type": "place"
         },
         "name": "",
-        "neighborhood": 90,
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Belenwick"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Belenwick"
+        "neighborhood_name": "Halobridge"
       }
     },
     {
@@ -1667,16 +1588,16 @@
       "to": {
         "kind_key": "council_chamber",
         "location": {
-          "place": 122,
+          "place": 133,
           "type": "place"
         },
         "name": "",
-        "neighborhood": 90,
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Belenwick"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Belenwick"
+        "neighborhood_name": "Halobridge"
       }
     },
     {
@@ -1687,16 +1608,16 @@
       "to": {
         "kind_key": "town_hall",
         "location": {
-          "place": 121,
+          "place": 132,
           "type": "place"
         },
         "name": "",
-        "neighborhood": 90,
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Belenwick"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Belenwick"
+        "neighborhood_name": "Halobridge"
       }
     },
     {
@@ -1707,16 +1628,16 @@
       "to": {
         "kind_key": "town_hall",
         "location": {
-          "place": 121,
+          "place": 132,
           "type": "place"
         },
         "name": "",
-        "neighborhood": 90,
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Belenwick"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Belenwick"
+        "neighborhood_name": "Halobridge"
       }
     },
     {
@@ -1727,16 +1648,16 @@
       "to": {
         "kind_key": "town_hall",
         "location": {
-          "place": 121,
+          "place": 132,
           "type": "place"
         },
         "name": "",
-        "neighborhood": 90,
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Belenwick"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Belenwick"
+        "neighborhood_name": "Halobridge"
       }
     },
     {
@@ -1747,16 +1668,16 @@
       "to": {
         "kind_key": "diner",
         "location": {
-          "place": 124,
+          "place": 135,
           "type": "place"
         },
-        "name": "Aldo's",
-        "neighborhood": 90,
+        "name": "Rolf's",
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Belenwick"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Belenwick"
+        "neighborhood_name": "Halobridge"
       }
     },
     {
@@ -1767,16 +1688,16 @@
       "to": {
         "kind_key": "diner",
         "location": {
-          "place": 124,
+          "place": 135,
           "type": "place"
         },
-        "name": "Aldo's",
-        "neighborhood": 90,
+        "name": "Rolf's",
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Belenwick"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Belenwick"
+        "neighborhood_name": "Halobridge"
       }
     },
     {
@@ -1787,16 +1708,16 @@
       "to": {
         "kind_key": "party_office",
         "location": {
-          "place": 123,
+          "place": 134,
           "type": "place"
         },
         "name": "",
-        "neighborhood": 90,
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Belenwick"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Belenwick"
+        "neighborhood_name": "Halobridge"
       }
     },
     {
@@ -1807,16 +1728,16 @@
       "to": {
         "kind_key": "news_office",
         "location": {
-          "place": 130,
+          "place": 141,
           "type": "place"
         },
-        "name": "The Belenwick Herald",
-        "neighborhood": 90,
+        "name": "The Halobridge Herald",
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Belenwick"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Belenwick"
+        "neighborhood_name": "Halobridge"
       }
     },
     {
@@ -1827,16 +1748,16 @@
       "to": {
         "kind_key": "town_hall",
         "location": {
-          "place": 121,
+          "place": 132,
           "type": "place"
         },
         "name": "",
-        "neighborhood": 90,
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Belenwick"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Belenwick"
+        "neighborhood_name": "Halobridge"
       }
     },
     {
@@ -1847,16 +1768,16 @@
       "to": {
         "kind_key": "town_hall",
         "location": {
-          "place": 121,
+          "place": 132,
           "type": "place"
         },
         "name": "",
-        "neighborhood": 90,
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Belenwick"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Belenwick"
+        "neighborhood_name": "Halobridge"
       }
     },
     {
@@ -1867,16 +1788,16 @@
       "to": {
         "kind_key": "news_office",
         "location": {
-          "place": 130,
+          "place": 141,
           "type": "place"
         },
-        "name": "The Belenwick Herald",
-        "neighborhood": 90,
+        "name": "The Halobridge Herald",
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Belenwick"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Belenwick"
+        "neighborhood_name": "Halobridge"
       }
     }
   ],
@@ -1888,7 +1809,7 @@
     "legal_jeopardy": 0.0,
     "standing": 65.0,
     "threat": 5.0,
-    "viability": 60.33311080932617
+    "viability": 60.33553695678711
   },
   "turn": 3,
   "turn_days": 14,
@@ -1901,9 +1822,9 @@
         "ambient_slot": null,
         "can_talk": false,
         "has_news": false,
-        "id": 1421,
-        "level": "known",
-        "name": "Mina Wade",
+        "id": 1405,
+        "level": "heard",
+        "name": "Felix Hollisley",
         "role_key": "occupation-editor",
         "rumoured": false,
         "tier": "principal"
@@ -1911,16 +1832,16 @@
       "to": {
         "kind_key": "news_office",
         "location": {
-          "place": 130,
+          "place": 141,
           "type": "place"
         },
-        "name": "The Belenwick Herald",
-        "neighborhood": 90,
+        "name": "The Halobridge Herald",
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Belenwick"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Belenwick"
+        "neighborhood_name": "Halobridge"
       },
       "topic": "choice.press.interview"
     },
@@ -1932,9 +1853,9 @@
         "ambient_slot": null,
         "can_talk": false,
         "has_news": false,
-        "id": 1416,
-        "level": "detailed",
-        "name": "Wilma Carr",
+        "id": 1400,
+        "level": "known",
+        "name": "Noor Fennwood",
         "role_key": "occupation-party_chair",
         "rumoured": false,
         "tier": "principal"
@@ -1942,16 +1863,16 @@
       "to": {
         "kind_key": "party_office",
         "location": {
-          "place": 123,
+          "place": 134,
           "type": "place"
         },
         "name": "",
-        "neighborhood": 90,
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Belenwick"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Belenwick"
+        "neighborhood_name": "Halobridge"
       },
       "topic": "choice.fundraise.day"
     },
@@ -1963,9 +1884,9 @@
         "ambient_slot": null,
         "can_talk": false,
         "has_news": false,
-        "id": 1416,
-        "level": "detailed",
-        "name": "Wilma Carr",
+        "id": 1400,
+        "level": "known",
+        "name": "Noor Fennwood",
         "role_key": "occupation-party_chair",
         "rumoured": false,
         "tier": "principal"
@@ -1973,16 +1894,16 @@
       "to": {
         "kind_key": "party_office",
         "location": {
-          "place": 123,
+          "place": 134,
           "type": "place"
         },
         "name": "",
-        "neighborhood": 90,
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Belenwick"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Belenwick"
+        "neighborhood_name": "Halobridge"
       },
       "topic": "choice.fundraise.late"
     },
@@ -1994,9 +1915,9 @@
         "ambient_slot": null,
         "can_talk": false,
         "has_news": false,
-        "id": 1423,
-        "level": "heard",
-        "name": "Jonah Holliswood",
+        "id": 1407,
+        "level": "detailed",
+        "name": "Goran Brackenwood",
         "role_key": "occupation-business_leader",
         "rumoured": false,
         "tier": "principal"
@@ -2004,16 +1925,16 @@
       "to": {
         "kind_key": "diner",
         "location": {
-          "place": 124,
+          "place": 135,
           "type": "place"
         },
-        "name": "Aldo's",
-        "neighborhood": 90,
+        "name": "Rolf's",
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Belenwick"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Belenwick"
+        "neighborhood_name": "Halobridge"
       },
       "topic": "choice.bribe.take"
     },
@@ -2025,9 +1946,9 @@
         "ambient_slot": null,
         "can_talk": false,
         "has_news": false,
-        "id": 1421,
-        "level": "known",
-        "name": "Mina Wade",
+        "id": 1405,
+        "level": "heard",
+        "name": "Felix Hollisley",
         "role_key": "occupation-editor",
         "rumoured": false,
         "tier": "principal"
@@ -2035,16 +1956,16 @@
       "to": {
         "kind_key": "news_office",
         "location": {
-          "place": 130,
+          "place": 141,
           "type": "place"
         },
-        "name": "The Belenwick Herald",
-        "neighborhood": 90,
+        "name": "The Halobridge Herald",
+        "neighborhood": 100,
         "neighborhood_args": {
-          "centre_town": "Belenwick"
+          "centre_town": "Halobridge"
         },
         "neighborhood_key": "ui-hood-centre",
-        "neighborhood_name": "Belenwick"
+        "neighborhood_name": "Halobridge"
       },
       "topic": "choice.leak.file"
     }

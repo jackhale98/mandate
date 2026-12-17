@@ -1,29 +1,27 @@
 {
   "openings": [
     {
-      "town": 18,
-      "town_name": "Gariwick",
+      "town": 23,
+      "town_name": "Ashgate",
       "town_class": "town",
-      "template": "arc.team",
-      "title_key": "arc-team",
+      "template": "arc.zoning",
+      "title_key": "arc-zoning",
       "args": {
-        "backers": "3",
-        "chair": "Odile Rookson",
-        "clock_day": "15",
+        "clock_day": "11",
         "clock_month_key": "month-2",
-        "crowd": "1880",
-        "crowd_share": "3",
+        "concern_key": "concern-housing",
+        "concern_talk_key": "talk-concern-housing",
         "day": "2",
-        "fan": "Selma Ever",
-        "hood": "Gariwick",
-        "member": "Elio Ironfield",
+        "developer": "Stellan Mercerwell",
+        "hall": "Ashgate",
+        "hood": "Ashgate",
+        "member": "Ines Harrowley",
         "member_cast": "yes",
-        "members": "4",
         "month_key": "month-1",
-        "other": "Garton",
-        "pitch": "Gariwick",
-        "place": "Gariwick",
-        "town": "Gariwick",
+        "neighbour": "Bram Holliser",
+        "organiser": "Elan Janssen",
+        "place": "Ashgate",
+        "town": "Ashgate",
         "weeks": "0",
         "year": "2020"
       },
@@ -34,8 +32,104 @@
         "at": {
           "kind": "municipality",
           "tier": "local",
-          "id": 18,
-          "name": "Gariwick",
+          "id": 23,
+          "name": "Ashgate",
+          "name_key": "jurisdiction-municipality"
+        },
+        "constituency_number": 2,
+        "label_key": "body-council",
+        "role_key": "role-councillor"
+      },
+      "stands": false,
+      "opens": {
+        "day_number": 737301,
+        "year": 2020,
+        "month": 1,
+        "day": 2
+      },
+      "pitch_key": "pitch-zoning",
+      "standfirst_key": "pitch-zoning-standfirst",
+      "paper": {
+        "id": 23,
+        "name_key": "outlet-local_paper",
+        "place": "The Ashgate Ledger",
+        "kind": "town",
+        "credibility": "high"
+      },
+      "cast": [
+        {
+          "role": "developer",
+          "id": 1698,
+          "name": "Stellan Mercerwell",
+          "role_key": "occupation-hotel_manager"
+        },
+        {
+          "role": "organiser",
+          "id": 1457,
+          "name": "Elan Janssen",
+          "role_key": "occupation-organiser"
+        },
+        {
+          "role": "neighbour",
+          "id": 1454,
+          "name": "Bram Holliser",
+          "role_key": "occupation-shopkeeper"
+        },
+        {
+          "role": "member",
+          "id": 1165,
+          "name": "Ines Harrowley",
+          "role_key": "role-councillor"
+        }
+      ],
+      "tag": {
+        "template": "arc.zoning",
+        "matter": "sector.retail",
+        "post": "councillor",
+        "town_class": "town"
+      },
+      "picture": {
+        "kind": "hood",
+        "id": 184
+      },
+      "picture_caption_key": "pitch-zoning-picture"
+    },
+    {
+      "town": 15,
+      "town_name": "Bramerport",
+      "town_class": "town",
+      "template": "arc.team",
+      "title_key": "arc-team",
+      "args": {
+        "backers": "4",
+        "chair": "Marek Petrovfield",
+        "clock_day": "15",
+        "clock_month_key": "month-2",
+        "crowd": "1390",
+        "crowd_share": "3",
+        "day": "2",
+        "fan": "Goran Sedge",
+        "hood": "Bramerport",
+        "member": "Cora Sedge",
+        "member_cast": "yes",
+        "members": "4",
+        "month_key": "month-1",
+        "other": "Stratherwick",
+        "pitch": "Bramerport",
+        "place": "Bramerport",
+        "town": "Bramerport",
+        "weeks": "0",
+        "year": "2020"
+      },
+      "live": false,
+      "post": {
+        "kind": "seat",
+        "id": "council",
+        "at": {
+          "kind": "municipality",
+          "tier": "local",
+          "id": 15,
+          "name": "Bramerport",
           "name_key": "jurisdiction-municipality"
         },
         "constituency_number": 1,
@@ -52,164 +146,70 @@
       "pitch_key": "pitch-team",
       "standfirst_key": "pitch-team-standfirst",
       "paper": {
-        "id": 18,
+        "id": 15,
         "name_key": "outlet-local_paper",
-        "place": "The Gariwick Ledger",
-        "kind": "town",
-        "credibility": "high"
-      },
-      "cast": [
-        {
-          "role": "fan",
-          "id": 1400,
-          "name": "Selma Ever",
-          "role_key": "occupation-shopkeeper"
-        },
-        {
-          "role": "chair",
-          "id": 1406,
-          "name": "Odile Rookson",
-          "role_key": "occupation-business_leader"
-        },
-        {
-          "role": "member",
-          "id": 993,
-          "name": "Elio Ironfield",
-          "role_key": "role-councillor"
-        }
-      ],
-      "tag": {
-        "template": "arc.team",
-        "matter": "sector.retail",
-        "post": "councillor",
-        "town_class": "town"
-      },
-      "picture": {
-        "kind": "place",
-        "id": 293
-      },
-      "picture_caption_key": "pitch-team-picture"
-    },
-    {
-      "town": 6,
-      "town_name": "Elderford",
-      "town_class": "city",
-      "template": "arc.water",
-      "title_key": "arc-water",
-      "args": {
-        "clock_day": "8",
-        "clock_month_key": "month-2",
-        "concern_key": "concern-environment",
-        "concern_talk_key": "talk-concern-environment",
-        "day": "1",
-        "doctor": "Pavel Farrow",
-        "founded": "1927",
-        "hood": "Orchard Hill",
-        "industry_key": "industry-food_processing",
-        "jobs": "4304",
-        "manager": "Juno Fenn",
-        "month_key": "month-10",
-        "place": "Elderford",
-        "plant_key": "plant-name-word",
-        "product_key": "product-flour",
-        "site": "Orchard Hill",
-        "stem": "Beacon",
-        "steward": "Jasper Wren",
-        "steward_cast": "yes",
-        "town": "Elderford",
-        "weeks": "65",
-        "works_key": "works-flour_mill",
-        "year": "2018"
-      },
-      "live": false,
-      "post": {
-        "kind": "seat",
-        "id": "council",
-        "at": {
-          "kind": "municipality",
-          "tier": "local",
-          "id": 6,
-          "name": "Elderford",
-          "name_key": "jurisdiction-municipality"
-        },
-        "constituency_number": 9,
-        "label_key": "body-council",
-        "role_key": "role-councillor"
-      },
-      "stands": false,
-      "opens": {
-        "day_number": 737301,
-        "year": 2020,
-        "month": 1,
-        "day": 2
-      },
-      "pitch_key": "pitch-water",
-      "standfirst_key": "pitch-water-standfirst",
-      "paper": {
-        "id": 6,
-        "name_key": "outlet-local_paper",
-        "place": "The Elderford Ledger",
+        "place": "The Bramerport Gazette",
         "kind": "town",
         "credibility": "medium"
       },
       "cast": [
         {
-          "role": "doctor",
-          "id": 1598,
-          "name": "Pavel Farrow",
-          "role_key": "occupation-gp"
+          "role": "fan",
+          "id": 1367,
+          "name": "Goran Sedge",
+          "role_key": "occupation-shopkeeper"
         },
         {
-          "role": "manager",
-          "id": 1273,
-          "name": "Juno Fenn",
-          "role_key": "occupation-plant_manager"
+          "role": "chair",
+          "id": 1374,
+          "name": "Marek Petrovfield",
+          "role_key": "occupation-business_leader"
         },
         {
-          "role": "steward",
-          "id": 1600,
-          "name": "Jasper Wren",
-          "role_key": "occupation-shop_steward"
+          "role": "member",
+          "id": 1130,
+          "name": "Cora Sedge",
+          "role_key": "role-councillor"
         }
       ],
       "tag": {
-        "template": "arc.water",
-        "matter": "sector.retail",
+        "template": "arc.team",
+        "matter": "sector.manufacturing",
         "post": "councillor",
-        "town_class": "city"
+        "town_class": "town"
       },
       "picture": {
         "kind": "place",
-        "id": 115
+        "id": 249
       },
-      "picture_caption_key": "pitch-water-picture"
+      "picture_caption_key": "pitch-team-picture"
     },
     {
-      "town": 18,
-      "town_name": "Gariwick",
+      "town": 15,
+      "town_name": "Bramerport",
       "town_class": "town",
       "template": "arc.rival",
       "title_key": "arc-rival",
       "args": {
-        "ally": "Leif Bakrley",
+        "ally": "Arlo Kell",
         "ally_cast": "yes",
-        "backer": "Gwen Thatchson",
+        "backer": "Sofi Okaforfield",
         "backer_cast": "yes",
-        "chair": "Sunniva Okafor",
+        "chair": "Yara Leachfield",
         "chair_cast": "yes",
         "day": "9",
-        "hall": "Eastside",
+        "hall": "Churchtown",
         "holder_stands": "yes",
-        "margin": "1",
+        "margin": "0",
         "month_key": "month-9",
-        "paper": "The Gariwick Ledger",
+        "paper": "The Bramerport Gazette",
         "paper_cast": "yes",
-        "place": "Gariwick",
+        "place": "Bramerport",
         "race_day": "3",
         "race_month_key": "month-11",
-        "rival": "Hana Orme",
-        "town": "Gariwick",
-        "ward": "Gariwick",
+        "rival": "Cora Sedge",
+        "town": "Bramerport",
+        "ward": "Bramerport",
         "ward_cast": "yes",
         "weeks": "0",
         "year": "2020"
@@ -221,11 +221,11 @@
         "at": {
           "kind": "municipality",
           "tier": "local",
-          "id": 18,
-          "name": "Gariwick",
+          "id": 15,
+          "name": "Bramerport",
           "name_key": "jurisdiction-municipality"
         },
-        "constituency_number": 2,
+        "constituency_number": 5,
         "label_key": "body-council",
         "role_key": "role-councillor"
       },
@@ -239,77 +239,77 @@
       "pitch_key": "pitch-rival",
       "standfirst_key": "pitch-rival-standfirst",
       "paper": {
-        "id": 18,
+        "id": 15,
         "name_key": "outlet-local_paper",
-        "place": "The Gariwick Ledger",
+        "place": "The Bramerport Gazette",
         "kind": "town",
-        "credibility": "high"
+        "credibility": "medium"
       },
       "cast": [
         {
           "role": "rival",
-          "id": 1140,
-          "name": "Hana Orme",
+          "id": 1130,
+          "name": "Cora Sedge",
           "role_key": "role-councillor"
         },
         {
           "role": "chair",
-          "id": 1404,
-          "name": "Sunniva Okafor",
-          "role_key": "occupation-editor"
+          "id": 1373,
+          "name": "Yara Leachfield",
+          "role_key": "occupation-journalist"
         },
         {
           "role": "backer",
-          "id": 1407,
-          "name": "Gwen Thatchson",
-          "role_key": "occupation-union_steward"
+          "id": 1371,
+          "name": "Sofi Okaforfield",
+          "role_key": "occupation-clergy"
         },
         {
           "role": "ally",
-          "id": 1401,
-          "name": "Leif Bakrley",
+          "id": 1368,
+          "name": "Arlo Kell",
           "role_key": "occupation-teacher"
         }
       ],
       "tag": {
         "template": "arc.rival",
-        "matter": "sector.retail",
+        "matter": "sector.manufacturing",
         "post": "councillor",
         "town_class": "town"
       },
       "picture": {
         "kind": "place",
-        "id": 292
+        "id": 248
       },
       "picture_caption_key": "pitch-rival-picture"
     }
   ],
   "challenger": {
-    "town": 18,
-    "town_name": "Gariwick",
+    "town": 15,
+    "town_name": "Bramerport",
     "town_class": "town",
     "template": "arc.rival",
     "title_key": "arc-rival",
     "args": {
-      "ally": "Leif Bakrley",
+      "ally": "Arlo Kell",
       "ally_cast": "yes",
-      "backer": "Gwen Thatchson",
+      "backer": "Sofi Okaforfield",
       "backer_cast": "yes",
-      "chair": "Sunniva Okafor",
+      "chair": "Yara Leachfield",
       "chair_cast": "yes",
       "day": "9",
-      "hall": "Eastside",
+      "hall": "Churchtown",
       "holder_stands": "yes",
-      "margin": "1",
+      "margin": "0",
       "month_key": "month-9",
-      "paper": "The Gariwick Ledger",
+      "paper": "The Bramerport Gazette",
       "paper_cast": "yes",
-      "place": "Gariwick",
+      "place": "Bramerport",
       "race_day": "3",
       "race_month_key": "month-11",
-      "rival": "Hana Orme",
-      "town": "Gariwick",
-      "ward": "Gariwick",
+      "rival": "Cora Sedge",
+      "town": "Bramerport",
+      "ward": "Bramerport",
       "ward_cast": "yes",
       "weeks": "0",
       "year": "2020"
@@ -321,11 +321,11 @@
       "at": {
         "kind": "municipality",
         "tier": "local",
-        "id": 18,
-        "name": "Gariwick",
+        "id": 15,
+        "name": "Bramerport",
         "name_key": "jurisdiction-municipality"
       },
-      "constituency_number": 2,
+      "constituency_number": 5,
       "label_key": "body-council",
       "role_key": "role-councillor"
     },
@@ -339,47 +339,47 @@
     "pitch_key": "pitch-rival",
     "standfirst_key": "pitch-rival-standfirst",
     "paper": {
-      "id": 18,
+      "id": 15,
       "name_key": "outlet-local_paper",
-      "place": "The Gariwick Ledger",
+      "place": "The Bramerport Gazette",
       "kind": "town",
-      "credibility": "high"
+      "credibility": "medium"
     },
     "cast": [
       {
         "role": "rival",
-        "id": 1140,
-        "name": "Hana Orme",
+        "id": 1130,
+        "name": "Cora Sedge",
         "role_key": "role-councillor"
       },
       {
         "role": "chair",
-        "id": 1404,
-        "name": "Sunniva Okafor",
-        "role_key": "occupation-editor"
+        "id": 1373,
+        "name": "Yara Leachfield",
+        "role_key": "occupation-journalist"
       },
       {
         "role": "backer",
-        "id": 1407,
-        "name": "Gwen Thatchson",
-        "role_key": "occupation-union_steward"
+        "id": 1371,
+        "name": "Sofi Okaforfield",
+        "role_key": "occupation-clergy"
       },
       {
         "role": "ally",
-        "id": 1401,
-        "name": "Leif Bakrley",
+        "id": 1368,
+        "name": "Arlo Kell",
         "role_key": "occupation-teacher"
       }
     ],
     "tag": {
       "template": "arc.rival",
-      "matter": "sector.retail",
+      "matter": "sector.manufacturing",
       "post": "councillor",
       "town_class": "town"
     },
     "picture": {
       "kind": "place",
-      "id": 292
+      "id": 248
     },
     "picture_caption_key": "pitch-rival-picture"
   },

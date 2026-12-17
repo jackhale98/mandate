@@ -76,6 +76,16 @@ pub const GATES: [&str; 11] = [
 /// (explorer less mixed 0.00998 against a margin of 0.01; informed less
 /// rote 0.0625 in wins; clause (b) fails), so they stay reported;
 /// `knowledge_matters` is not passed by tuning (the note says why).
+///
+/// 2026-12-17, the tuning pass from the vote model outward
+/// (`docs/development/balance/2026-12-17-party-loyalty-counts-up-to-a-point.md`):
+/// nothing comes back to this list. None of the reported rungs passes at
+/// both 16 and 32 seeds: `ladder_learned` (explorer less mixed −0.0098 and
+/// −0.0082), `knowledge_matters` (+0.0106, +0.0163), `skill_gap` (both
+/// clauses fail at 16, the wins clause at 32) and `good_styles_vary_b`
+/// (`explorer_coalition` best in 10 of 16, 25 of 32). Lowering
+/// `endorse_approval` passes clause (b) only by failing `skill_gap`'s
+/// share clause; the note leaves that trade to the owner.
 pub const ENFORCED: [&str; 6] = [
     "idle_cap",
     "effort_matters",

@@ -32,7 +32,7 @@
       },
       "group": "rest",
       "here": false,
-      "id": 1305,
+      "id": 1299,
       "is_rival": false,
       "last_seen": null,
       "level": "heard",
@@ -61,21 +61,25 @@
         "action": "talk",
         "here": false,
         "late_night": false,
-        "neighborhood": 104,
+        "neighborhood": 98,
         "to": {
-          "kind_key": "streets",
+          "kind_key": "diner",
           "location": {
-            "neighborhood": 104,
-            "type": "street"
+            "place": 139,
+            "type": "place"
           },
-          "name": "",
-          "neighborhood": 104,
-          "neighborhood_name": "Market Hill"
+          "name": "Fen's",
+          "neighborhood": 98,
+          "neighborhood_args": {
+            "centre_town": "Mireenwick"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Mireenwick"
         }
       },
       "group": "rest",
       "here": false,
-      "id": 1306,
+      "id": 1300,
       "is_rival": false,
       "last_seen": null,
       "level": "heard",
@@ -122,7 +126,7 @@
       },
       "group": "rest",
       "here": false,
-      "id": 1307,
+      "id": 1301,
       "is_rival": false,
       "last_seen": null,
       "level": "heard",
@@ -165,7 +169,7 @@
       },
       "group": "rest",
       "here": false,
-      "id": 1308,
+      "id": 1302,
       "is_rival": false,
       "last_seen": null,
       "level": "known",

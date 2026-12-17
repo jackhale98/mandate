@@ -1,5 +1,5 @@
 {
-  "arc": 2,
+  "arc": 3,
   "beat": "showdown.debate",
   "phase": "done",
   "layout": "crowd",
@@ -16,29 +16,29 @@
       "chair_cast": "yes",
       "chair_role_key": "occupation-editor",
       "chamber_key": "talk-body-council",
-      "clock_day": "24",
+      "clock_day": "23",
       "clock_month_key": "month-10",
-      "day": "13",
+      "day": "27",
       "hall": "Bridgeheath",
       "month_key": "month-9",
       "nation_chamber_key": "talk-body-house",
       "nation_office_key": "talk-office-president",
       "office_key": "talk-office-mayor",
-      "other": "Jonah Tamsin",
+      "other": "Hector Hartson",
       "paper": "The Garenford Post",
       "paper_cast": "yes",
       "place": "Garenford",
-      "player": "Amara Okafor",
+      "player": "Wim Crane",
       "region": "Toremere",
       "region_chamber_key": "talk-body-regional-assembly",
       "region_office_key": "talk-office-governor",
-      "rival": "Jonah Tamsin",
+      "rival": "Hector Hartson",
       "rival_role_key": "role-candidate",
       "second": "Kit Cobb",
       "town": "Garenford",
-      "ward": "Marketvale",
+      "ward": "Garenford",
       "ward_cast": "yes",
-      "weeks": "3",
+      "weeks": "1",
       "year": "2020"
     }
   },
@@ -55,29 +55,29 @@
       "chair_cast": "yes",
       "chair_role_key": "occupation-editor",
       "chamber_key": "talk-body-council",
-      "clock_day": "24",
+      "clock_day": "23",
       "clock_month_key": "month-10",
-      "day": "13",
+      "day": "27",
       "hall": "Bridgeheath",
       "month_key": "month-9",
       "nation_chamber_key": "talk-body-house",
       "nation_office_key": "talk-office-president",
       "office_key": "talk-office-mayor",
-      "other": "Jonah Tamsin",
+      "other": "Hector Hartson",
       "paper": "The Garenford Post",
       "paper_cast": "yes",
       "place": "Garenford",
-      "player": "Amara Okafor",
+      "player": "Wim Crane",
       "region": "Toremere",
       "region_chamber_key": "talk-body-regional-assembly",
       "region_office_key": "talk-office-governor",
-      "rival": "Jonah Tamsin",
+      "rival": "Hector Hartson",
       "rival_role_key": "role-candidate",
       "second": "Kit Cobb",
       "town": "Garenford",
-      "ward": "Marketvale",
+      "ward": "Garenford",
       "ward_cast": "yes",
-      "weeks": "3",
+      "weeks": "1",
       "year": "2020"
     }
   },
@@ -94,29 +94,29 @@
       "chair_cast": "yes",
       "chair_role_key": "occupation-editor",
       "chamber_key": "talk-body-council",
-      "clock_day": "24",
+      "clock_day": "23",
       "clock_month_key": "month-10",
-      "day": "13",
+      "day": "27",
       "hall": "Bridgeheath",
       "month_key": "month-9",
       "nation_chamber_key": "talk-body-house",
       "nation_office_key": "talk-office-president",
       "office_key": "talk-office-mayor",
-      "other": "Jonah Tamsin",
+      "other": "Hector Hartson",
       "paper": "The Garenford Post",
       "paper_cast": "yes",
       "place": "Garenford",
-      "player": "Amara Okafor",
+      "player": "Wim Crane",
       "region": "Toremere",
       "region_chamber_key": "talk-body-regional-assembly",
       "region_office_key": "talk-office-governor",
-      "rival": "Jonah Tamsin",
+      "rival": "Hector Hartson",
       "rival_role_key": "role-candidate",
       "second": "Kit Cobb",
       "town": "Garenford",
-      "ward": "Marketvale",
+      "ward": "Garenford",
       "ward_cast": "yes",
-      "weeks": "3",
+      "weeks": "1",
       "year": "2020"
     }
   },
@@ -131,29 +131,29 @@
     "chair_cast": "yes",
     "chair_role_key": "occupation-editor",
     "chamber_key": "talk-body-council",
-    "clock_day": "24",
+    "clock_day": "23",
     "clock_month_key": "month-10",
-    "day": "13",
+    "day": "27",
     "hall": "Bridgeheath",
     "month_key": "month-9",
     "nation_chamber_key": "talk-body-house",
     "nation_office_key": "talk-office-president",
     "office_key": "talk-office-mayor",
-    "other": "Jonah Tamsin",
+    "other": "Hector Hartson",
     "paper": "The Garenford Post",
     "paper_cast": "yes",
     "place": "Garenford",
-    "player": "Amara Okafor",
+    "player": "Wim Crane",
     "region": "Toremere",
     "region_chamber_key": "talk-body-regional-assembly",
     "region_office_key": "talk-office-governor",
-    "rival": "Jonah Tamsin",
+    "rival": "Hector Hartson",
     "rival_role_key": "role-candidate",
     "second": "Kit Cobb",
     "town": "Garenford",
-    "ward": "Marketvale",
+    "ward": "Garenford",
     "ward_cast": "yes",
-    "weeks": "3",
+    "weeks": "1",
     "year": "2020"
   },
   "place": {
@@ -186,53 +186,53 @@
   "available": false,
   "blocked_key": null,
   "before": {
-    "day_number": 737596,
+    "day_number": 737595,
     "year": 2020,
     "month": 10,
-    "day": 24
+    "day": 23
   },
-  "days_left": 12,
+  "days_left": 11,
   "other": {
-    "id": 325,
+    "id": 967,
     "ambient_slot": null,
-    "name": "Jonah Tamsin",
+    "name": "Hector Hartson",
     "role_key": "role-candidate",
     "tier": "principal",
-    "level": "heard",
+    "level": "unknown",
     "rumoured": false,
     "can_talk": false,
     "has_news": true
   },
   "chair": {
-    "id": 1321,
+    "id": 1320,
     "ambient_slot": null,
     "name": "Ilka Hale",
     "role_key": "occupation-editor",
     "tier": "principal",
-    "level": "heard",
+    "level": "unknown",
     "rumoured": false,
     "can_talk": false,
     "has_news": true
   },
   "second": {
-    "id": 1324,
+    "id": 1323,
     "ambient_slot": null,
     "name": "Kit Cobb",
     "role_key": "occupation-union_steward",
     "tier": "principal",
-    "level": "heard",
+    "level": "unknown",
     "rumoured": false,
     "can_talk": false,
     "has_news": true
   },
   "groups": [
     {
-      "key": "hood.88.c0",
+      "key": "hood.94.c0",
       "label": {
         "key": "exchange-group-class",
         "args": {
           "class_key": "exchange-class-0",
-          "name": "Garenford"
+          "name": "Wharfvale"
         }
       },
       "short": {
@@ -240,7 +240,7 @@
         "args": {}
       },
       "person": null,
-      "size": 2,
+      "size": 3,
       "lean": {
         "step": -1,
         "points": -7,
@@ -248,15 +248,15 @@
       },
       "lean_key": "exchange-lean-against-1",
       "moved_steps": -1,
-      "moved_points": -7
+      "moved_points": -4
     },
     {
-      "key": "hood.88.c1",
+      "key": "hood.94.c1",
       "label": {
         "key": "exchange-group-class",
         "args": {
           "class_key": "exchange-class-1",
-          "name": "Garenford"
+          "name": "Wharfvale"
         }
       },
       "short": {
@@ -272,15 +272,15 @@
       },
       "lean_key": "exchange-lean-against-1",
       "moved_steps": -1,
-      "moved_points": -7
+      "moved_points": -4
     },
     {
-      "key": "hood.88.c2",
+      "key": "hood.94.c2",
       "label": {
         "key": "exchange-group-class",
         "args": {
           "class_key": "exchange-class-2",
-          "name": "Garenford"
+          "name": "Wharfvale"
         }
       },
       "short": {
@@ -291,19 +291,30 @@
       "size": 2,
       "lean": {
         "step": 0,
-        "points": -1,
+        "points": 2,
         "key": "exchange-lean-even"
       },
       "lean_key": "exchange-lean-even",
       "moved_steps": -1,
-      "moved_points": -7
+      "moved_points": -4
     }
   ],
   "room": [
     {
-      "id": 1783,
+      "id": 1319,
       "ambient_slot": null,
-      "name": "Gabe Teague",
+      "name": "Rhea Dorne",
+      "role_key": "occupation-organiser",
+      "tier": "named",
+      "level": "heard",
+      "rumoured": false,
+      "can_talk": true,
+      "has_news": false
+    },
+    {
+      "id": 1782,
+      "ambient_slot": null,
+      "name": "Fen Dorne",
       "role_key": "occupation-resident",
       "tier": "named",
       "level": "unknown",
@@ -312,9 +323,9 @@
       "has_news": false
     },
     {
-      "id": 1784,
+      "id": 1783,
       "ambient_slot": null,
-      "name": "Una Quarryby",
+      "name": "Selma Flint",
       "role_key": "occupation-retiree",
       "tier": "named",
       "level": "unknown",
@@ -340,78 +351,78 @@
       "stood": true,
       "moved": [
         {
-          "group": "hood.88.c0",
+          "group": "hood.94.c0",
           "steps": -1,
           "points": -4
         },
         {
-          "group": "hood.88.c1",
+          "group": "hood.94.c1",
           "steps": -1,
           "points": -4
         },
         {
-          "group": "hood.88.c2",
+          "group": "hood.94.c2",
           "steps": -1,
           "points": -4
         }
       ],
-      "event": 4211
+      "event": 4252
     },
     {
       "round": 2,
-      "prompt_key": "exchange-debate-prompt-governing_record-2",
-      "said_key": "exchange-debate-say-heard-2",
-      "option": "heard:hood.88.c2",
+      "prompt_key": "exchange-debate-prompt-top_worry-2",
+      "said_key": "exchange-debate-say-heard-1",
+      "option": "heard:hood.94.c2",
       "kind": "heard",
       "reply_key": null,
-      "room_key": "exchange-room-some",
+      "room_key": "exchange-room-flat",
       "stood": true,
       "moved": [
         {
-          "group": "hood.88.c0",
-          "steps": 0,
-          "points": 0
+          "group": "hood.94.c0",
+          "steps": -1,
+          "points": -3
         },
         {
-          "group": "hood.88.c1",
-          "steps": 0,
-          "points": 0
+          "group": "hood.94.c1",
+          "steps": -1,
+          "points": -3
         },
         {
-          "group": "hood.88.c2",
+          "group": "hood.94.c2",
           "steps": 1,
           "points": 6
         }
       ],
-      "event": 4213
+      "event": 4254
     },
     {
       "round": 3,
-      "prompt_key": "exchange-debate-prompt-top_worry-2",
+      "prompt_key": "exchange-debate-prompt-top_worry-1",
       "said_key": "exchange-debate-say-pass-1",
       "option": "pass",
       "kind": "pass",
       "reply_key": null,
-      "room_key": "exchange-room-badly",
+      "room_key": "exchange-room-flat",
       "stood": true,
       "moved": [
         {
-          "group": "hood.88.c0",
+          "group": "hood.94.c0",
           "steps": -1,
-          "points": -7
+          "points": -4
         },
         {
-          "group": "hood.88.c1",
+          "group": "hood.94.c1",
           "steps": -1,
-          "points": -7
+          "points": -4
         },
         {
-          "group": "hood.88.c2",
+          "group": "hood.94.c2",
           "steps": -1,
-          "points": -7
+          "points": -4
         }
       ],
-      "event": 4214
+      "event": 4255
     }
   ],
   "result": {
@@ -430,29 +441,29 @@
         "chair_cast": "yes",
         "chair_role_key": "occupation-editor",
         "chamber_key": "talk-body-council",
-        "clock_day": "24",
+        "clock_day": "23",
         "clock_month_key": "month-10",
-        "day": "13",
+        "day": "27",
         "hall": "Bridgeheath",
         "month_key": "month-9",
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
-        "other": "Jonah Tamsin",
+        "other": "Hector Hartson",
         "paper": "The Garenford Post",
         "paper_cast": "yes",
         "place": "Garenford",
-        "player": "Amara Okafor",
+        "player": "Wim Crane",
         "region": "Toremere",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
-        "rival": "Jonah Tamsin",
+        "rival": "Hector Hartson",
         "rival_role_key": "role-candidate",
         "second": "Kit Cobb",
         "town": "Garenford",
-        "ward": "Marketvale",
+        "ward": "Garenford",
         "ward_cast": "yes",
-        "weeks": "3",
+        "weeks": "1",
         "year": "2020"
       }
     },
@@ -469,35 +480,35 @@
         "chair_cast": "yes",
         "chair_role_key": "occupation-editor",
         "chamber_key": "talk-body-council",
-        "clock_day": "24",
+        "clock_day": "23",
         "clock_month_key": "month-10",
-        "day": "13",
+        "day": "27",
         "hall": "Bridgeheath",
         "month_key": "month-9",
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
-        "other": "Jonah Tamsin",
+        "other": "Hector Hartson",
         "paper": "The Garenford Post",
         "paper_cast": "yes",
         "place": "Garenford",
-        "player": "Amara Okafor",
+        "player": "Wim Crane",
         "region": "Toremere",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
-        "rival": "Jonah Tamsin",
+        "rival": "Hector Hartson",
         "rival_role_key": "role-candidate",
         "second": "Kit Cobb",
         "town": "Garenford",
-        "ward": "Marketvale",
+        "ward": "Garenford",
         "ward_cast": "yes",
-        "weeks": "3",
+        "weeks": "1",
         "year": "2020"
       }
     },
     "groups": [
       {
-        "group": "hood.88.c0",
+        "group": "hood.94.c0",
         "before": {
           "step": 0,
           "points": 4,
@@ -513,7 +524,7 @@
         "moved_key": "exchange-moved-against-much"
       },
       {
-        "group": "hood.88.c1",
+        "group": "hood.94.c1",
         "before": {
           "step": 0,
           "points": 4,
@@ -529,7 +540,7 @@
         "moved_key": "exchange-moved-against-much"
       },
       {
-        "group": "hood.88.c2",
+        "group": "hood.94.c2",
         "before": {
           "step": 0,
           "points": 4,
@@ -537,17 +548,17 @@
         },
         "after": {
           "step": 0,
-          "points": -1,
+          "points": 2,
           "key": "exchange-lean-even"
         },
-        "steps": -1,
-        "points": -5,
-        "moved_key": "exchange-moved-against"
+        "steps": 0,
+        "points": -2,
+        "moved_key": "exchange-moved-none"
       }
     ],
     "promises": [
       {
-        "ask": 11,
+        "ask": 8,
         "title": {
           "key": "promise-clean-politics",
           "args": {
@@ -557,9 +568,9 @@
             "history": "none",
             "nation_chamber_key": "talk-body-house",
             "nation_office_key": "talk-office-president",
-            "number": "5",
+            "number": "7",
             "office_key": "talk-office-mayor",
-            "player": "Amara Okafor",
+            "player": "Wim Crane",
             "region": "Toremere",
             "region_chamber_key": "talk-body-regional-assembly",
             "region_office_key": "talk-office-governor",
@@ -574,8 +585,8 @@
         }
       }
     ],
-    "event": 4215,
-    "approval": -5
+    "event": 4256,
+    "approval": -4
   },
   "table": null,
   "count": null

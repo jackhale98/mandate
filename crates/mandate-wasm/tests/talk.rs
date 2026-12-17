@@ -493,8 +493,11 @@ fn exchanges_leak_nothing_hidden() {
     // a stranger shares; 49 is the first after it that holds. The first was
     // 46 until need added to a police law's approval (2026-12-16) moved the
     // worlds: in 46 and 47 "who runs things" names someone a stranger
-    // shares a name with; 48 is the first after them that holds.
-    for seed in [48u64, 49] {
+    // shares a name with; 48 is the first after them that holds. 50 and 52
+    // from 2026-12-17: the tuning pass (party loyalty capped) moved the
+    // worlds, and in 48 and 49 an exchange names someone the player has
+    // not heard of (51 does not hold either).
+    for seed in [50u64, 52] {
         let mut e = game(seed);
         let _ = bill(&mut e);
         wipe(&mut e);

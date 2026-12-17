@@ -1693,7 +1693,11 @@ mod tests {
     /// 15 on average. Measured 2026-12-15: engaged − passive +60.9 points
     /// (mean, the race goes the other way in 20 of 32), scenes +14.2 (26
     /// worlds, 4 flips); party loyalty's share of a margin 20.7 points
-    /// (mean size; over 40 in 5 of 32 races). A release run, about three
+    /// (mean size; over 40 in 5 of 32 races). Measured 2026-12-17, with
+    /// party loyalty capped (`politics.vote.party_cap` 0.35): engaged −
+    /// passive +63.1 (20 flips), scenes +14.7 (23 worlds); party loyalty
+    /// 12.4 points (mean size, median 6.1) and decides 1 of 32 races (7
+    /// before). A release run, about three
     /// minutes on 3 threads: `cargo test --release -p mandate-cli
     /// the_player_swings_the_race -- --ignored --nocapture`.
     #[test]

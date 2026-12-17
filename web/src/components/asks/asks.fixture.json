@@ -19,7 +19,7 @@
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
-        "player": "Hugo Ibarrafield",
+        "player": "Farah Leach",
         "region": "Loroward",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
@@ -28,12 +28,12 @@
       "asker": {
         "type": "person",
         "person": {
-          "id": 1301,
+          "id": 1295,
           "ambient_slot": null,
           "name": "Noor Elm",
           "role_key": "occupation-party_chair",
           "tier": "principal",
-          "level": "unknown",
+          "level": "heard",
           "rumoured": false,
           "can_talk": false,
           "has_news": true
@@ -162,7 +162,7 @@
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
-        "player": "Hugo Ibarrafield",
+        "player": "Farah Leach",
         "region": "Loroward",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
@@ -171,12 +171,12 @@
       "asker": {
         "type": "person",
         "person": {
-          "id": 1301,
+          "id": 1295,
           "ambient_slot": null,
           "name": "Noor Elm",
           "role_key": "occupation-party_chair",
           "tier": "principal",
-          "level": "unknown",
+          "level": "heard",
           "rumoured": false,
           "can_talk": false,
           "has_news": true
@@ -293,7 +293,7 @@
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
-        "player": "Hugo Ibarrafield",
+        "player": "Farah Leach",
         "region": "Loroward",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
@@ -302,12 +302,12 @@
       "asker": {
         "type": "person",
         "person": {
-          "id": 1301,
+          "id": 1295,
           "ambient_slot": null,
           "name": "Noor Elm",
           "role_key": "occupation-party_chair",
           "tier": "principal",
-          "level": "unknown",
+          "level": "heard",
           "rumoured": false,
           "can_talk": false,
           "has_news": true
@@ -394,6 +394,56 @@
   "menu": {
     "options": [
       {
+        "template": "promise.no_tax_rise",
+        "answer": null,
+        "concern": "concern.taxes",
+        "title_key": "promise-no-tax-rise",
+        "detail_key": "promise-no-tax-rise-detail",
+        "need_key": "promise-no-tax-rise-need",
+        "args": {
+          "chamber_key": "talk-body-council",
+          "constituency_key": "ask-constituency",
+          "history": "none",
+          "nation_chamber_key": "talk-body-house",
+          "nation_office_key": "talk-office-president",
+          "number": "1",
+          "office_key": "talk-office-mayor",
+          "player": "Farah Leach",
+          "region": "Loroward",
+          "region_chamber_key": "talk-body-regional-assembly",
+          "region_office_key": "talk-office-governor",
+          "town": "Vellenbridge"
+        },
+        "due_key": "ui-promise-due-budget-year",
+        "keep_lines": [
+          {
+            "key": "effect-approval",
+            "args": {
+              "delta": "+2",
+              "who_key": "effect-who-ward"
+            },
+            "tone": "gain"
+          }
+        ],
+        "break_lines": [
+          {
+            "key": "effect-approval",
+            "args": {
+              "delta": "−3",
+              "who_key": "effect-who-ward"
+            },
+            "tone": "cost"
+          },
+          {
+            "key": "effect-standing",
+            "args": {
+              "delta": "−1"
+            },
+            "tone": "cost"
+          }
+        ]
+      },
+      {
         "template": "promise.town_halls",
         "answer": null,
         "concern": null,
@@ -409,7 +459,7 @@
           "nation_office_key": "talk-office-president",
           "number": "1",
           "office_key": "talk-office-mayor",
-          "player": "Hugo Ibarrafield",
+          "player": "Farah Leach",
           "region": "Loroward",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
@@ -459,7 +509,7 @@
           "nation_office_key": "talk-office-president",
           "number": "1",
           "office_key": "talk-office-mayor",
-          "player": "Hugo Ibarrafield",
+          "player": "Farah Leach",
           "region": "Loroward",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
@@ -510,7 +560,7 @@
       "nation_office_key": "talk-office-president",
       "number": "1",
       "office_key": "talk-office-mayor",
-      "player": "Hugo Ibarrafield",
+      "player": "Farah Leach",
       "region": "Loroward",
       "region_chamber_key": "talk-body-regional-assembly",
       "region_office_key": "talk-office-governor",
@@ -538,7 +588,7 @@
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
-          "player": "Hugo Ibarrafield",
+          "player": "Farah Leach",
           "region": "Loroward",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
@@ -547,12 +597,12 @@
         "asker": {
           "type": "person",
           "person": {
-            "id": 1301,
+            "id": 1295,
             "ambient_slot": null,
             "name": "Noor Elm",
             "role_key": "occupation-party_chair",
             "tier": "principal",
-            "level": "unknown",
+            "level": "heard",
             "rumoured": false,
             "can_talk": false,
             "has_news": true
@@ -681,7 +731,7 @@
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
-          "player": "Hugo Ibarrafield",
+          "player": "Farah Leach",
           "region": "Loroward",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
@@ -690,12 +740,12 @@
         "asker": {
           "type": "person",
           "person": {
-            "id": 1301,
+            "id": 1295,
             "ambient_slot": null,
             "name": "Noor Elm",
             "role_key": "occupation-party_chair",
             "tier": "principal",
-            "level": "unknown",
+            "level": "heard",
             "rumoured": false,
             "can_talk": false,
             "has_news": true
@@ -812,7 +862,7 @@
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
-          "player": "Hugo Ibarrafield",
+          "player": "Farah Leach",
           "region": "Loroward",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
@@ -821,12 +871,12 @@
         "asker": {
           "type": "person",
           "person": {
-            "id": 1301,
+            "id": 1295,
             "ambient_slot": null,
             "name": "Noor Elm",
             "role_key": "occupation-party_chair",
             "tier": "principal",
-            "level": "unknown",
+            "level": "heard",
             "rumoured": false,
             "can_talk": false,
             "has_news": true

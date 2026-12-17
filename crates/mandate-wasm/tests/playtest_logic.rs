@@ -213,7 +213,10 @@ fn the_chance_a_bill_passes_is_its_tallys() {
     // Seed 31 until power shapes (2026-12-10): its world moved; of seeds
     // 31 to 38, 37 was the first where both whip tests held until the
     // elections tuning pass (2026-12-15) moved the worlds: 32 is now.
-    let mut e = world(&no_arcs(), 32);
+    // 34 from 2026-12-17: the tuning pass (party loyalty capped) moved the
+    // worlds, and in 32 the player can count the whip exactly before the
+    // chamber, so the far card is exact (9); 34 is the first after it.
+    let mut e = world(&no_arcs(), 34);
     let bill = table(&mut e);
     kit::end_turn(&mut e);
     let card = |e: &Engine| {
@@ -313,8 +316,10 @@ fn the_whip_names_a_members_own_view_and_the_lobbying() {
     // approval (owner decision 2) moved the worlds, and in 32 the member it
     // leaves unknown is one the player already knows. 36 from the same
     // day's record weighted by delivery, which moved the worlds again (in
-    // 33 the member left unknown is named; 34 and 35 do not hold).
-    let mut e = world(&no_arcs(), 36);
+    // 33 the member left unknown is named; 34 and 35 do not hold). 40
+    // from 2026-12-17: the tuning pass (party loyalty capped) moved the
+    // worlds; 37 to 39 do not hold.
+    let mut e = world(&no_arcs(), 40);
     let bill = table(&mut e);
     kit::end_turn(&mut e);
     let people: Vec<_> = whip_parts(&e, bill)

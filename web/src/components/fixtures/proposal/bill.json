@@ -4,8 +4,8 @@
   "clauses": [],
   "counts": "cast",
   "end_reason": null,
-  "est_annual_cost": 1739308.0547101428,
-  "expected_yes": 5.0,
+  "est_annual_cost": 1746493.9011052991,
+  "expected_yes": 6.0,
   "family": {
     "area": [],
     "args": {
@@ -26,7 +26,7 @@
     "sponsor": null
   },
   "funded_pct": 0.0,
-  "id": 584,
+  "id": 597,
   "impact": {
     "at": {
       "id": 8,
@@ -46,17 +46,17 @@
       "paid_key": "impact-paid-rates",
       "raised": 0.0,
       "room": {
-        "funded": 1739308.0547101428,
+        "funded": 1746493.9011052991,
         "funded_pct": 100,
         "gap_key": null,
         "key": "impact-room",
         "later_pct": 100,
-        "needs": 1739308.0547101428,
+        "needs": 1746493.9011052991,
         "paid_by": null,
-        "room": 44874907.85702517,
+        "room": 23114421.849327788,
         "unfunded": 0.0
       },
-      "yearly": 1739308.0547101428
+      "yearly": 1746493.9011052991
     },
     "groups": [
       {
@@ -670,7 +670,7 @@
     }
   ],
   "signer": {
-    "lean": "undecided",
+    "lean": "sign",
     "office": {
       "at": {
         "id": 8,
@@ -687,7 +687,7 @@
     }
   },
   "sponsor_is_player": true,
-  "sponsor_name": "Kasia Elm",
+  "sponsor_name": "Petra Bakr",
   "status": "draft",
   "support": {
     "band": "divisive",

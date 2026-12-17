@@ -20,7 +20,7 @@
       "args": {
         "hood": "Quarryrow",
         "industry_key": "industry-metals",
-        "owner": "",
+        "owner": "Jasper Garrow",
         "plant_key": "plant-name-place",
         "product_key": "product-steel",
         "residents": "",
@@ -49,7 +49,7 @@
           "args": {
             "hood": "Quarryrow",
             "industry_key": "industry-metals",
-            "owner": "",
+            "owner": "Jasper Garrow",
             "plant_key": "plant-name-place",
             "policy_key": "family-clean-air",
             "product_key": "product-steel",
@@ -152,7 +152,7 @@
             "ambient_slot": null,
             "can_talk": false,
             "has_news": true,
-            "id": 1771,
+            "id": 1760,
             "level": "unknown",
             "name": "",
             "role_key": "occupation-resident",
@@ -166,10 +166,10 @@
           "person": {
             "ambient_slot": null,
             "can_talk": false,
-            "has_news": false,
-            "id": 1313,
-            "level": "unknown",
-            "name": "",
+            "has_news": true,
+            "id": 1307,
+            "level": "heard",
+            "name": "Jasper Garrow",
             "role_key": "occupation-plant_manager",
             "rumoured": false,
             "tier": "principal"

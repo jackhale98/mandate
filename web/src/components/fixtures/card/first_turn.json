@@ -1,6 +1,6 @@
 {
   "unfinished": true,
-  "name": "Birgit Yates",
+  "name": "Gabe Varga",
   "party": "New Dawn League",
   "town": "Belenmouth",
   "world": {
@@ -28,14 +28,14 @@
         "name": "Belenmouth",
         "name_key": "jurisdiction-municipality"
       },
-      "constituency_number": 4,
+      "constituency_number": 3,
       "label_key": "body-council",
       "role_key": "role-councillor"
     },
     "rating": {
       "plays": 4,
-      "wins": 3,
-      "win_pm": 750,
+      "wins": 4,
+      "win_pm": 1000,
       "on_ballot": 4,
       "rated_on": {
         "day_number": 737300,
@@ -47,17 +47,17 @@
         {
           "factor": "record",
           "key": "factor-record",
-          "margin_pm": 293
+          "margin_pm": 545
         },
         {
           "factor": "party",
           "key": "factor-party",
-          "margin_pm": -194
+          "margin_pm": -299
         },
         {
           "factor": "valence",
           "key": "factor-valence",
-          "margin_pm": 70
+          "margin_pm": 85
         }
       ]
     }
@@ -73,7 +73,7 @@
       "name": "Belenmouth",
       "name_key": "jurisdiction-municipality"
     },
-    "constituency_number": 4,
+    "constituency_number": 3,
     "label_key": "body-council",
     "role_key": "role-councillor"
   },
@@ -147,7 +147,7 @@
         "name": "Belenmouth",
         "name_key": "jurisdiction-municipality"
       },
-      "constituency_number": 4,
+      "constituency_number": 3,
       "label_key": "body-council",
       "role_key": "role-councillor"
     }
@@ -158,6 +158,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.3.S0.-.B2GE.BR43.-.JFX3J.1RA",
-  "build": "0.1.0 · 628a23b9"
+  "code": "M1.3.S0.-.B2GE.BR43.-.9HH6C.RNO",
+  "build": "0.1.0 · ac29e1f4"
 }

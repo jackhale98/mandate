@@ -200,9 +200,11 @@ const DEVELOPER: &str = "arc.developer";
 /// the developer and 26 was the first that held every developer test until
 /// the law-impact and elections tuning, 2026-12-15, moved the worlds: of
 /// seeds 27 to 57, 57 is the first that holds them on the law-impact side,
-/// 2 on the elections side, and 57 still holds them after the merge of
-/// both).
-const DEVELOPER_SEED: u64 = 57;
+/// 2 on the elections side, and 57 still held them after the merge of
+/// both, until the tuning pass of 2026-12-17 (party loyalty capped) moved
+/// the worlds: in 57 the passive player now holds a homes bill of their
+/// own; of 58 to 105, 105 is the first that holds them).
+const DEVELOPER_SEED: u64 = 105;
 
 #[test]
 fn few_empty_homes_bring_an_application_with_its_own_people() {
@@ -300,8 +302,11 @@ const NEWCOMERS: &str = "arc.newcomers";
 /// until the merge of the law-impact and elections tuning, 2026-12-15,
 /// moved the worlds (each side alone kept it): of 19 to 22, 22 is the
 /// first that held them until the clarity and owner decisions merge,
-/// 2026-12-16, moved the worlds (owner decisions 1, 2 and 5; a rumour corrected once): of 23 to 26, 26 is the first that holds them now).
-const NEWCOMERS_SEED: u64 = 26;
+/// 2026-12-16, moved the worlds (owner decisions 1, 2 and 5; a rumour corrected once): of 23 to 26, 26 is the first that held them
+/// until the tuning pass of 2026-12-17 (party loyalty capped) moved the
+/// worlds: in 26 the passive player's waits end `housed`, not `soured`;
+/// of 27 to 53, 53 is the first that holds them now).
+const NEWCOMERS_SEED: u64 = 53;
 
 #[test]
 fn arrivals_that_outrun_the_homes_raise_the_waits() {

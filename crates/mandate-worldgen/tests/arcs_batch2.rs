@@ -144,11 +144,13 @@ fn a_firm_looks_at_a_closed_works_with_its_own_people() {
 /// merge of the law-impact and elections tuning, 2026-12-15, moved the worlds (each side alone
 /// kept it), where the buyer no longer opens there: town 2 is the first that held until the
 /// clarity and owner decisions merge, 2026-12-16, moved the worlds (owner decisions 1, 2 and
-/// 5; a rumour corrected once): of towns 0 to 10, 10 is the first that holds now) where
-/// the buyer opens in a town (town 10) whose region has another works
+/// 5; a rumour corrected once): of towns 0 to 10, 10 is the first that held until the tuning
+/// pass of 2026-12-17 (party loyalty capped) moved the worlds, where the buyer is no longer
+/// framed in town 10: town 0 is the first that holds now) where
+/// the buyer opens in a town (town 0) whose region has another works
 /// waiting, with more gathered toward it: the other town's bid can land.
 /// Played from the opening's frame, as the real game starts there.
-const BUYER_FRAMED: (u64, u32) = (2, 10);
+const BUYER_FRAMED: (u64, u32) = (2, 0);
 
 /// The place a role of the last run of the buyer was cast to.
 fn cast_place(e: &Engine, role: &str) -> mandate_sim::world::PlaceId {
