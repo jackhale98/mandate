@@ -50,13 +50,13 @@
         "framing": "straight",
         "hood": "Green Hill",
         "industry_key": "industry-metals",
-        "name": "Kasia Elm",
+        "name": "Petra Bakr",
         "no": "2",
-        "owner": "Karim Gold",
-        "plant_key": "plant-name-place",
+        "owner": "Mara Tallis",
+        "plant_key": "plant-name-hood",
         "policy_key": "family-clean-air",
         "product_key": "product-metal",
-        "stem": "Talholm",
+        "stem": "Green Hill",
         "town": "Talholm",
         "works_key": "works-smelter",
         "yes": "5"
@@ -64,7 +64,7 @@
       "framing": "straight",
       "about_you": true,
       "text_key": "story-work-law-voted",
-      "event": 3694
+      "event": 3746
     }
   ]
 }

@@ -4,7 +4,7 @@
       "ambient_slot": null,
       "can_talk": false,
       "has_news": false,
-      "id": 1311,
+      "id": 1305,
       "level": "unknown",
       "name": "Wilma Hale",
       "role_key": "occupation-business_leader",
@@ -44,7 +44,7 @@
               "ambient_slot": null,
               "can_talk": false,
               "has_news": false,
-              "id": 1311,
+              "id": 1305,
               "level": "unknown",
               "name": "Wilma Hale",
               "role_key": "occupation-business_leader",
@@ -73,7 +73,7 @@
                   "ambient_slot": null,
                   "can_talk": false,
                   "has_news": false,
-                  "id": 1307,
+                  "id": 1301,
                   "level": "heard",
                   "name": "Jonah Ash",
                   "role_key": "occupation-shopkeeper",
@@ -100,7 +100,7 @@
                   "ambient_slot": null,
                   "can_talk": false,
                   "has_news": false,
-                  "id": 1306,
+                  "id": 1300,
                   "level": "heard",
                   "name": "Hana Kaderson",
                   "role_key": "occupation-diner_owner",
@@ -127,7 +127,7 @@
               "ambient_slot": null,
               "can_talk": false,
               "has_news": false,
-              "id": 1308,
+              "id": 1302,
               "level": "known",
               "name": "Ivo Tamsin",
               "role_key": "occupation-teacher",
@@ -156,7 +156,7 @@
                   "ambient_slot": null,
                   "can_talk": false,
                   "has_news": false,
-                  "id": 1305,
+                  "id": 1299,
                   "level": "heard",
                   "name": "Anouk Carr",
                   "role_key": "occupation-party_chair",
@@ -183,7 +183,7 @@
               "ambient_slot": null,
               "can_talk": false,
               "has_news": false,
-              "id": 1309,
+              "id": 1303,
               "level": "unknown",
               "name": "Bodil Alderwell",
               "role_key": "occupation-organiser",
@@ -220,7 +220,7 @@
                   "ambient_slot": null,
                   "can_talk": false,
                   "has_news": false,
-                  "id": 1305,
+                  "id": 1299,
                   "level": "heard",
                   "name": "Anouk Carr",
                   "role_key": "occupation-party_chair",
@@ -241,7 +241,7 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": false,
-          "id": 1311,
+          "id": 1305,
           "level": "unknown",
           "name": "Wilma Hale",
           "role_key": "occupation-business_leader",
@@ -264,8 +264,8 @@
         "weight": 0.4
       },
       {
-        "id": "concern.development",
-        "name_key": "concern-development",
+        "id": "concern.young_leaving",
+        "name_key": "concern-young-leaving",
         "weight": 0.30000000000000004
       }
     ],
@@ -279,10 +279,10 @@
       "ambient_slot": null,
       "can_talk": false,
       "has_news": false,
-      "id": 1116,
+      "id": 771,
       "level": "unknown",
-      "name": "Rania Wrenfield",
-      "role_key": "occupation-organiser",
+      "name": "Ida Reedwell",
+      "role_key": "occupation-teacher",
       "rumoured": false,
       "tier": "named"
     },
@@ -323,7 +323,7 @@
                   "ambient_slot": null,
                   "can_talk": false,
                   "has_news": false,
-                  "id": 1305,
+                  "id": 1299,
                   "level": "heard",
                   "name": "Anouk Carr",
                   "role_key": "occupation-party_chair",
@@ -370,7 +370,7 @@
       "place": 491
     }
   ],
-  "home_neighborhood": 98,
+  "home_neighborhood": 103,
   "location": {
     "type": "home"
   },
@@ -380,13 +380,13 @@
       "concern_knowledge": {
         "as_of": null,
         "lead": null,
-        "level": "known",
+        "level": "unknown",
         "stale": false
       },
       "doors": 60,
       "id": 98,
-      "in_ward": true,
-      "is_home": true,
+      "in_ward": false,
+      "is_home": false,
       "kind": "core",
       "name": "Mireenwick",
       "name_args": {
@@ -394,43 +394,6 @@
       },
       "name_key": "ui-hood-centre",
       "spots": [
-        {
-          "actions": [
-            "rest"
-          ],
-          "here": true,
-          "late_night": [],
-          "location": {
-            "kind_key": "home",
-            "location": {
-              "type": "home"
-            },
-            "name": "",
-            "neighborhood": 98,
-            "neighborhood_args": {
-              "centre_town": "Mireenwick"
-            },
-            "neighborhood_key": "ui-hood-centre",
-            "neighborhood_name": "Mireenwick"
-          },
-          "now": [
-            {
-              "arc": null,
-              "args": {},
-              "ask": null,
-              "bill": null,
-              "days_left": null,
-              "decision": null,
-              "due": null,
-              "key": "now-place-here",
-              "kind": "here",
-              "title": null
-            }
-          ],
-          "rank": 0,
-          "services": [],
-          "verbs": []
-        },
         {
           "actions": [
             "canvass",
@@ -724,7 +687,7 @@
           "verbs": []
         }
       ],
-      "top_concern_key": "concern-environment",
+      "top_concern_key": null,
       "ward_number": 4
     },
     {
@@ -816,34 +779,6 @@
             "verb-listen_at_gate",
             "verb-photo_op_gate"
           ]
-        },
-        {
-          "actions": [],
-          "here": false,
-          "late_night": [],
-          "location": {
-            "kind_key": "factory",
-            "location": {
-              "place": 558,
-              "type": "place"
-            },
-            "name": "",
-            "name_args": {
-              "stem": "Elm",
-              "works_key": "works-creamery"
-            },
-            "name_key": "place-plant-family",
-            "neighborhood": 99,
-            "neighborhood_name": "Quarryrow"
-          },
-          "now": [],
-          "rank": 14,
-          "services": [],
-          "verbs": [
-            "verb-tour_works",
-            "verb-listen_at_gate",
-            "verb-photo_op_gate"
-          ]
         }
       ],
       "top_concern_key": null,
@@ -881,7 +816,7 @@
             "neighborhood_name": "Harbourgate"
           },
           "now": [],
-          "rank": 15,
+          "rank": 14,
           "services": [],
           "verbs": []
         },
@@ -900,7 +835,7 @@
             "neighborhood_name": "Harbourgate"
           },
           "now": [],
-          "rank": 16,
+          "rank": 15,
           "services": [],
           "verbs": [
             "verb-visit_service",
@@ -924,7 +859,7 @@
             "neighborhood_name": "Harbourgate"
           },
           "now": [],
-          "rank": 17,
+          "rank": 16,
           "services": [],
           "verbs": []
         }
@@ -965,7 +900,7 @@
             "neighborhood_name": "Westend"
           },
           "now": [],
-          "rank": 18,
+          "rank": 17,
           "services": [],
           "verbs": []
         },
@@ -989,7 +924,7 @@
             "neighborhood_name": "Westend"
           },
           "now": [],
-          "rank": 19,
+          "rank": 18,
           "services": [],
           "verbs": [
             "verb-tour_works",
@@ -1017,7 +952,7 @@
             "neighborhood_name": "Westend"
           },
           "now": [],
-          "rank": 20,
+          "rank": 19,
           "services": [],
           "verbs": [
             "verb-tour_works",
@@ -1062,7 +997,7 @@
             "neighborhood_name": "Marketheath"
           },
           "now": [],
-          "rank": 21,
+          "rank": 20,
           "services": [],
           "verbs": []
         }
@@ -1074,16 +1009,49 @@
       "concern_knowledge": {
         "as_of": null,
         "lead": null,
-        "level": "unknown",
+        "level": "known",
         "stale": false
       },
       "doors": 60,
       "id": 103,
-      "in_ward": false,
-      "is_home": false,
+      "in_ward": true,
+      "is_home": true,
       "kind": "suburb",
       "name": "Castlelands",
       "spots": [
+        {
+          "actions": [
+            "rest"
+          ],
+          "here": true,
+          "late_night": [],
+          "location": {
+            "kind_key": "home",
+            "location": {
+              "type": "home"
+            },
+            "name": "",
+            "neighborhood": 103,
+            "neighborhood_name": "Castlelands"
+          },
+          "now": [
+            {
+              "arc": null,
+              "args": {},
+              "ask": null,
+              "bill": null,
+              "days_left": null,
+              "decision": null,
+              "due": null,
+              "key": "now-place-here",
+              "kind": "here",
+              "title": null
+            }
+          ],
+          "rank": 0,
+          "services": [],
+          "verbs": []
+        },
         {
           "actions": [
             "canvass",
@@ -1103,12 +1071,12 @@
             "neighborhood_name": "Castlelands"
           },
           "now": [],
-          "rank": 22,
+          "rank": 21,
           "services": [],
           "verbs": []
         }
       ],
-      "top_concern_key": null,
+      "top_concern_key": "concern-housing",
       "ward_number": 5
     },
     {
@@ -1144,7 +1112,7 @@
             "neighborhood_name": "Market Hill"
           },
           "now": [],
-          "rank": 23,
+          "rank": 22,
           "services": [],
           "verbs": []
         }

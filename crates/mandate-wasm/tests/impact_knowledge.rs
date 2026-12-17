@@ -497,15 +497,16 @@ fn an_arc_option_and_a_family_option_carry_an_estimate() {
     );
 }
 
-/// A played world, not an injected beat: seed 11 (small, the whole pack,
+/// A played world, not an injected beat: seed 16 (small, the whole pack,
 /// local knowledge) raises the plant layoffs arc, whose decision on turn 2
 /// offers to back the workers with a bill (`web/e2e/impact-choices.spec.ts`
 /// plays the same). Seed 31 until need-aware reactions (F7, 2026-12-11)
-/// moved the worlds; 11 is the first that does now.
+/// moved the worlds; 11 until the tuning pass of 2026-12-17 (party loyalty
+/// capped) moved them again: 16 is the first after it that does.
 #[test]
 fn a_played_arc_decision_carries_its_bill_estimate() {
     let c = std::sync::Arc::new(kit::pack());
-    let mut e = world(&c, 11);
+    let mut e = world(&c, 16);
     e.set_knowledge_start(None, true).unwrap();
     kit::end_turn(&mut e);
     let d = e
@@ -586,11 +587,14 @@ fn an_omniscient_and_a_default_player_live_in_one_world() {
 /// (a bill's numbers tell one story): a result that says why it shows
 /// nothing yet (`none`: homes take time to finish) or leans the count's way
 /// (`lean-up` for a count of more) agrees with it, and may sit beside it;
-/// count and result are compared at the same horizon.
+/// count and result are compared at the same horizon. Seed 33 from
+/// 2026-12-17: the tuning pass (party loyalty capped) moved the worlds, and
+/// no card in `SEED`'s leads with a count; 33 is the first after it where
+/// one does.
 #[test]
 fn the_card_never_leads_with_a_count_its_result_says_is_flat() {
     let c = no_arcs();
-    let e = world(&c, SEED);
+    let e = world(&c, 33);
     let result_of = |key: &str| match key {
         "impact-target-homes-started" | "impact-target-extra-building" => Some("homes"),
         "impact-target-jobs-supported" | "impact-target-jobs-created" => Some("sector_jobs"),

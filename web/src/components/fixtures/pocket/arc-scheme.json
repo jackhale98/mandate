@@ -18,7 +18,7 @@
       "kind": "talk",
       "label": {
         "args": {
-          "ally": "Nils Teagueer",
+          "ally": "Maud Ueda",
           "ally_cast": "yes",
           "ally_role_key": "role-councillor",
           "broker": "Goran Brackenwood",
@@ -30,7 +30,7 @@
           "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
           "place": "Halobridge",
-          "player": "Mara Whit",
+          "player": "Selma Rookley",
           "region": "Loreshire",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
@@ -49,9 +49,9 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": true,
-          "id": 1026,
+          "id": 95,
           "level": "known",
-          "name": "Nils Teagueer",
+          "name": "Maud Ueda",
           "role_key": "role-councillor",
           "rumoured": false,
           "tier": "principal"
@@ -59,12 +59,16 @@
         "place": {
           "kind_key": "streets",
           "location": {
-            "neighborhood": 101,
+            "neighborhood": 100,
             "type": "street"
           },
           "name": "",
-          "neighborhood": 101,
-          "neighborhood_name": "Orchardfield"
+          "neighborhood": 100,
+          "neighborhood_args": {
+            "centre_town": "Halobridge"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Halobridge"
         },
         "power": null
       },
@@ -72,16 +76,20 @@
         "action": "talk",
         "here": false,
         "late_night": false,
-        "neighborhood": 101,
+        "neighborhood": 100,
         "to": {
           "kind_key": "streets",
           "location": {
-            "neighborhood": 101,
+            "neighborhood": 100,
             "type": "street"
           },
           "name": "",
-          "neighborhood": 101,
-          "neighborhood_name": "Orchardfield"
+          "neighborhood": 100,
+          "neighborhood_args": {
+            "centre_town": "Halobridge"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Halobridge"
         }
       },
       "stage": "dealing",
@@ -104,7 +112,7 @@
         "ambient_slot": null,
         "can_talk": false,
         "has_news": true,
-        "id": 1399,
+        "id": 1407,
         "level": "heard",
         "name": "Goran Brackenwood",
         "role_key": "occupation-business_leader",
@@ -116,14 +124,14 @@
     {
       "at": null,
       "kind": "person",
-      "name": "Nils Teagueer",
+      "name": "Maud Ueda",
       "person": {
         "ambient_slot": null,
         "can_talk": false,
         "has_news": true,
-        "id": 1026,
+        "id": 95,
         "level": "known",
-        "name": "Nils Teagueer",
+        "name": "Maud Ueda",
         "role_key": "role-councillor",
         "rumoured": false,
         "tier": "principal"
@@ -138,7 +146,7 @@
         "ambient_slot": null,
         "can_talk": false,
         "has_news": true,
-        "id": 1398,
+        "id": 1406,
         "level": "unknown",
         "name": "Imre Rasku",
         "role_key": "occupation-journalist",
@@ -168,7 +176,7 @@
     "target": null,
     "text": {
       "args": {
-        "ally": "Nils Teagueer",
+        "ally": "Maud Ueda",
         "ally_cast": "yes",
         "ally_role_key": "role-councillor",
         "broker": "Goran Brackenwood",
@@ -180,7 +188,7 @@
         "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
         "place": "Halobridge",
-        "player": "Mara Whit",
+        "player": "Selma Rookley",
         "region": "Loreshire",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
@@ -201,7 +209,7 @@
     }
   },
   "stage": {
-    "event": 3816,
+    "event": 3863,
     "id": "dealing",
     "since": {
       "day": 1,
@@ -211,7 +219,7 @@
     },
     "text": {
       "args": {
-        "ally": "Nils Teagueer",
+        "ally": "Maud Ueda",
         "ally_cast": "yes",
         "ally_role_key": "role-councillor",
         "broker": "Goran Brackenwood",
@@ -223,7 +231,7 @@
         "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
         "place": "Halobridge",
-        "player": "Mara Whit",
+        "player": "Selma Rookley",
         "region": "Loreshire",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
@@ -239,7 +247,7 @@
   },
   "title": {
     "args": {
-      "ally": "Nils Teagueer",
+      "ally": "Maud Ueda",
       "ally_cast": "yes",
       "ally_role_key": "role-councillor",
       "broker": "Goran Brackenwood",
@@ -251,7 +259,7 @@
       "nation_office_key": "talk-office-president",
       "office_key": "talk-office-mayor",
       "place": "Halobridge",
-      "player": "Mara Whit",
+      "player": "Selma Rookley",
       "region": "Loreshire",
       "region_chamber_key": "talk-body-regional-assembly",
       "region_office_key": "talk-office-governor",

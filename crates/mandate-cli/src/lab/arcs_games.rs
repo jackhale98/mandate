@@ -14,8 +14,11 @@ use mandate_sim::events::EventKind;
 /// Seed 2026 was one until the law-impact and elections tuning
 /// (2026-12-15) moved the worlds: its home town now holds a layoffs meeting
 /// and a plant on short time when the flood strikes, two crises holding
-/// both places (`Full` again); seed 2027 is the next.
-const SEEDS: [u64; 8] = [1, 2, 3, 7, 32, 99, 777, 2027];
+/// both places (`Full` again); seed 2027 is the next. Seed 99 was one until
+/// the tuning pass of 2026-12-17 (party loyalty capped) moved the worlds:
+/// the flood still strikes its home town but raises no arc; seed 100 is the
+/// next.
+const SEEDS: [u64; 8] = [1, 2, 3, 7, 32, 100, 777, 2027];
 
 use super::seed_reqs::{flooded, flooded_in};
 

@@ -1120,6 +1120,24 @@ fn assemble(
     for p in policies.values_mut() {
         p.address_weights = crate::address_weights(&p.addresses, &concerns);
     }
+    // Which worries some policy or family answers (a law's fit is read
+    // among them; tuning pass, 2026-12-17).
+    let named =
+        policies
+            .values()
+            .flat_map(|p| p.addresses.iter())
+            .chain(policy_families.iter().flat_map(|f| {
+                f.base.addresses.iter().chain(
+                    f.axes
+                        .iter()
+                        .flat_map(|a| a.options.iter().flat_map(|o| o.addresses.iter())),
+                )
+            }));
+    for a in named {
+        if let Some(c) = concerns.iter_mut().find(|c| c.id == a.concern) {
+            c.answered = true;
+        }
+    }
     // Likewise concern weights.
     for c in concerns.iter_mut() {
         c.attitude_weights = attitudes

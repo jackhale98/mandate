@@ -23,7 +23,7 @@ use std::sync::Arc;
 /// term differs (FA1–FA3 with PS1–PS3): the burn-in's history changed.
 /// Re-pinned (a572d890 -> c568f14b) when reactions to laws began to weigh
 /// need and returns to diminish (F7): the burn-in's history changed.
-const PINNED_GEOGRAPHY: (&str, u64, &str) = ("small", 777, "0bfccffb");
+const PINNED_GEOGRAPHY: (&str, u64, &str) = ("small", 777, "a4252d35");
 
 fn fnv1a(s: &str) -> String {
     let mut h: u32 = 0x811c_9dc5;

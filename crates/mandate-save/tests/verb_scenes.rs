@@ -272,8 +272,10 @@ fn a_delivered_law_answers_with_its_effect() {
     let mut found = 0;
     // Seed 3 for 2 (2026-12-16: once records weigh delivery, seed 2's room
     // asks about the environment, which no law's measure answers; in 3 it
-    // asks about the cost of living).
-    for seed in [1, 3, 7, 31] {
+    // asks about the cost of living). Seed 2 again from 2026-12-17: the
+    // tuning pass (party loyalty capped) moved the worlds, and of 1, 3, 7
+    // and 31 no room asks about a worry a law can answer; 2's does.
+    for seed in [1, 2, 7, 31] {
         let mut e = game(seed);
         let st = e.state();
         let me = st.player.as_ref().unwrap().politician;

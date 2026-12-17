@@ -54,6 +54,11 @@
       "polarization_low": 0.08,
       "polarization_high": 0.13,
       "party_weight": 1.4,
+      // Loyalty counts up to a point: a cohort's attachment to a candidate's
+      // party counts at most this much before party_weight (tuning pass,
+      // 2026-12-17: 1.0, no cap, → 0.35; party loyalty decided 7 of 32 engaged
+      // races, 1 after; balance/2026-12-17-party-loyalty-counts-up-to-a-point.md).
+      "party_cap": 0.35,
       "valence_weight": 1.0,
       "retrospective_weight": 5.0,     // the record: utility per unit of (approval − the nation's + economy), × executive × media
       "executive_multiplier": 1.8,

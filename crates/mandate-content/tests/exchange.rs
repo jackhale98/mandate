@@ -65,8 +65,9 @@ fn the_debate_loads_and_uses_only_what_is_built() {
     let p = &b.exchange;
     assert_eq!((p.bite, p.gain, p.cold, p.spill), (0.30, 0.25, 1.25, 0.3));
     assert_eq!((p.win, p.lose, p.group_margin), (0.08, 0.08, 0.05));
-    // `approve` tuned 0.08 → 0.5 (elections tuning pass, 2026-12-15).
-    assert_eq!((p.world.approve, p.world.aware), (0.5, 0.04));
+    // `approve` tuned 0.08 → 0.5 (elections tuning pass, 2026-12-15), 0.5 →
+    // 0.4 (tuning pass, 2026-12-17).
+    assert_eq!((p.world.approve, p.world.aware), (0.4, 0.04));
     assert_eq!(p, &{
         // The pack states the code's defaults again, and adds its tables.
         let mut d = mandate_content::exchange::ExchangeParams {
