@@ -542,6 +542,7 @@
             "day": "13",
             "effect": "paid_per_person",
             "hall": "Bridgeheath",
+            "money": "487",
             "month_key": "month-9",
             "nation_chamber_key": "talk-body-house",
             "nation_office_key": "talk-office-president",

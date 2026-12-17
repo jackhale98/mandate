@@ -156,6 +156,10 @@ pub struct RecordLawView {
     pub need_key: String,
     /// Record of work it adds a month, on the 0–100 scale (one decimal).
     pub per_month: f64,
+    /// What it promised beside what it has done (`impact::promise_of`).
+    #[ts(optional)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub promise: Option<crate::pocket::TextView>,
 }
 
 /// The player's laws in effect and what each adds to their record a month,
@@ -189,6 +193,7 @@ pub fn record_laws(engine: &Engine) -> Vec<RecordLawView> {
                 running: (d.running * 100.0).round().pmax(0.0) as u32,
                 need_key: format!("ui-record-need-{need}"),
                 per_month: (d.gain * 1000.0).round() / 10.0,
+                promise: crate::impact::promise_of(engine, p),
             })
         })
         .collect();

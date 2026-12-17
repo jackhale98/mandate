@@ -17,7 +17,7 @@ import crisisEnding from "../fixtures/card/crisis_ending.json";
 import withImpact from "../fixtures/card/with_impact.json";
 import { CareerCard } from "./CareerCard";
 import { StepAway } from "./StepAway";
-import { cardText, pct, points, signed } from "./cardText";
+import { cardText, impactLine, pct, points, signed } from "./cardText";
 import * as share from "./share";
 
 const firstTurn = first as CareerCardView;
@@ -80,6 +80,31 @@ describe("the career card", () => {
     expect(line).toContain("You brought it in: Affordable housing program.");
     expect(list.textContent).not.toMatch(unfilled);
     expect(cardText(tr, marked)).toContain(line);
+  });
+
+  // 2026-12-17: a law's promise beside what it has done, in the card's own figures and the game's money format.
+  it("says what a law promised beside what it did", () => {
+    const line = (promise: { key: string; args: Record<string, string> }) =>
+      impactLine(tr, {
+        kind: "law",
+        change: { key: "mark-law", args: { policy_key: "policy-hardship-fund", desc_key: "policy-hardship-fund-desc", town: "Iverland" } },
+        cause: { key: "mark-by-sponsored-it", args: {} },
+        law: 3,
+        arc: null,
+        hood: null,
+        count: 0,
+        on: { day_number: 0, year: 2020, month: 1, day: 1 },
+        promise,
+      });
+    expect(line({ key: "promise-paid", args: { by_key: "promise-by-y1", months: "7", class: "low", then_money: "620", now_money: "1240", paid: "some" } })).toMatch(
+      / Pays 620 a year to each adult on a low income when fully funded; about 1,240 paid to each so far\.$/,
+    );
+    expect(line({ key: "promise-target-homes-started", args: { by_key: "promise-by-y1", months: "1", form: "exact", then: "210", now: "4" } })).toMatch(
+      / Promised 210 homes started within a year of passing \(it has been a month\); 4 started so far\.$/,
+    );
+    expect(line({ key: "promise-homes", args: { by_key: "promise-by-y3", months: "26", form: "range", direction: "up", lo: "40", hi: "120", now: "17", now_direction: "up" } })).toMatch(
+      / Promised 40 to 120 more homes finished within three years of passing \(it has been 26 months\); 17 so far \(estimate\)\.$/,
+    );
   });
 
   it("names the crisis an arc told beside how it ended, and only there", () => {

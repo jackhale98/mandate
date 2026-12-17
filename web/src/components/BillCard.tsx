@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import type { BillView } from "../engine/protocol/BillView";
 import type { ClaimView } from "../engine/protocol/ClaimView";
 import type { ClauseDto } from "../engine/protocol/ClauseDto";
@@ -21,6 +21,7 @@ import { signerText } from "./posts";
 import { WhyButton } from "./why/WhyButton";
 import { useProposal } from "./proposal/proposalStore";
 import { useImpactSheet } from "./impact/impactSheetStore";
+import { HORIZON_KEYS } from "./impact/impactModel";
 import type { CommandDto } from "../engine/protocol/CommandDto";
 import { goFirst } from "../state/routing";
 import { placeName } from "../places/labels";
@@ -91,6 +92,9 @@ export function SupportBars({ s }: { s: SupportView }) {
           );
         })}
       </ul>
+      <p className="small muted" data-testid="support-scale">
+        {tr.t("ui-support-scale")}
+      </p>
       <NeedLine n={s.need} />
     </>
   );
@@ -218,6 +222,13 @@ export function ClaimLines({ claims }: { claims: ClaimView[] }) {
 /** What a bill does (DEC-111): the engine's estimate in its own sentences. What it does, what it costs, who gains and
  *  loses, when and how sure. The engine chooses the lines (`lead`) and the horizon; this only renders them. With a
  *  bill's id, "See it in full" opens its full sheet (every outcome at the three horizons, and where). */
+/** The horizons the card's lead lines fall at, the card's own first. */
+export function leadHorizons(lead: ImpactLine[], first: number): number[] {
+  const out: number[] = [];
+  for (const l of lead) if (!out.includes(l.horizon_months)) out.push(l.horizon_months);
+  return out.sort((a, b) => (a === first ? -1 : b === first ? 1 : a - b));
+}
+
 export function ImpactLines({
   impact,
   bill,
@@ -239,19 +250,22 @@ export function ImpactLines({
       aria-label={tr.t("impact-heading")}
     >
       <h4 className="sub">{tr.t("impact-heading")}</h4>
-      {lead.length > 0 && (
-        <>
-          <p className="small muted" data-testid="impact-horizon">
-            {tr.t(impact.horizon_key)}
-            {impact.in_time && <> · {tr.t("impact-in-time")}</>}
+      {/* The card's horizon, and a later one where the engine leads there too (nothing shows yet at the first). */}
+      {leadHorizons(lead, impact.horizon_months).map((months) => (
+        <Fragment key={months}>
+          <p className="small muted" data-testid={months === impact.horizon_months ? "impact-horizon" : "impact-horizon-later"}>
+            {months === impact.horizon_months ? tr.t(impact.horizon_key) : tr.t(HORIZON_KEYS[months] ?? impact.horizon_key)}
+            {months === impact.horizon_months && impact.in_time && <> · {tr.t("impact-in-time")}</>}
           </p>
-          <ul className="plain" data-testid="impact-lines">
-            {lead.map((l, i) => (
-              <li key={i}>{impactLine(tr, l)}</li>
-            ))}
+          <ul className="plain" data-testid={months === impact.horizon_months ? "impact-lines" : "impact-lines-later"}>
+            {lead
+              .filter((l) => l.horizon_months === months)
+              .map((l, i) => (
+                <li key={i}>{impactLine(tr, l)}</li>
+              ))}
           </ul>
-        </>
-      )}
+        </Fragment>
+      ))}
       <p className="small" data-testid="impact-cost">
         {costText(tr, c)}
       </p>
@@ -545,26 +559,32 @@ export function BillCard({
             {clauses.map((c, i) => (
               <li key={i}>
                 {c.type === "earmark" ? (
-                  <select
-                    className="input"
-                    aria-label={tr.t("ui-add-earmark")}
-                    value={c.ward}
-                    onChange={(e) =>
-                      setClauses(
-                        clauses.map((x, j) =>
-                          j === i
-                            ? { type: "earmark", ward: Number(e.target.value) }
-                            : x,
-                        ),
-                      )
-                    }
-                  >
-                    {town.wards.map((w) => (
-                      <option key={w.id} value={w.id}>
-                        {wardProject(tr, w)}
-                      </option>
-                    ))}
-                  </select>
+                  <span className="clause-ward">
+                    <select
+                      className="input"
+                      aria-label={tr.t("ui-add-earmark")}
+                      value={c.ward}
+                      onChange={(e) =>
+                        setClauses(
+                          clauses.map((x, j) =>
+                            j === i
+                              ? { type: "earmark", ward: Number(e.target.value) }
+                              : x,
+                          ),
+                        )
+                      }
+                    >
+                      {town.wards.map((w) => (
+                        <option key={w.id} value={w.id}>
+                          {wardProject(tr, w)}
+                        </option>
+                      ))}
+                    </select>
+                    {/* The ward's neighbourhoods in full: a phone's closed select cuts them off. */}
+                    <span className="small muted" data-testid="earmark-hoods">
+                      {wardProject(tr, town.wards.find((w) => w.id === c.ward))}
+                    </span>
+                  </span>
                 ) : c.type === "pilot" ? (
                   <select
                     className="input"

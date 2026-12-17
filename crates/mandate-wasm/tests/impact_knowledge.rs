@@ -582,7 +582,11 @@ fn an_omniscient_and_a_default_player_live_in_one_world() {
 /// Playtest 2026-12-15: an upzoning card said "Private builders may start
 /// 50% more homes" over "No clear change in the number of homes". The card
 /// reads from one estimate: a count whose result there reads "no clear
-/// change" does not lead (it stays on the full sheet).
+/// change" does not lead (it stays on the full sheet). Amended 2026-12-17
+/// (a bill's numbers tell one story): a result that says why it shows
+/// nothing yet (`none`: homes take time to finish) or leans the count's way
+/// (`lean-up` for a count of more) agrees with it, and may sit beside it;
+/// count and result are compared at the same horizon.
 #[test]
 fn the_card_never_leads_with_a_count_its_result_says_is_flat() {
     let c = no_arcs();
@@ -602,10 +606,13 @@ fn the_card_never_leads_with_a_count_its_result_says_is_flat() {
                     continue;
                 };
                 checked += 1;
+                let agrees =
+                    |o: &&ImpactLine| o.form == "none" || o.form == format!("lean-{}", l.direction);
                 assert!(
-                    !lead
-                        .iter()
-                        .any(|o| o.outcome == result && o.direction == "flat"),
+                    !lead.iter().any(|o| o.outcome == result
+                        && o.horizon_months == l.horizon_months
+                        && o.direction == "flat"
+                        && !agrees(o)),
                     "{id}: the card leads with {} over a flat {result}",
                     l.key
                 );

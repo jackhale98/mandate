@@ -6,7 +6,7 @@ import type { TemplateView } from "../engine/protocol/TemplateView";
 import { useGame } from "../state/gameStore";
 import { formatDate, formatMoney } from "../i18n/format";
 import { StatTile } from "./StatTile";
-import { BillCard, SupportBars } from "./BillCard";
+import { BillCard, ImpactLines, SupportBars } from "./BillCard";
 import { ParamSliders } from "./ParamSliders";
 import { TradeOffs } from "./TradeOffs";
 import { LeadLine, Unknown } from "./Knowing";
@@ -87,11 +87,14 @@ export function TemplateCard({ t }: { t: TemplateView }) {
   const [open, setOpen] = useState(false);
   const [params, setParams] = useState<ParamValue[]>(t.params.map((p) => ({ id: p.id, value: p.default })));
   const touched = params.some((p) => p.value !== t.params.find((d) => d.id === p.id)?.default);
-  const preview = usePolicyPreview(t.id, params, open && touched);
-  const cost = touched && preview.view ? preview.view.est_annual_cost : t.est_cost_default;
-  const effects = touched && preview.view ? preview.view.side_effects : t.side_effects;
   // A situational policy only heard of is a stub: it can't be drafted yet (DEC-091).
   const stub = t.knowledge?.level === "heard";
+  // Open, the idea reads the engine's estimate as the bill's card will (playtest 2026-12-15: the idea said "Rents
+  // ease" and the draft "Rents end higher").
+  const preview = usePolicyPreview(t.id, params, open && !stub);
+  const cost = touched && preview.view ? preview.view.est_annual_cost : t.est_cost_default;
+  const effects = touched && preview.view ? preview.view.side_effects : t.side_effects;
+  const impact = preview.view?.impact;
   return (
     <li className="template">
       <button type="button" className="row-btn" aria-expanded={open} onClick={() => setOpen(!open)}>
@@ -125,7 +128,9 @@ export function TemplateCard({ t }: { t: TemplateView }) {
           <h4 className="sub">{tr.t("ui-support")}</h4>
           <SupportBars s={t.support} />
           <TradeOffs effects={effects} />
-          {t.secondary_keys.length > 0 && (
+          <ImpactLines impact={impact} />
+          {/* The authors' expectations only where there is no estimate: the card reads from one. */}
+          {!impact && t.secondary_keys.length > 0 && (
             <>
               <h4 className="sub">{tr.t("ui-secondary")}</h4>
               <ul className="plain">

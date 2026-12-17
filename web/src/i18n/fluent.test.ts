@@ -9,6 +9,11 @@ describe("Translator", () => {
     expect(tr.t("turns", { n: 3 })).toBe("3 turns");
   });
 
+  it("gives a sum of money from the engine the game's money format (2026-12-17)", () => {
+    const t2 = new Translator("en", "paid = It has paid { $money }; { $then_money } a year; { $amount } homes\n");
+    expect(t2.event("paid", { money: "1240", then_money: "2500000", amount: "1240" })).toBe("It has paid 1,240; 2.5M a year; 1,240 homes");
+  });
+
   it("selects plurals for engine counts, which arrive as strings", () => {
     expect(tr.event("turns", { n: "1" })).toBe("one turn");
     expect(tr.event("turns", { n: "4" })).toBe("4 turns");

@@ -37,4 +37,9 @@ count: number,
 /**
  * When it happened: the law enacted, the works opened, the story ended.
  */
-on: DateView, };
+on: DateView, 
+/**
+ * A law's promise beside what it has done (`impact::promise_of`), on
+ * the first of its lines.
+ */
+promise?: TextView, };

@@ -20,7 +20,10 @@ town-map-layer-worries = Worries
 town-map-layer-worries-unit = What each neighborhood worries about, as far as you know
 town-map-layer-worries-note = Striped: you have not heard what worries people there.
 town-map-layer-bill-impact = A bill's impact
-town-map-layer-bill-impact-unit = What people in each neighborhood would feel from the bill, at the horizon on its card
+town-map-layer-bill-impact-unit = What people in each neighborhood would feel from the bill
+# The horizon a bill's map is read at ($horizon: "After a year", …).
+town-map-impact-at = { $horizon }, as on the bill's card.
+town-map-impact-at-later = { $horizon }. Sooner than that, every neighborhood would feel little change.
 town-map-layer-bill-impact-note = How much, where you have canvassed and have the members' papers or the statistician's note; elsewhere only which way. Striped: you have not heard what people there think. Striped across: they would lose by it.
 town-map-layer-asks = Asks
 town-map-layer-asks-unit = Where your open asks and promises come from

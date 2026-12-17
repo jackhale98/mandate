@@ -128,7 +128,9 @@ export function arcLines(tr: Translator, c: CareerCardView): string[] {
 
 /** A line of the player's mark (`ImpactLineView`): the change, then the act behind it. */
 export function impactLine(tr: Translator, l: ImpactLineView): string {
-  return `${tr.event(l.change.key, l.change.args)} ${tr.event(l.cause.key, l.cause.args)}`;
+  const line = `${tr.event(l.change.key, l.change.args)} ${tr.event(l.cause.key, l.cause.args)}`;
+  // A law's promise beside what it has done, where the engine gives one.
+  return l.promise ? `${line} ${tr.event(l.promise.key, l.promise.args)}` : line;
 }
 
 /** What the player changed in the town (the engine's lines, largest and latest first). */

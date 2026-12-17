@@ -266,7 +266,10 @@ function Where({ bill, layers, onMap }: { bill: number; layers: TownMapLayersVie
               ))}
             </tbody>
           </table>
-          <p className="muted small">{tr.t("town-map-layer-bill-impact-unit")}</p>
+          <p className="muted small">
+            {tr.t("town-map-layer-bill-impact-unit")}
+            {option.note && <> · {tr.event(option.note.key, option.note.args)}</>}
+          </p>
         </>
       )}
       <button type="button" className="btn btn-sm is-map" onClick={onMap} data-testid="impact-show-map">

@@ -27,7 +27,7 @@ use crate::places::{LocationView, location_view};
 use crate::post::{JurisdictionDto, PostDto, jurisdiction_dto, post_dto};
 use crate::views::DateView;
 use mandate_content::policy_family::{PolicyFamilyDef, PriceDef};
-use mandate_content::{ContentBundle, ParamDef, PostKey};
+use mandate_content::{ContentBundle, PostKey};
 use mandate_core::CollectBTree;
 use mandate_sim::places::Location;
 use mandate_sim::player::knowledge::{Level, PolicyRef, Subject};
@@ -727,18 +727,6 @@ fn unavailable_of(
     }
 }
 
-fn param_view(p: &ParamDef) -> ParamView {
-    ParamView {
-        id: p.id.clone(),
-        name_key: p.name_key.clone(),
-        unit_key: p.unit_key.clone(),
-        min: p.min,
-        max: p.max,
-        step: p.step,
-        default: p.default,
-    }
-}
-
 fn price_view(st: &State, inst: &FamilyInstance, price: &PriceDef) -> PriceView {
     match price {
         PriceDef::Favour { count, context_key } => PriceView {
@@ -868,7 +856,9 @@ pub fn family_preview(
                 t.params
                     .iter()
                     .filter(|p| !p.hidden)
-                    .map(param_view)
+                    .map(|p| {
+                        crate::office::param_view(p, &t.mechanisms, st.economy.national.price_level)
+                    })
                     .collect()
             })
             .unwrap_or_default()

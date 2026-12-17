@@ -685,7 +685,9 @@ fn vote_why(v: &RecapVoteView) -> Vec<TextView> {
 fn marks(engine: &Engine, r: &Recap, out: &mut Vec<Ranked>) {
     for l in crate::mark::turn_impact(engine, r.turn) {
         let mut it = item("mark", l.change.clone());
-        it.item.why = vec![l.cause.clone()];
+        it.item.why = std::iter::once(l.cause.clone())
+            .chain(l.promise.clone())
+            .collect();
         it.item.to = match (l.arc, l.hood, l.law) {
             (Some(run), _, _) => Some(RecapTargetDto::Arc { run }),
             (_, Some(h), _) => place_target(

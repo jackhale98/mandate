@@ -1,6 +1,7 @@
 // Fluent rendering (DEC-054). The engine emits keys + args; text lives in the
 // content pack's .ftl files, fetched from the engine (single source, offline).
 import { FluentBundle, FluentResource, type FluentVariable } from "@fluent/bundle";
+import { formatMoney } from "./format";
 
 /**
  * Arguments that hold a label made of digits, not a quantity: a year, a
@@ -13,6 +14,11 @@ export function isLabelArg(name: string): boolean {
 
 const WHOLE = /^-?(0|[1-9]\d*)$/;
 
+/** Arguments that hold a sum of money from the engine (`money`, `…_money`): shown in the game's money format. */
+export function isMoneyArg(name: string): boolean {
+  return name === "money" || name.endsWith("_money");
+}
+
 /**
  * Arguments as Fluent formats them: a count or an amount (a whole number,
  * whether it came as a number or, from the engine, as a string of digits)
@@ -20,13 +26,15 @@ const WHOLE = /^-?(0|[1-9]\d*)$/;
  * "16,857" in English) and plurals select on it; a label of digits
  * (`isLabelArg`) is passed as text. Strings that are not plain whole numbers
  * (money already formatted, "+3", "4.5") pass as they are, so nothing is
- * formatted twice.
+ * formatted twice. A sum of money (`isMoneyArg`) takes the game's money
+ * format (`formatMoney`).
  */
 export function fluentArgs(args: Record<string, FluentVariable> | undefined): Record<string, FluentVariable> | null {
   if (!args) return null;
   const out: Record<string, FluentVariable> = {};
   for (const [k, v] of Object.entries(args)) {
     if (isLabelArg(k)) out[k] = typeof v === "number" ? String(v) : v;
+    else if (isMoneyArg(k) && (typeof v === "number" || (typeof v === "string" && WHOLE.test(v)))) out[k] = formatMoney(Number(v));
     else if (typeof v === "string" && WHOLE.test(v) && Number.isSafeInteger(Number(v))) out[k] = Number(v);
     else out[k] = v;
   }
