@@ -119,6 +119,7 @@ pub fn param_ranges(b: &ContentBundle) -> Vec<(String, f64, f64, f64)> {
         ("polarization_low", v.polarization_low, 0.0, 2.0),
         ("polarization_high", v.polarization_high, 0.0, 2.0),
         ("party_weight", v.party_weight, 0.0, 20.0),
+        ("party_cap", v.party_cap, 0.0, 1.0),
         ("valence_weight", v.valence_weight, 0.0, 20.0),
         ("retrospective_weight", v.retrospective_weight, 0.0, 50.0),
         ("executive_multiplier", v.executive_multiplier, 0.0, 10.0),

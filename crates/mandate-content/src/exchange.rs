@@ -1259,8 +1259,10 @@ impl Default for ExchangeParams {
             world: WorldParams {
                 // 0.08 → 0.5 in the elections tuning pass (2026-12-15): at
                 // 0.08 a won room moved its approval by under a point and a
-                // scene decided one race in 24.
-                approve: 0.5,
+                // scene decided one race in 24. 0.5 → 0.4 in the tuning pass
+                // of 2026-12-17: with party loyalty capped, races are closer
+                // and a scene moved the player's margin 17 points (band 5–15).
+                approve: 0.4,
                 aware: 0.04,
                 opinion: 20.0,
                 memory_at: 0.15,

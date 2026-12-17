@@ -27652,6 +27652,11 @@
           "format": "double",
           "type": "number"
         },
+        "party_cap": {
+          "description": "Loyalty counts up to a point (tuning pass, 2026-12-17): a cohort's\nattachment to a candidate's party counts at most this much (0..1;\n1 is no cap) before `party_weight`, so the most attached\nneighbourhoods do not hand a safe seat to its party whatever the\ncandidates do.",
+          "format": "double",
+          "type": "number"
+        },
         "party_weight": {
           "format": "double",
           "type": "number"
@@ -27762,6 +27767,7 @@
         "polarization_low",
         "polarization_high",
         "party_weight",
+        "party_cap",
         "valence_weight",
         "retrospective_weight",
         "executive_multiplier",

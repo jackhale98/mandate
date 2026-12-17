@@ -24,7 +24,9 @@ use super::{PolicyInstance, annual_cost, cost_residents, probe};
 use crate::environment::HoodExposure;
 use crate::population::PopulationState;
 use crate::world::{Jurisdiction, World};
-use mandate_content::{ContentBundle, HazardKey, MechanismDef, NeedParams, PolicyTemplate};
+use mandate_content::{
+    ConcernDef, ContentBundle, HazardKey, MechanismDef, NeedParams, PolicyTemplate,
+};
 use mandate_core::math::{PortableFloat, clamp};
 use std::collections::BTreeMap;
 
@@ -48,6 +50,9 @@ pub struct Need<'a> {
     pub per_head: f64,
     /// What need adds of its own per unit (the template's `need_support`).
     pub support: f64,
+    /// The concern registry: [`Need::fit`] reads a law's need among the
+    /// worries some policy answers (empty: among every worry).
+    concerns: &'a [ConcernDef],
     /// The attitude whose negative side is aversion to tax.
     tax: Option<usize>,
 }
@@ -93,6 +98,7 @@ impl<'a> Need<'a> {
                 0.0
             },
             support: t.need_support,
+            concerns: &content.concerns,
             tax: content.attitude_index(&params.waste.attitude),
         }
     }
@@ -108,6 +114,7 @@ impl<'a> Need<'a> {
             exposure: &[],
             per_head: 0.0,
             support: 0.0,
+            concerns: &[],
             tax: None,
         }
     }
@@ -161,7 +168,10 @@ impl<'a> Need<'a> {
     /// worries, each weighted by residents, from the least felt (0) to the
     /// most pressing (1). A law on the town's top worry fits it fully; one
     /// on a worry nobody there has, not at all. `None` for a policy that
-    /// names no worry.
+    /// names no worry. Only worries some policy answers are ranked (tuning
+    /// pass, 2026-12-17): a worry no law can answer (upkeep, trust) would
+    /// otherwise sit at the top of every town and hold every law's fit
+    /// near the middle.
     pub fn fit(&self, hoods: &[usize]) -> Option<f64> {
         let answered = self.answered(hoods)?;
         let mut levels: Vec<f64> = Vec::new();
@@ -179,6 +189,13 @@ impl<'a> Need<'a> {
             }
             w += n;
         }
+        let ranked = |i: usize| self.concerns.get(i).is_none_or(|c| c.answered);
+        let levels: Vec<f64> = levels
+            .into_iter()
+            .enumerate()
+            .filter(|(i, _)| ranked(*i))
+            .map(|(_, l)| l)
+            .collect();
         if w <= 0.0 || levels.is_empty() {
             return Some(0.0);
         }
@@ -387,6 +404,7 @@ mod tests {
             exposure: &[],
             per_head,
             support: 0.0,
+            concerns: &[],
             tax: Some(0),
         }
     }
@@ -481,5 +499,66 @@ mod tests {
         };
         assert_eq!(n.level(0), Some(0.0));
         assert!((n.level(1).unwrap_or(0.0) - 0.6).abs() < 1e-9);
+    }
+
+    /// A law's fit ranks the worries some policy answers (tuning pass,
+    /// 2026-12-17): a worry no law can answer, however pressing, does not
+    /// hold the best law's fit down.
+    #[test]
+    fn fit_ranks_only_the_worries_a_law_can_answer() {
+        let src = mandate_content::bundle::read_dir_sources(
+            &std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../content"),
+        )
+        .unwrap_or_else(|e| panic!("{e}"));
+        let content = mandate_content::load(&src)
+            .unwrap_or_else(|e| panic!("{e:?}"))
+            .0;
+        let at = |id: &str| {
+            content
+                .concerns
+                .iter()
+                .position(|c| c.id == id)
+                .unwrap_or_else(|| panic!("{id}"))
+        };
+        let (jobs, upkeep, housing) = (
+            at("concern.jobs"),
+            at("concern.upkeep"),
+            at("concern.housing"),
+        );
+        assert!(content.concerns[jobs].answered && content.concerns[housing].answered);
+        assert!(
+            !content.concerns[upkeep].answered,
+            "no policy answers upkeep"
+        );
+        // One district: upkeep the top worry (0.9), jobs next (0.6),
+        // housing least (0.1); every other worry at 0.3.
+        let mut levels = vec![0.3_f32; content.concerns.len()];
+        levels[upkeep] = 0.9;
+        levels[jobs] = 0.6;
+        levels[housing] = 0.1;
+        let pop = PopulationState {
+            hoods: vec![crate::population::HoodPop {
+                children: 100,
+                children_by_community: Vec::new(),
+                cohorts: Vec::new(),
+                baseline_population: 100,
+            }],
+            hood_concerns: vec![HoodConcerns { levels }],
+            ..Default::default()
+        };
+        let p = params();
+        let law = Need {
+            addresses: vec![(jobs, 1.0)],
+            concerns: &content.concerns,
+            ..need(&p, &pop, 0.0)
+        };
+        // Jobs is the top worry a law can answer: it fits fully.
+        assert!((law.fit(&[0]).unwrap_or(0.0) - 1.0).abs() < 1e-6);
+        // Ranked among every worry it sat between housing and upkeep.
+        let every = Need {
+            addresses: vec![(jobs, 1.0)],
+            ..need(&p, &pop, 0.0)
+        };
+        assert!((every.fit(&[0]).unwrap_or(0.0) - 0.625).abs() < 1e-6);
     }
 }

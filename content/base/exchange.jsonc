@@ -124,7 +124,10 @@
     // pass, 2026-12-15): at 0.08 a scene before the vote moved the player's
     // margin 3 points and changed 1 race in 24; at 0.5, 11 points.
     "world": {
-      "approve": 0.5, "aware": 0.04,
+      // approve: 0.5 → 0.4 (tuning pass, 2026-12-17): with loyalty capped,
+      // races are closer and a scene moved the player's margin 17 points
+      // (the band is 5 to 15).
+      "approve": 0.4, "aware": 0.04,
       "opinion": 20.0, "memory_at": 0.15,
       "own_standing": -1.0, "second_lost": -5.0, "pressed": -4.0,
       "story_weight": 0.5,

@@ -1805,8 +1805,9 @@ impl RaceCtx<'_> {
                     .and_then(|id| c.party_id.get(id.index()))
                     .copied()
                     .unwrap_or(0.0) as f64;
+                // Loyalty counts up to a point (`party_cap`).
                 let partisan = if self.race.partisan {
-                    pid_share * v.party_weight
+                    pid_share.pmin(v.party_cap) * v.party_weight
                 } else {
                     0.0
                 };

@@ -197,6 +197,12 @@ pub struct VoteParams {
     pub polarization_low: f64,
     pub polarization_high: f64,
     pub party_weight: f64,
+    /// Loyalty counts up to a point (tuning pass, 2026-12-17): a cohort's
+    /// attachment to a candidate's party counts at most this much (0..1;
+    /// 1 is no cap) before `party_weight`, so the most attached
+    /// neighbourhoods do not hand a safe seat to its party whatever the
+    /// candidates do.
+    pub party_cap: f64,
     pub valence_weight: f64,
     /// The record: utility per unit of (approval of the government − the
     /// nation's mean approval +

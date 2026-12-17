@@ -141,6 +141,12 @@ pub struct ConcernDef {
     pub attitude_weights: Vec<f64>,
     /// How the indicator's value becomes the concern's level.
     pub level: ConcernLevel,
+    /// Some policy answers this worry (a template's `addresses` names it):
+    /// set at load, not part of the content format. A law's fit is read
+    /// among these worries only (`Need::fit`).
+    #[serde(skip)]
+    #[schemars(skip)]
+    pub answered: bool,
 }
 
 /// A further signal behind a worry: `slope` × `indicator`.
