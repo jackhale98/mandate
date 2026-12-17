@@ -1,7 +1,7 @@
 {
   "unfinished": true,
-  "name": "Amara Okafor",
-  "party": "Family League",
+  "name": "Wim Crane",
+  "party": "Open Society Front",
   "town": "Garenford",
   "world": {
     "size": "small",
@@ -28,14 +28,14 @@
         "name": "Garenford",
         "name_key": "jurisdiction-municipality"
       },
-      "constituency_number": 5,
+      "constituency_number": 7,
       "label_key": "body-council",
       "role_key": "role-councillor"
     },
     "rating": {
       "plays": 4,
-      "wins": 4,
-      "win_pm": 1000,
+      "wins": 3,
+      "win_pm": 750,
       "on_ballot": 4,
       "rated_on": {
         "day_number": 737300,
@@ -47,17 +47,17 @@
         {
           "factor": "record",
           "key": "factor-record",
-          "margin_pm": 151
+          "margin_pm": 623
+        },
+        {
+          "factor": "party",
+          "key": "factor-party",
+          "margin_pm": -416
         },
         {
           "factor": "valence",
           "key": "factor-valence",
-          "margin_pm": 137
-        },
-        {
-          "factor": "issues",
-          "key": "factor-issues",
-          "margin_pm": -81
+          "margin_pm": 123
         }
       ]
     }
@@ -74,7 +74,7 @@
           "name": "Garenford",
           "name_key": "jurisdiction-municipality"
         },
-        "constituency_number": 5,
+        "constituency_number": 7,
         "label_key": "body-council",
         "role_key": "role-councillor"
       },
@@ -86,8 +86,8 @@
       },
       "rating": {
         "plays": 4,
-        "wins": 4,
-        "win_pm": 1000,
+        "wins": 0,
+        "win_pm": 0,
         "on_ballot": 4,
         "rated_on": {
           "day_number": 737552,
@@ -97,19 +97,19 @@
         },
         "facts": [
           {
-            "factor": "shock",
-            "key": "factor-shock",
-            "margin_pm": 249
+            "factor": "party",
+            "key": "factor-party",
+            "margin_pm": -497
           },
           {
-            "factor": "valence",
-            "key": "factor-valence",
-            "margin_pm": 136
+            "factor": "record",
+            "key": "factor-record",
+            "margin_pm": 437
           },
           {
-            "factor": "issues",
-            "key": "factor-issues",
-            "margin_pm": -71
+            "factor": "campaign",
+            "key": "factor-campaign",
+            "margin_pm": 389
           }
         ]
       },
@@ -127,7 +127,7 @@
       "name": "Garenford",
       "name_key": "jurisdiction-municipality"
     },
-    "constituency_number": 5,
+    "constituency_number": 7,
     "label_key": "body-council",
     "role_key": "role-councillor"
   },
@@ -137,91 +137,17 @@
   "arcs": [
     {
       "title": {
-        "key": "arc-favour",
-        "args": {
-          "bind": "seat",
-          "chamber_key": "talk-body-council",
-          "clock_day": "9",
-          "clock_month_key": "month-5",
-          "colleague": "Zeno Marsh",
-          "colleague_cast": "yes",
-          "colleague_role_key": "role-councillor",
-          "creditor": "Amara Westley",
-          "creditor_role_key": "occupation-park_keeper",
-          "day": "25",
-          "law_key": "policy-property-tax",
-          "month_key": "month-1",
-          "nation_chamber_key": "talk-body-house",
-          "nation_office_key": "talk-office-president",
-          "office_key": "talk-office-mayor",
-          "other": "Bea Brook",
-          "other_cast": "yes",
-          "other_role_key": "role-councillor",
-          "place": "Garenford",
-          "player": "Amara Okafor",
-          "region": "Toremere",
-          "region_chamber_key": "talk-body-regional-assembly",
-          "region_office_key": "talk-office-governor",
-          "table": "Garenford",
-          "town": "Garenford",
-          "weeks": "14",
-          "year": "2020"
-        }
-      },
-      "text": {
-        "key": "arc-favour-burned",
-        "args": {
-          "bind": "seat",
-          "chamber_key": "talk-body-council",
-          "clock_day": "9",
-          "clock_month_key": "month-5",
-          "colleague": "Zeno Marsh",
-          "colleague_cast": "yes",
-          "colleague_role_key": "role-councillor",
-          "creditor": "Amara Westley",
-          "creditor_role_key": "occupation-park_keeper",
-          "day": "25",
-          "law_key": "policy-property-tax",
-          "month_key": "month-1",
-          "nation_chamber_key": "talk-body-house",
-          "nation_office_key": "talk-office-president",
-          "office_key": "talk-office-mayor",
-          "other": "Bea Brook",
-          "other_cast": "yes",
-          "other_role_key": "role-councillor",
-          "place": "Garenford",
-          "player": "Amara Okafor",
-          "region": "Toremere",
-          "region_chamber_key": "talk-body-regional-assembly",
-          "region_office_key": "talk-office-governor",
-          "table": "Garenford",
-          "town": "Garenford",
-          "weeks": "14",
-          "year": "2020"
-        }
-      },
-      "on": {
-        "day_number": 737428,
-        "year": 2020,
-        "month": 5,
-        "day": 9
-      },
-      "under_way": false,
-      "crisis": null
-    },
-    {
-      "title": {
         "key": "arc-budget",
         "args": {
-          "backers": "6",
-          "books": "over",
+          "backers": "2",
+          "books": "short",
           "chamber_key": "talk-body-council",
           "clock_day": "14",
           "clock_month_key": "month-8",
           "day": "3",
-          "gap": "2",
+          "gap": "9",
           "hall": "Garenford",
-          "hood": "Marketvale",
+          "hood": "Garenford",
           "member": "Bea Brook",
           "member_role_key": "role-councillor",
           "members": "6",
@@ -230,8 +156,8 @@
           "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
           "place": "Garenford",
-          "player": "Amara Okafor",
-          "proposer": "Fiora Garrow",
+          "player": "Wim Crane",
+          "proposer": "Orla Leachfield",
           "proposer_role_key": "role-mayor",
           "region": "Toremere",
           "region_chamber_key": "talk-body-regional-assembly",
@@ -244,15 +170,15 @@
       "text": {
         "key": "arc-budget-passed",
         "args": {
-          "backers": "6",
-          "books": "over",
+          "backers": "2",
+          "books": "short",
           "chamber_key": "talk-body-council",
           "clock_day": "14",
           "clock_month_key": "month-8",
           "day": "3",
-          "gap": "2",
+          "gap": "9",
           "hall": "Garenford",
-          "hood": "Marketvale",
+          "hood": "Garenford",
           "member": "Bea Brook",
           "member_role_key": "role-councillor",
           "members": "6",
@@ -261,8 +187,8 @@
           "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
           "place": "Garenford",
-          "player": "Amara Okafor",
-          "proposer": "Fiora Garrow",
+          "player": "Wim Crane",
+          "proposer": "Orla Leachfield",
           "proposer_role_key": "role-mayor",
           "region": "Toremere",
           "region_chamber_key": "talk-body-regional-assembly",
@@ -283,6 +209,152 @@
     },
     {
       "title": {
+        "key": "arc-favour",
+        "args": {
+          "chamber_key": "talk-body-council",
+          "colleague": "Ewan Zeller",
+          "colleague_cast": "yes",
+          "colleague_role_key": "role-councillor",
+          "creditor": "Orla Leachfield",
+          "creditor_role_key": "role-mayor",
+          "day": "25",
+          "month_key": "month-1",
+          "nation_chamber_key": "talk-body-house",
+          "nation_office_key": "talk-office-president",
+          "office_key": "talk-office-mayor",
+          "other": "Bea Brook",
+          "other_cast": "yes",
+          "other_role_key": "role-councillor",
+          "place": "Garenford",
+          "player": "Wim Crane",
+          "region": "Toremere",
+          "region_chamber_key": "talk-body-regional-assembly",
+          "region_office_key": "talk-office-governor",
+          "table": "Garenford",
+          "town": "Garenford",
+          "weeks": "36",
+          "year": "2020"
+        }
+      },
+      "text": {
+        "key": "arc-favour-reminder",
+        "args": {
+          "chamber_key": "talk-body-council",
+          "colleague": "Ewan Zeller",
+          "colleague_cast": "yes",
+          "colleague_role_key": "role-councillor",
+          "creditor": "Orla Leachfield",
+          "creditor_role_key": "role-mayor",
+          "day": "25",
+          "month_key": "month-1",
+          "nation_chamber_key": "talk-body-house",
+          "nation_office_key": "talk-office-president",
+          "office_key": "talk-office-mayor",
+          "other": "Bea Brook",
+          "other_cast": "yes",
+          "other_role_key": "role-councillor",
+          "place": "Garenford",
+          "player": "Wim Crane",
+          "region": "Toremere",
+          "region_chamber_key": "talk-body-regional-assembly",
+          "region_office_key": "talk-office-governor",
+          "table": "Garenford",
+          "town": "Garenford",
+          "weeks": "36",
+          "year": "2020"
+        }
+      },
+      "on": {
+        "day_number": 737324,
+        "year": 2020,
+        "month": 1,
+        "day": 25
+      },
+      "under_way": true,
+      "crisis": null
+    },
+    {
+      "title": {
+        "key": "arc-fiscal",
+        "args": {
+          "above": "Toremere",
+          "backers": "2",
+          "chamber_key": "talk-body-council",
+          "cut": "0",
+          "day": "1",
+          "debt": "21",
+          "hall": "Garenford",
+          "hood": "Garenford",
+          "laws": "3",
+          "member": "Bea Brook",
+          "member_role_key": "role-councillor",
+          "members": "6",
+          "month_key": "month-9",
+          "nation_chamber_key": "talk-body-house",
+          "nation_office_key": "talk-office-president",
+          "office_key": "talk-office-mayor",
+          "place": "Garenford",
+          "player": "Wim Crane",
+          "proposer": "Orla Leachfield",
+          "proposer_cast": "yes",
+          "proposer_role_key": "role-mayor",
+          "rate": "3",
+          "region": "Toremere",
+          "region_chamber_key": "talk-body-regional-assembly",
+          "region_office_key": "talk-office-governor",
+          "spread": "4",
+          "step": "borrowing",
+          "town": "Garenford",
+          "weeks": "5",
+          "year": "2020"
+        }
+      },
+      "text": {
+        "key": "arc-fiscal-borrowing",
+        "args": {
+          "above": "Toremere",
+          "backers": "2",
+          "chamber_key": "talk-body-council",
+          "cut": "0",
+          "day": "1",
+          "debt": "21",
+          "hall": "Garenford",
+          "hood": "Garenford",
+          "laws": "3",
+          "member": "Bea Brook",
+          "member_role_key": "role-councillor",
+          "members": "6",
+          "month_key": "month-9",
+          "nation_chamber_key": "talk-body-house",
+          "nation_office_key": "talk-office-president",
+          "office_key": "talk-office-mayor",
+          "place": "Garenford",
+          "player": "Wim Crane",
+          "proposer": "Orla Leachfield",
+          "proposer_cast": "yes",
+          "proposer_role_key": "role-mayor",
+          "rate": "3",
+          "region": "Toremere",
+          "region_chamber_key": "talk-body-regional-assembly",
+          "region_office_key": "talk-office-governor",
+          "spread": "4",
+          "step": "borrowing",
+          "town": "Garenford",
+          "weeks": "5",
+          "year": "2020"
+        }
+      },
+      "on": {
+        "day_number": 737548,
+        "year": 2020,
+        "month": 9,
+        "day": 6
+      },
+      "under_way": true,
+      "crisis": null
+    },
+    {
+      "title": {
         "key": "arc-rival",
         "args": {
           "ally": "Petra Tamsin",
@@ -295,9 +367,9 @@
           "chair_cast": "yes",
           "chair_role_key": "occupation-editor",
           "chamber_key": "talk-body-council",
-          "clock_day": "24",
+          "clock_day": "23",
           "clock_month_key": "month-10",
-          "day": "13",
+          "day": "27",
           "hall": "Bridgeheath",
           "month_key": "month-9",
           "nation_chamber_key": "talk-body-house",
@@ -306,16 +378,16 @@
           "paper": "The Garenford Post",
           "paper_cast": "yes",
           "place": "Garenford",
-          "player": "Amara Okafor",
+          "player": "Wim Crane",
           "region": "Toremere",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
-          "rival": "Jonah Tamsin",
+          "rival": "Hector Hartson",
           "rival_role_key": "role-candidate",
           "town": "Garenford",
-          "ward": "Marketvale",
+          "ward": "Garenford",
           "ward_cast": "yes",
-          "weeks": "3",
+          "weeks": "1",
           "year": "2020"
         }
       },
@@ -332,9 +404,9 @@
           "chair_cast": "yes",
           "chair_role_key": "occupation-editor",
           "chamber_key": "talk-body-council",
-          "clock_day": "24",
+          "clock_day": "23",
           "clock_month_key": "month-10",
-          "day": "13",
+          "day": "27",
           "hall": "Bridgeheath",
           "month_key": "month-9",
           "nation_chamber_key": "talk-body-house",
@@ -343,24 +415,24 @@
           "paper": "The Garenford Post",
           "paper_cast": "yes",
           "place": "Garenford",
-          "player": "Amara Okafor",
+          "player": "Wim Crane",
           "region": "Toremere",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
-          "rival": "Jonah Tamsin",
+          "rival": "Hector Hartson",
           "rival_role_key": "role-candidate",
           "town": "Garenford",
-          "ward": "Marketvale",
+          "ward": "Garenford",
           "ward_cast": "yes",
-          "weeks": "3",
+          "weeks": "1",
           "year": "2020"
         }
       },
       "on": {
-        "day_number": 737555,
+        "day_number": 737569,
         "year": 2020,
         "month": 9,
-        "day": 13
+        "day": 27
       },
       "under_way": true,
       "crisis": null
@@ -432,7 +504,7 @@
         "name": "Garenford",
         "name_key": "jurisdiction-municipality"
       },
-      "constituency_number": 5,
+      "constituency_number": 7,
       "label_key": "body-council",
       "role_key": "role-councillor"
     }
@@ -443,6 +515,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.39X.S0.-.B2GE.BR43.-.GB32F.GG6",
-  "build": "0.1.0 · 7bd16d64"
+  "code": "M1.39X.S0.-.B2GE.BR43.-.J0YOQ.3TC",
+  "build": "0.1.0 · 3044ad01"
 }

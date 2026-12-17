@@ -154,7 +154,7 @@
                     "group": "all"
                   },
                   "direction": "flat",
-                  "form": "words",
+                  "form": "none",
                   "hi": null,
                   "horizon_months": 12,
                   "in_time": false,
@@ -330,7 +330,7 @@
                     "group": "all"
                   },
                   "direction": "flat",
-                  "form": "words",
+                  "form": "none",
                   "hi": null,
                   "horizon_months": 36,
                   "in_time": false,
@@ -506,7 +506,7 @@
                     "group": "all"
                   },
                   "direction": "flat",
-                  "form": "words",
+                  "form": "none",
                   "hi": null,
                   "horizon_months": 60,
                   "in_time": false,
@@ -538,7 +538,7 @@
                     "group": "all"
                   },
                   "direction": "flat",
-                  "form": "words",
+                  "form": "lean-up",
                   "hi": null,
                   "horizon_months": 60,
                   "in_time": false,
@@ -570,7 +570,7 @@
                     "group": "middle"
                   },
                   "direction": "flat",
-                  "form": "words",
+                  "form": "lean-down",
                   "hi": null,
                   "horizon_months": 60,
                   "in_time": false,
@@ -586,7 +586,7 @@
                     "group": "high"
                   },
                   "direction": "flat",
-                  "form": "words",
+                  "form": "lean-down",
                   "hi": null,
                   "horizon_months": 60,
                   "in_time": false,
@@ -797,7 +797,7 @@
                     "group": "all"
                   },
                   "direction": "flat",
-                  "form": "words",
+                  "form": "none",
                   "hi": null,
                   "horizon_months": 12,
                   "in_time": false,
@@ -973,7 +973,7 @@
                     "group": "all"
                   },
                   "direction": "flat",
-                  "form": "words",
+                  "form": "none",
                   "hi": null,
                   "horizon_months": 36,
                   "in_time": false,
@@ -1021,7 +1021,7 @@
                     "group": "low"
                   },
                   "direction": "flat",
-                  "form": "words",
+                  "form": "lean-up",
                   "hi": null,
                   "horizon_months": 36,
                   "in_time": false,
@@ -1053,7 +1053,7 @@
                     "group": "high"
                   },
                   "direction": "flat",
-                  "form": "words",
+                  "form": "lean-down",
                   "hi": null,
                   "horizon_months": 36,
                   "in_time": false,
@@ -1149,7 +1149,7 @@
                     "group": "all"
                   },
                   "direction": "flat",
-                  "form": "words",
+                  "form": "none",
                   "hi": null,
                   "horizon_months": 60,
                   "in_time": false,
@@ -1197,7 +1197,7 @@
                     "group": "low"
                   },
                   "direction": "flat",
-                  "form": "words",
+                  "form": "lean-up",
                   "hi": null,
                   "horizon_months": 60,
                   "in_time": false,
@@ -1440,7 +1440,7 @@
                     "group": "all"
                   },
                   "direction": "flat",
-                  "form": "words",
+                  "form": "none",
                   "hi": null,
                   "horizon_months": 12,
                   "in_time": false,
@@ -1616,7 +1616,7 @@
                     "group": "all"
                   },
                   "direction": "flat",
-                  "form": "words",
+                  "form": "none",
                   "hi": null,
                   "horizon_months": 36,
                   "in_time": false,
@@ -1792,7 +1792,7 @@
                     "group": "all"
                   },
                   "direction": "flat",
-                  "form": "words",
+                  "form": "none",
                   "hi": null,
                   "horizon_months": 60,
                   "in_time": false,
@@ -1824,7 +1824,7 @@
                     "group": "all"
                   },
                   "direction": "flat",
-                  "form": "words",
+                  "form": "lean-up",
                   "hi": null,
                   "horizon_months": 60,
                   "in_time": false,
@@ -1856,7 +1856,7 @@
                     "group": "middle"
                   },
                   "direction": "flat",
-                  "form": "words",
+                  "form": "lean-down",
                   "hi": null,
                   "horizon_months": 60,
                   "in_time": false,
@@ -1872,7 +1872,7 @@
                     "group": "high"
                   },
                   "direction": "flat",
-                  "form": "words",
+                  "form": "lean-down",
                   "hi": null,
                   "horizon_months": 60,
                   "in_time": false,
@@ -2083,7 +2083,7 @@
                     "group": "all"
                   },
                   "direction": "flat",
-                  "form": "words",
+                  "form": "none",
                   "hi": null,
                   "horizon_months": 12,
                   "in_time": false,
@@ -2259,7 +2259,7 @@
                     "group": "all"
                   },
                   "direction": "flat",
-                  "form": "words",
+                  "form": "none",
                   "hi": null,
                   "horizon_months": 36,
                   "in_time": false,
@@ -2435,7 +2435,7 @@
                     "group": "all"
                   },
                   "direction": "flat",
-                  "form": "words",
+                  "form": "none",
                   "hi": null,
                   "horizon_months": 60,
                   "in_time": false,
@@ -2467,7 +2467,7 @@
                     "group": "all"
                   },
                   "direction": "flat",
-                  "form": "words",
+                  "form": "lean-up",
                   "hi": null,
                   "horizon_months": 60,
                   "in_time": false,
@@ -2499,7 +2499,7 @@
                     "group": "middle"
                   },
                   "direction": "flat",
-                  "form": "words",
+                  "form": "lean-down",
                   "hi": null,
                   "horizon_months": 60,
                   "in_time": false,
@@ -2515,7 +2515,7 @@
                     "group": "high"
                   },
                   "direction": "flat",
-                  "form": "words",
+                  "form": "lean-down",
                   "hi": null,
                   "horizon_months": 60,
                   "in_time": false,
@@ -2970,7 +2970,7 @@
           "group": "all"
         },
         "direction": "flat",
-        "form": "words",
+        "form": "none",
         "hi": null,
         "horizon_months": 12,
         "in_time": false,
@@ -3146,7 +3146,7 @@
           "group": "all"
         },
         "direction": "flat",
-        "form": "words",
+        "form": "none",
         "hi": null,
         "horizon_months": 36,
         "in_time": false,
@@ -3322,7 +3322,7 @@
           "group": "all"
         },
         "direction": "flat",
-        "form": "words",
+        "form": "none",
         "hi": null,
         "horizon_months": 60,
         "in_time": false,
@@ -3354,7 +3354,7 @@
           "group": "all"
         },
         "direction": "flat",
-        "form": "words",
+        "form": "lean-up",
         "hi": null,
         "horizon_months": 60,
         "in_time": false,
@@ -3386,7 +3386,7 @@
           "group": "middle"
         },
         "direction": "flat",
-        "form": "words",
+        "form": "lean-down",
         "hi": null,
         "horizon_months": 60,
         "in_time": false,
@@ -3402,7 +3402,7 @@
           "group": "high"
         },
         "direction": "flat",
-        "form": "words",
+        "form": "lean-down",
         "hi": null,
         "horizon_months": 60,
         "in_time": false,
