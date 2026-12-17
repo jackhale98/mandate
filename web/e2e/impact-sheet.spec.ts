@@ -125,10 +125,13 @@ test("a bill's card opens its full sheet: tables in quick mode, sentences by hor
   const chosen = sheet.locator("[role=tab][aria-selected=true]");
   await expect(chosen).toHaveCount(1);
   const panelLines = sheet.getByTestId("impact-horizon-panel").locator("li");
-  await expect(panelLines.first()).toHaveText(/homes started\.$/);
+  // The first year may be one the budget does not fund: the homes line then says none are started yet
+  // (a bill's numbers tell one story, 2026-12-17); sized, it counts them, as it does by five years.
+  await expect(panelLines.first()).toHaveText(/(?:\d[\d,]* homes started|No homes are started yet)\.$/);
   await chosen.focus();
   await page.keyboard.press("End");
   await expect(sheet.getByTestId("impact-horizon-panel")).toHaveAttribute("data-months", "60");
+  await expect(panelLines.first()).toHaveText(/\d[\d,]* homes started\.$/);
   await expect(sheet.locator("[role=tab][data-months='60']")).toBeFocused();
   await page.keyboard.press("Home");
   await expect(sheet.getByTestId("impact-horizon-panel")).toHaveAttribute("data-months", "12");
