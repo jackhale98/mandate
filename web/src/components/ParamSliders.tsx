@@ -2,6 +2,7 @@ import type { ParamValue } from "../engine/protocol/ParamValue";
 import type { ParamView } from "../engine/protocol/ParamView";
 import type { Translator } from "../i18n/fluent";
 import { useGame } from "../state/gameStore";
+import { formatMoney } from "../i18n/format";
 
 /** Units that are a scale: the value reads against its top ("2 of 5"), not with the unit's word ("2 level"). */
 const SCALES = new Set(["unit-level"]);
@@ -9,6 +10,14 @@ const SCALES = new Set(["unit-level"]);
 /** A parameter's value with its unit ("2 of 5", "300 homes / year"). */
 export function valueText(tr: Translator, d: Pick<ParamView, "unit_key" | "max">, value: string): string {
   return SCALES.has(d.unit_key) ? tr.t("ui-param-scale", { value, max: d.max }) : `${value} ${tr.t(d.unit_key)}`;
+}
+
+/** A starting-year amount at today's price level, to two significant figures (it is a guide, not a payment). */
+export function todayMoney(value: number, priceLevel: number): number {
+  const v = value * priceLevel;
+  if (v === 0) return 0;
+  const step = 10 ** (Math.floor(Math.log10(Math.abs(v))) - 1);
+  return Math.round(v / step) * step;
 }
 
 function decimals(step: number): number {
@@ -52,6 +61,12 @@ export function ParamSliders({ defs, values, onChange }: { defs: ParamView[]; va
                 onChange([...rest, { id: d.id, value }]);
               }}
             />
+            {d.today != null && (
+              // The amount is in the starting year's money; the engine gives the price level it is paid at.
+              <span className="small muted" data-testid="param-today">
+                {tr.t("ui-param-today", { amount: formatMoney(todayMoney(v, d.today)) })}
+              </span>
+            )}
           </label>
         );
       })}

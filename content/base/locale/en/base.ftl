@@ -349,10 +349,14 @@ unit-homes-per-year = homes / year
 unit-percent-wages = % of wages
 unit-percent = %
 unit-currency-per-year = per year
+# Under a slider for a sum a law pays: the slider is in fixed money; $amount is that sum at today's prices, which
+# is what the law pays and what its card says.
+ui-param-today = About { $amount } at today's prices: what it pays when fully funded.
 
 secondary-transit-congestion = Better buses draw people in, and rents rise with them.
 secondary-transit-taxes = Ongoing cost competes with other services.
-secondary-housing-rents = Rents ease over time as supply grows.
+# Said where no estimate is: the lab finds a homes programme does not bring rents down (playtest 2026-12-15).
+secondary-housing-rents = New homes take time to finish, and on their own they do not bring rents down.
 secondary-housing-neighbours = Some neighbors object to new developments nearby.
 secondary-upzoning-character = Older streets change character.
 secondary-upzoning-construction = A building boom adds construction jobs.
@@ -523,6 +527,8 @@ ui-support-high = High income
 ui-support-overall = Voters overall
 # A policy idea's support among voters, net of those against, from −100 to +100.
 ui-support-net = { $n } net support
+# Under the support bars: what their figures measure.
+ui-support-scale = Net support: those for less those against, from −100 to +100.
 ui-secondary = Side effects
 ui-ledger = What it has done
 ui-votes = Votes
@@ -723,7 +729,7 @@ ledger-extra_building_pct = Extra private building (%)
 ledger-wage_uplift_pct = Low-wage uplift (%)
 ledger-low_income_added_pct = Low incomes raised, net (estimate, %)
 ledger-damage_reduction_pct = Damage reduction (%)
-ledger-paid_per_person = Paid per person so far
+ledger-paid_per_person = Paid per person so far, at today's prices
 ledger-tax_change_pts = Tax change (points)
 ledger-rent_cap_pct = Most rents may rise a year (%)
 ledger-rent_held_pct = Rents held below the market (estimate, %)

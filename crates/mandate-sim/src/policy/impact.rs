@@ -915,6 +915,14 @@ pub struct DirectLine {
     pub class: Option<ClassKey>,
     pub hazard: Option<HazardKey>,
     pub category: Option<mandate_content::BudgetCategory>,
+    /// What a rate comes to as a count a year (`extra_building`: the
+    /// private starts it adds), so a percentage of a small base reads as
+    /// its size. Shown only; not frozen.
+    pub per_year: Option<[f64; 3]>,
+    /// The rule's own figure at full funding and full effect, in today's
+    /// money (`paid`: the yearly sum), beside the horizon's (`at`), which a
+    /// budget that funds part of it holds below. Shown only; not frozen.
+    pub full: Option<f64>,
 }
 
 /// A simulated downside (DEC-073), stated by arithmetic: its kind, whom it
@@ -1044,6 +1052,8 @@ pub fn estimate(
         class: None,
         hazard: None,
         category: None,
+        per_year: None,
+        full: None,
     };
     let read = |key: &str| -> [f64; 3] {
         std::array::from_fn(|h| pr.ledger[h].get(key).copied().unwrap_or(0.0))
@@ -1061,11 +1071,16 @@ pub fn estimate(
                     ));
                 }
             }
-            MechanismDef::Zoning { .. } => direct.push(line(
-                "extra_building",
-                Some("extra_building_pct".into()),
-                read("extra_building_pct"),
-            )),
+            MechanismDef::Zoning { .. } => {
+                let pct = read("extra_building_pct");
+                // The private starts it adds a year: today's starts × the
+                // extra share, as the ledger books them (`book`).
+                let per_year = pct.map(|v| x.private_starts * 12.0 * v / 100.0);
+                direct.push(DirectLine {
+                    per_year: Some(per_year),
+                    ..line("extra_building", Some("extra_building_pct".into()), pct)
+                });
+            }
             MechanismDef::SectorSubsidy { sector, .. } => {
                 let key = format!("jobs_supported_{}", super::sector_key(sector));
                 direct.push(DirectLine {
@@ -1082,6 +1097,7 @@ pub fn estimate(
             }
             MechanismDef::Transfer { class, param } => direct.push(DirectLine {
                 class: Some(*class),
+                full: Some(flat(p.param(param), 1.0) * x.price_level),
                 // Paid a year to an adult of the class, in today's money.
                 ..line(
                     "paid",

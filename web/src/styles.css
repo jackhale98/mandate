@@ -319,6 +319,8 @@ html:has(.game), html:has(.game) body { overflow: hidden; overscroll-behavior: n
 .clause-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .clause-list li { display: flex; gap: 8px; align-items: center; }
 .clause-list .input { flex: 1; min-width: 0; }
+.clause-ward { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.clause-ward .input { flex: none; width: 100%; }
 .check { display: flex; gap: 10px; align-items: center; min-height: 44px; }
 .check input { width: 20px; height: 20px; accent-color: var(--accent); }
 .agenda-kinds .seg { min-width: 120px; }

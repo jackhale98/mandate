@@ -235,6 +235,10 @@ pub struct TownShadeOptionView {
     #[ts(as = "Option<Vec<TextView>>", optional)]
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub elsewhere: Vec<TextView>,
+    /// A line under the legend: for a bill, the horizon it is read at.
+    #[ts(optional)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub note: Option<TextView>,
 }
 
 /// What a layer shows, by its kind.
@@ -691,6 +695,7 @@ fn worries(cx: &Ctx<'_>, def: &TownMapLayerDef, top: bool) -> TownLayerDataView 
             cells,
             unknown,
             elsewhere: Vec::new(),
+            note: None,
         });
     }
     for c in &content.concerns {
@@ -717,6 +722,7 @@ fn worries(cx: &Ctx<'_>, def: &TownMapLayerDef, top: bool) -> TownLayerDataView 
             cells,
             unknown,
             elsewhere: Vec::new(),
+            note: None,
         });
     }
     TownLayerDataView::Shaded {
@@ -800,6 +806,32 @@ fn bill_impact(cx: &Ctx<'_>, def: &TownMapLayerDef) -> TownLayerDataView {
             continue;
         };
         let (sizes, ..) = cx.gate.bill_impact(p);
+        // The card's horizon; where every neighbourhood known would feel
+        // little change there (a first year unfunded, homes not finished),
+        // the first later one where some would feel more, and the legend
+        // says which (playtest 2026-12-15: "Little change" everywhere).
+        let felt = |at: usize| {
+            cx.hoods.iter().any(|h| {
+                cx.gate.bill_area(sizes, *h) != Level::Unknown
+                    && impact_class(gains.over(&[h.index()], at).gain, band) != 2
+            })
+        };
+        let at = if felt(e.focus) {
+            e.focus
+        } else {
+            (e.focus + 1..mandate_sim::policy::impact::HORIZONS.len())
+                .find(|at| felt(*at))
+                .unwrap_or(e.focus)
+        };
+        let horizon = format!("impact-horizon-{}", ["y1", "y3", "y5"][at.min(2)]);
+        let note = TextView::of(
+            if at == e.focus {
+                "town-map-impact-at"
+            } else {
+                "town-map-impact-at-later"
+            },
+            BTreeMap::from([("horizon_key".to_string(), horizon)]),
+        );
         let cells: Vec<TownShadeCellView> = cx
             .hoods
             .iter()
@@ -808,7 +840,7 @@ fn bill_impact(cx: &Ctx<'_>, def: &TownMapLayerDef) -> TownLayerDataView {
                 if level == Level::Unknown {
                     return blank_cell();
                 }
-                let g = gains.over(&[h.index()], e.focus);
+                let g = gains.over(&[h.index()], at);
                 let class = impact_class(g.gain, band);
                 // Below `known` a direction only: "a lot" is a size.
                 let (class, key) = if level >= Level::Known {
@@ -846,6 +878,7 @@ fn bill_impact(cx: &Ctx<'_>, def: &TownMapLayerDef) -> TownLayerDataView {
             cells,
             unknown,
             elsewhere: Vec::new(),
+            note: Some(note),
         });
     }
     TownLayerDataView::Shaded {
@@ -916,6 +949,7 @@ fn single(
             cells: out,
             unknown,
             elsewhere,
+            note: None,
         }],
         knowledge: Vec::new(),
         details: vec![Vec::new(); n],

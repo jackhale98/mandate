@@ -531,9 +531,18 @@ pub fn options(
                             inst.and_then(|i| attacks::delivered_reading(v, p, i, &concern))
                         {
                             let n = amount.round() as i64;
+                            // A sum paid is booked in fixed money: said at
+                            // today's prices, as the law's card says it (on
+                            // the note only: the result's arguments are kept).
+                            let money =
+                                (amount * v.r.economy().national.price_level).round() as i64;
                             o.notes.push(note(
                                 "exchange-note-record-effect",
-                                &[("effect", reading.clone()), ("amount", n.to_string())],
+                                &[
+                                    ("effect", reading.clone()),
+                                    ("amount", n.to_string()),
+                                    ("money", money.to_string()),
+                                ],
                             ));
                             o.args.push(("effect".into(), reading));
                             o.args.push(("amount".into(), n.to_string()));

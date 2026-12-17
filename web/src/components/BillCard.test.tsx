@@ -298,6 +298,41 @@ describe("ImpactLines", () => {
     );
   });
 
+  // 2026-12-17: a bill's numbers tell one story. Nothing yet at the card's horizon is said so, the count names what it
+  // counts, and the result leads again at the first later horizon, under its own heading.
+  it("says nothing shows yet, and what the bill does later, under each horizon's heading", () => {
+    render(
+      <ImpactLines
+        impact={impact({
+          horizon_key: "impact-horizon-y1",
+          horizon_months: 12,
+          in_time: true,
+          lines: [
+            line({ outcome: "target", horizon_months: 12, form: "exact", lo: 300, hi: null, key: "impact-target-homes-started", args: { direction: "up" } }),
+            line({ horizon_months: 12, direction: "flat", form: "none", lo: null, hi: null, key: "impact-homes-flat" }),
+            line({ outcome: "target", horizon_months: 36, form: "exact", lo: 900, hi: null, key: "impact-target-homes-started", args: { direction: "up" } }),
+            line({ horizon_months: 36, direction: "flat", form: "lean-up", lo: null, hi: null, key: "impact-homes-flat" }),
+            line({ outcome: "target", horizon_months: 12, form: "exact", lo: 50, hi: null, key: "impact-target-extra-building", args: { direction: "up", per_year: "4" } }),
+            line({ outcome: "target", horizon_months: 12, form: "none", lo: 0, hi: null, unit: "money", key: "impact-target-paid", args: { direction: "up", class: "low" } }),
+          ],
+        })}
+      />,
+    );
+    expect(screen.getByTestId("impact-horizon")).toHaveTextContent(/^After a year · in time for the election$/);
+    expect(screen.getByTestId("impact-horizon-later")).toHaveTextContent(/^After three years$/);
+    const lists = [screen.getByTestId("impact-lines"), screen.getByTestId("impact-lines-later")];
+    expect(lists.map((u) => [...u.querySelectorAll("li")].map((l) => l.textContent))).toEqual([
+      [
+        "300 homes started.",
+        "No homes finished yet: new homes take time to build.",
+        "Private builders may start 50% more homes than they do now: about 4 more a year.",
+        "Pays nothing yet: this year's budget does not fund it.",
+      ],
+      ["900 homes started.", "Likely more homes than there would otherwise be, but not surely."],
+    ]);
+    expect(screen.getByTestId("impact").textContent).not.toMatch(/⟦|\{\s*\$|impact-/);
+  });
+
   it("below the papers says no sizes, only words and the claims heard, each in its maker's name (DEC-111 §4)", () => {
     const claim = (role: string, who: Record<string, string>, lo: number, score: string | null, record: string | null) => ({
       role,

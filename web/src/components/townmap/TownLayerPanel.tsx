@@ -296,6 +296,11 @@ export function LayerLegend({ tr, view, layer, option, hood, area, unplaced, onU
           {tr.t("ui-town-map-layer-empty")}
         </p>
       )}
+      {option?.note && (
+        <p className="tml-note muted" data-testid="town-map-option-note">
+          {tr.event(option.note.key, option.note.args)}
+        </p>
+      )}
       {layer.note_key && <p className="tml-note muted">{tr.t(layer.note_key, layer.args)}</p>}
     </section>
   );

@@ -41,4 +41,8 @@ unknown: number,
  * What belongs to no neighbourhood of the town (an ask from the party,
  * the paper or the whole town's voters), listed apart.
  */
-elsewhere?: Array<TextView>, };
+elsewhere?: Array<TextView>, 
+/**
+ * A line under the legend: for a bill, the horizon it is read at.
+ */
+note?: TextView, };

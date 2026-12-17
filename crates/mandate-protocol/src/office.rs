@@ -162,6 +162,13 @@ pub struct ParamView {
     pub max: f64,
     pub step: f64,
     pub default: f64,
+    /// A sum a law pays out: the value is in the starting year's money and
+    /// the law pays it × the price level, given here (playtest 2026-12-15:
+    /// "400 per year" on the slider, "Pays 620" on the card). None for
+    /// any other parameter.
+    #[ts(optional)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub today: Option<f64>,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
@@ -1547,12 +1554,18 @@ pub(crate) fn bill_view(engine: &Engine, p: &PolicyInstance) -> Option<BillView>
                     ),
             })
             .collect(),
+        // Sums paid are booked in fixed money; the card's "Pays … a year" is
+        // at today's prices, and so is this (playtest 2026-12-15).
         ledger: p
             .ledger
             .iter()
             .map(|(k, v)| LedgerEntry {
                 key: k.clone(),
-                value: *v,
+                value: if k == "paid_per_person" {
+                    *v * st.economy.national.price_level
+                } else {
+                    *v
+                },
             })
             .collect(),
         support: support_view(&gate, content, t, st, town, Some(p), &hoods),
@@ -1690,7 +1703,10 @@ pub fn office_view(engine: &Engine) -> Option<OfficeView> {
                 params: if stub {
                     Vec::new()
                 } else {
-                    t.params.iter().map(param_view).collect()
+                    t.params
+                        .iter()
+                        .map(|p| param_view(p, &t.mechanisms, st.economy.national.price_level))
+                        .collect()
                 },
                 implementation_months: t.implementation_months as u32,
                 secondary_keys: t.secondary_keys.clone(),
@@ -1941,7 +1957,16 @@ pub fn town_concerns(engine: &Engine, m: MunicipalityId, n: usize) -> Vec<Concer
     v
 }
 
-fn param_view(p: &ParamDef) -> ParamView {
+/// A parameter as the sliders show it; a transfer's amount with today's
+/// price level, as the economy pays it.
+pub(crate) fn param_view(
+    p: &ParamDef,
+    mechanisms: &[mandate_content::MechanismDef],
+    price_level: f64,
+) -> ParamView {
+    let paid = mechanisms.iter().any(
+        |m| matches!(m, mandate_content::MechanismDef::Transfer { param, .. } if *param == p.id),
+    );
     ParamView {
         id: p.id.clone(),
         name_key: p.name_key.clone(),
@@ -1950,5 +1975,6 @@ fn param_view(p: &ParamDef) -> ParamView {
         max: p.max,
         step: p.step,
         default: p.default,
+        today: paid.then_some(price_level),
     }
 }

@@ -227,7 +227,12 @@ fn shown(
     level: Level,
 ) -> (&'static str, &'static str, Option<f64>, Option<f64>) {
     let dir = r.direction();
-    if dir == "flat" || level < Level::Known {
+    // Why a range shows no clear change reads the estimate's ends and
+    // middle: from the members' papers up, as its sizes are.
+    if dir == "flat" && level >= Level::Known {
+        return (dir, flat_form(r, unit), None, None);
+    }
+    if level < Level::Known {
         return (dir, "words", None, None);
     }
     let (near, far) = if dir == "up" {
@@ -262,6 +267,27 @@ fn shown(
         (dir, "about", Some(lo), None)
     } else {
         (dir, "range", Some(lo), Some(hi))
+    }
+}
+
+/// How a range that does not exclude zero is said (the direction stays
+/// `flat`: the simulation reads that). `none`: both ends round to nothing,
+/// as homes not yet finished; `lean-up` / `lean-down`: the middle stands
+/// clear of zero by a quarter of the range's width or more, so the likely
+/// game moves that way though some do not (playtest 2026-12-15: "300 homes
+/// started" over "No clear change in the number of homes"); else `words`.
+fn flat_form(r: Range, unit: Unit) -> &'static str {
+    let nothing = if unit == Unit::Count { 0.5 } else { 0.05 };
+    if r.lo.abs() < nothing && r.hi.abs() < nothing {
+        return "none";
+    }
+    let quarter = (r.hi - r.lo) / 4.0;
+    if quarter > 0.0 && r.mid >= quarter {
+        "lean-up"
+    } else if quarter > 0.0 && -r.mid >= quarter {
+        "lean-down"
+    } else {
+        "words"
     }
 }
 
@@ -325,12 +351,42 @@ fn direct_line(
     };
     // The bill's own arithmetic is firm, but still a size: from `known`.
     let sized = level >= Level::Known;
+    // What a rate comes to a year, as a count (homes a looser zoning adds).
+    if let Some(n) = d.per_year {
+        let y = n[h].abs();
+        let y = if y >= 1.0 {
+            mandate_core::math::round_half_away(round_sig(y, 2, false))
+        } else {
+            0.0
+        };
+        args.insert("per_year".to_string(), (y as i64).to_string());
+    }
+    // Nothing yet at this horizon (a first year the budget does not fund):
+    // said so, never "pays 0".
+    let none = sized && n == 0.0;
+    // Below the rule's own figure (a budget that funds part of it): that
+    // figure beside it, so the card, the slider and the promise agree
+    // (playtest 2026-12-15: "400 per year" on the slider, "Pays 620").
+    if let Some(full) = d.full {
+        let full = mandate_core::math::round_half_away(round_sig(full.abs(), 2, false));
+        if sized && !none && n < 0.95 * full {
+            args.insert("full_money".to_string(), (full as i64).to_string());
+            args.insert("funded".to_string(), "part".to_string());
+        }
+    }
     ImpactLine {
         outcome: "target".into(),
         direction: direction.into(),
         horizon_months: HORIZONS[h],
         in_time,
-        form: if sized { "exact" } else { "words" }.into(),
+        form: if none {
+            "none"
+        } else if sized {
+            "exact"
+        } else {
+            "words"
+        }
+        .into(),
         lo: sized.then_some(n),
         hi: None,
         unit: unit.key().into(),
@@ -430,45 +486,72 @@ pub fn impact_view(
     // A count whose result on the card reads "no clear change" does not
     // lead: the card reads from one estimate (playtest 2026-12-15:
     // "Private builders may start 50% more homes" over "No clear change
-    // in the number of homes"). It stays on the full sheet.
+    // in the number of homes"). It stays on the full sheet. A result that
+    // says why it shows little (none yet: homes take time to finish) or
+    // which way it likely goes does not contradict its count, which leads.
     let result_of = |kind: &str| match kind {
         "homes_started" | "extra_building" => Some("homes"),
         "jobs_supported" | "jobs_created" => Some("sector_jobs"),
         _ => None,
     };
-    let flat_on_card = |kind: &str| {
+    // Where the card's horizon shows nothing yet (homes not finished, a
+    // first year unfunded), the purpose also leads at the first later
+    // horizon where it shows something, under its own heading.
+    // Which horizon leads does not depend on what the player knows (the
+    // lines are the same at every level; only their sizes are gated).
+    let purpose_nothing = |h: usize| {
+        lead_outcome.map(|i| &e.outcomes[i]).is_some_and(|o| {
+            o.at[h].direction() == "flat"
+                && matches!(shown(o.at[h], o.unit, Level::Detailed).1, "none" | "words")
+        })
+    };
+    let count = |h: usize| {
+        e.direct
+            .first()
+            .map(|d| round_sig(d.at[h].abs(), 2, false) >= 0.5)
+    };
+    let later = if purpose_nothing(f) || count(f) == Some(false) {
+        (f + 1..HORIZONS.len()).find(|h| !purpose_nothing(*h) || count(*h) == Some(true))
+    } else {
+        None
+    };
+    let flat_on_card = |kind: &str, h: usize, level: Level| {
         result_of(kind).is_some_and(|r| {
             e.outcomes
                 .iter()
                 .enumerate()
                 .filter(|(i, _)| Some(*i) == lead_outcome || others.contains(i))
-                .any(|(_, o)| o.outcome.key() == r && o.at[f].direction() == "flat")
+                .any(|(_, o)| {
+                    o.outcome.key() == r
+                        && shown(o.at[h], o.unit, level).1 == "words"
+                        && o.at[h].direction() == "flat"
+                })
         })
     };
-    let lead_direct = |i: usize, d: &DirectLine| {
-        (i == 0 || (d.kind == "protection" && lead_outcome.is_none() && i < 2))
-            && !flat_on_card(d.kind)
+    let lead_direct = |i: usize, d: &DirectLine, h: usize, level: Level| {
+        (h == f || Some(h) == later)
+            && (i == 0 || (d.kind == "protection" && lead_outcome.is_none() && i < 2))
+            && !flat_on_card(d.kind, h, level)
     };
-    let mut lines: Vec<ImpactLine> = Vec::new();
+    // Each line with whether it leads at full knowledge: the order, which
+    // does not depend on what the player knows.
+    let mut lines: Vec<(bool, ImpactLine)> = Vec::new();
     for h in 0..HORIZONS.len() {
         let in_time = e.in_time && h <= f;
         for (i, d) in e.direct.iter().enumerate() {
-            lines.push(direct_line(
-                content,
-                d,
-                h,
-                in_time,
-                h == f && lead_direct(i, d),
-                level,
-            ));
+            let lead = lead_direct(i, d, h, level);
+            let line = direct_line(content, d, h, in_time, lead, level);
+            lines.push((lead_direct(i, d, h, Level::Detailed), line));
         }
         for (i, o) in e.outcomes.iter().enumerate() {
-            let lead = h == f && (Some(i) == lead_outcome || others.contains(&i));
-            lines.push(outcome_line(content, o, h, in_time, lead, level));
+            let lead = (h == f && (Some(i) == lead_outcome || others.contains(&i)))
+                || (Some(h) == later && Some(i) == lead_outcome);
+            lines.push((lead, outcome_line(content, o, h, in_time, lead, level)));
         }
     }
     // Lead lines first: counts, then the purpose, then the rest.
-    lines.stable_sort_by_key(|l| !l.lead);
+    lines.stable_sort_by_key(|(lead, _)| !*lead);
+    let lines: Vec<ImpactLine> = lines.into_iter().map(|(_, l)| l).collect();
 
     let c = &e.cost;
     let pct = |v: f64| mandate_core::math::round_half_away(v * 100.0).pmax(0.0) as u32;
@@ -1011,6 +1094,139 @@ pub fn account_of(engine: &Engine, id: u32) -> Option<AccountView> {
     })
 }
 
+/// A figure as an argument: whole where it is whole ("120", "2.5").
+fn figure_arg(v: f64) -> String {
+    if v.fract() == 0.0 {
+        format!("{}", v as i64)
+    } else {
+        format!("{v}")
+    }
+}
+
+/// What a law's bill promised beside what it has done (playtest 2026-12-15:
+/// "show the real outcome beside the promise"), as one line from its
+/// account: `promise-<row>`. A sum it pays: the rate a year beside what it
+/// has paid each, both at today's prices (`then_money`, `now_money`). A
+/// count it books (homes started, jobs supported): the bill's figure at the
+/// horizon nearest the law's age beside the ledger's. Else its net result
+/// (homes, jobs): the range the bill gave, said as the card said it, beside
+/// the ledger's estimate. `by_key` names the horizon. `None` for a law with
+/// none of these, or one never enacted.
+pub fn promise_of(engine: &Engine, p: &PolicyInstance) -> Option<crate::pocket::TextView> {
+    let st = engine.state();
+    let content = engine.content();
+    let on = p.enacted_on?;
+    let t = mandate_sim::policy::resolve(content, &st.policy, p)?;
+    let (a, b) = (on.calendar(), st.calendar.date.calendar());
+    let months = (b.year * 12 + b.month).saturating_sub(a.year * 12 + a.month);
+    let h = HORIZONS.iter().position(|m| *m >= months).unwrap_or(2);
+    let mut args = BTreeMap::from([
+        (
+            "by_key".to_string(),
+            format!("promise-by-{}", ["y1", "y3", "y5"][h]),
+        ),
+        ("months".to_string(), months.to_string()),
+    ]);
+    let round = |v: f64| mandate_core::math::round_half_away(round_sig(v.abs(), 2, false));
+    // A sum paid: the rule's rate, as the card says it, beside the ledger's.
+    let price = st.economy.national.price_level;
+    for m in &t.mechanisms {
+        if let mandate_content::MechanismDef::Transfer { class, param } = m {
+            let paid = round(p.ledger.get("paid_per_person").copied().unwrap_or(0.0) * price);
+            args.insert("class".into(), class_word(*class).into());
+            args.insert(
+                "then_money".into(),
+                figure_arg(round(p.param(param) * price)),
+            );
+            args.insert("now_money".into(), figure_arg(paid));
+            args.insert(
+                "paid".into(),
+                if paid > 0.0 { "some" } else { "none" }.into(),
+            );
+            return Some(crate::pocket::TextView::of("promise-paid", args));
+        }
+    }
+    let frozen = p.estimate.as_ref()?;
+    let level = knows_of(engine, p).level;
+    let sector_name = |suffix: &str| {
+        content
+            .sectors
+            .iter()
+            .find(|d| mandate_sim::policy::sector_key(&d.id) == suffix)
+            .map(|d| d.name_key.clone())
+    };
+    // A count it books.
+    for (key, at) in &frozen.direct {
+        let Some((stem, Unit::Count, sector)) = direct_row(key) else {
+            continue;
+        };
+        let Some(now) = p.ledger.get(key) else {
+            continue;
+        };
+        if let Some(s) = sector.and_then(sector_name) {
+            args.insert("sector_key".into(), s);
+        }
+        let sized = level >= Level::Known;
+        let then = round(at[h] as f64 / 1000.0);
+        let form = match (sized, then > 0.0) {
+            (false, _) => "words",
+            (true, false) => "none",
+            (true, true) => "exact",
+        };
+        args.insert("form".into(), form.into());
+        if sized {
+            args.insert("then".into(), figure_arg(then));
+        }
+        args.insert("now".into(), figure_arg(round(*now)));
+        return Some(crate::pocket::TextView::of(format!("promise-{stem}"), args));
+    }
+    // Its net result.
+    for (key, at) in &frozen.outcomes {
+        let (Some(ledger), stem) = (
+            mandate_sim::policy::impact::ledger_key(key),
+            key.split('.').next().unwrap_or(""),
+        ) else {
+            continue;
+        };
+        let Some(now) = p.ledger.get(&ledger) else {
+            continue;
+        };
+        let unit = if stem == "low_income" {
+            Unit::Percent
+        } else {
+            Unit::Count
+        };
+        let [lo, mid, hi] = at[h].map(|v| v as f64 / 1000.0);
+        let (direction, form, slo, shi) = shown(Range { lo, mid, hi }, unit, level);
+        if let Some(s) = key.split_once('.').and_then(|(_, s)| sector_name(s)) {
+            args.insert("sector_key".into(), s);
+        }
+        args.insert("direction".into(), direction.into());
+        args.insert("form".into(), form.into());
+        if let Some(v) = slo {
+            args.insert("lo".into(), figure_arg(v));
+        }
+        if let Some(v) = shi {
+            args.insert("hi".into(), figure_arg(v));
+        }
+        let n = if unit == Unit::Count {
+            round(*now)
+        } else {
+            round_sig(now.abs(), 2, false)
+        };
+        args.insert("now".into(), figure_arg(n));
+        args.insert(
+            "now_direction".into(),
+            if *now < 0.0 { "down" } else { "up" }.into(),
+        );
+        return Some(crate::pocket::TextView::of(
+            format!("promise-{}", stem.replace('_', "-")),
+            args,
+        ));
+    }
+    None
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1084,6 +1300,36 @@ mod tests {
             shown(hair, Unit::Percent, Level::Detailed),
             ("up", "words", None, None)
         );
+        // 2026-12-17: why a range shows no clear change. Both ends nothing:
+        // nothing yet. The middle a quarter of the width clear of zero:
+        // likely that way. The direction the simulation reads stays flat.
+        let none = Range {
+            lo: 0.0,
+            mid: 0.0,
+            hi: 0.37,
+        };
+        assert_eq!(
+            shown(none, Unit::Count, Level::Detailed),
+            ("flat", "none", None, None)
+        );
+        assert_eq!(shown(none, Unit::Percent, Level::Detailed).1, "words");
+        let lean = Range {
+            lo: -23.0,
+            mid: 126.0,
+            hi: 199.0,
+        };
+        assert_eq!(
+            shown(lean, Unit::Count, Level::Known),
+            ("flat", "lean-up", None, None)
+        );
+        // Below the papers, no clear change in words, as every size.
+        assert_eq!(shown(lean, Unit::Count, Level::Heard).1, "words");
+        let fall = Range {
+            lo: -199.0,
+            mid: -126.0,
+            hi: 23.0,
+        };
+        assert_eq!(shown(fall, Unit::Count, Level::Detailed).1, "lean-down");
         assert_eq!(round_sig(150.0, 2, true), 150.0);
         assert_eq!(round_sig(151.0, 2, true), 160.0);
         assert_eq!(round_sig(159.0, 2, false), 150.0);

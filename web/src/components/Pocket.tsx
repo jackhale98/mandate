@@ -83,6 +83,12 @@ function RecordLaws({ p }: { p: PocketView }) {
         {p.record_laws.map((l) => (
           <li key={l.id} className="small" data-testid="record-law">
             {tr.t("ui-record-law", { name: billName(tr, l), pts: l.per_month.toFixed(1), need: tr.t(l.need_key), running: l.running })}
+            {l.promise && (
+              <span className="muted" data-testid="record-law-promise">
+                {" "}
+                {tr.event(l.promise.key, l.promise.args)}
+              </span>
+            )}
           </li>
         ))}
       </ul>

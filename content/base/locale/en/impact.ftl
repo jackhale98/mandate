@@ -10,42 +10,61 @@ impact-horizon-y5 = After five years
 impact-in-time = in time for the election
 
 ## Direct counts: the bill's own arithmetic. Sized from the members'
-## papers up (`exact`); below that, in words (DEC-111 §4).
+## papers up (`exact`); below that, in words (DEC-111 §4). `none`: nothing
+## yet at that horizon (a first year the budget does not fund).
 
 impact-target-homes-started = { $form ->
     [words] Homes are started.
+    [none] No homes are started yet.
    *[exact] { $lo } homes started.
   }
 impact-target-extra-building = { $form ->
     [words] Private builders may start more homes.
-   *[exact] Private builders may start { $lo }% more homes.
+    [none] Private builders start no more homes yet.
+   *[exact] { $per_year ->
+        [0] Private builders may start { $lo }% more homes than they do now: fewer than one more a year.
+        [1] Private builders may start { $lo }% more homes than they do now: about one more a year.
+       *[other] Private builders may start { $lo }% more homes than they do now: about { $per_year } more a year.
+      }
   }
 impact-target-jobs-supported = { $form ->
     [words] Jobs are supported in { $sector }.
+    [none] No jobs are supported in { $sector } yet.
    *[exact] { $lo } jobs supported in { $sector }.
   }
 impact-target-jobs-created = { $form ->
     [words] Jobs are created in { $sector }.
+    [none] No jobs are created in { $sector } yet.
    *[exact] { $lo } jobs created in { $sector }.
   }
 impact-target-paid = { $form ->
+    [none] Pays nothing yet: this year's budget does not fund it.
     [words] { $class ->
         [low] Pays money to each adult on a low income.
         [middle] Pays money to each adult on a middle income.
        *[high] Pays money to each adult on a high income.
       }
-   *[exact] { $class ->
-        [low] Pays { $lo } a year to each adult on a low income.
-        [middle] Pays { $lo } a year to each adult on a middle income.
-       *[high] Pays { $lo } a year to each adult on a high income.
+   *[exact] { $funded ->
+        [part] { $class ->
+            [low] Pays { $lo } a year to each adult on a low income, of the { $full_money } it pays when fully funded.
+            [middle] Pays { $lo } a year to each adult on a middle income, of the { $full_money } it pays when fully funded.
+           *[high] Pays { $lo } a year to each adult on a high income, of the { $full_money } it pays when fully funded.
+          }
+       *[full] { $class ->
+            [low] Pays { $lo } a year to each adult on a low income.
+            [middle] Pays { $lo } a year to each adult on a middle income.
+           *[high] Pays { $lo } a year to each adult on a high income.
+          }
       }
   }
 impact-target-wage-uplift = { $form ->
     [words] Low pay rises.
+    [none] Low pay does not rise yet.
    *[exact] Low pay rises { $lo }%.
   }
 impact-target-service-level = { $form ->
     [words] Service in { $category } rises.
+    [none] Service in { $category } does not rise yet.
    *[exact] Service in { $category } rises { $lo }%.
   }
 impact-target-tax-points = { $direction ->
@@ -64,6 +83,7 @@ impact-target-rent-cap = { $form ->
   }
 impact-target-protection = { $form ->
     [words] Damage from a { $hazard } is cut.
+    [none] Damage from a { $hazard } is not cut yet.
    *[exact] Damage from a { $hazard } is cut by { $lo }%.
   }
 impact-target-labour-supply = { $direction ->
@@ -112,6 +132,9 @@ impact-category-environment = parks and the environment
 impact-category-economic_development = business support
 
 ## Outcomes: what reaches the place, against the same place without the law.
+## A `-flat` line's range does not rule out no change. `none`: nothing yet
+## (homes take time to finish); `lean-up` / `lean-down`: the likely result
+## moves that way, but not surely; `words`: no clear change.
 
 impact-homes-up = { $form ->
     [about] About { $lo } more homes than there would otherwise be.
@@ -123,7 +146,12 @@ impact-homes-down = { $form ->
     [range] Between { $lo } and { $hi } fewer homes than there would otherwise be.
    *[words] Fewer homes than there would otherwise be.
   }
-impact-homes-flat = No clear change in the number of homes.
+impact-homes-flat = { $form ->
+    [none] No homes finished yet: new homes take time to build.
+    [lean-up] Likely more homes than there would otherwise be, but not surely.
+    [lean-down] Likely fewer homes than there would otherwise be, but not surely.
+   *[words] No clear change in the number of homes.
+  }
 
 impact-jobs-up = { $form ->
     [about] About { $lo } more jobs overall.
@@ -135,7 +163,12 @@ impact-jobs-down = { $form ->
     [range] Between { $lo } and { $hi } fewer jobs overall.
    *[words] Fewer jobs overall.
   }
-impact-jobs-flat = No clear change in jobs overall.
+impact-jobs-flat = { $form ->
+    [none] No change in jobs overall yet.
+    [lean-up] Likely more jobs overall, but not surely.
+    [lean-down] Likely fewer jobs overall, but not surely.
+   *[words] No clear change in jobs overall.
+  }
 
 impact-sector-jobs-up = { $form ->
     [about] About { $lo } more jobs in { $sector }.
@@ -147,7 +180,12 @@ impact-sector-jobs-down = { $form ->
     [range] Between { $lo } and { $hi } fewer jobs in { $sector }.
    *[words] Fewer jobs in { $sector }.
   }
-impact-sector-jobs-flat = No clear change in jobs in { $sector }.
+impact-sector-jobs-flat = { $form ->
+    [none] No change in jobs in { $sector } yet.
+    [lean-up] Likely more jobs in { $sector }, but not surely.
+    [lean-down] Likely fewer jobs in { $sector }, but not surely.
+   *[words] No clear change in jobs in { $sector }.
+  }
 
 impact-rent-up = { $form ->
     [about] Rents end about { $lo }% higher.
@@ -159,7 +197,12 @@ impact-rent-down = { $form ->
     [range] Rents end { $lo }% to { $hi }% lower.
    *[words] Rents end lower.
   }
-impact-rent-flat = No clear change in rents.
+impact-rent-flat = { $form ->
+    [none] No change in rents yet.
+    [lean-up] Rents likely end higher, but not surely.
+    [lean-down] Rents likely end lower, but not surely.
+   *[words] No clear change in rents.
+  }
 
 impact-low-income-up = { $form ->
     [about] Incomes on low pay end about { $lo }% higher.
@@ -171,7 +214,12 @@ impact-low-income-down = { $form ->
     [range] Incomes on low pay end { $lo }% to { $hi }% lower.
    *[words] Incomes on low pay end lower.
   }
-impact-low-income-flat = No clear change in incomes on low pay.
+impact-low-income-flat = { $form ->
+    [none] No change in incomes on low pay yet.
+    [lean-up] Incomes on low pay likely end higher, but not surely.
+    [lean-down] Incomes on low pay likely end lower, but not surely.
+   *[words] No clear change in incomes on low pay.
+  }
 
 impact-debt-up = { $form ->
     [about] Adds about { $lo } to the debt.
@@ -183,7 +231,12 @@ impact-debt-down = { $form ->
     [range] Takes between { $lo } and { $hi } off the debt.
    *[words] Takes some off the debt.
   }
-impact-debt-flat = No clear change in the debt.
+impact-debt-flat = { $form ->
+    [none] No change in the debt yet.
+    [lean-up] Likely adds to the debt, but not surely.
+    [lean-down] Likely takes some off the debt, but not surely.
+   *[words] No clear change in the debt.
+  }
 
 impact-services-up = { $form ->
     [about] Services overall run about { $lo }% better.
@@ -195,7 +248,12 @@ impact-services-down = { $form ->
     [range] Services overall run { $lo }% to { $hi }% worse.
    *[words] Services overall run worse.
   }
-impact-services-flat = No clear change in services overall.
+impact-services-flat = { $form ->
+    [none] No change in services overall yet.
+    [lean-up] Services overall likely run better, but not surely.
+    [lean-down] Services overall likely run worse, but not surely.
+   *[words] No clear change in services overall.
+  }
 
 impact-approval-up = { $group ->
     [low] { $form ->
@@ -327,6 +385,115 @@ account-gap-progress = Still being put in place: { $progress }% done.
 account-gap-ended = It has ended.
 account-gap-stalled = A project it built stands half-built: started, not delivered.
 
+## A law's promise beside what it has done, in one line (playtest
+## 2026-12-15): on the record in the pocket, the recap and the career card.
+## $then and $now are counts, $then_money and $now_money sums at today's
+## prices; $by is the horizon the promise is read at, with the $months the
+## law has been in force.
+
+promise-by-y1 = within a year of passing ({ promise-months })
+promise-by-y3 = within three years of passing ({ promise-months })
+promise-by-y5 = within five years of passing ({ promise-months })
+promise-months = { $months ->
+    [0] it passed this month
+    [one] it has been a month
+   *[other] it has been { $months } months
+  }
+
+promise-paid = { $paid ->
+    [none] { $class ->
+        [low] Pays { $then_money } a year to each adult on a low income when fully funded; nothing paid yet.
+        [middle] Pays { $then_money } a year to each adult on a middle income when fully funded; nothing paid yet.
+       *[high] Pays { $then_money } a year to each adult on a high income when fully funded; nothing paid yet.
+      }
+   *[some] { $class ->
+        [low] Pays { $then_money } a year to each adult on a low income when fully funded; about { $now_money } paid to each so far.
+        [middle] Pays { $then_money } a year to each adult on a middle income when fully funded; about { $now_money } paid to each so far.
+       *[high] Pays { $then_money } a year to each adult on a high income when fully funded; about { $now_money } paid to each so far.
+      }
+  }
+promise-target-homes-started = { $form ->
+    [words] Promised homes started { $by }; { $now } started so far.
+    [none] Promised no homes started { $by }, the first budget not funding it; { $now } started so far.
+   *[exact] Promised { $then } homes started { $by }; { $now } started so far.
+  }
+promise-target-jobs-supported = { $form ->
+    [words] Promised jobs supported in { $sector } { $by }; { $now } so far.
+    [none] Promised no jobs supported in { $sector } { $by }; { $now } so far.
+   *[exact] Promised { $then } jobs supported in { $sector } { $by }; { $now } so far.
+  }
+promise-target-jobs-created = { $form ->
+    [words] Promised jobs created in { $sector } { $by }; { $now } so far.
+    [none] Promised no jobs created in { $sector } { $by }; { $now } so far.
+   *[exact] Promised { $then } jobs created in { $sector } { $by }; { $now } so far.
+  }
+promise-homes = { $form ->
+    [about] { $direction ->
+        [down] Promised about { $lo } fewer homes { $by }; { $now } more finished so far (estimate).
+       *[up] Promised about { $lo } more homes finished { $by }; { $now } so far (estimate).
+      }
+    [range] { $direction ->
+        [down] Promised { $lo } to { $hi } fewer homes { $by }; { $now } more finished so far (estimate).
+       *[up] Promised { $lo } to { $hi } more homes finished { $by }; { $now } so far (estimate).
+      }
+    [none] Promised no homes finished { $by }; { $now } finished so far (estimate).
+    [lean-up] Promised likely more homes finished { $by }, not surely; { $now } so far (estimate).
+    [lean-down] Promised likely fewer homes { $by }, not surely; { $now } more finished so far (estimate).
+   *[words] { $direction ->
+        [up] Promised more homes finished { $by }; { $now } so far (estimate).
+        [down] Promised fewer homes { $by }; { $now } more finished so far (estimate).
+       *[flat] Promised no clear change in homes { $by }; { $now } more finished so far (estimate).
+      }
+  }
+promise-sector-jobs = { $form ->
+    [about] { $direction ->
+        [down] Promised about { $lo } fewer jobs in { $sector } { $by }; { $now } added so far (estimate).
+       *[up] Promised about { $lo } more jobs in { $sector } { $by }; { $now } added so far (estimate).
+      }
+    [range] { $direction ->
+        [down] Promised { $lo } to { $hi } fewer jobs in { $sector } { $by }; { $now } added so far (estimate).
+       *[up] Promised { $lo } to { $hi } more jobs in { $sector } { $by }; { $now } added so far (estimate).
+      }
+    [none] Promised no change in jobs in { $sector } { $by }; { $now } added so far (estimate).
+    [lean-up] Promised likely more jobs in { $sector } { $by }, not surely; { $now } added so far (estimate).
+    [lean-down] Promised likely fewer jobs in { $sector } { $by }, not surely; { $now } added so far (estimate).
+   *[words] { $direction ->
+        [up] Promised more jobs in { $sector } { $by }; { $now } added so far (estimate).
+        [down] Promised fewer jobs in { $sector } { $by }; { $now } added so far (estimate).
+       *[flat] Promised no clear change in jobs in { $sector } { $by }; { $now } added so far (estimate).
+      }
+  }
+promise-low-income = { $form ->
+    [about] { $direction ->
+        [down] Promised incomes on low pay about { $lo }% lower { $by }; { $now_direction ->
+            [down] { $now }% lower so far (estimate).
+           *[up] { $now }% higher so far (estimate).
+          }
+       *[up] Promised incomes on low pay about { $lo }% higher { $by }; { $now_direction ->
+            [down] { $now }% lower so far (estimate).
+           *[up] { $now }% higher so far (estimate).
+          }
+      }
+    [range] { $direction ->
+        [down] Promised incomes on low pay { $lo }% to { $hi }% lower { $by }; { $now_direction ->
+            [down] { $now }% lower so far (estimate).
+           *[up] { $now }% higher so far (estimate).
+          }
+       *[up] Promised incomes on low pay { $lo }% to { $hi }% higher { $by }; { $now_direction ->
+            [down] { $now }% lower so far (estimate).
+           *[up] { $now }% higher so far (estimate).
+          }
+      }
+   *[other] Promised { $direction ->
+        [up] higher incomes on low pay
+        [down] lower incomes on low pay
+       *[flat] no clear change in incomes on low pay
+      } { $by }; { $now_direction ->
+        [down] { $now }% lower so far (estimate).
+       *[up] { $now }% higher so far (estimate).
+      }
+  }
+
 ## The full sheet and its tables (DEC-111, task 5): asked for by the UI. A
 ## row is named by the line's key without its direction; a cell gives the
 ## engine's sizes ($lo, $hi, already formatted with their unit), never a sign.
@@ -377,6 +544,9 @@ ui-impact-cell = { $form ->
         [down] down { $lo } to { $hi }
        *[up] up { $lo } to { $hi }
       }
+    [none] none yet
+    [lean-up] likely up, not surely
+    [lean-down] likely down, not surely
    *[words] { $direction ->
         [down] down
         [flat] no clear change
@@ -386,7 +556,7 @@ ui-impact-cell = { $form ->
 ui-impact-cell-none = —
 
 ui-impact-row-target-homes-started = Homes started
-ui-impact-row-target-extra-building = Homes private builders start
+ui-impact-row-target-extra-building = More homes private builders start, as a share of today's
 ui-impact-row-target-jobs-supported = Jobs supported in { $sector }
 ui-impact-row-target-jobs-created = Jobs created in { $sector }
 ui-impact-row-target-paid = { $class ->
@@ -404,7 +574,7 @@ ui-impact-row-target-labour-supply = { $class ->
     [middle] People on middle incomes looking for work
    *[high] People on high incomes looking for work
   }
-ui-impact-row-homes = Homes, net of what would be built anyway
+ui-impact-row-homes = Homes finished, net of what would be built anyway
 ui-impact-row-jobs = Jobs overall
 ui-impact-row-sector-jobs = Jobs in { $sector }
 ui-impact-row-rent = Rents

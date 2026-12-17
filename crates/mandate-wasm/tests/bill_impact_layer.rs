@@ -118,6 +118,28 @@ fn each_pending_bill_at_home_is_a_choice_and_nothing_else_is() {
     }
 }
 
+/// The horizon a bill's option is read at, from its note (2026-12-17): the
+/// card's (`focus`), or the first later one where some neighbourhood known
+/// would feel more than little change; the note says which.
+fn read_at(o: &TownShadeOptionView, focus: usize) -> usize {
+    let note = o.note.as_ref().expect("a bill's option says its horizon");
+    let h = [
+        "impact-horizon-y1",
+        "impact-horizon-y3",
+        "impact-horizon-y5",
+    ]
+    .iter()
+    .position(|k| note.args.get("horizon_key").map(String::as_str) == Some(*k))
+    .expect("a horizon");
+    if note.key == "town-map-impact-at" {
+        assert_eq!(h, focus, "the card's horizon");
+    } else {
+        assert_eq!(note.key, "town-map-impact-at-later");
+        assert!(h > focus, "a later horizon");
+    }
+    h
+}
+
 #[test]
 fn a_neighbourhood_has_the_class_of_its_own_felt_gain() {
     let mut seen = [0usize; 5];
@@ -133,8 +155,18 @@ fn a_neighbourhood_has_the_class_of_its_own_felt_gain() {
         let v = town_map_layers_view(&e).unwrap();
         let (options, _) = bill_layer(&v);
         let o = options.iter().find(|o| o.id == bill.to_string()).unwrap();
+        let at = read_at(o, focus);
+        // Read later only where every neighbourhood is even at the card's.
+        for f in focus..at {
+            assert!(
+                v.hoods
+                    .iter()
+                    .all(|h| gains.over(&[h.id as usize], f).gain.abs() < band),
+                "seed {seed}: read at {at} though some feel more at {f}"
+            );
+        }
         for (h, cell) in v.hoods.iter().zip(&o.cells) {
-            let g = gains.over(&[h.id as usize], focus);
+            let g = gains.over(&[h.id as usize], at);
             let class = cell.class.unwrap() as usize;
             seen[class] += 1;
             let want = if g.gain.abs() < band {
@@ -273,8 +305,9 @@ fn a_neighbourhood_is_shown_as_far_as_the_player_knows_it() {
             hoods.len() - 2,
             "seed {seed}: only what is heard of is placed"
         );
+        let at = read_at(o, focus);
         for (i, cell) in o.cells.iter().enumerate() {
-            let g = gains.over(&[hoods[i] as usize], focus);
+            let g = gains.over(&[hoods[i] as usize], at);
             let full = if g.gain.abs() < band {
                 2
             } else if g.gain.abs() < 2.0 * band {

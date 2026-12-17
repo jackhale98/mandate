@@ -101,6 +101,11 @@ pub struct ImpactLineView {
     pub count: u32,
     /// When it happened: the law enacted, the works opened, the story ended.
     pub on: DateView,
+    /// A law's promise beside what it has done (`impact::promise_of`), on
+    /// the first of its lines.
+    #[ts(optional)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub promise: Option<TextView>,
 }
 
 /// A line with what it is ranked by.
@@ -258,6 +263,7 @@ fn law_lines(
             hood,
             count: n,
             on: DateView::of(on),
+            promise: None,
         }
     };
     let before = out.len();
@@ -460,6 +466,10 @@ fn law_lines(
             line: l,
         });
     }
+    // What it promised beside what it did, once per law.
+    if let Some(first) = out.get_mut(before) {
+        first.line.promise = crate::impact::promise_of(engine, p);
+    }
 }
 
 /// The lines of the stories the player had a hand in, in the player's
@@ -531,6 +541,7 @@ fn story_lines(engine: &Engine, w: Option<&Window>, out: &mut Vec<Ranked>) {
                 hood: None,
                 count: 0,
                 on: DateView::of(e.date),
+                promise: None,
             },
         });
     }

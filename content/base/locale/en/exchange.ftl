@@ -99,7 +99,8 @@ exchange-risk-figures = People here feel it less than the figures say. It may no
 exchange-risk-dodge = { $other } may call it a dodge.
 exchange-note-votes = You have the votes for it.
 ## What a law of the player's has done, in its own measure (`$effect`: the
-## ledger reading; `$amount`: its amount, rounded).
+## ledger reading; `$amount`: its amount, rounded; `$money`: a sum paid, at
+## today's prices, in the game's money format).
 exchange-note-record-effect = { $effect ->
         [homes_added] It has added { $amount } homes so far.
         [homes_building] It has { $amount } homes being built.
@@ -107,7 +108,7 @@ exchange-note-record-effect = { $effect ->
         [jobs_added] It has added { $amount } jobs.
         [service_gain_pct] It has improved the service by { $amount }%.
         [damage_reduction_pct] It cuts flood damage by { $amount }%.
-        [paid_per_person] It has paid { $amount } to each person it covers.
+        [paid_per_person] It has paid about { $money } to each person it covers so far.
         [low_income_added_pct] It has raised low incomes by { $amount }%.
        *[other] It is doing its work.
     }
@@ -118,7 +119,7 @@ exchange-note-record-effect-short = { $effect ->
         [jobs_added] { $amount } jobs added
         [service_gain_pct] Service { $amount }% better
         [damage_reduction_pct] Damage cut { $amount }%
-        [paid_per_person] { $amount } paid per person
+        [paid_per_person] { $money } paid per person
         [low_income_added_pct] Low incomes up { $amount }%
        *[other] In force
     }

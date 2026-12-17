@@ -92,7 +92,7 @@ describe("a law's account in Why?", () => {
     const rows = within(within(box).getByTestId("why-account-table")).getAllByRole("row").slice(1);
     expect(rows.map((r) => [...r.children].map((c) => c.textContent))).toEqual([
       ["Homes started", "120", "64 · Started"],
-      ["Homes, net of what would be built anyway", "up 70 to 110", "up about 40 · Added (estimated)"],
+      ["Homes finished, net of what would be built anyway", "up 70 to 110", "up about 40 · Added (estimated)"],
     ]);
     expect(within(box).getByTestId("why-account-gaps")).toHaveTextContent("Funded at 55%, so less was done.");
     expect(within(box).getByTestId("impact-claims")).toHaveTextContent(

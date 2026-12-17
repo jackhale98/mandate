@@ -90,7 +90,10 @@ test("Today lists the player's laws on their record of work", async ({ page }, i
     await endTurnSettled(page);
   }
   await expect(laws).toBeVisible();
-  await expect(laws.getByTestId("record-law").first()).toHaveText(/^Affordable housing.*: \+\d+\.\d a month \((answers a pressing need|answers a real need|answers little need|names no worry), \d+% under way\)$/);
+  // Then what the bill promised beside what it has done (2026-12-17), in the card's own figures.
+  await expect(laws.getByTestId("record-law").first()).toHaveText(
+    /^Affordable housing.*: \+\d+\.\d a month \((answers a pressing need|answers a real need|answers little need|names no worry), \d+% under way\) Promised (no |[\d,]+ )?homes started within (a year|three years|five years) of passing \((it passed this month|it has been a month|it has been \d+ months)\)(, the first budget not funding it)?; [\d,]+ started so far\.$/,
+  );
   await expect(laws).toContainText("Bills, votes and meetings alone lift it to");
   if (info.project.name === "phone") {
     await laws.scrollIntoViewIfNeeded();
