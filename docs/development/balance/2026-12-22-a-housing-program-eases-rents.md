@@ -58,3 +58,15 @@ A single town can still end above its twin: 19 of 48 at three years (by at most 
 - `audit gate` holds it: `housing_rents` runs a program on the home towns of six worlds at three seeds. The program's median rent must be no more than its twin's at 36 and 60 months. At most one town in ten may end more than 0.5% above (none of the 48 does now). (No upzoning in the gate: its median stands 0.15% above at 36 months.)
 - `a_housing_program_does_not_raise_rents` (`worldgen/tests/delivered.rs`) holds it on five seeds in `cargo test`.
 - The card says so: `secondary-housing-rents` said that homes "do not bring rents down"; it now says that rents ease only a little.
+
+## Checked after the merge, on worlds not used to choose the value
+
+0.13 was chosen on seeds 1 to 16, the seeds the gate uses, so it was run again to seed 64 (`bots --seeds 64 --detail idle --detail explore_only --detail mixed --set economy.housing.law_building=…`). First elections won on seeds 33 to 64, of 32:
+
+| `law_building` | `idle` | `explore_only` | `mixed` |
+|---|---|---|---|
+| 0.12 | 3 | 3 | 29 |
+| **0.13** | **2** | **2** | **29** |
+| 0.15 | 2 | 2 | 31 |
+
+All three are inside `idle_cap` (0.15) there. The gate at 16 seeds is what is fragile (one race is 0.0625), not the value.
