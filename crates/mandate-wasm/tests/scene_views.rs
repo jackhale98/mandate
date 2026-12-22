@@ -567,8 +567,6 @@ fn a_debate_answers_with_a_law_that_delivered() {
         }
         if reading == "repairs_added_pct" {
             l.template = "policy.street_repairs".into();
-            // Not the works family the copied law may be of.
-            l.family = None;
         }
         let pid = l.id.0;
         // A law that delivered is visible work (DEC-076): the record the

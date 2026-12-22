@@ -36,7 +36,9 @@ use std::sync::Arc;
 /// side, and 12 still held after the merge of both, until the tuning pass
 /// of 2026-12-17 (party loyalty capped) moved the worlds: 12's draft no
 /// longer offers the hall, and of 13 to 22, 22 is the first that holds).
-const SEED: u64 = 22;
+/// 22 until the housing fix and the street repairs law (2026-12-22)
+/// moved the drafts; of 23 to 25, 25 is the first that holds.
+const SEED: u64 = 25;
 /// A small world whose draft offers the developer (seed 2 did before audit
 /// fixes 4 and 7; 15 until housing by neighbourhood, 2026-12-02, moved the
 /// towns; 27 until arc reach, 2026-12-02, read the shortage in the tightest
