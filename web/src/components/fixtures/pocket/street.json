@@ -20,7 +20,7 @@
       "action": "town_hall",
       "health": 1.0,
       "late_night": false,
-      "risk": 0.17442425632195616,
+      "risk": 0.1864443428163662,
       "shady": null,
       "slots": 1
     }
@@ -617,7 +617,7 @@
       },
       "asset": "play_area",
       "cue": "swing_new",
-      "event": 3698,
+      "event": 3643,
       "fixed_on": {
         "day": 7,
         "day_number": 737487,
@@ -661,7 +661,7 @@
       },
       "asset": "drain",
       "cue": "drain_flooded",
-      "event": 3731,
+      "event": 3678,
       "here": false,
       "id": 3,
       "kind": "fault.drain",
@@ -699,7 +699,7 @@
       },
       "asset": "road",
       "cue": "pothole",
-      "event": 3732,
+      "event": 3679,
       "here": false,
       "id": 4,
       "kind": "fault.pothole",

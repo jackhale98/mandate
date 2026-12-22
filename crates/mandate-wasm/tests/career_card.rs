@@ -354,7 +354,8 @@ fn a_world_code_starts_the_same_opening() {
 /// one scene (DEC-112); 4243 is the next. 4245 from 2026-12-16: need adding
 /// to a police law's approval (owner decision 2) moved the worlds, and 4243
 /// holds no debate in eighty turns (4244 none in the scene tests).
-const SCENE_SEED: u64 = 4245;
+/// 4246 from 2026-12-22 (the housing fix and the street repairs law).
+const SCENE_SEED: u64 = 4246;
 
 /// Mid-race and mid-scene: in the campaign, a round into the debate, the
 /// player steps away. The race was rated as it opened; the card names it

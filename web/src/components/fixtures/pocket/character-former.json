@@ -1,19 +1,20 @@
 {
-  "id": 96,
-  "name": "Cosmo Thatch",
+  "id": 97,
+  "name": "Ursel Galloway",
   "role_key": "occupation-teacher",
   "ward_number": null,
   "party": 1,
   "tier": "named",
-  "age": 75,
-  "home_neighborhood": "Castlelands",
+  "age": 72,
+  "home_neighborhood": "Lowerwood",
   "place": null,
   "personality": [
-    "personality-integrity-high",
-    "personality-warmth-high",
+    "personality-ambition-high",
+    "personality-boldness-high",
     "personality-loyalty-high"
   ],
   "traits": [
+    "trait-reformer",
     "trait-charmer"
   ],
   "expertise_key": "issue-social_liberalism",
@@ -32,9 +33,54 @@
   "favours_with_others": [
     {
       "counterpart": {
-        "id": 362,
+        "id": 98,
         "ambient_slot": null,
-        "name": "Arlo Petrovley",
+        "name": "",
+        "role_key": "occupation-shopkeeper",
+        "tier": "named",
+        "level": "unknown",
+        "rumoured": false,
+        "can_talk": false,
+        "has_news": false
+      },
+      "they_owe": true,
+      "count": 1
+    },
+    {
+      "counterpart": {
+        "id": 101,
+        "ambient_slot": null,
+        "name": "",
+        "role_key": "occupation-shop_steward",
+        "tier": "named",
+        "level": "unknown",
+        "rumoured": false,
+        "can_talk": false,
+        "has_news": false
+      },
+      "they_owe": true,
+      "count": 1
+    },
+    {
+      "counterpart": {
+        "id": 102,
+        "ambient_slot": null,
+        "name": "Celia Kell",
+        "role_key": "occupation-clergy",
+        "tier": "named",
+        "level": "known",
+        "rumoured": false,
+        "can_talk": false,
+        "has_news": false
+      },
+      "they_owe": true,
+      "count": 2
+    },
+    {
+      "counterpart": {
+        "id": 878,
+        "ambient_slot": null,
+        "name": "Zeno Kaderby",
         "role_key": "role-mayor",
         "tier": "principal",
         "level": "known",
@@ -42,37 +88,7 @@
         "can_talk": false,
         "has_news": false
       },
-      "they_owe": false,
-      "count": 1
-    },
-    {
-      "counterpart": {
-        "id": 870,
-        "ambient_slot": null,
-        "name": "Lucan Lang",
-        "role_key": "role-councillor",
-        "tier": "principal",
-        "level": "known",
-        "rumoured": false,
-        "can_talk": false,
-        "has_news": false
-      },
-      "they_owe": false,
-      "count": 1
-    },
-    {
-      "counterpart": {
-        "id": 1072,
-        "ambient_slot": null,
-        "name": "Ilka Shaw",
-        "role_key": "occupation-park_keeper",
-        "tier": "named",
-        "level": "known",
-        "rumoured": false,
-        "can_talk": false,
-        "has_news": false
-      },
-      "they_owe": false,
+      "they_owe": true,
       "count": 2
     }
   ],
@@ -93,11 +109,11 @@
         "name": "Pellmoor",
         "name_key": "jurisdiction-municipality"
       },
-      "constituency_number": 1,
+      "constituency_number": 2,
       "label_key": "body-council",
       "role_key": "role-councillor"
     },
-    "years_in_office": 24,
+    "years_in_office": 20,
     "ended": {
       "day_number": 737606,
       "year": 2020,

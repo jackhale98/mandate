@@ -25,7 +25,7 @@
       "id": "sector.retail",
       "name_key": "sector-retail"
     },
-    "industry_share": 0.30000000000000004,
+    "industry_share": 0.25,
     "priorities": [
       {
         "id": "concern.recovery",
@@ -33,14 +33,14 @@
         "weight": 0.6000000000000001
       },
       {
-        "id": "concern.development",
-        "name_key": "concern-development",
-        "weight": 0.5
-      },
-      {
         "id": "concern.environment",
         "name_key": "concern-environment",
         "weight": 0.5
+      },
+      {
+        "id": "concern.housing",
+        "name_key": "concern-housing",
+        "weight": 0.4
       }
     ],
     "priorities_knowledge": {
@@ -53,10 +53,10 @@
       "ambient_slot": null,
       "can_talk": false,
       "has_news": false,
-      "id": 1033,
+      "id": 1025,
       "level": "detailed",
       "name": "Oona Harrow",
-      "role_key": "occupation-diner_owner",
+      "role_key": "occupation-clergy",
       "rumoured": false,
       "tier": "named"
     },
@@ -584,7 +584,7 @@
         "level": "known",
         "stale": false
       },
-      "doors": 50,
+      "doors": 49,
       "id": 103,
       "in_ward": true,
       "is_home": true,
@@ -759,14 +759,14 @@
               "title": {
                 "args": {
                   "above": "Loreshire",
-                  "away": "375",
+                  "away": "366",
                   "chamber_key": "talk-body-council",
                   "clock_day": "4",
                   "clock_month_key": "month-3",
                   "crisis_key": "crisis-disaster_recovery",
                   "day": "1",
                   "hall": "Bridgegate",
-                  "homes": "279",
+                  "homes": "271",
                   "hood": "Orchardfield",
                   "month_key": "month-2",
                   "nation_chamber_key": "talk-body-house",
@@ -810,7 +810,7 @@
           ]
         }
       ],
-      "top_concern_key": "concern-development",
+      "top_concern_key": "concern-housing",
       "ward_number": 2
     },
     {

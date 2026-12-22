@@ -68,8 +68,8 @@
     "needs": "a small world with local knowledge where, within four turns, the player at the town hall may draft a family proposal whose name takes arguments (\"Clean air at { $plant }\")"
   },
   "fault_seen_open_repairing_and_fixed": {
-    "seed": 14,
-    "needs": "a small idle world where one fault on the player's town's streets is seen at the end of a turn open, being repaired and repaired, within 10 turns"
+    "seed": 16,
+    "needs": "a small idle world where one fault on the player's town's streets is seen at the end of a turn open, being repaired and repaired, within 10 turns, and no turn shows two faults on one spot (the street draws one cue a spot)"
   },
   "favour_called_on_a_bill_taken_up": {
     "seed": 62,

@@ -140,7 +140,9 @@ fn say(s: &mut Session, v: &ArcSceneView, option: &str) {
 /// the next, its debate on turn 22 as before. 4245 from 2026-12-16: need
 /// adding to a police law's approval (owner decision 2) moved the worlds,
 /// and 4243 and 4244 hold no debate in eighty turns; 4245 debates on turn 22.
-const SEED: u64 = 4245;
+/// 4246 from 2026-12-22: the housing fix and the street repairs law moved the
+/// worlds, and 4245 holds none; 4246 debates on turn 22, first about upkeep.
+const SEED: u64 = 4246;
 
 /// Every key a scene view names, with the keys its arguments name.
 fn keys(v: &ArcSceneView) -> BTreeSet<String> {
@@ -565,6 +567,8 @@ fn a_debate_answers_with_a_law_that_delivered() {
         }
         if reading == "repairs_added_pct" {
             l.template = "policy.street_repairs".into();
+            // Not the works family the copied law may be of.
+            l.family = None;
         }
         let pid = l.id.0;
         // A law that delivered is visible work (DEC-076): the record the
