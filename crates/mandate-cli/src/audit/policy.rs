@@ -177,6 +177,13 @@ pub fn expectations(t: &PolicyTemplate) -> Vec<(String, f64, String)> {
             MechanismDef::Borrow { .. } => {
                 add("debt_per_head", 1.0, "borrow: debt grows");
             }
+            MechanismDef::Repairs { .. } => {
+                add(
+                    "worry_upkeep_pts",
+                    -1.0,
+                    "repairs: the roads-and-upkeep worry eases",
+                );
+            }
             // One plant, or investment that may open a works: no town-wide
             // sign the twins can hold it to (INDUSTRIES.md §7 checks these).
             MechanismDef::HazardProtection { .. }

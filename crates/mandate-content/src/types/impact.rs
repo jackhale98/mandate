@@ -49,10 +49,13 @@ pub enum ImpactBasis {
     Service,
     /// A year's revenue of the tax change, over the budget (negative for a cut).
     LocalTaxRate,
+    /// The share of what the streets need a year that a law pays for
+    /// (`repairs_added_pct`).
+    Repairs,
 }
 
 impl ImpactBasis {
-    pub const ALL: [ImpactBasis; 10] = [
+    pub const ALL: [ImpactBasis; 11] = [
         ImpactBasis::Law,
         ImpactBasis::Spend,
         ImpactBasis::HousingSupply,
@@ -63,6 +66,7 @@ impl ImpactBasis {
         ImpactBasis::Transfer,
         ImpactBasis::Service,
         ImpactBasis::LocalTaxRate,
+        ImpactBasis::Repairs,
     ];
 
     /// Its key as content writes it.
@@ -78,6 +82,7 @@ impl ImpactBasis {
             ImpactBasis::Transfer => "transfer",
             ImpactBasis::Service => "service",
             ImpactBasis::LocalTaxRate => "local_tax_rate",
+            ImpactBasis::Repairs => "repairs",
         }
     }
 
@@ -94,6 +99,7 @@ impl ImpactBasis {
             ImpactBasis::Transfer => &["transfer"],
             ImpactBasis::Service => &["service"],
             ImpactBasis::LocalTaxRate => &["local_tax_rate"],
+            ImpactBasis::Repairs => &["repairs"],
         }
     }
 

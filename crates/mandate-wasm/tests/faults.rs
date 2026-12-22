@@ -135,6 +135,61 @@ fn a_budget_cut_raises_open_faults_and_the_upkeep_worry() {
     );
 }
 
+/// The other way round: a street repairs law answers the worry (2026-12-22).
+/// The same towns with the law and without, over two years: with it fewer
+/// faults wait and residents feel the worry less. (The crews mend about as
+/// many: streets in better condition break less, so there is less to mend.)
+#[test]
+fn a_repairs_law_mends_faults_and_eases_the_upkeep_worry() {
+    let c = base();
+    let template = "policy.street_repairs";
+    // Repairs finished (the log is pruned, so it is read every turn).
+    let fixed = |e: &Engine, seen: &mut std::collections::BTreeSet<_>| {
+        for x in e.state().events.iter() {
+            if let EventKind::Fault {
+                stage: FaultStage::Fixed,
+                ..
+            } = &x.kind
+            {
+                seen.insert(x.id);
+            }
+        }
+    };
+    let (mut open, mut mended, mut worry) = ([0usize; 2], [0usize; 2], [0.0f64; 2]);
+    for seed in [2026u64, 7, 31] {
+        let a = game(seed, c.clone());
+        let mut b = copy(&a);
+        let m = home(&a).0;
+        b.setup(|st| {
+            let t = &c.policies[template];
+            let mut p = mandate_sim::policy::probe(t, m, &Default::default());
+            p.id = st.policy.ids.alloc();
+            p.status = mandate_sim::policy::PolicyStatus::Enacted;
+            p.introduced_on = Some(st.calendar.date);
+            p.enacted_on = Some(st.calendar.date);
+            st.policy.instances.push(p);
+        });
+        let mut row = [(0usize, 0.0f64, 0u32); 2];
+        for (k, e) in [a, b].iter_mut().enumerate() {
+            let mut seen = Default::default();
+            fixed(e, &mut seen);
+            let had = seen.len();
+            idle(e, 2 * 365, &mut |e| {
+                row[k].0 += unrepaired(e);
+                row[k].1 += upkeep_felt(e);
+                row[k].2 += 1;
+                fixed(e, &mut seen);
+            });
+            open[k] += row[k].0;
+            mended[k] += seen.len() - had;
+            worry[k] += row[k].1 / f64::from(row[k].2);
+        }
+    }
+    assert!(open[1] < open[0], "fewer faults wait: {open:?}");
+    assert!(worry[1] < worry[0] - 0.3, "the worry eases: {worry:?}");
+    println!("faults waiting {open:?}, mended {mended:?}, worry {worry:?}");
+}
+
 /// A fault in a neighbourhood, waiting in the queue since `opened`.
 fn plant(e: &mut Engine, id: u32, hood: NeighborhoodId, opened_days_ago: u32) -> FaultId {
     let f = FaultId(id);

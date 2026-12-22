@@ -155,6 +155,9 @@
           { "key": "paid_per_person", "full": 300.0 },
           { "key": "low_income_added_pct", "full": 10.0 } ] },
       { "concern": "concern.services", "readings": [ { "key": "service_gain_pct", "full": 10.0 } ] },
+      // A repairs law pays for this share of what the streets need a year
+      // (2026-12-22): a typical one (10%) most of an answer.
+      { "concern": "concern.upkeep", "readings": [ { "key": "repairs_added_pct", "full": 15.0 } ] },
       { "concern": "concern.recovery", "readings": [ { "key": "damage_reduction_pct", "full": 40.0 } ] },
     ],
     // A bill is about the worry whose attitudes it lines up with at least

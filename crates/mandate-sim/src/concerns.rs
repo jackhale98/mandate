@@ -82,7 +82,9 @@ pub fn indicator(r: &Reads<'_>, m: usize, which: Indicator) -> f64 {
 /// The town's discretionary budget against the level its budget rule aims
 /// for (its starting budget indexed to prices × productivity and to the
 /// nation's population, `finance::new_budget_year`): 1 at need, below
-/// after cuts or when programmes and interest crowd out the baseline.
+/// after cuts or when programmes and interest crowd out the baseline. What
+/// laws in effect add for repairs is money on the Infrastructure line, and
+/// counts as the line does.
 pub fn budget_index(r: &Reads<'_>, pop: Option<&PopulationState>, m: usize) -> f64 {
     let econ = r.economy();
     let fin = r.finance();
@@ -94,7 +96,9 @@ pub fn budget_index(r: &Reads<'_>, pop: Option<&PopulationState>, m: usize) -> f
         .map(|p| (p.total() as f64 / fin.base_population.pmax(1.0)).pmax(0.1))
         .unwrap_or(1.0);
     let need = t.base_budget_total.units() as f64 * wage_index * pop_index;
+    let repairs = crate::upkeep::repairs(r, MunicipalityId(m as u32));
     t.budget_total().units() as f64 / need.pmax(1.0)
+        + repairs * crate::upkeep::line_share(r.content)
 }
 
 /// The lines of the budget that schools and health care read
@@ -220,8 +224,9 @@ pub fn care_shortfall(r: &Reads<'_>, pop: Option<&PopulationState>, m: usize) ->
 }
 
 /// The Infrastructure line against need, as a shortfall
-/// (`Indicator::UpkeepShortfall`): 1 − min(line ÷ need, the upkeep's
-/// `maintain_cap`), the index upkeep's wear reads.
+/// (`Indicator::UpkeepShortfall`): 1 − min(line ÷ need + what laws in
+/// effect add for repairs, the upkeep's `maintain_cap`), the index upkeep's
+/// wear reads.
 pub fn upkeep_shortfall(r: &Reads<'_>, pop: Option<&PopulationState>, m: usize) -> f64 {
     let Some(t) = r.finance().local.get(m) else {
         return 0.0;
@@ -234,7 +239,8 @@ pub fn upkeep_shortfall(r: &Reads<'_>, pop: Option<&PopulationState>, m: usize) 
     } else {
         1.0
     };
-    1.0 - ratio.pmin(cap)
+    let laws = crate::upkeep::repairs(r, MunicipalityId(m as u32));
+    1.0 - (ratio + laws).pmin(cap)
 }
 
 /// A neighbourhood's streets' wear (`Indicator::StreetWear`): the

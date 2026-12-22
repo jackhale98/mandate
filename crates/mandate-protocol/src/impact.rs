@@ -904,6 +904,7 @@ fn direct_row(key: &str) -> Option<(&'static str, Unit, Option<&str>)> {
         "service_gain_pct" => ("target-service-level", Unit::Percent, None),
         "tax_change_pts" => ("target-tax-points", Unit::Points, None),
         "rent_cap_pct" => ("target-rent-cap", Unit::Percent, None),
+        "repairs_added_pct" => ("target-repairs", Unit::Percent, None),
         k => match k.strip_prefix("jobs_supported_") {
             Some(s) => ("target-jobs-supported", Unit::Count, Some(s)),
             None => (

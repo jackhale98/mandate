@@ -10127,6 +10127,7 @@
               "suburb": 1.0,
               "waterfront": 1.0
             },
+            "law_building": 0.13,
             "price_adjustment": 0.05,
             "reference_burden": 0.16,
             "rent_response": 0.12,
@@ -15269,6 +15270,11 @@
           },
           "description": "Land for building, by neighbourhood kind (DEC-116): how much of the\ntown's building beyond replacement, and of its programmes with no\n`area`, a neighbourhood draws against its share of the stock\n(normalised over the town, so only the differences matter).\nOmitted: even (every kind 1)."
         },
+        "law_building": {
+          "description": "The builders a law's homes take (a programme's, and those looser\nzoning lets start): building work for each home, against the\nbaseline's for each home started. The market's own starts move all\nbuilding work (repairs, extensions, offices boom and slump with\nthem); a law adds homes, not that boom.",
+          "format": "double",
+          "type": "number"
+        },
         "price_adjustment": {
           "description": "Monthly share of the gap to the target price closed.",
           "format": "double",
@@ -15325,7 +15331,8 @@
         "starts_price_response",
         "starts_vacancy_response",
         "starts_max",
-        "capped_vacancy_signal"
+        "capped_vacancy_signal",
+        "law_building"
       ],
       "type": "object"
     },
@@ -15380,6 +15387,11 @@
         {
           "const": "local_tax_rate",
           "description": "A year's revenue of the tax change, over the budget (negative for a cut).",
+          "type": "string"
+        },
+        {
+          "const": "repairs",
+          "description": "The share of what the streets need a year that a law pays for\n(`repairs_added_pct`).",
           "type": "string"
         }
       ]
@@ -18421,6 +18433,28 @@
             },
             "type": {
               "const": "investment",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "param",
+            "per_unit"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Upkeep (DEC-114): money for street repairs, `per_unit` × param of\nwhat the town's streets need a year, on top of its Infrastructure\nline. The upkeep domain keeps the streets up and pays its repair\nqueue with the line and this together, and the roads-and-upkeep\nworry reads both; past `maintain_cap` more money buys no more\nupkeep. No other service rises (a `service` on the Infrastructure\nline, such as transit, mends no road).",
+          "properties": {
+            "param": {
+              "type": "string"
+            },
+            "per_unit": {
+              "format": "double",
+              "type": "number"
+            },
+            "type": {
+              "const": "repairs",
               "type": "string"
             }
           },

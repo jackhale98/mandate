@@ -1341,6 +1341,8 @@ pub fn run(content: &Arc<ContentBundle>, a: &ReportArgs) -> Result<Value, String
             "races": t.races.iter().map(|r| json!([r.turn, r.won, r.margin, r.factors])).collect::<Vec<_>>(),
             "in_office_at_end": t.end.power.player_post.is_some(),
             "career_over": t.career_over,
+            // The town's strongest worry as the term ends.
+            "top_worry": t.end.top_worries.first().map(|w| w.0.clone()),
             "scenes_played": t.scenes.0, "scenes_absent": t.scenes.1,
         })).collect::<Vec<_>>(),
         "by_style": styles,

@@ -189,6 +189,14 @@ pub enum MechanismDef {
     /// it gathers toward a works that waits (or a free plot), so a works
     /// opens sooner, else it grows their unnamed firms.
     Investment { param: String, per_unit: f64 },
+    /// Upkeep (DEC-114): money for street repairs, `per_unit` × param of
+    /// what the town's streets need a year, on top of its Infrastructure
+    /// line. The upkeep domain keeps the streets up and pays its repair
+    /// queue with the line and this together, and the roads-and-upkeep
+    /// worry reads both; past `maintain_cap` more money buys no more
+    /// upkeep. No other service rises (a `service` on the Infrastructure
+    /// line, such as transit, mends no road).
+    Repairs { param: String, per_unit: f64 },
 }
 
 /// The plant a `plant_support` names: in a family, `@slot` (a place slot);
@@ -219,7 +227,8 @@ impl MechanismDef {
             | M::LocalTaxRate { param }
             | M::SectorCapacity { param, .. }
             | M::PlantSupport { param, .. }
-            | M::Investment { param, .. } => Some(param),
+            | M::Investment { param, .. }
+            | M::Repairs { param, .. } => Some(param),
             M::Revenue { param, .. } => param.as_deref(),
             M::Borrow { .. } => None,
         }
@@ -234,7 +243,8 @@ impl MechanismDef {
             | M::HazardProtection { per_unit, .. }
             | M::SectorCapacity { per_unit, .. }
             | M::PlantSupport { per_unit, .. }
-            | M::Investment { per_unit, .. } => *per_unit,
+            | M::Investment { per_unit, .. }
+            | M::Repairs { per_unit, .. } => *per_unit,
             M::SectorSubsidy { elasticity, .. } => *elasticity,
             _ => 1.0,
         };
@@ -259,6 +269,7 @@ impl MechanismDef {
             M::SectorCapacity { .. } => "sector_capacity",
             M::PlantSupport { .. } => "plant_support",
             M::Investment { .. } => "investment",
+            M::Repairs { .. } => "repairs",
         }
     }
 

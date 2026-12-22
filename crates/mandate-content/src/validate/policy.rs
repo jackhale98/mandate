@@ -97,6 +97,11 @@ pub(super) fn validate_policies(b: &ContentBundle, issues: &mut Vec<Issue>) {
                 }
                 _ => {}
             }
+            if let M::Repairs { per_unit, .. } = m
+                && !(per_unit.is_finite() && *per_unit > 0.0 && *per_unit <= 0.25)
+            {
+                issues.push(Issue::error(&p.id, "repairs per_unit must be in (0, 0.25]"));
+            }
             if let M::PlantSupport { .. } = m {
                 issues.push(Issue::error(
                     &p.id,

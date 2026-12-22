@@ -35,6 +35,7 @@
       "starts_vacancy_response": 20.0,      // per unit vacancy below target
       "starts_max": 3.0,                    // × the baseline
       "capped_vacancy_signal": 0.5,         // share of the vacancy signal builders answer while a rent cap binds
+      "law_building": 0.13,                 // building work for each home a law adds, against the baseline's for each home started
       // Land for building by neighbourhood kind (DEC-116): where the town's
       // building beyond replacement, and programmes with no area, go against
       // each district's share of the stock (only the differences matter).
@@ -99,7 +100,7 @@
     // are the direct count × these coefficients, the same for every template
     // (measured on twins by `audit readability`).
     "attribution": {
-      "homes_net": 0.6,                     // completed public homes net of the private starts they displace
+      "homes_net": 0.7,                     // completed public homes net of the private starts they displace
       "jobs_net": 0.8,                      // sector jobs added per job supported
       "wage_floor_net": 0.65,               // low incomes' rise per unit of wage-floor uplift
     },

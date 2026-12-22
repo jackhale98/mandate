@@ -151,9 +151,14 @@ fn gate(cx: &Ctx) -> Result<Value, String> {
     // `audit estimate` gives the figures. Enforce it here once the table
     // is refitted at full size (`scripts/repin.sh --impact`).
     let e = estimate::gate(cx, 3)?;
+    // A housing program leaves rents no higher than building nothing
+    // (2026-12-22), three seeds of every world, five years.
+    let h = twins::rents_gate(cx, 3)?;
     let ok = |v: &Value| v["pass"].as_bool().unwrap_or(false);
-    let pass = ok(&b) && ok(&p) && ok(&r);
-    Ok(json!({ "pass": pass, "believe": b, "policy": p, "rent": r, "estimate_report_only": e }))
+    let pass = ok(&b) && ok(&p) && ok(&r) && ok(&h);
+    Ok(
+        json!({ "pass": pass, "believe": b, "policy": p, "rent": r, "housing_rents": h, "estimate_report_only": e }),
+    )
 }
 
 // --- Small statistics ----------------------------------------------------------------

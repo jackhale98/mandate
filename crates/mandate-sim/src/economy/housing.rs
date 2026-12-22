@@ -48,6 +48,11 @@ pub struct Housing {
     /// Baseline monthly starts (for the construction-demand index).
     pub base_starts: f64,
     pub last_starts: f64,
+    /// Of last month's starts, those the town's laws made (2026-12-22): its
+    /// programmes' homes, and what its zoning added to private building
+    /// (below 0 where it held some back). Not written while there are none.
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub law_starts: f64,
     /// Local build cost at price level 1.0 (land and labour are local).
     pub build_cost: f64,
     /// Whole dwellings as play began (TOWN_GENERATION §4.2, §15 E1):
@@ -60,6 +65,11 @@ pub struct Housing {
     /// before it is split at its first month).
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub hoods: Vec<HoodHousing>,
+}
+
+#[allow(clippy::trivially_copy_pass_by_ref)] // serde's signature
+fn is_zero(x: &f64) -> bool {
+    *x == 0.0
 }
 
 /// One neighbourhood's homes (DEC-116).
@@ -283,6 +293,16 @@ pub fn starts_index(h: &Housing) -> f64 {
     h.last_starts / h.base_starts.pmax(1e-9)
 }
 
+/// Building work against the baseline's: what construction hires by. The
+/// market's own starts stand for the whole trade (offices, extensions and
+/// repairs boom and slump with them). The homes a law adds are homes and no
+/// more: they take `law_building` of that work each.
+pub fn building_work(h: &Housing, p: &HousingParams) -> f64 {
+    let base = h.base_starts.pmax(1e-9);
+    let market = (h.last_starts - h.law_starts) / base;
+    (pow(market.pmax(0.1), 0.6) + p.law_building * h.law_starts / base).pmax(0.0)
+}
+
 /// What the town's rules ask of its housing market this month.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Rules {
@@ -431,13 +451,11 @@ pub fn step(
     if h.hoods.is_empty() {
         // Zoning scales private building; public programmes add homes directly.
         let signal = 1.0 + beyond(gap);
-        let starts = h.base_starts
-            * clamp(signal, 0.0, p.starts_max)
-            * rate_factor
-            * rules.starts_multiplier
-            + rules.public_units_per_year / 12.0;
+        let market = h.base_starts * clamp(signal, 0.0, p.starts_max) * rate_factor;
+        let starts = market * rules.starts_multiplier + rules.public_units_per_year / 12.0;
         h.pipeline.push(starts);
         h.last_starts = starts;
+        h.law_starts = starts - market;
         return;
     }
     build(h, rules, &beyond, rate_factor, e);
@@ -481,16 +499,18 @@ fn build(
         }
     };
     let mut private = vec![0.0; n];
+    // The homes the town's laws add: zoning's here, programmes' below.
+    let mut laws = 0.0;
     let mut want = vec![0.0; n];
     for (i, x) in h.hoods.iter().enumerate() {
         let extra = beyond(e.target_vacancy - x.vacancy);
         let l = local(i);
-        private[i] = h.base_starts
+        let here = h.base_starts
             * share[i]
             * clamp(1.0 + extra * land(i), 0.0, p.starts_max)
-            * rate_factor
-            * rules.starts_multiplier
-            * l.starts_multiplier;
+            * rate_factor;
+        private[i] = here * rules.starts_multiplier * l.starts_multiplier;
+        laws += private[i] - here;
         // Where a programme with no area builds: where builders would.
         want[i] = share[i] * (1.0 + extra).pmax(0.0) * land(i) * l.starts_multiplier.pmax(0.0);
     }
@@ -507,7 +527,9 @@ fn build(
         x.pipeline.push(starts);
         x.last_starts = starts;
         x.public_starts = public;
+        laws += public;
     }
+    h.law_starts = laws;
     h.total();
 }
 
@@ -533,6 +555,45 @@ mod tests {
         h.build_cost = h.price * e.housing.build_cost_share;
         settle_start(&mut h, 10_000.0, middle_income, e);
         (h, middle_income)
+    }
+
+    /// Building work follows the market's starts, and the homes a law adds
+    /// only by `law_building` (2026-12-22): a programme hires for its homes,
+    /// not for a boom in all the trade does.
+    #[test]
+    fn building_work_counts_a_laws_homes_as_homes() {
+        let e = params();
+        let law = e.housing.law_building;
+        let (mut h, _) = start(&e, 0.19);
+        let usual = h.last_starts - h.law_starts;
+        let work = |h: &Housing| building_work(h, &e.housing);
+        assert!((work(&h) - 1.0).abs() < 1e-6);
+        // As many homes again: by the market, and by a law.
+        h.last_starts = usual * 2.0;
+        assert!((work(&h) - pow(2.0, 0.6)).abs() < 1e-6);
+        h.law_starts = usual;
+        assert!((work(&h) - (1.0 + law)).abs() < 1e-6);
+        assert!(1.0 + law < pow(2.0, 0.6));
+    }
+
+    /// The step tells the homes laws add from the market's: a programme's,
+    /// and what looser zoning lets builders start.
+    #[test]
+    fn a_laws_starts_are_told_from_the_markets() {
+        let e = params();
+        let (a, _) = start(&e, 0.19);
+        let rules = Rules {
+            public_units_per_year: 120.0,
+            starts_multiplier: 1.5,
+            ..Rules::none(&e)
+        };
+        let neutral = e.neutral_real_rate + e.inflation_target;
+        let (mut none, mut law) = (a.clone(), a);
+        step(&mut none, neutral, 0.0, 1.0, &e, &Rules::none(&e));
+        step(&mut law, neutral, 0.0, 1.0, &e, &rules);
+        assert_eq!(none.law_starts, 0.0);
+        assert!((law.last_starts - law.law_starts - none.last_starts).abs() < 1e-9);
+        assert!((law.law_starts - (none.last_starts * 0.5 + 10.0)).abs() < 1e-9);
     }
 
     /// At the target vacancy, neutral rates and steady incomes, the market

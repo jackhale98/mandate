@@ -518,14 +518,12 @@ fn today_drops_the_alerts_its_rows_already_say() {
 /// A law of the player's that has delivered on a worry answers it with what
 /// it did (playtest 2026-12-15): the round's record line names the effect in
 /// the law's own measure. The fixture is the debate's first round with such
-/// a law in force (the screenshot of the clarity pass swaps it in). Seed
-/// 4248 from 2026-12-17: the tuning pass (party loyalty capped) moved the
-/// worlds, and `SEED`'s debate now opens on upkeep, which no law answers,
-/// so no record line is on its topic; 4248 is the first after it that
-/// holds.
+/// a law in force (the screenshot of the clarity pass swaps it in). `SEED`
+/// again from 2026-12-22: its debate opens on upkeep, which a street
+/// repairs law now answers.
 #[test]
 fn a_debate_answers_with_a_law_that_delivered() {
-    let mut s = session(4248, false);
+    let mut s = session(SEED, false);
     let (arc, beat, _) = to_scene(&mut s);
     let base = s.engine().unwrap();
     let content = base.content_arc();
@@ -564,6 +562,9 @@ fn a_debate_answers_with_a_law_that_delivered() {
         // A law that pays out is a fund (the playtest's hardship fund).
         if reading == "paid_per_person" && content.policies.contains_key("policy.hardship_fund") {
             l.template = "policy.hardship_fund".into();
+        }
+        if reading == "repairs_added_pct" {
+            l.template = "policy.street_repairs".into();
         }
         let pid = l.id.0;
         // A law that delivered is visible work (DEC-076): the record the

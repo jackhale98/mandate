@@ -1,10 +1,10 @@
 {
   "absent_from_a_vote_early": {
-    "seed": 2,
+    "seed": 4,
     "needs": "a small idle world where, within six turns, End turn names a vote of the player's body held before the next turn that they have declared no vote on, and the night's recap after it says they were absent (owner, 2026-12-15)"
   },
   "act_skip_spans_two_turns": {
-    "seed": 26,
+    "seed": 27,
     "needs": "the first NextSession skip, one turn in, spans at least two turns"
   },
   "ask_town_hall_and_another_offered": {
@@ -12,7 +12,7 @@
     "needs": "a town-hall ask and one other are offered within the first four turns (small world)"
   },
   "budget_round_mid_run_on_turn_ten": {
-    "seed": 103,
+    "seed": 115,
     "needs": "the budget round's positions on turn 10 (budget_round_positions_on_turn_ten), where the pocket's mid-run counts hold on turn 10: at least 20 people known on the People tab, and at least 10 places and neighbourhoods on the Places tab (the places that matter now, every neighbourhood, and the places shown in the open one, the one the player is in)"
   },
   "budget_round_positions_on_turn_ten": {
@@ -20,11 +20,11 @@
     "needs": "a small world with local knowledge where, idle, on turn 9 the budget round (arc.budget_round) runs in the player's town with a visit the player can take and a talk, and on turn 10 its ask is offered to the player and its decision waits (the pocket lists an offer and a decision)"
   },
   "challenger_outright_wins_after_the_debate": {
-    "seed": 16,
+    "seed": 18,
     "needs": "a small world whose opening draft (no recent openings) finds the challenger's race outright under three papers, where the challenger chosen meets a scene in Needs you within 10 turns, plays it through on the first line each round, and, ending turns, has the seat they ran for within 12 turns more (election night, and the act goes on)"
   },
   "chamber_decides_a_law_early": {
-    "seed": 2,
+    "seed": 3,
     "needs": "a small idle world where, within four turns, the chamber lists a bill passed or voted down at home lately, with the vote's event (M6 note 24)"
   },
   "councillor_and_regular_at_a_place": {
@@ -40,7 +40,7 @@
     "needs": "a small idle world where, within 10 turns, the pocket lists a decision waiting, the first of which has an option that names what it costs"
   },
   "draft_challenger_outright": {
-    "seed": 8,
+    "seed": 10,
     "needs": "a small world whose opening draft (no recent openings) prints three front pages, none of them the challenger's start, and finds the race to choose outright under them"
   },
   "draft_offers_the_challenger": {
@@ -68,15 +68,15 @@
     "needs": "a small world with local knowledge where, within four turns, the player at the town hall may draft a family proposal whose name takes arguments (\"Clean air at { $plant }\")"
   },
   "fault_seen_open_repairing_and_fixed": {
-    "seed": 4,
+    "seed": 14,
     "needs": "a small idle world where one fault on the player's town's streets is seen at the end of a turn open, being repaired and repaired, within 10 turns"
   },
   "favour_called_on_a_bill_taken_up": {
-    "seed": 61,
+    "seed": 62,
     "needs": "a small world begun on its draft's best opening where, in a term of the engaged stand-in's play, a favour at home reaches its call on a bill its creditor took up and did not sponsor"
   },
   "favour_table_opens_idle": {
-    "seed": 21,
+    "seed": 24,
     "needs": "a small idle world where, within 12 turns, the first scene on offer is a favour's table at home (EXCHANGE_SCENES §6.2: a called favour, the negotiation table)"
   },
   "first_skip_plays_a_turn_medium": {
@@ -84,7 +84,7 @@
     "needs": "a medium world (the title screen's default) where the first NextSession skip, one turn in, plays at least one turn before it stops (nothing is handed back at once)"
   },
   "fiscal_arc_early": {
-    "seed": 20,
+    "seed": 87,
     "needs": "a small world with local knowledge where, within four turns, the town's debts (arc.fiscal_hole, DEC-115) are a live arc in the player's home town"
   },
   "flood_arc_exits_idle_by_month_12": {
@@ -100,19 +100,19 @@
     "needs": "a council colleague with no edge to the player, and a bill before the council they have not settled their vote on"
   },
   "gossip_to_pass_on": {
-    "seed": 51,
+    "seed": 58,
     "needs": "the Notebook's key figures as listed at the start, each asked \"What's on your mind?\" twice in turn until the next one is offered a piece of gossip to pass on (within the first four), with time left to talk to them where they are"
   },
   "grants_law_mark_at_home_early": {
-    "seed": 165,
+    "seed": 170,
     "needs": "a small idle world where, within 16 turns, business grants passed since play began dress shop fronts (a `grants` mark) in the player's town (its town state view at the end of a turn)"
   },
   "hearing_after_an_envelope": {
-    "seed": 18,
+    "seed": 23,
     "needs": "a small world where the player takes the envelope on the first turn and, ending turns, the first scene on offer within 16 turns is the hearing (EXCHANGE_SCENES §6.3)"
   },
   "homes_law_mark_at_home_early": {
-    "seed": 141,
+    "seed": 181,
     "needs": "a small idle world where, within 16 turns, a homes programme passed since play began shows its building sites (a `homes` mark) in the player's town (its town state view at the end of a turn)"
   },
   "introduction_ask_offered_early": {
@@ -124,23 +124,23 @@
     "needs": "a small idle world where, within six turns, the overview lists a law passed or voted down and the town's paper a story, each with what led to it"
   },
   "law_lapses_in_first_skip": {
-    "seed": 115,
+    "seed": 116,
     "needs": "the first NextSession skip lists a lapsed law, with its policy named"
   },
   "law_mark_at_home_early": {
-    "seed": 41,
+    "seed": 44,
     "needs": "a small idle world where, within 16 turns, a law passed since play began leaves a mark on a neighbourhood of the player's town (its town state view at the end of a turn)"
   },
   "layoffs_answered": {
-    "seed": 1,
+    "seed": 3,
     "needs": "a small world holding the lost jobs alone (arc.layoffs), where the jobs shed by a fall in demand for the town's industry raise it and a passive player ends it `answered` (help for those laid off is law)"
   },
   "layoffs_lean_or_retrained": {
-    "seed": 15,
+    "seed": 16,
     "needs": "a small world holding the lost jobs alone (arc.layoffs), where the jobs shed by a fall in demand for the town's industry (a quarter left for ten months) raise it: a passive player ends it `lean`, an engaged one `retrained`"
   },
   "layoffs_recovered_or_retrained": {
-    "seed": 16,
+    "seed": 87,
     "needs": "a small world holding the lost jobs alone (arc.layoffs), whose own jobs crisis raises it: a passive player ends it `recovered`, an engaged one (every lever, the best line shown) `retrained`"
   },
   "notebook_talk_reply_has_an_outcome": {
@@ -164,11 +164,11 @@
     "needs": "a small world holding the plant's review and the lost jobs (arc.plant_closure, arc.layoffs), where a fall in demand for the town's industry and for its largest plant raises the review and the town's jobs crisis: on some turn of 60, the review runs while the crisis is live, and the lost jobs are held as told"
   },
   "player_homes_bill_builds_early": {
-    "seed": 21,
+    "seed": 24,
     "needs": "a small world where the player drafts the affordable housing programme at its defaults on the first turn and introduces it (routed as the town hall's panel does), and, idle after that, it is enacted within 16 turns, the turn's passage naming it (`OverviewView.impact`), and its first homes are named in a passage within 40 turns more, before the player's act is over"
   },
   "player_race_for_the_executive_within_30_turns": {
-    "seed": 56,
+    "seed": 59,
     "needs": "a medium world with a bill before the player's body at the start that the executive must sign, where the executive office is open to the player without a primary (its holder is not of their party; the form says Run for, not Challenge for) and filing for it puts the player in its race within 30 turns"
   },
   "primary_for_the_executive_within_30_turns": {
@@ -176,7 +176,7 @@
     "needs": "a small world where the player's own party holds the executive office, the filing form offers a challenge to its holder by the office's candidate selection, and filing for it holds that primary within 30 turns"
   },
   "promises_reachable_by_skipping": {
-    "seed": 89,
+    "seed": 306,
     "needs": "a small world where the campaign promise picker opens within six rounds of skips"
   },
   "proposal_at_the_desk_and_the_mine": {
@@ -192,7 +192,7 @@
     "needs": "a small world holding the clear-up alone (arc.recovery), where a planted storm (severity 0.9) raises it: a passive player ends it `hollowed`, an engaged one `rebuilt`"
   },
   "recovery_patched": {
-    "seed": 8,
+    "seed": 9,
     "needs": "a small world holding the clear-up alone (arc.recovery), where a planted storm (severity 0.9) raises it and a passive player ends it `patched`"
   },
   "regional_capital_medium": {
@@ -232,11 +232,11 @@
     "needs": "a chamber where the smooth and plain voices each close, and smooth closes more often"
   },
   "works_opened_at_home_early": {
-    "seed": 662,
+    "seed": 719,
     "needs": "a small idle world where, within 40 turns, a works opens on a new plot in the player's town (`PlantOpened`, not reopened), the town's places view lists its place, and the town's paper prints its opening within 3 turns more"
   },
   "works_site_at_home_early": {
-    "seed": 709,
+    "seed": 752,
     "needs": "a small idle world where, within 12 turns, a flood wall approved since play began is reported with its site on the bank (a `works` mark the works kit draws) in the player's town, and its building has begun within 40 turns, before the player's act is over"
   },
   "works_table_opens_idle": {

@@ -377,6 +377,85 @@ fn a_delivered_law_answers_with_its_effect() {
     assert!(found > 0, "no room asked about a worry a law can answer");
 }
 
+/// The player's record answers a question about the streets (2026-12-22):
+/// their street repairs law, passed and run for a year by the game itself,
+/// is a line where a room asks about roads and upkeep, with the share of
+/// the repairs it pays for, and no question calls it a law still to deliver.
+#[test]
+fn a_repairs_law_answers_a_question_about_upkeep() {
+    let c = content();
+    let upkeep = c
+        .concerns
+        .iter()
+        .position(|x| x.id == "concern.upkeep")
+        .unwrap();
+    let asks = c.concerns[upkeep].talk_key.clone().unwrap();
+    let mut answered = 0;
+    for seed in SEEDS {
+        let mut e = game(seed);
+        let home = e.state().player.as_ref().unwrap().home();
+        let me = e.state().player.as_ref().unwrap().politician;
+        let pid = e.state().policy.instances.len();
+        e.setup(|st| {
+            let t = &c.policies["policy.street_repairs"];
+            let mut p = mandate_sim::policy::probe(t, home.0, &Default::default());
+            p.id = st.policy.ids.alloc();
+            p.sponsor = Some(me);
+            p.status = mandate_sim::policy::PolicyStatus::Enacted;
+            p.introduced_on = Some(st.calendar.date);
+            p.enacted_on = Some(st.calendar.date);
+            st.policy.instances.push(p);
+        });
+        e.apply(Command::AdvanceDays { days: 420 }).unwrap();
+        let law = &e.state().policy.instances[pid];
+        let paid = law.ledger.get("repairs_added_pct").copied();
+        if paid.unwrap_or(0.0) < 1.0 || e.state().player.is_none() {
+            continue; // the town could not fund it
+        }
+        // The streets are what the room minds most.
+        e.setup(|st| {
+            for h in st.population.hood_concerns.iter_mut() {
+                for (i, l) in h.levels.iter_mut().enumerate() {
+                    *l = if i == upkeep { 0.9 } else { *l * 0.2 };
+                }
+            }
+        });
+        let h = hood(&e);
+        let s = open(
+            &mut e,
+            SceneVerb::TownHall {
+                neighborhood: h,
+                policy: None,
+            },
+        );
+        for _ in 0..3 {
+            let v = view(&e, &s);
+            if v.phase != Phase::UnderWay {
+                break;
+            }
+            let pr = v.prompt.as_ref().unwrap();
+            assert!(
+                !(pr.key.contains("failed_law")
+                    && arg(&pr.args, "law_key") == Some("policy-street-repairs")),
+                "seed {seed}: `{}`",
+                pr.key
+            );
+            if arg(&pr.args, "worry_key") == Some(asks.as_str()) {
+                let line = v
+                    .options
+                    .iter()
+                    .find(|o| o.id == format!("record:law.{pid}"))
+                    .unwrap_or_else(|| panic!("seed {seed}: the repairs law is not offered"));
+                assert_eq!(arg(&line.args, "effect"), Some("repairs_added_pct"));
+                answered += 1;
+            }
+            let o = v.options[0].id.clone();
+            say(&mut e, &s, &o);
+        }
+    }
+    assert!(answered > 0, "no room asked about the streets");
+}
+
 #[test]
 fn the_press_conversation_offers_the_interview_and_it_opens_the_scene() {
     use mandate_sim::actions::verbs::{self, Verb};

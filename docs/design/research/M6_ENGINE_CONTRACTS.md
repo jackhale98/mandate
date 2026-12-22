@@ -1285,6 +1285,7 @@ DEC-092 §1: the standard menu holds the general levers and stays always known.
 | `policy.parks` | Standard: parks |
 | `policy.hardship_fund` | Standard: the hardship fund |
 | `policy.property_tax` | Standard: property tax |
+| `policy.street_repairs` (new, 2026-12-22; DEC-092 amended) | Standard: street repairs, the law that answers the upkeep worry (`repairs`) |
 | `policy.flood_defenses` | `retired: true` → `family.flood_wall` (§2.17) |
 | `policy.tech_incubator` | `retired: true` → `family.campus_incubator` (binds a university or tech campus and the knowledge sector; sponsors: the campus head, the business association) |
 | `policy.local_wage_floor` | `retired: true` → `family.living_wage_deal` (binds the union steward and the business association chair; axes: the rate, who is covered, phase-in) |

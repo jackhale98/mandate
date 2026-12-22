@@ -1831,6 +1831,11 @@ fn mechanism(
                 err(issues, "investment per_unit must be above 0".into());
             }
         }
+        M::Repairs { per_unit, .. } => {
+            if !(per_unit.is_finite() && *per_unit > 0.0 && *per_unit <= 0.25) {
+                err(issues, "repairs per_unit must be in (0, 0.25]".into());
+            }
+        }
         M::HazardProtection {
             hazard: crate::types::HazardRef::Key(k),
             ..

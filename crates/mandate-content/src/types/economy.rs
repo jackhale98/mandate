@@ -744,6 +744,12 @@ pub struct HousingParams {
     /// Share of the vacancy signal builders still answer while a rent cap
     /// binds (a shortage promises no rise in rents they may charge).
     pub capped_vacancy_signal: f64,
+    /// The builders a law's homes take (a programme's, and those looser
+    /// zoning lets start): building work for each home, against the
+    /// baseline's for each home started. The market's own starts move all
+    /// building work (repairs, extensions, offices boom and slump with
+    /// them); a law adds homes, not that boom.
+    pub law_building: f64,
     /// Land for building, by neighbourhood kind (DEC-116): how much of the
     /// town's building beyond replacement, and of its programmes with no
     /// `area`, a neighbourhood draws against its share of the stock
@@ -785,6 +791,7 @@ impl Default for HousingParams {
             starts_vacancy_response: 20.0,
             starts_max: 3.0,
             capped_vacancy_signal: 0.0,
+            law_building: 0.13,
             land: HousingParams::even_land(),
         }
     }
