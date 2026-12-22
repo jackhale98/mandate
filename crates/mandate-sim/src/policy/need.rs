@@ -169,7 +169,7 @@ impl<'a> Need<'a> {
     /// most pressing (1). A law on the town's top worry fits it fully; one
     /// on a worry nobody there has, not at all. `None` for a policy that
     /// names no worry. Only worries some policy answers are ranked (tuning
-    /// pass, 2026-12-17): a worry no law can answer (upkeep, trust) would
+    /// pass, 2026-12-17): a worry no law can answer (trust) would
     /// otherwise sit at the top of every town and hold every law's fit
     /// near the middle.
     pub fn fit(&self, hoods: &[usize]) -> Option<f64> {
@@ -520,20 +520,21 @@ mod tests {
                 .position(|c| c.id == id)
                 .unwrap_or_else(|| panic!("{id}"))
         };
-        let (jobs, upkeep, housing) = (
+        // Trust is the worry still without a law (2026-12-22: street
+        // repairs answer upkeep, which stood here).
+        let (jobs, trust, housing, upkeep) = (
             at("concern.jobs"),
-            at("concern.upkeep"),
+            at("concern.trust"),
             at("concern.housing"),
+            at("concern.upkeep"),
         );
         assert!(content.concerns[jobs].answered && content.concerns[housing].answered);
-        assert!(
-            !content.concerns[upkeep].answered,
-            "no policy answers upkeep"
-        );
-        // One district: upkeep the top worry (0.9), jobs next (0.6),
+        assert!(content.concerns[upkeep].answered, "street repairs do");
+        assert!(!content.concerns[trust].answered, "no policy answers trust");
+        // One district: trust the top worry (0.9), jobs next (0.6),
         // housing least (0.1); every other worry at 0.3.
         let mut levels = vec![0.3_f32; content.concerns.len()];
-        levels[upkeep] = 0.9;
+        levels[trust] = 0.9;
         levels[jobs] = 0.6;
         levels[housing] = 0.1;
         let pop = PopulationState {
@@ -554,7 +555,7 @@ mod tests {
         };
         // Jobs is the top worry a law can answer: it fits fully.
         assert!((law.fit(&[0]).unwrap_or(0.0) - 1.0).abs() < 1e-6);
-        // Ranked among every worry it sat between housing and upkeep.
+        // Ranked among every worry it sat between housing and trust.
         let every = Need {
             addresses: vec![(jobs, 1.0)],
             ..need(&p, &pop, 0.0)

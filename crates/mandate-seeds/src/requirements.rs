@@ -1650,10 +1650,13 @@ fn introduction_ask_offered_early(seed: u64) -> bool {
 
 /// Turns the street-dressing spec (`web/e2e/fault-cues.spec.ts`) ends at most.
 pub const FAULT_CYCLE_TURNS: usize = 10;
-const FAULT_CYCLE_NEEDS: &str = "a small idle world where one fault on the player's town's streets is seen at the end of a turn open, being repaired and repaired, within 10 turns";
+const FAULT_CYCLE_NEEDS: &str = "a small idle world where one fault on the player's town's streets is seen at the end of a turn open, being repaired and repaired, within 10 turns, and no turn shows two faults on one spot (the street draws one cue a spot)";
 
 /// The statuses each fault of the player's town shows at the end of each
 /// turn, as the town's state view (what the street dresses) has them.
+/// Nothing when a turn shows two faults on one spot (a new one where a
+/// repaired one still shows, 2026-12-22): the street draws one cue there,
+/// and the spec waits for every fault's.
 pub fn fault_statuses_by_turn(seed: u64, turns: usize) -> Vec<Vec<(u32, String)>> {
     let mut e = small(seed);
     let id = town(&e).0;
@@ -1662,11 +1665,16 @@ pub fn fault_statuses_by_turn(seed: u64, turns: usize) -> Vec<Vec<(u32, String)>
         if !end_turn(&mut e) {
             break;
         }
-        let v = mandate_protocol::town::town_state_view(&e, id);
-        out.push(
-            v.map(|v| v.faults.into_iter().map(|f| (f.id, f.status)).collect())
-                .unwrap_or_default(),
-        );
+        let faults = mandate_protocol::town::town_state_view(&e, id)
+            .map(|v| v.faults)
+            .unwrap_or_default();
+        let mut spots = std::collections::BTreeSet::new();
+        for f in &faults {
+            if !spots.insert(format!("{} {:?}", f.neighborhood, f.spot)) {
+                return Vec::new();
+            }
+        }
+        out.push(faults.into_iter().map(|f| (f.id, f.status)).collect());
     }
     out
 }

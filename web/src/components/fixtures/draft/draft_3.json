@@ -1,123 +1,29 @@
 {
   "openings": [
     {
-      "town": 23,
-      "town_name": "Ashgate",
-      "town_class": "town",
-      "template": "arc.zoning",
-      "title_key": "arc-zoning",
-      "args": {
-        "clock_day": "11",
-        "clock_month_key": "month-2",
-        "concern_key": "concern-housing",
-        "concern_talk_key": "talk-concern-housing",
-        "day": "2",
-        "developer": "Stellan Mercerwell",
-        "hall": "Ashgate",
-        "hood": "Ashgate",
-        "member": "Ines Harrowley",
-        "member_cast": "yes",
-        "month_key": "month-1",
-        "neighbour": "Bram Holliser",
-        "organiser": "Elan Janssen",
-        "place": "Ashgate",
-        "town": "Ashgate",
-        "weeks": "0",
-        "year": "2020"
-      },
-      "live": false,
-      "post": {
-        "kind": "seat",
-        "id": "council",
-        "at": {
-          "kind": "municipality",
-          "tier": "local",
-          "id": 23,
-          "name": "Ashgate",
-          "name_key": "jurisdiction-municipality"
-        },
-        "constituency_number": 2,
-        "label_key": "body-council",
-        "role_key": "role-councillor"
-      },
-      "stands": false,
-      "opens": {
-        "day_number": 737301,
-        "year": 2020,
-        "month": 1,
-        "day": 2
-      },
-      "pitch_key": "pitch-zoning",
-      "standfirst_key": "pitch-zoning-standfirst",
-      "paper": {
-        "id": 23,
-        "name_key": "outlet-local_paper",
-        "place": "The Ashgate Ledger",
-        "kind": "town",
-        "credibility": "high"
-      },
-      "cast": [
-        {
-          "role": "developer",
-          "id": 1698,
-          "name": "Stellan Mercerwell",
-          "role_key": "occupation-hotel_manager"
-        },
-        {
-          "role": "organiser",
-          "id": 1457,
-          "name": "Elan Janssen",
-          "role_key": "occupation-organiser"
-        },
-        {
-          "role": "neighbour",
-          "id": 1454,
-          "name": "Bram Holliser",
-          "role_key": "occupation-shopkeeper"
-        },
-        {
-          "role": "member",
-          "id": 1165,
-          "name": "Ines Harrowley",
-          "role_key": "role-councillor"
-        }
-      ],
-      "tag": {
-        "template": "arc.zoning",
-        "matter": "sector.retail",
-        "post": "councillor",
-        "town_class": "town"
-      },
-      "picture": {
-        "kind": "hood",
-        "id": 184
-      },
-      "picture_caption_key": "pitch-zoning-picture"
-    },
-    {
-      "town": 15,
-      "town_name": "Bramerport",
+      "town": 18,
+      "town_name": "Gariwick",
       "town_class": "town",
       "template": "arc.team",
       "title_key": "arc-team",
       "args": {
-        "backers": "4",
-        "chair": "Marek Petrovfield",
+        "backers": "2",
+        "chair": "Odile Rookson",
         "clock_day": "15",
         "clock_month_key": "month-2",
-        "crowd": "1390",
+        "crowd": "1790",
         "crowd_share": "3",
         "day": "2",
-        "fan": "Goran Sedge",
-        "hood": "Bramerport",
-        "member": "Cora Sedge",
+        "fan": "Selma Ever",
+        "hood": "Gariwick",
+        "member": "Abel Beckley",
         "member_cast": "yes",
         "members": "4",
         "month_key": "month-1",
-        "other": "Stratherwick",
-        "pitch": "Bramerport",
-        "place": "Bramerport",
-        "town": "Bramerport",
+        "other": "Ashgate",
+        "pitch": "Gariwick",
+        "place": "Gariwick",
+        "town": "Gariwick",
         "weeks": "0",
         "year": "2020"
       },
@@ -128,8 +34,8 @@
         "at": {
           "kind": "municipality",
           "tier": "local",
-          "id": 15,
-          "name": "Bramerport",
+          "id": 18,
+          "name": "Gariwick",
           "name_key": "jurisdiction-municipality"
         },
         "constituency_number": 1,
@@ -146,71 +52,72 @@
       "pitch_key": "pitch-team",
       "standfirst_key": "pitch-team-standfirst",
       "paper": {
-        "id": 15,
+        "id": 18,
         "name_key": "outlet-local_paper",
-        "place": "The Bramerport Gazette",
+        "place": "The Gariwick Ledger",
         "kind": "town",
-        "credibility": "medium"
+        "credibility": "high"
       },
       "cast": [
         {
           "role": "fan",
-          "id": 1367,
-          "name": "Goran Sedge",
+          "id": 1404,
+          "name": "Selma Ever",
           "role_key": "occupation-shopkeeper"
         },
         {
           "role": "chair",
-          "id": 1374,
-          "name": "Marek Petrovfield",
+          "id": 1410,
+          "name": "Odile Rookson",
           "role_key": "occupation-business_leader"
         },
         {
           "role": "member",
-          "id": 1130,
-          "name": "Cora Sedge",
+          "id": 658,
+          "name": "Abel Beckley",
           "role_key": "role-councillor"
         }
       ],
       "tag": {
         "template": "arc.team",
-        "matter": "sector.manufacturing",
+        "matter": "sector.retail",
         "post": "councillor",
         "town_class": "town"
       },
       "picture": {
         "kind": "place",
-        "id": 249
+        "id": 293
       },
       "picture_caption_key": "pitch-team-picture"
     },
     {
-      "town": 15,
-      "town_name": "Bramerport",
+      "town": 8,
+      "town_name": "Belenmouth",
       "town_class": "town",
-      "template": "arc.rival",
-      "title_key": "arc-rival",
+      "template": "arc.institution",
+      "title_key": "arc-institution",
       "args": {
-        "ally": "Arlo Kell",
-        "ally_cast": "yes",
-        "backer": "Sofi Okaforfield",
-        "backer_cast": "yes",
-        "chair": "Yara Leachfield",
-        "chair_cast": "yes",
-        "day": "9",
-        "hall": "Churchtown",
-        "holder_stands": "yes",
-        "margin": "0",
-        "month_key": "month-9",
-        "paper": "The Bramerport Gazette",
-        "paper_cast": "yes",
-        "place": "Bramerport",
-        "race_day": "3",
-        "race_month_key": "month-11",
-        "rival": "Cora Sedge",
-        "town": "Bramerport",
-        "ward": "Bramerport",
-        "ward_cast": "yes",
+        "backers": "5",
+        "clock_day": "13",
+        "clock_month_key": "month-2",
+        "cut": "1",
+        "day": "1",
+        "debt": "0",
+        "hood": "Bridgegate",
+        "laws": "3",
+        "member": "Abel Haddadwell",
+        "member_cast": "yes",
+        "members": "6",
+        "month_key": "month-1",
+        "place": "Belenmouth",
+        "proposer": "Sana Moreauley",
+        "proposer_cast": "yes",
+        "rate": "3",
+        "regular": "Anders Varga",
+        "site": "Bridgegate",
+        "spread": "0",
+        "step": "services_cut",
+        "town": "Belenmouth",
         "weeks": "0",
         "year": "2020"
       },
@@ -221,95 +128,181 @@
         "at": {
           "kind": "municipality",
           "tier": "local",
-          "id": 15,
-          "name": "Bramerport",
+          "id": 8,
+          "name": "Belenmouth",
           "name_key": "jurisdiction-municipality"
         },
-        "constituency_number": 5,
+        "constituency_number": 2,
         "label_key": "body-council",
         "role_key": "role-councillor"
       },
-      "stands": true,
+      "stands": false,
       "opens": {
-        "day_number": 737551,
+        "day_number": 737301,
         "year": 2020,
-        "month": 9,
-        "day": 9
+        "month": 1,
+        "day": 2
       },
-      "pitch_key": "pitch-rival",
-      "standfirst_key": "pitch-rival-standfirst",
+      "pitch_key": "pitch-institution",
+      "standfirst_key": "pitch-institution-standfirst",
       "paper": {
-        "id": 15,
+        "id": 8,
         "name_key": "outlet-local_paper",
-        "place": "The Bramerport Gazette",
+        "place": "The Belenmouth Post",
         "kind": "town",
         "credibility": "medium"
       },
       "cast": [
         {
-          "role": "rival",
-          "id": 1130,
-          "name": "Cora Sedge",
+          "role": "regular",
+          "id": 1293,
+          "name": "Anders Varga",
+          "role_key": "occupation-teacher"
+        },
+        {
+          "role": "member",
+          "id": 941,
+          "name": "Abel Haddadwell",
           "role_key": "role-councillor"
         },
         {
-          "role": "chair",
-          "id": 1373,
-          "name": "Yara Leachfield",
-          "role_key": "occupation-journalist"
-        },
-        {
-          "role": "backer",
-          "id": 1371,
-          "name": "Sofi Okaforfield",
-          "role_key": "occupation-clergy"
-        },
-        {
-          "role": "ally",
-          "id": 1368,
-          "name": "Arlo Kell",
-          "role_key": "occupation-teacher"
+          "role": "proposer",
+          "id": 937,
+          "name": "Sana Moreauley",
+          "role_key": "role-mayor"
         }
       ],
       "tag": {
-        "template": "arc.rival",
-        "matter": "sector.manufacturing",
+        "template": "arc.institution",
+        "matter": "sector.retail",
         "post": "councillor",
         "town_class": "town"
       },
       "picture": {
         "kind": "place",
-        "id": 248
+        "id": 143
       },
-      "picture_caption_key": "pitch-rival-picture"
+      "picture_caption_key": "pitch-institution-picture"
+    },
+    {
+      "town": 6,
+      "town_name": "Elderford",
+      "town_class": "city",
+      "template": "arc.water",
+      "title_key": "arc-water",
+      "args": {
+        "clock_day": "8",
+        "clock_month_key": "month-2",
+        "concern_key": "concern-environment",
+        "concern_talk_key": "talk-concern-environment",
+        "day": "1",
+        "doctor": "Pavel Farrow",
+        "founded": "1927",
+        "hood": "Orchard Hill",
+        "industry_key": "industry-food_processing",
+        "jobs": "4228",
+        "manager": "Juno Fenn",
+        "month_key": "month-9",
+        "place": "Elderford",
+        "plant_key": "plant-name-word",
+        "product_key": "product-flour",
+        "site": "Orchard Hill",
+        "stem": "Beacon",
+        "steward": "Jasper Wren",
+        "steward_cast": "yes",
+        "town": "Elderford",
+        "weeks": "69",
+        "works_key": "works-flour_mill",
+        "year": "2018"
+      },
+      "live": false,
+      "post": {
+        "kind": "seat",
+        "id": "council",
+        "at": {
+          "kind": "municipality",
+          "tier": "local",
+          "id": 6,
+          "name": "Elderford",
+          "name_key": "jurisdiction-municipality"
+        },
+        "constituency_number": 9,
+        "label_key": "body-council",
+        "role_key": "role-councillor"
+      },
+      "stands": false,
+      "opens": {
+        "day_number": 737301,
+        "year": 2020,
+        "month": 1,
+        "day": 2
+      },
+      "pitch_key": "pitch-water",
+      "standfirst_key": "pitch-water-standfirst",
+      "paper": {
+        "id": 6,
+        "name_key": "outlet-local_paper",
+        "place": "The Elderford Ledger",
+        "kind": "town",
+        "credibility": "medium"
+      },
+      "cast": [
+        {
+          "role": "doctor",
+          "id": 1603,
+          "name": "Pavel Farrow",
+          "role_key": "occupation-gp"
+        },
+        {
+          "role": "manager",
+          "id": 1277,
+          "name": "Juno Fenn",
+          "role_key": "occupation-plant_manager"
+        },
+        {
+          "role": "steward",
+          "id": 1605,
+          "name": "Jasper Wren",
+          "role_key": "occupation-shop_steward"
+        }
+      ],
+      "tag": {
+        "template": "arc.water",
+        "matter": "sector.retail",
+        "post": "councillor",
+        "town_class": "city"
+      },
+      "picture": {
+        "kind": "place",
+        "id": 115
+      },
+      "picture_caption_key": "pitch-water-picture"
     }
   ],
   "challenger": {
-    "town": 15,
-    "town_name": "Bramerport",
-    "town_class": "town",
+    "town": 29,
+    "town_name": "Vellenhaven",
+    "town_class": "rural",
     "template": "arc.rival",
     "title_key": "arc-rival",
     "args": {
-      "ally": "Arlo Kell",
+      "ally": "Reuben Shawley",
       "ally_cast": "yes",
-      "backer": "Sofi Okaforfield",
+      "backer": "Kerstin Birch",
       "backer_cast": "yes",
-      "chair": "Yara Leachfield",
-      "chair_cast": "yes",
+      "chair_cast": "no",
       "day": "9",
-      "hall": "Churchtown",
+      "hall": "Vellenhaven",
       "holder_stands": "yes",
       "margin": "0",
       "month_key": "month-9",
-      "paper": "The Bramerport Gazette",
-      "paper_cast": "yes",
-      "place": "Bramerport",
+      "paper_cast": "no",
+      "place": "Vellenhaven",
       "race_day": "3",
       "race_month_key": "month-11",
-      "rival": "Cora Sedge",
-      "town": "Bramerport",
-      "ward": "Bramerport",
+      "rival": "Ilse Birch",
+      "town": "Vellenhaven",
+      "ward": "Vellenhaven",
       "ward_cast": "yes",
       "weeks": "0",
       "year": "2020"
@@ -321,11 +314,11 @@
       "at": {
         "kind": "municipality",
         "tier": "local",
-        "id": 15,
-        "name": "Bramerport",
+        "id": 29,
+        "name": "Vellenhaven",
         "name_key": "jurisdiction-municipality"
       },
-      "constituency_number": 5,
+      "constituency_number": 2,
       "label_key": "body-council",
       "role_key": "role-councillor"
     },
@@ -339,47 +332,41 @@
     "pitch_key": "pitch-rival",
     "standfirst_key": "pitch-rival-standfirst",
     "paper": {
-      "id": 15,
-      "name_key": "outlet-local_paper",
-      "place": "The Bramerport Gazette",
-      "kind": "town",
-      "credibility": "medium"
+      "id": 29,
+      "name_key": "outlet-regional_paper",
+      "place": "Hestamark",
+      "kind": "region",
+      "credibility": "high"
     },
     "cast": [
       {
         "role": "rival",
-        "id": 1130,
-        "name": "Cora Sedge",
+        "id": 1039,
+        "name": "Ilse Birch",
         "role_key": "role-councillor"
       },
       {
-        "role": "chair",
-        "id": 1373,
-        "name": "Yara Leachfield",
-        "role_key": "occupation-journalist"
-      },
-      {
         "role": "backer",
-        "id": 1371,
-        "name": "Sofi Okaforfield",
-        "role_key": "occupation-clergy"
+        "id": 1530,
+        "name": "Kerstin Birch",
+        "role_key": "occupation-union_steward"
       },
       {
         "role": "ally",
-        "id": 1368,
-        "name": "Arlo Kell",
+        "id": 1527,
+        "name": "Reuben Shawley",
         "role_key": "occupation-teacher"
       }
     ],
     "tag": {
       "template": "arc.rival",
-      "matter": "sector.manufacturing",
+      "matter": "sector.retail",
       "post": "councillor",
-      "town_class": "town"
+      "town_class": "rural"
     },
     "picture": {
       "kind": "place",
-      "id": 248
+      "id": 453
     },
     "picture_caption_key": "pitch-rival-picture"
   },

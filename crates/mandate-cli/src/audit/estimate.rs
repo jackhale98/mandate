@@ -26,6 +26,16 @@ use std::collections::BTreeMap;
 /// What holds for all fifteen templates and is enforced: direct counts are
 /// the ledger's (0.91–1.07), the yearly cost (0.975–0.977), no wrong
 /// sign in any cell, and 79.5% of 11,160 shown ranges hold their twin.
+///
+/// 2026-12-22, refitted after the housing and street-repairs changes
+/// (`docs/development/balance/`, "The refits"): nine live templates, 81.9%
+/// of the ranges hold their twin (73.5% with the table of 2026-11-25 on
+/// the content before). Four waivers went, since their checks pass: the
+/// homes ledger of affordable housing and upzoning (`homes_net` 0.7), and
+/// the hardship fund's coverage and approval direction. Four templates
+/// still fail an enforced check: small-business grants (tourism jobs 0.35
+/// of the ledger at five years), and affordable housing, upzoning and the
+/// property tax (worst cell 46%, 38% and 38% of twins inside the range).
 const REPORT_ONLY: &[(&str, &str, &str)] = &[
     (
         "*",
@@ -34,14 +44,15 @@ const REPORT_ONLY: &[(&str, &str, &str)] = &[
          side effects are large (the `law` row: approval -5 to +2 points, jobs -1.8% to +0.4% at three \
          years), so a range that holds four single twins in five includes zero where the mean of 24 is \
          clear (parks, services at three years: says no clear change, -2.2 to +10.1; twins +4.7, t 5.8). \
-         The rule tests the mean; the range states one future.",
+         The rule tests the mean; the range states one future. 2026-12-22, refitted: 47 of 276 cells in \
+         all 9 live templates.",
     ),
     (
         "*",
         "level",
         "2026-11-25: 33 cells in 13 templates, 24 of them the service level and low incomes, whose twins \
          are skewed (affordable housing, services at three years: middle of the range -6.2, twin mean \
-         -3.6, median -2.5).",
+         -3.6, median -2.5). 2026-12-22, refitted: 6 cells in 5 of 9 templates.",
     ),
     (
         "*",
@@ -49,18 +60,8 @@ const REPORT_ONLY: &[(&str, &str, &str)] = &[
         "2026-11-25: 19 cells in 10 templates. Sector jobs run under the ledger's count late on (tech \
          incubator at five years: middle 370, twin 173); homes lost to a tax or to spending are stated \
          about twice the twin's median (property tax at three years: -46 against -11, mean -29); housing \
-         programmes' jobs in the first year are overstated (1,613 against 334).",
-    ),
-    (
-        "policy.affordable_housing",
-        "ledger_added",
-        "2026-11-25: twin over ledger 1.07 at three years, 1.55 at five (homes_added): the ledger nets \
-         demolition and `economy.attribution.homes_net` 0.6 is low by year five. Tuning queue.",
-    ),
-    (
-        "policy.upzoning",
-        "ledger_added",
-        "2026-11-25: twin over ledger 1.29 at three years, 1.50 at five (homes_added), as above.",
+         programmes' jobs in the first year are overstated (1,613 against 334). 2026-12-22, refitted: 8 \
+         cells in 2 of 9 templates.",
     ),
     (
         "policy.closure_response",
@@ -87,11 +88,6 @@ const REPORT_ONLY: &[(&str, &str, &str)] = &[
          the cap's row was fitted on what the relief left.",
     ),
     (
-        "policy.hardship_fund",
-        "coverage",
-        "2026-11-25: mean 0.78; homes at three years 0.42 (range -167 to 0, twin median -1).",
-    ),
-    (
         "policy.local_wage_floor",
         "coverage",
         "2026-11-25: mean 0.69; approval among low incomes at five years 0.33, rent at three years 0.46: \
@@ -108,11 +104,6 @@ const REPORT_ONLY: &[(&str, &str, &str)] = &[
         "coverage",
         "2026-11-25: mean 0.79; retail and tourism jobs at one year 0.38 to 0.42 (says 201 to 500, twin \
          489): the pooled row understates retail early.",
-    ),
-    (
-        "policy.hardship_fund",
-        "approval_direction",
-        "2026-11-25: 0 of 2 stated cells right (of 72): too few to judge.",
     ),
     (
         "policy.tech_incubator",

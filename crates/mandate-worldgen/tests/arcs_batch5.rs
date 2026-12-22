@@ -283,7 +283,8 @@ const ROW_SEED: u64 = 3;
 /// merge of both (2026-12-15): of seeds 10 to 32, 32 was the first that
 /// held until the clarity and owner decisions merge, 2026-12-16, moved the worlds (owner decisions 1, 2 and 5; a rumour corrected once):
 /// of seeds 33 to 51, 51 is the first that holds).
-const BRANCH_SEED: u64 = 51;
+/// 51 until the housing fix and the street repairs law (2026-12-22); 52 holds.
+const BRANCH_SEED: u64 = 52;
 
 /// A colleague of the player's party with a secret fated to come out; its
 /// subject.
@@ -339,7 +340,9 @@ fn a_secret_fated_to_come_out_raises_the_row_with_its_own_people() {
 /// merge of both, 2026-12-15, moved them: of 26 and 27, 27 was the first
 /// that held until the clarity and owner decisions merge, 2026-12-16, moved the worlds (owner decisions 1, 2 and 5; a rumour corrected once):
 /// 28 is the next, and holds).
-const LEANS_SEED: u64 = 28;
+/// 28 until the housing fix and the street repairs law (2026-12-22); of 29
+/// and 30, 30 is the first that holds.
+const LEANS_SEED: u64 = 30;
 
 #[test]
 fn a_group_that_leans_one_way_still_has_two_sides() {

@@ -318,18 +318,19 @@ fn felt(
             .map(|m| match m {
                 MechanismDef::Service {
                     param, per_unit, ..
-                } => impact::linear(*per_unit, p.param(param), pr.k[i]),
+                } => xp.services * impact::linear(*per_unit, p.param(param), pr.k[i]),
+                // Money on the Infrastructure line, felt as the budget is
+                // (`concerns::budget_index`).
+                MechanismDef::Repairs { param, per_unit } => {
+                    xp.service_budget
+                        * crate::upkeep::line_share(content)
+                        * impact::linear(*per_unit, p.param(param), pr.k[i])
+                }
                 _ => 0.0,
             })
             .sum();
         for c in 0..CLASSES {
-            add(
-                &mut town[i],
-                FeltBy::Services,
-                None,
-                c,
-                xp.services * services,
-            );
+            add(&mut town[i], FeltBy::Services, None, c, services);
         }
         // Side effects: disruption while it builds, grievances while it
         // runs (where an `area` puts them).

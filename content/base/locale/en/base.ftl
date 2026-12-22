@@ -315,6 +315,8 @@ jurisdiction-nation = the nation
 ## Policies (M3)
 policy-transit = Transit frequency
 policy-transit-desc = Run buses and trams more often and on more routes.
+policy-street-repairs = Street repairs
+policy-street-repairs-desc = Pay for more crews to fix potholes, streetlights, and drains, and to keep streets in good repair.
 policy-affordable-housing = Affordable housing program
 policy-affordable-housing-desc = The town builds homes for people on modest incomes.
 policy-upzoning = Upzoning
@@ -355,8 +357,11 @@ ui-param-today = About { $amount } at today's prices: what it pays when fully fu
 
 secondary-transit-congestion = Better buses draw people in, and rents rise with them.
 secondary-transit-taxes = Ongoing cost competes with other services.
-# Said where no estimate is: the lab finds a homes programme does not bring rents down (playtest 2026-12-15).
-secondary-housing-rents = New homes take time to finish, and on their own they do not bring rents down.
+secondary-repairs-closures = Lanes close while the crews get to work.
+secondary-repairs-budget = It is paid for every year, and other services get less.
+# Said where no estimate is: against the same town without it, a homes program leaves rents about
+# level at three years and a little under 1% lower at five (`audit twins --only housing_program`, 2026-12-22).
+secondary-housing-rents = New homes take years to finish, and rents ease only a little once they do.
 secondary-housing-neighbours = Some neighbors object to new developments nearby.
 secondary-upzoning-character = Older streets change character.
 secondary-upzoning-construction = A building boom adds construction jobs.
@@ -730,6 +735,7 @@ ledger-wage_uplift_pct = Low-wage uplift (%)
 ledger-low_income_added_pct = Low incomes raised, net (estimate, %)
 ledger-damage_reduction_pct = Damage reduction (%)
 ledger-paid_per_person = Paid per person so far, at today's prices
+ledger-repairs_added_pct = Extra repairs paid for (% of what the streets need)
 ledger-tax_change_pts = Tax change (points)
 ledger-rent_cap_pct = Most rents may rise a year (%)
 ledger-rent_held_pct = Rents held below the market (estimate, %)

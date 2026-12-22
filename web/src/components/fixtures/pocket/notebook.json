@@ -366,28 +366,39 @@
   "leads": [
     {
       "args": {
-        "builders": "Goran Brackenwood",
         "hood": "Abbey Green",
-        "policy_key": "family-park",
+        "industry_key": "industry-metals",
+        "owner": "Anders Nashwell",
+        "plant_key": "plant-name-family",
+        "policy_key": "family-clean-air",
+        "product_key": "product-steel",
         "proposal": "3",
-        "to_hood": "Abbey Green"
+        "residents": "Nadia Bakr",
+        "stem": "Yates",
+        "to_person": "Nadia Bakr",
+        "to_role_key": "occupation-resident",
+        "works_key": "works-steelworks"
       },
-      "key": "lead-park",
+      "key": "lead-clean-air",
       "level": "known",
       "route": {
         "action": "go",
         "here": false,
         "late_night": false,
-        "neighborhood": 102,
+        "neighborhood": 100,
         "to": {
-          "kind_key": "streets",
+          "kind_key": "market",
           "location": {
-            "neighborhood": 102,
-            "type": "street"
+            "place": 136,
+            "type": "place"
           },
           "name": "",
-          "neighborhood": 102,
-          "neighborhood_name": "Abbey Green"
+          "neighborhood": 100,
+          "neighborhood_args": {
+            "centre_town": "Halobridge"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Halobridge"
         }
       },
       "since": {
@@ -401,68 +412,18 @@
         "type": "proposal"
       },
       "to": {
-        "kind_key": "streets",
+        "kind_key": "market",
         "location": {
-          "neighborhood": 102,
-          "type": "street"
+          "place": 136,
+          "type": "place"
         },
         "name": "",
-        "neighborhood": 102,
-        "neighborhood_name": "Abbey Green"
-      }
-    },
-    {
-      "args": {
-        "hood": "Abbey Green",
-        "industry_key": "industry-metals",
-        "owner": "Anders Nashwell",
-        "plant_key": "plant-name-family",
-        "policy_key": "family-clean-air",
-        "product_key": "product-steel",
-        "proposal": "2",
-        "residents": "Valen Thornewood",
-        "stem": "Yates",
-        "to_person": "Valen Thornewood",
-        "to_role_key": "occupation-resident",
-        "works_key": "works-steelworks"
-      },
-      "key": "lead-clean-air",
-      "level": "known",
-      "route": {
-        "action": "go",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 102,
-        "to": {
-          "kind_key": "streets",
-          "location": {
-            "neighborhood": 102,
-            "type": "street"
-          },
-          "name": "",
-          "neighborhood": 102,
-          "neighborhood_name": "Abbey Green"
-        }
-      },
-      "since": {
-        "day": 1,
-        "day_number": 737331,
-        "month": 2,
-        "year": 2020
-      },
-      "subject": {
-        "proposal": 2,
-        "type": "proposal"
-      },
-      "to": {
-        "kind_key": "streets",
-        "location": {
-          "neighborhood": 102,
-          "type": "street"
+        "neighborhood": 100,
+        "neighborhood_args": {
+          "centre_town": "Halobridge"
         },
-        "name": "",
-        "neighborhood": 102,
-        "neighborhood_name": "Abbey Green"
+        "neighborhood_key": "ui-hood-centre",
+        "neighborhood_name": "Halobridge"
       }
     },
     {
@@ -471,7 +432,7 @@
         "hazard_key": "hazard-text-storm",
         "hood": "Orchardfield",
         "policy_key": "family-flood-wall",
-        "proposal": "1",
+        "proposal": "2",
         "to_hood": "Orchardfield"
       },
       "key": "lead-flood-wall",
@@ -499,7 +460,7 @@
         "year": 2020
       },
       "subject": {
-        "proposal": 1,
+        "proposal": 2,
         "type": "proposal"
       },
       "to": {
@@ -511,6 +472,54 @@
         "name": "",
         "neighborhood": 101,
         "neighborhood_name": "Orchardfield"
+      }
+    },
+    {
+      "args": {
+        "business": "Goran Brackenwood",
+        "policy_key": "family-living-wage",
+        "proposal": "1",
+        "to_person": "Anouk Wadewood",
+        "to_role_key": "occupation-union_steward",
+        "union": "Anouk Wadewood"
+      },
+      "key": "lead-living-wage",
+      "level": "known",
+      "route": {
+        "action": "go",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 102,
+        "to": {
+          "kind_key": "union_hall",
+          "location": {
+            "place": 143,
+            "type": "place"
+          },
+          "name": "",
+          "neighborhood": 102,
+          "neighborhood_name": "Abbey Green"
+        }
+      },
+      "since": {
+        "day": 1,
+        "day_number": 737331,
+        "month": 2,
+        "year": 2020
+      },
+      "subject": {
+        "proposal": 1,
+        "type": "proposal"
+      },
+      "to": {
+        "kind_key": "union_hall",
+        "location": {
+          "place": 143,
+          "type": "place"
+        },
+        "name": "",
+        "neighborhood": 102,
+        "neighborhood_name": "Abbey Green"
       }
     },
     {
@@ -576,38 +585,6 @@
   "sections": [
     {
       "entries": [
-        {
-          "args": {
-            "name": "Mateo Ironfield",
-            "role_key": "role-councillor"
-          },
-          "as_of": null,
-          "history": [
-            {
-              "args": {
-                "story": "0"
-              },
-              "exchange": null,
-              "key": "learned-story",
-              "level": "heard",
-              "on": {
-                "day": 4,
-                "day_number": 737303,
-                "month": 1,
-                "year": 2020
-              }
-            }
-          ],
-          "lead": null,
-          "level": "heard",
-          "new_this_turn": false,
-          "stale": false,
-          "subject": {
-            "person": 82,
-            "type": "person"
-          },
-          "title_key": "notebook-person"
-        },
         {
           "args": {
             "name": "Maud Ueda",
@@ -700,7 +677,6 @@
           "args": {
             "cares_key": "issue-environment",
             "name": "Odile Lindqvist",
-            "owes": "Valen Uedason",
             "role_key": "occupation-park_keeper"
           },
           "as_of": null,
@@ -828,7 +804,7 @@
           "args": {
             "cares_key": "issue-tax_tolerance",
             "name": "Tobias Petrov",
-            "owes": "Valen Uedason",
+            "owes": "Ines Kellby",
             "role_key": "occupation-shopkeeper"
           },
           "as_of": null,
@@ -1344,7 +1320,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 622,
+            "person": 623,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -1353,7 +1329,7 @@
           "args": {
             "cares_key": "issue-reform_appetite",
             "name": "Lorcan Quarryer",
-            "role_key": "occupation-nurse"
+            "role_key": "occupation-diner_owner"
           },
           "as_of": null,
           "history": [
@@ -1399,7 +1375,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 623,
+            "person": 624,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -1429,7 +1405,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 624,
+            "person": 625,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -1471,7 +1447,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 625,
+            "person": 626,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -1481,7 +1457,7 @@
             "cares_key": "issue-law_and_order",
             "name": "Celia Novakfield",
             "owes": "Ines Kellby",
-            "role_key": "occupation-shop_steward"
+            "role_key": "occupation-clergy"
           },
           "as_of": null,
           "history": [
@@ -1527,7 +1503,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 626,
+            "person": 627,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -1535,7 +1511,7 @@
         {
           "args": {
             "name": "Felix Oakwood",
-            "role_key": "occupation-journalist"
+            "role_key": "occupation-shopkeeper"
           },
           "as_of": null,
           "history": [
@@ -1557,7 +1533,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 817,
+            "person": 820,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -1565,7 +1541,7 @@
         {
           "args": {
             "name": "Felix Dornewood",
-            "role_key": "occupation-nurse"
+            "role_key": "occupation-shop_steward"
           },
           "as_of": null,
           "history": [
@@ -1599,7 +1575,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 818,
+            "person": 821,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -1659,7 +1635,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 819,
+            "person": 822,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -1667,7 +1643,7 @@
         {
           "args": {
             "name": "Vic Gold",
-            "role_key": "occupation-shopkeeper"
+            "role_key": "occupation-diner_owner"
           },
           "as_of": null,
           "history": [
@@ -1689,7 +1665,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 820,
+            "person": 823,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -1731,7 +1707,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 821,
+            "person": 824,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -1786,7 +1762,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1027,
+            "person": 1019,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -1832,7 +1808,7 @@
           "new_this_turn": false,
           "stale": false,
           "subject": {
-            "person": 1028,
+            "person": 1020,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -1874,7 +1850,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1029,
+            "person": 1021,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -1929,7 +1905,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1030,
+            "person": 1022,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -1975,7 +1951,7 @@
           "new_this_turn": false,
           "stale": false,
           "subject": {
-            "person": 1031,
+            "person": 1023,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2021,7 +1997,7 @@
           "new_this_turn": false,
           "stale": false,
           "subject": {
-            "person": 1032,
+            "person": 1024,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2030,7 +2006,7 @@
           "args": {
             "cares_key": "issue-law_and_order",
             "name": "Oona Harrow",
-            "role_key": "occupation-diner_owner"
+            "role_key": "occupation-clergy"
           },
           "as_of": null,
           "history": [
@@ -2076,7 +2052,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1033,
+            "person": 1025,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2084,7 +2060,7 @@
         {
           "args": {
             "name": "Bettina Yarrow",
-            "role_key": "occupation-nurse"
+            "role_key": "occupation-organiser"
           },
           "as_of": null,
           "history": [
@@ -2106,7 +2082,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1205,
+            "person": 1196,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2114,7 +2090,7 @@
         {
           "args": {
             "name": "Enzo Ashson",
-            "role_key": "occupation-teacher"
+            "role_key": "occupation-park_keeper"
           },
           "as_of": null,
           "history": [
@@ -2148,7 +2124,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1206,
+            "person": 1197,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2203,7 +2179,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1207,
+            "person": 1198,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2233,7 +2209,39 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1208,
+            "person": 1199,
+            "type": "person"
+          },
+          "title_key": "notebook-person"
+        },
+        {
+          "args": {
+            "name": "Gabe Wexlerer",
+            "role_key": "role-councillor"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {
+                "story": "0"
+              },
+              "exchange": null,
+              "key": "learned-story",
+              "level": "heard",
+              "on": {
+                "day": 4,
+                "day_number": 737303,
+                "month": 1,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "heard",
+          "new_this_turn": false,
+          "stale": false,
+          "subject": {
+            "person": 1270,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2275,7 +2283,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1400,
+            "person": 1389,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2330,7 +2338,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1401,
+            "person": 1390,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2367,7 +2375,7 @@
           },
           "stale": false,
           "subject": {
-            "person": 1402,
+            "person": 1391,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2409,7 +2417,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1403,
+            "person": 1392,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2424,16 +2432,15 @@
           "history": [
             {
               "args": {
-                "kind_key": "place-community_centre",
-                "place": ""
+                "person": "Delphine Harrow"
               },
               "exchange": null,
-              "key": "learned-visit",
+              "key": "learned-met",
               "level": "heard",
               "on": {
-                "day": 12,
-                "day_number": 737342,
-                "month": 2,
+                "day": 26,
+                "day_number": 737325,
+                "month": 1,
                 "year": 2020
               }
             },
@@ -2493,7 +2500,7 @@
           },
           "stale": false,
           "subject": {
-            "person": 1404,
+            "person": 1393,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2523,7 +2530,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1405,
+            "person": 1394,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2567,7 +2574,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1406,
+            "person": 1395,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2581,16 +2588,14 @@
           "as_of": null,
           "history": [
             {
-              "args": {
-                "person": "Goran Brackenwood"
-              },
+              "args": {},
               "exchange": null,
-              "key": "learned-met",
+              "key": "learned-lab",
               "level": "heard",
               "on": {
-                "day": 26,
-                "day_number": 737325,
-                "month": 1,
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
                 "year": 2020
               }
             },
@@ -2624,7 +2629,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1407,
+            "person": 1396,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2654,7 +2659,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1408,
+            "person": 1397,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2696,7 +2701,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1409,
+            "person": 1398,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2751,7 +2756,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1410,
+            "person": 1399,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2781,7 +2786,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1713,
+            "person": 1701,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2823,7 +2828,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1714,
+            "person": 1702,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2878,7 +2883,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1715,
+            "person": 1703,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2908,7 +2913,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1716,
+            "person": 1704,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -2950,15 +2955,15 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1717,
+            "person": 1705,
             "type": "person"
           },
           "title_key": "notebook-person"
         },
         {
           "args": {
-            "cares_key": "issue-redistribution",
-            "name": "Una Ibarra",
+            "cares_key": "issue-environment",
+            "name": "Sunniva Haddad",
             "role_key": "occupation-resident"
           },
           "as_of": null,
@@ -3005,14 +3010,14 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1862,
+            "person": 1849,
             "type": "person"
           },
           "title_key": "notebook-person"
         },
         {
           "args": {
-            "name": "Dita Tamsin",
+            "name": "Elan Stonefield",
             "role_key": "occupation-retiree"
           },
           "as_of": null,
@@ -3035,14 +3040,14 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1863,
+            "person": 1850,
             "type": "person"
           },
           "title_key": "notebook-person"
         },
         {
           "args": {
-            "name": "Aurel Shawfield",
+            "name": "Petra Ardenson",
             "role_key": "occupation-resident"
           },
           "as_of": null,
@@ -3077,7 +3082,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1864,
+            "person": 1851,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -3085,7 +3090,7 @@
         {
           "args": {
             "cares_key": "issue-redistribution",
-            "name": "Damaris Black",
+            "name": "Kalinda Mossfield",
             "role_key": "occupation-retiree"
           },
           "as_of": null,
@@ -3132,14 +3137,14 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1865,
+            "person": 1852,
             "type": "person"
           },
           "title_key": "notebook-person"
         },
         {
           "args": {
-            "name": "Valen Thornewood",
+            "name": "Nadia Bakr",
             "role_key": "occupation-resident"
           },
           "as_of": null,
@@ -3162,14 +3167,14 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1866,
+            "person": 1853,
             "type": "person"
           },
           "title_key": "notebook-person"
         },
         {
           "args": {
-            "name": "Milo Gold",
+            "name": "Delphine Wade",
             "role_key": "occupation-retiree"
           },
           "as_of": null,
@@ -3204,7 +3209,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1867,
+            "person": 1854,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -3212,7 +3217,7 @@
         {
           "args": {
             "cares_key": "issue-reform_appetite",
-            "name": "Emeric Kader",
+            "name": "Ursel Quinter",
             "role_key": "occupation-resident"
           },
           "as_of": null,
@@ -3259,14 +3264,14 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1868,
+            "person": 1855,
             "type": "person"
           },
           "title_key": "notebook-person"
         },
         {
           "args": {
-            "name": "Mara Dunmorefield",
+            "name": "Teo Quarrywood",
             "role_key": "occupation-retiree"
           },
           "as_of": null,
@@ -3289,14 +3294,14 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1869,
+            "person": 1856,
             "type": "person"
           },
           "title_key": "notebook-person"
         },
         {
           "args": {
-            "name": "Stellan Okafor",
+            "name": "Rosa Wexlerer",
             "role_key": "occupation-resident"
           },
           "as_of": null,
@@ -3331,15 +3336,15 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1870,
+            "person": 1857,
             "type": "person"
           },
           "title_key": "notebook-person"
         },
         {
           "args": {
-            "cares_key": "issue-tax_tolerance",
-            "name": "Wilma Farrower",
+            "cares_key": "issue-reform_appetite",
+            "name": "Dita Barrowley",
             "role_key": "occupation-retiree"
           },
           "as_of": null,
@@ -3386,14 +3391,14 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1871,
+            "person": 1858,
             "type": "person"
           },
           "title_key": "notebook-person"
         },
         {
           "args": {
-            "name": "Tess Tuller",
+            "name": "Yara Quill",
             "role_key": "occupation-resident"
           },
           "as_of": null,
@@ -3416,14 +3421,14 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1872,
+            "person": 1859,
             "type": "person"
           },
           "title_key": "notebook-person"
         },
         {
           "args": {
-            "name": "Selma Shaw",
+            "name": "Lars Nash",
             "role_key": "occupation-retiree"
           },
           "as_of": null,
@@ -3458,7 +3463,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1873,
+            "person": 1860,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -3470,8 +3475,8 @@
       "entries": [
         {
           "args": {
-            "concern2_key": "concern-development",
-            "concern3_key": "concern-environment",
+            "concern2_key": "concern-environment",
+            "concern3_key": "concern-housing",
             "concern_key": "concern-recovery",
             "town": "Halobridge"
           },
@@ -3518,8 +3523,8 @@
         },
         {
           "args": {
-            "concern2_key": "concern-development",
-            "concern3_key": "concern-young-leaving",
+            "concern2_key": "concern-young-leaving",
+            "concern3_key": "concern-jobs",
             "concern_key": "concern-environment",
             "hood": "Wharfvale"
           },
@@ -3566,7 +3571,7 @@
         },
         {
           "args": {
-            "concern_key": "concern-development",
+            "concern_key": "concern-housing",
             "hood": "Bridgegate"
           },
           "as_of": null,
@@ -3589,7 +3594,7 @@
           ],
           "lead": {
             "args": {
-              "concern_key": "concern-development",
+              "concern_key": "concern-housing",
               "hood": "Bridgegate",
               "to_hood": "Bridgegate"
             },
@@ -3884,7 +3889,7 @@
           "args": {
             "band_key": "support-band-divisive",
             "policy_key": "policy-hardship",
-            "support": "0"
+            "support": "10"
           },
           "as_of": null,
           "history": [
@@ -4138,6 +4143,57 @@
         {
           "args": {
             "band_key": "support-band-divisive",
+            "policy_key": "policy-street-repairs",
+            "support": "0"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {
+                "profile": "start.sitting_councillor"
+              },
+              "exchange": null,
+              "key": "learned-start",
+              "level": "heard",
+              "on": {
+                "day": 1,
+                "day_number": 737300,
+                "month": 1,
+                "year": 2020
+              }
+            },
+            {
+              "args": {
+                "profile": "start.sitting_councillor"
+              },
+              "exchange": null,
+              "key": "learned-start",
+              "level": "known",
+              "on": {
+                "day": 1,
+                "day_number": 737300,
+                "month": 1,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "known",
+          "new_this_turn": false,
+          "stale": false,
+          "subject": {
+            "policy": {
+              "template": "policy.street_repairs",
+              "type": "template"
+            },
+            "town": 8,
+            "type": "policy_support"
+          },
+          "title_key": "notebook-policy-support"
+        },
+        {
+          "args": {
+            "band_key": "support-band-divisive",
             "policy_key": "policy-transit",
             "support": "10"
           },
@@ -4236,42 +4292,6 @@
             "type": "policy_support"
           },
           "title_key": "notebook-policy-support"
-        },
-        {
-          "args": {
-            "policy_key": "policy-affordable-housing"
-          },
-          "as_of": null,
-          "history": [
-            {
-              "args": {
-                "policy_key": "policy-affordable-housing"
-              },
-              "exchange": null,
-              "key": "learned-council",
-              "level": "heard",
-              "on": {
-                "day": 4,
-                "day_number": 737303,
-                "month": 1,
-                "year": 2020
-              }
-            }
-          ],
-          "lead": null,
-          "level": "heard",
-          "new_this_turn": false,
-          "stale": false,
-          "subject": {
-            "at": 8,
-            "policy": {
-              "template": "policy.affordable_housing",
-              "type": "template"
-            },
-            "tier": "local",
-            "type": "bill_impact"
-          },
-          "title_key": "notebook-bill-impact"
         }
       ],
       "key": "support"

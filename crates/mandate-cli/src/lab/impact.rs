@@ -337,6 +337,20 @@ pub fn templates(content: &ContentBundle, only: &[String]) -> Vec<String> {
         .collect()
 }
 
+/// Every local template of the pack, retired ones too: what the table is
+/// fitted on. A family carries a retired template's mechanism on (the rent
+/// freeze, the wage floor), a family's options are not templates the lab
+/// can enact by name, and without the old template the refit of 2026-12-22
+/// lost the rows its card reads (`rent_cap`, `wage_floor`).
+pub fn fit_templates(content: &ContentBundle) -> Vec<String> {
+    content
+        .policies
+        .values()
+        .filter(|p| p.tier == TierKey::Local)
+        .map(|p| p.id.to_string())
+        .collect()
+}
+
 /// Twins of a design over worlds, in input order.
 pub fn all_twins(
     content: &Arc<ContentBundle>,
@@ -724,7 +738,7 @@ pub fn run(content: Arc<ContentBundle>, c: &super::cli::LabCmd) -> Result<Value,
         at: fit_args.enacted_at.clone(),
         towns: fit_args.towns.clone(),
         levels: fit_args.levels.clone(),
-        templates: templates(&lab, &[]),
+        templates: fit_templates(&lab),
         horizons: 3,
     };
     let worlds: Vec<(Option<String>, u64)> = fit_args

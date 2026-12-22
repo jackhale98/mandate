@@ -259,6 +259,12 @@ pub fn book(
                 linear(*per_unit, level(params, param), k),
             );
         }
+        MechanismDef::Repairs { param, per_unit } => {
+            ledger.insert(
+                "repairs_added_pct".into(),
+                linear(*per_unit, level(params, param), k) * 100.0,
+            );
+        }
         MechanismDef::Borrow { share } => {
             ledger.insert("borrowed_pct".into(), share * 100.0);
         }
@@ -795,6 +801,9 @@ pub fn project(
                 | MechanismDef::Investment { .. }
                 | MechanismDef::Borrow { .. }
                 | MechanismDef::Revenue { .. } => {}
+                MechanismDef::Repairs { .. } => {
+                    add(ImpactBasis::Repairs, get("repairs_added_pct") / 100.0)
+                }
             }
         }
     }
@@ -904,7 +913,8 @@ impl OutcomeLine {
 pub struct DirectLine {
     /// `homes_started` | `extra_building` | `jobs_supported` |
     /// `jobs_created` | `paid` | `wage_uplift` | `service_level` |
-    /// `tax_points` | `rent_cap` | `protection` | `labour_supply`
+    /// `tax_points` | `rent_cap` | `protection` | `repairs` |
+    /// `labour_supply`
     pub kind: &'static str,
     /// The ledger entry it will be read against, if the ledger has one.
     pub ledger_key: Option<String>,
@@ -1020,7 +1030,8 @@ fn purpose(m: &MechanismDef) -> Option<ImpactOutcome> {
         | MechanismDef::PlantSupport { .. }
         | MechanismDef::Investment { .. }
         | MechanismDef::Borrow { .. }
-        | MechanismDef::Revenue { .. } => return None,
+        | MechanismDef::Revenue { .. }
+        | MechanismDef::Repairs { .. } => return None,
     })
 }
 
@@ -1160,6 +1171,11 @@ pub fn estimate(
                     });
                 }
             }
+            MechanismDef::Repairs { .. } => direct.push(line(
+                "repairs",
+                Some("repairs_added_pct".into()),
+                read("repairs_added_pct"),
+            )),
             MechanismDef::PlantSupport { .. }
             | MechanismDef::Investment { .. }
             | MechanismDef::Borrow { .. }

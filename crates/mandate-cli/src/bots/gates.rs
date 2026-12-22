@@ -86,13 +86,25 @@ pub const GATES: [&str; 11] = [
 /// (`explorer_coalition` best in 10 of 16, 25 of 32). Lowering
 /// `endorse_approval` passes clause (b) only by failing `skill_gap`'s
 /// share clause; the note leaves that trade to the owner.
-pub const ENFORCED: [&str; 6] = [
+///
+/// 2026-12-22, the end-of-M6 refits (`docs/development/balance/`, "The
+/// refits at the end of M6"): two join this list at their full thresholds.
+/// `good_styles_vary_b` is back (`explorer_coalition` best in 8 of 16 and
+/// 17 of 32, against 0.6). `secrets_not_decisive` (`SECRETS_MARGIN`, +1.0
+/// point; ENGAGEMENT §7.2 enforces it from E9) has passed at both counts
+/// in every run since it was built, now −0.8 and −1.6 points. Three rungs
+/// still fail and stay reported: `ladder_learned` (+0.0078, −0.0028),
+/// `knowledge_matters` (+0.0224, +0.0124) and `skill_gap` (shares +0.025
+/// and +0.022, wins +0.000 at both).
+pub const ENFORCED: [&str; 8] = [
     "idle_cap",
     "effort_matters",
     "exploring_alone_never_wins",
     "ladder_rote",
+    "good_styles_vary_b",
     "corrupt_not_dominant",
     "proxy_not_optimal",
+    "secrets_not_decisive",
 ];
 
 /// "Exploring alone never wins": `explore_only` wins at most this much more

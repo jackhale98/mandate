@@ -6,25 +6,29 @@
     "axes": [],
     "choices": [
       {
-        "axis": "how",
-        "option": "grant"
+        "axis": "terms",
+        "option": "no_strings"
       },
       {
-        "axis": "where",
-        "option": "hood"
+        "axis": "reach",
+        "option": "works"
+      },
+      {
+        "axis": "pay",
+        "option": "budget"
       }
     ],
     "months": 0,
     "param_defs": [],
     "proposal": {
       "args": {
-        "hood": "Quarryrow",
         "industry_key": "industry-metals",
-        "owner": "Jasper Garrow",
+        "industry_talk_key": "talk-industry-metals",
+        "owner": "",
         "plant_key": "plant-name-place",
         "product_key": "product-steel",
-        "residents": "",
         "stem": "Mireenwick",
+        "union": "",
         "works_key": "works-steelworks"
       },
       "at": {
@@ -38,74 +42,21 @@
       "bindings": [],
       "blocked_key": "proposal-blocked-heard",
       "can_draft": false,
-      "category": "environment",
-      "desc_key": "family-clean-air-desc",
+      "category": "economic_development",
+      "desc_key": "family-plant-rescue-desc",
       "est_annual_cost": null,
-      "family": "family.clean_air",
-      "id": 1,
+      "family": "family.plant_rescue",
+      "id": 0,
       "knowledge": {
         "as_of": null,
-        "lead": {
-          "args": {
-            "hood": "Quarryrow",
-            "industry_key": "industry-metals",
-            "owner": "Jasper Garrow",
-            "plant_key": "plant-name-place",
-            "policy_key": "family-clean-air",
-            "product_key": "product-steel",
-            "proposal": "1",
-            "residents": "",
-            "stem": "Mireenwick",
-            "to_person": "",
-            "to_role_key": "occupation-resident",
-            "works_key": "works-steelworks"
-          },
-          "key": "lead-clean-air",
-          "level": "known",
-          "route": {
-            "action": "go",
-            "here": false,
-            "late_night": false,
-            "neighborhood": 99,
-            "to": {
-              "kind_key": "streets",
-              "location": {
-                "neighborhood": 99,
-                "type": "street"
-              },
-              "name": "",
-              "neighborhood": 99,
-              "neighborhood_name": "Quarryrow"
-            }
-          },
-          "since": {
-            "day": 1,
-            "day_number": 737331,
-            "month": 2,
-            "year": 2020
-          },
-          "subject": {
-            "proposal": 1,
-            "type": "proposal"
-          },
-          "to": {
-            "kind_key": "streets",
-            "location": {
-              "neighborhood": 99,
-              "type": "street"
-            },
-            "name": "",
-            "neighborhood": 99,
-            "neighborhood_name": "Quarryrow"
-          }
-        },
+        "lead": null,
         "level": "heard",
         "stale": false
       },
       "lapse_reason": null,
       "level": "heard",
       "months": null,
-      "name_key": "family-clean-air",
+      "name_key": "family-plant-rescue",
       "opened": {
         "day": 1,
         "day_number": 737331,
@@ -142,22 +93,22 @@
           "role_key": "role-mayor"
         }
       ],
-      "reason_key": "reason-clean-air",
+      "reason_key": "reason-plant-in-trouble",
       "requires": "propose_ordinance",
       "sponsors": [
         {
-          "id": "residents",
-          "name_key": "sponsor-neighbours-version",
+          "id": "union",
+          "name_key": "sponsor-union-version",
           "person": {
             "ambient_slot": null,
             "can_talk": false,
-            "has_news": true,
-            "id": 1760,
+            "has_news": false,
+            "id": 1301,
             "level": "unknown",
             "name": "",
-            "role_key": "occupation-resident",
+            "role_key": "occupation-union_steward",
             "rumoured": false,
-            "tier": "named"
+            "tier": "principal"
           }
         },
         {
@@ -167,9 +118,9 @@
             "ambient_slot": null,
             "can_talk": false,
             "has_news": true,
-            "id": 1307,
-            "level": "heard",
-            "name": "Jasper Garrow",
+            "id": 1302,
+            "level": "unknown",
+            "name": "",
             "role_key": "occupation-plant_manager",
             "rumoured": false,
             "tier": "principal"
@@ -185,7 +136,7 @@
   "params": [],
   "side_effects": [],
   "support": {
-    "band": "popular",
+    "band": "divisive",
     "high": null,
     "level": "unknown",
     "low": null,
@@ -193,5 +144,5 @@
     "need": null,
     "overall": null
   },
-  "template": "family.clean_air"
+  "template": "family.plant_rescue"
 }

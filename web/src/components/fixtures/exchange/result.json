@@ -6,179 +6,179 @@
   "title": {
     "key": "exchange-debate-title",
     "args": {
-      "ally": "Petra Tamsin",
+      "ally": "Hugo Beckwell",
       "ally_cast": "yes",
-      "ally_role_key": "occupation-teacher",
-      "backer": "Kit Cobb",
+      "ally_role_key": "occupation-party_chair",
+      "backer": "Imre Leach",
       "backer_cast": "yes",
-      "backer_role_key": "occupation-union_steward",
-      "chair": "Ilka Hale",
+      "backer_role_key": "occupation-clergy",
+      "chair": "Kit Gray",
       "chair_cast": "yes",
-      "chair_role_key": "occupation-editor",
+      "chair_role_key": "occupation-journalist",
       "chamber_key": "talk-body-council",
-      "clock_day": "23",
+      "clock_day": "22",
       "clock_month_key": "month-10",
-      "day": "27",
-      "hall": "Bridgeheath",
+      "day": "13",
+      "hall": "Marketrow",
       "month_key": "month-9",
       "nation_chamber_key": "talk-body-house",
       "nation_office_key": "talk-office-president",
       "office_key": "talk-office-mayor",
-      "other": "Hector Hartson",
-      "paper": "The Garenford Post",
+      "other": "Aldo Dellwell",
+      "paper": "The Correnbridge Chronicle",
       "paper_cast": "yes",
-      "place": "Garenford",
-      "player": "Wim Crane",
-      "region": "Toremere",
+      "place": "Correnbridge",
+      "player": "Cora Abbot",
+      "region": "Galomere",
       "region_chamber_key": "talk-body-regional-assembly",
       "region_office_key": "talk-office-governor",
-      "rival": "Hector Hartson",
+      "rival": "Aldo Dellwell",
       "rival_role_key": "role-candidate",
-      "second": "Kit Cobb",
-      "town": "Garenford",
-      "ward": "Garenford",
+      "second": "Imre Leach",
+      "town": "Correnbridge",
+      "ward": "Correnbridge",
       "ward_cast": "yes",
-      "weeks": "1",
+      "weeks": "3",
       "year": "2020"
     }
   },
   "offer": {
     "key": "exchange-debate-offer",
     "args": {
-      "ally": "Petra Tamsin",
+      "ally": "Hugo Beckwell",
       "ally_cast": "yes",
-      "ally_role_key": "occupation-teacher",
-      "backer": "Kit Cobb",
+      "ally_role_key": "occupation-party_chair",
+      "backer": "Imre Leach",
       "backer_cast": "yes",
-      "backer_role_key": "occupation-union_steward",
-      "chair": "Ilka Hale",
+      "backer_role_key": "occupation-clergy",
+      "chair": "Kit Gray",
       "chair_cast": "yes",
-      "chair_role_key": "occupation-editor",
+      "chair_role_key": "occupation-journalist",
       "chamber_key": "talk-body-council",
-      "clock_day": "23",
+      "clock_day": "22",
       "clock_month_key": "month-10",
-      "day": "27",
-      "hall": "Bridgeheath",
+      "day": "13",
+      "hall": "Marketrow",
       "month_key": "month-9",
       "nation_chamber_key": "talk-body-house",
       "nation_office_key": "talk-office-president",
       "office_key": "talk-office-mayor",
-      "other": "Hector Hartson",
-      "paper": "The Garenford Post",
+      "other": "Aldo Dellwell",
+      "paper": "The Correnbridge Chronicle",
       "paper_cast": "yes",
-      "place": "Garenford",
-      "player": "Wim Crane",
-      "region": "Toremere",
+      "place": "Correnbridge",
+      "player": "Cora Abbot",
+      "region": "Galomere",
       "region_chamber_key": "talk-body-regional-assembly",
       "region_office_key": "talk-office-governor",
-      "rival": "Hector Hartson",
+      "rival": "Aldo Dellwell",
       "rival_role_key": "role-candidate",
-      "second": "Kit Cobb",
-      "town": "Garenford",
-      "ward": "Garenford",
+      "second": "Imre Leach",
+      "town": "Correnbridge",
+      "ward": "Correnbridge",
       "ward_cast": "yes",
-      "weeks": "1",
+      "weeks": "3",
       "year": "2020"
     }
   },
   "opening": {
     "key": "exchange-debate-open",
     "args": {
-      "ally": "Petra Tamsin",
+      "ally": "Hugo Beckwell",
       "ally_cast": "yes",
-      "ally_role_key": "occupation-teacher",
-      "backer": "Kit Cobb",
+      "ally_role_key": "occupation-party_chair",
+      "backer": "Imre Leach",
       "backer_cast": "yes",
-      "backer_role_key": "occupation-union_steward",
-      "chair": "Ilka Hale",
+      "backer_role_key": "occupation-clergy",
+      "chair": "Kit Gray",
       "chair_cast": "yes",
-      "chair_role_key": "occupation-editor",
+      "chair_role_key": "occupation-journalist",
       "chamber_key": "talk-body-council",
-      "clock_day": "23",
+      "clock_day": "22",
       "clock_month_key": "month-10",
-      "day": "27",
-      "hall": "Bridgeheath",
+      "day": "13",
+      "hall": "Marketrow",
       "month_key": "month-9",
       "nation_chamber_key": "talk-body-house",
       "nation_office_key": "talk-office-president",
       "office_key": "talk-office-mayor",
-      "other": "Hector Hartson",
-      "paper": "The Garenford Post",
+      "other": "Aldo Dellwell",
+      "paper": "The Correnbridge Chronicle",
       "paper_cast": "yes",
-      "place": "Garenford",
-      "player": "Wim Crane",
-      "region": "Toremere",
+      "place": "Correnbridge",
+      "player": "Cora Abbot",
+      "region": "Galomere",
       "region_chamber_key": "talk-body-regional-assembly",
       "region_office_key": "talk-office-governor",
-      "rival": "Hector Hartson",
+      "rival": "Aldo Dellwell",
       "rival_role_key": "role-candidate",
-      "second": "Kit Cobb",
-      "town": "Garenford",
-      "ward": "Garenford",
+      "second": "Imre Leach",
+      "town": "Correnbridge",
+      "ward": "Correnbridge",
       "ward_cast": "yes",
-      "weeks": "1",
+      "weeks": "3",
       "year": "2020"
     }
   },
   "args": {
-    "ally": "Petra Tamsin",
+    "ally": "Hugo Beckwell",
     "ally_cast": "yes",
-    "ally_role_key": "occupation-teacher",
-    "backer": "Kit Cobb",
+    "ally_role_key": "occupation-party_chair",
+    "backer": "Imre Leach",
     "backer_cast": "yes",
-    "backer_role_key": "occupation-union_steward",
-    "chair": "Ilka Hale",
+    "backer_role_key": "occupation-clergy",
+    "chair": "Kit Gray",
     "chair_cast": "yes",
-    "chair_role_key": "occupation-editor",
+    "chair_role_key": "occupation-journalist",
     "chamber_key": "talk-body-council",
-    "clock_day": "23",
+    "clock_day": "22",
     "clock_month_key": "month-10",
-    "day": "27",
-    "hall": "Bridgeheath",
+    "day": "13",
+    "hall": "Marketrow",
     "month_key": "month-9",
     "nation_chamber_key": "talk-body-house",
     "nation_office_key": "talk-office-president",
     "office_key": "talk-office-mayor",
-    "other": "Hector Hartson",
-    "paper": "The Garenford Post",
+    "other": "Aldo Dellwell",
+    "paper": "The Correnbridge Chronicle",
     "paper_cast": "yes",
-    "place": "Garenford",
-    "player": "Wim Crane",
-    "region": "Toremere",
+    "place": "Correnbridge",
+    "player": "Cora Abbot",
+    "region": "Galomere",
     "region_chamber_key": "talk-body-regional-assembly",
     "region_office_key": "talk-office-governor",
-    "rival": "Hector Hartson",
+    "rival": "Aldo Dellwell",
     "rival_role_key": "role-candidate",
-    "second": "Kit Cobb",
-    "town": "Garenford",
-    "ward": "Garenford",
+    "second": "Imre Leach",
+    "town": "Correnbridge",
+    "ward": "Correnbridge",
     "ward_cast": "yes",
-    "weeks": "1",
+    "weeks": "3",
     "year": "2020"
   },
   "place": {
     "location": {
       "type": "place",
-      "place": 118
+      "place": 123
     },
     "kind_key": "community_centre",
     "name": "",
-    "neighborhood": 92,
-    "neighborhood_name": "Bridgeheath"
+    "neighborhood": 90,
+    "neighborhood_name": "Marketrow"
   },
   "route": {
     "action": "visit",
     "late_night": false,
-    "neighborhood": 92,
+    "neighborhood": 90,
     "to": {
       "location": {
         "type": "place",
-        "place": 118
+        "place": 123
       },
       "kind_key": "community_centre",
       "name": "",
-      "neighborhood": 92,
-      "neighborhood_name": "Bridgeheath"
+      "neighborhood": 90,
+      "neighborhood_name": "Marketrow"
     },
     "here": true
   },
@@ -186,53 +186,53 @@
   "available": false,
   "blocked_key": null,
   "before": {
-    "day_number": 737595,
+    "day_number": 737594,
     "year": 2020,
     "month": 10,
-    "day": 23
+    "day": 22
   },
-  "days_left": 11,
+  "days_left": 14,
   "other": {
-    "id": 967,
+    "id": 612,
     "ambient_slot": null,
-    "name": "Hector Hartson",
+    "name": "Aldo Dellwell",
     "role_key": "role-candidate",
     "tier": "principal",
-    "level": "unknown",
+    "level": "heard",
     "rumoured": false,
     "can_talk": false,
     "has_news": true
   },
   "chair": {
-    "id": 1320,
+    "id": 1381,
     "ambient_slot": null,
-    "name": "Ilka Hale",
-    "role_key": "occupation-editor",
-    "tier": "principal",
-    "level": "unknown",
+    "name": "Kit Gray",
+    "role_key": "occupation-journalist",
+    "tier": "named",
+    "level": "heard",
     "rumoured": false,
     "can_talk": false,
     "has_news": true
   },
   "second": {
-    "id": 1323,
+    "id": 1379,
     "ambient_slot": null,
-    "name": "Kit Cobb",
-    "role_key": "occupation-union_steward",
-    "tier": "principal",
-    "level": "unknown",
+    "name": "Imre Leach",
+    "role_key": "occupation-clergy",
+    "tier": "named",
+    "level": "heard",
     "rumoured": false,
-    "can_talk": false,
+    "can_talk": true,
     "has_news": true
   },
   "groups": [
     {
-      "key": "hood.94.c0",
+      "key": "hood.90.c0",
       "label": {
         "key": "exchange-group-class",
         "args": {
           "class_key": "exchange-class-0",
-          "name": "Wharfvale"
+          "name": "Marketrow"
         }
       },
       "short": {
@@ -240,23 +240,23 @@
         "args": {}
       },
       "person": null,
-      "size": 3,
+      "size": 2,
       "lean": {
-        "step": -1,
-        "points": -7,
-        "key": "exchange-lean-against-1"
+        "step": 0,
+        "points": -2,
+        "key": "exchange-lean-even"
       },
-      "lean_key": "exchange-lean-against-1",
-      "moved_steps": -1,
-      "moved_points": -4
+      "lean_key": "exchange-lean-even",
+      "moved_steps": 1,
+      "moved_points": 4
     },
     {
-      "key": "hood.94.c1",
+      "key": "hood.90.c1",
       "label": {
         "key": "exchange-group-class",
         "args": {
           "class_key": "exchange-class-1",
-          "name": "Wharfvale"
+          "name": "Marketrow"
         }
       },
       "short": {
@@ -266,21 +266,21 @@
       "person": null,
       "size": 3,
       "lean": {
-        "step": -1,
-        "points": -7,
-        "key": "exchange-lean-against-1"
+        "step": 0,
+        "points": -2,
+        "key": "exchange-lean-even"
       },
-      "lean_key": "exchange-lean-against-1",
-      "moved_steps": -1,
-      "moved_points": -4
+      "lean_key": "exchange-lean-even",
+      "moved_steps": 1,
+      "moved_points": 4
     },
     {
-      "key": "hood.94.c2",
+      "key": "hood.90.c2",
       "label": {
         "key": "exchange-group-class",
         "args": {
           "class_key": "exchange-class-2",
-          "name": "Wharfvale"
+          "name": "Marketrow"
         }
       },
       "short": {
@@ -288,33 +288,33 @@
         "args": {}
       },
       "person": null,
-      "size": 2,
+      "size": 3,
       "lean": {
         "step": 0,
-        "points": 2,
+        "points": -2,
         "key": "exchange-lean-even"
       },
       "lean_key": "exchange-lean-even",
-      "moved_steps": -1,
-      "moved_points": -4
+      "moved_steps": 1,
+      "moved_points": 4
     }
   ],
   "room": [
     {
-      "id": 1319,
+      "id": 1378,
       "ambient_slot": null,
-      "name": "Rhea Dorne",
+      "name": "Bianca Thorneby",
       "role_key": "occupation-organiser",
       "tier": "named",
       "level": "heard",
       "rumoured": false,
       "can_talk": true,
-      "has_news": false
+      "has_news": true
     },
     {
-      "id": 1782,
+      "id": 1852,
       "ambient_slot": null,
-      "name": "Fen Dorne",
+      "name": "Piet Ueda",
       "role_key": "occupation-resident",
       "tier": "named",
       "level": "unknown",
@@ -323,12 +323,23 @@
       "has_news": false
     },
     {
-      "id": 1783,
+      "id": 1853,
       "ambient_slot": null,
-      "name": "Selma Flint",
+      "name": "Ilka Pryce",
       "role_key": "occupation-retiree",
       "tier": "named",
-      "level": "unknown",
+      "level": "heard",
+      "rumoured": false,
+      "can_talk": false,
+      "has_news": false
+    },
+    {
+      "id": 1866,
+      "ambient_slot": null,
+      "name": "Mags Stone",
+      "role_key": "occupation-retiree",
+      "tier": "named",
+      "level": "heard",
       "rumoured": false,
       "can_talk": false,
       "has_news": false
@@ -343,7 +354,7 @@
     {
       "round": 1,
       "prompt_key": "exchange-debate-prompt-thin_record-3",
-      "said_key": "exchange-debate-say-promise-2",
+      "said_key": "exchange-debate-say-promise-1",
       "option": "promise:promise.clean_politics",
       "kind": "promise",
       "reply_key": null,
@@ -351,209 +362,209 @@
       "stood": true,
       "moved": [
         {
-          "group": "hood.94.c0",
+          "group": "hood.90.c0",
           "steps": -1,
           "points": -4
         },
         {
-          "group": "hood.94.c1",
+          "group": "hood.90.c1",
           "steps": -1,
           "points": -4
         },
         {
-          "group": "hood.94.c2",
+          "group": "hood.90.c2",
           "steps": -1,
           "points": -4
         }
       ],
-      "event": 4252
+      "event": 3880
     },
     {
       "round": 2,
-      "prompt_key": "exchange-debate-prompt-top_worry-2",
-      "said_key": "exchange-debate-say-heard-1",
-      "option": "heard:hood.94.c2",
-      "kind": "heard",
-      "reply_key": null,
+      "prompt_key": "exchange-debate-prompt-top_worry-3",
+      "said_key": "exchange-debate-say-turn-1",
+      "option": "turn:record",
+      "kind": "turn",
+      "reply_key": "exchange-debate-reply-turn",
       "room_key": "exchange-room-flat",
       "stood": true,
       "moved": [
         {
-          "group": "hood.94.c0",
+          "group": "hood.90.c0",
           "steps": -1,
-          "points": -3
+          "points": -4
         },
         {
-          "group": "hood.94.c1",
+          "group": "hood.90.c1",
           "steps": -1,
-          "points": -3
+          "points": -4
         },
         {
-          "group": "hood.94.c2",
-          "steps": 1,
-          "points": 6
+          "group": "hood.90.c2",
+          "steps": -1,
+          "points": -4
         }
       ],
-      "event": 4254
+      "event": 3882
     },
     {
       "round": 3,
-      "prompt_key": "exchange-debate-prompt-top_worry-1",
-      "said_key": "exchange-debate-say-pass-1",
-      "option": "pass",
-      "kind": "pass",
+      "prompt_key": "exchange-debate-prompt-top_worry-3",
+      "said_key": "exchange-debate-say-promise-1",
+      "option": "promise:promise.town_halls",
+      "kind": "promise",
       "reply_key": null,
-      "room_key": "exchange-room-flat",
+      "room_key": "exchange-room-some",
       "stood": true,
       "moved": [
         {
-          "group": "hood.94.c0",
-          "steps": -1,
-          "points": -4
+          "group": "hood.90.c0",
+          "steps": 1,
+          "points": 4
         },
         {
-          "group": "hood.94.c1",
-          "steps": -1,
-          "points": -4
+          "group": "hood.90.c1",
+          "steps": 1,
+          "points": 4
         },
         {
-          "group": "hood.94.c2",
-          "steps": -1,
-          "points": -4
+          "group": "hood.90.c2",
+          "steps": 1,
+          "points": 4
         }
       ],
-      "event": 4255
+      "event": 3883
     }
   ],
   "result": {
-    "outcome": "lost",
-    "outcome_key": "exchange-outcome-lost",
+    "outcome": "split",
+    "outcome_key": "exchange-outcome-split",
     "text": {
-      "key": "exchange-debate-result-lost",
+      "key": "exchange-debate-result-split",
       "args": {
-        "ally": "Petra Tamsin",
+        "ally": "Hugo Beckwell",
         "ally_cast": "yes",
-        "ally_role_key": "occupation-teacher",
-        "backer": "Kit Cobb",
+        "ally_role_key": "occupation-party_chair",
+        "backer": "Imre Leach",
         "backer_cast": "yes",
-        "backer_role_key": "occupation-union_steward",
-        "chair": "Ilka Hale",
+        "backer_role_key": "occupation-clergy",
+        "chair": "Kit Gray",
         "chair_cast": "yes",
-        "chair_role_key": "occupation-editor",
+        "chair_role_key": "occupation-journalist",
         "chamber_key": "talk-body-council",
-        "clock_day": "23",
+        "clock_day": "22",
         "clock_month_key": "month-10",
-        "day": "27",
-        "hall": "Bridgeheath",
+        "day": "13",
+        "hall": "Marketrow",
         "month_key": "month-9",
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
-        "other": "Hector Hartson",
-        "paper": "The Garenford Post",
+        "other": "Aldo Dellwell",
+        "paper": "The Correnbridge Chronicle",
         "paper_cast": "yes",
-        "place": "Garenford",
-        "player": "Wim Crane",
-        "region": "Toremere",
+        "place": "Correnbridge",
+        "player": "Cora Abbot",
+        "region": "Galomere",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
-        "rival": "Hector Hartson",
+        "rival": "Aldo Dellwell",
         "rival_role_key": "role-candidate",
-        "second": "Kit Cobb",
-        "town": "Garenford",
-        "ward": "Garenford",
+        "second": "Imre Leach",
+        "town": "Correnbridge",
+        "ward": "Correnbridge",
         "ward_cast": "yes",
-        "weeks": "1",
+        "weeks": "3",
         "year": "2020"
       }
     },
     "headline": {
-      "key": "exchange-debate-headline-lost",
+      "key": "exchange-debate-headline-split",
       "args": {
-        "ally": "Petra Tamsin",
+        "ally": "Hugo Beckwell",
         "ally_cast": "yes",
-        "ally_role_key": "occupation-teacher",
-        "backer": "Kit Cobb",
+        "ally_role_key": "occupation-party_chair",
+        "backer": "Imre Leach",
         "backer_cast": "yes",
-        "backer_role_key": "occupation-union_steward",
-        "chair": "Ilka Hale",
+        "backer_role_key": "occupation-clergy",
+        "chair": "Kit Gray",
         "chair_cast": "yes",
-        "chair_role_key": "occupation-editor",
+        "chair_role_key": "occupation-journalist",
         "chamber_key": "talk-body-council",
-        "clock_day": "23",
+        "clock_day": "22",
         "clock_month_key": "month-10",
-        "day": "27",
-        "hall": "Bridgeheath",
+        "day": "13",
+        "hall": "Marketrow",
         "month_key": "month-9",
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
-        "other": "Hector Hartson",
-        "paper": "The Garenford Post",
+        "other": "Aldo Dellwell",
+        "paper": "The Correnbridge Chronicle",
         "paper_cast": "yes",
-        "place": "Garenford",
-        "player": "Wim Crane",
-        "region": "Toremere",
+        "place": "Correnbridge",
+        "player": "Cora Abbot",
+        "region": "Galomere",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
-        "rival": "Hector Hartson",
+        "rival": "Aldo Dellwell",
         "rival_role_key": "role-candidate",
-        "second": "Kit Cobb",
-        "town": "Garenford",
-        "ward": "Garenford",
+        "second": "Imre Leach",
+        "town": "Correnbridge",
+        "ward": "Correnbridge",
         "ward_cast": "yes",
-        "weeks": "1",
+        "weeks": "3",
         "year": "2020"
       }
     },
     "groups": [
       {
-        "group": "hood.94.c0",
+        "group": "hood.90.c0",
         "before": {
-          "step": 0,
-          "points": 4,
-          "key": "exchange-lean-even"
-        },
-        "after": {
-          "step": -1,
-          "points": -7,
-          "key": "exchange-lean-against-1"
-        },
-        "steps": -2,
-        "points": -11,
-        "moved_key": "exchange-moved-against-much"
-      },
-      {
-        "group": "hood.94.c1",
-        "before": {
-          "step": 0,
-          "points": 4,
-          "key": "exchange-lean-even"
-        },
-        "after": {
-          "step": -1,
-          "points": -7,
-          "key": "exchange-lean-against-1"
-        },
-        "steps": -2,
-        "points": -11,
-        "moved_key": "exchange-moved-against-much"
-      },
-      {
-        "group": "hood.94.c2",
-        "before": {
-          "step": 0,
-          "points": 4,
-          "key": "exchange-lean-even"
-        },
-        "after": {
           "step": 0,
           "points": 2,
           "key": "exchange-lean-even"
         },
-        "steps": 0,
-        "points": -2,
-        "moved_key": "exchange-moved-none"
+        "after": {
+          "step": 0,
+          "points": -2,
+          "key": "exchange-lean-even"
+        },
+        "steps": -1,
+        "points": -4,
+        "moved_key": "exchange-moved-against"
+      },
+      {
+        "group": "hood.90.c1",
+        "before": {
+          "step": 0,
+          "points": 2,
+          "key": "exchange-lean-even"
+        },
+        "after": {
+          "step": 0,
+          "points": -2,
+          "key": "exchange-lean-even"
+        },
+        "steps": -1,
+        "points": -4,
+        "moved_key": "exchange-moved-against"
+      },
+      {
+        "group": "hood.90.c2",
+        "before": {
+          "step": 0,
+          "points": 2,
+          "key": "exchange-lean-even"
+        },
+        "after": {
+          "step": 0,
+          "points": -2,
+          "key": "exchange-lean-even"
+        },
+        "steps": -1,
+        "points": -4,
+        "moved_key": "exchange-moved-against"
       }
     ],
     "promises": [
@@ -564,17 +575,17 @@
           "args": {
             "chamber_key": "talk-body-council",
             "constituency_key": "ask-constituency",
-            "days": "1482",
+            "days": "1486",
             "history": "none",
             "nation_chamber_key": "talk-body-house",
             "nation_office_key": "talk-office-president",
-            "number": "7",
+            "number": "4",
             "office_key": "talk-office-mayor",
-            "player": "Wim Crane",
-            "region": "Toremere",
+            "player": "Cora Abbot",
+            "region": "Galomere",
             "region_chamber_key": "talk-body-regional-assembly",
             "region_office_key": "talk-office-governor",
-            "town": "Garenford"
+            "town": "Correnbridge"
           }
         },
         "due": {
@@ -583,10 +594,37 @@
           "month": 11,
           "day": 3
         }
+      },
+      {
+        "ask": 9,
+        "title": {
+          "key": "promise-town-halls",
+          "args": {
+            "chamber_key": "talk-body-council",
+            "constituency_key": "ask-constituency",
+            "days": "206",
+            "history": "none",
+            "nation_chamber_key": "talk-body-house",
+            "nation_office_key": "talk-office-president",
+            "number": "4",
+            "office_key": "talk-office-mayor",
+            "player": "Cora Abbot",
+            "region": "Galomere",
+            "region_chamber_key": "talk-body-regional-assembly",
+            "region_office_key": "talk-office-governor",
+            "town": "Correnbridge"
+          }
+        },
+        "due": {
+          "day_number": 737786,
+          "year": 2021,
+          "month": 5,
+          "day": 2
+        }
       }
     ],
-    "event": 4256,
-    "approval": -4
+    "event": 3884,
+    "approval": -2
   },
   "table": null,
   "count": null

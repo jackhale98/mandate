@@ -89,7 +89,9 @@ const INSTITUTION: &str = "arc.institution";
 /// and 9, 9 is the first that held them until the clarity and owner
 /// decisions merge, 2026-12-16, moved the worlds (owner decisions 1, 2 and 5; a rumour corrected once): of 10 and 11, 11 is the first that holds them
 /// now).
-const INSTITUTION_SEED: u64 = 11;
+/// 11 until the housing fix and the street repairs law (2026-12-22)
+/// moved the worlds; of 12 to 15, 15 is the first that holds.
+const INSTITUTION_SEED: u64 = 15;
 
 #[test]
 fn services_cut_put_a_hall_on_the_list_with_its_regulars() {

@@ -970,6 +970,80 @@
     {
       "args": {
         "band_key": "support-band-divisive",
+        "policy_key": "policy-street-repairs"
+      },
+      "lead": {
+        "args": {
+          "band_key": "support-band-divisive",
+          "policy_key": "policy-street-repairs",
+          "to_kind_key": "place-party_office",
+          "to_place_key": "talk-place-party_office"
+        },
+        "key": "lead-notebook-polls",
+        "level": "known",
+        "route": {
+          "action": "go",
+          "here": false,
+          "late_night": false,
+          "neighborhood": 100,
+          "to": {
+            "kind_key": "party_office",
+            "location": {
+              "place": 134,
+              "type": "place"
+            },
+            "name": "",
+            "neighborhood": 100,
+            "neighborhood_args": {
+              "centre_town": "Halobridge"
+            },
+            "neighborhood_key": "ui-hood-centre",
+            "neighborhood_name": "Halobridge"
+          }
+        },
+        "since": {
+          "day": 12,
+          "day_number": 737342,
+          "month": 2,
+          "year": 2020
+        },
+        "subject": {
+          "policy": {
+            "template": "policy.street_repairs",
+            "type": "template"
+          },
+          "town": 8,
+          "type": "policy_support"
+        },
+        "to": {
+          "kind_key": "party_office",
+          "location": {
+            "place": 134,
+            "type": "place"
+          },
+          "name": "",
+          "neighborhood": 100,
+          "neighborhood_args": {
+            "centre_town": "Halobridge"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Halobridge"
+        }
+      },
+      "section": "support",
+      "subject": {
+        "policy": {
+          "template": "policy.street_repairs",
+          "type": "template"
+        },
+        "town": 8,
+        "type": "policy_support"
+      },
+      "title_key": "notebook-policy-support"
+    },
+    {
+      "args": {
+        "band_key": "support-band-divisive",
         "policy_key": "policy-transit"
       },
       "lead": {
@@ -1179,7 +1253,7 @@
           },
           "stale": false,
           "subject": {
-            "person": 1404,
+            "person": 1393,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -1191,7 +1265,7 @@
       "entries": [
         {
           "args": {
-            "concern_key": "concern-development",
+            "concern_key": "concern-housing",
             "hood": "Bridgegate"
           },
           "as_of": null,
@@ -1214,7 +1288,7 @@
           ],
           "lead": {
             "args": {
-              "concern_key": "concern-development",
+              "concern_key": "concern-housing",
               "hood": "Bridgegate",
               "to_hood": "Bridgegate"
             },

@@ -1,6 +1,6 @@
 // Local policy templates (DEC-024, DEC-026). `signature` weighs the policy by
 // attitude key (content/base/attitudes.jsonc); attitudes left out weigh 0.
-// The standard menu (DEC-092 §1, M6_ENGINE_CONTRACTS §2.19) is the eight
+// The standard menu (DEC-092 §1, M6_ENGINE_CONTRACTS §2.19) is the nine
 // general levers; flood defences, the tech incubator and the wage floor are
 // `retired` into policy families (`family.flood_wall`,
 // `family.campus_incubator`, `family.living_wage_deal`): no one drafts them,
@@ -20,6 +20,29 @@
       "secondary_keys": ["secondary-transit-congestion", "secondary-transit-taxes"],
       "secondary_backing": { "secondary-transit-congestion": "measured:rent_pct", "secondary-transit-taxes": "cost" },
       "side_effects": [ { "type": "disruption", "per_unit": 0.03, "param": "level" } ],
+    },
+    {
+      // The law that answers the roads-and-upkeep worry (2026-12-22): money
+      // for the crews. A level pays for `per_unit` of what the streets need
+      // a year, at about what that share of the Infrastructure line costs a
+      // resident (a test holds the two together).
+      "id": "policy.street_repairs", "name_key": "policy-street-repairs", "desc_key": "policy-street-repairs-desc",
+      "tier": "local", "category": "infrastructure", "requires": "propose_ordinance",
+      "params": [ { "id": "level", "name_key": "param-service-level", "min": 1, "max": 5, "default": 2, "step": 1, "unit_key": "unit-level" } ],
+      "cost": { "per_capita_per_unit": 20, "param": "level" },
+      "mechanisms": [ { "type": "repairs", "param": "level", "per_unit": 0.05 } ],
+      "implementation_months": 4,
+      "signature": { "tax_tolerance": 0.2, "law_and_order": 0.2, "localism": 0.4, "tradition": 0.2 },
+      "addresses": [ { "concern": "concern.upkeep", "weight": 1.0 } ],
+      // As policing's (above): sound streets are wanted whatever a town's
+      // values, and values alone (blind support about -0.07) left the law
+      // disliked most where the streets are worst. `mandate-cli
+      // responsiveness` (16 seeds), approval high / low need: -0.84 / -0.43
+      // at 0, +0.01 / -0.29 at 0.5, +0.75 / -0.31 at 0.75.
+      "need_support": 0.75,
+      "secondary_keys": ["secondary-repairs-closures", "secondary-repairs-budget"],
+      "secondary_backing": { "secondary-repairs-closures": "disruption", "secondary-repairs-budget": "cost" },
+      "side_effects": [ { "type": "disruption", "per_unit": 0.02, "param": "level" } ],
     },
     {
       "id": "policy.affordable_housing", "name_key": "policy-affordable-housing", "desc_key": "policy-affordable-housing-desc",

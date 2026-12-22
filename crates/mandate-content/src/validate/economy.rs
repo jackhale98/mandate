@@ -454,6 +454,7 @@ pub(super) fn validate_economy(b: &ContentBundle, issues: &mut Vec<Issue>) {
         "housing.capped_vacancy_signal",
         h.capped_vacancy_signal,
     );
+    unit(issues, "housing.law_building", h.law_building);
     let l = &h.land;
     let land = [
         l.core,

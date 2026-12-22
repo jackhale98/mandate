@@ -505,6 +505,9 @@ pub struct PolicyMods {
     /// Capacity a year added to what idle labour draws to the town's
     /// investing industries (`investment`).
     pub investment: f64,
+    /// Money for street repairs, as a share of what the town's streets need
+    /// a year (`repairs`): added to its Infrastructure line for upkeep.
+    pub repairs: f64,
     /// Hazard protection of single neighbourhoods (an `area` clause,
     /// DEC-092): (flood, storm, wildfire), added to the town's.
     pub hood_protection: BTreeMap<u32, [f64; 3]>,
@@ -812,6 +815,9 @@ pub fn mods_for(
                 }
                 // Finance reads these (`borrow_share`, `annual_revenue`).
                 MechanismDef::Borrow { .. } | MechanismDef::Revenue { .. } => {}
+                MechanismDef::Repairs { param, per_unit } => {
+                    out.repairs += impact::linear(*per_unit, p.param(param), k)
+                }
             }
         }
     }

@@ -302,11 +302,11 @@ After the 2026-12-15 iPhone playtest (`playtest2/REPORT.md` in the lead's scratc
 1. **One-party towns stay as tuned** (22.1% never change party, against a 20% target): `change_per_term` 0.25 reaches 19.7%, but party loyalty would decide 14 of 64 of the engaged player's races instead of 3.
 2. **Endorsements stay as tuned** (`endorse_approval` 0.03): 0.02 passes `good_styles_vary_b` but takes most of `skill_gap`.
 3. **`knowledge_matters` waits** for option B (a ballot-moving choice only knowledge makes good) until after the owner's play session.
-4. **Two fixes to build.** **Open.**
+4. **Two fixes to build.** **Done 2026-12-22** (`balance/2026-12-22-a-housing-program-eases-rents.md`, `balance/2026-12-22-street-repairs-answer-the-upkeep-worry.md`), and the refits after them (`balance/2026-12-22-the-refits-at-the-end-of.md`).
    - A housing program never leaves rents higher than building nothing would, unless the town is growing fast; a check holds it.
    - A law can answer the upkeep worry. The worry already falls with the Infrastructure line, street wear and repaired faults (DEC-106, DEC-114); what is missing is a law that feeds them.
 
-   Then the refits (`TUNING_QUEUE.md`, "The pass", step 3), and the owner's play session.
+   Then the refits (`TUNING_QUEUE.md`, "The pass", step 3; done), and the owner's play session (**open**).
 
 ## The order of 2026-11-21 ("Next when tokens refresh", owner): done but V1
 0. **Order** (owner, 2026-11-21):

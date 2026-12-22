@@ -497,16 +497,17 @@ fn an_arc_option_and_a_family_option_carry_an_estimate() {
     );
 }
 
-/// A played world, not an injected beat: seed 16 (small, the whole pack,
+/// A played world, not an injected beat: seed 17 (small, the whole pack,
 /// local knowledge) raises the plant layoffs arc, whose decision on turn 2
 /// offers to back the workers with a bill (`web/e2e/impact-choices.spec.ts`
 /// plays the same). Seed 31 until need-aware reactions (F7, 2026-12-11)
 /// moved the worlds; 11 until the tuning pass of 2026-12-17 (party loyalty
-/// capped) moved them again: 16 is the first after it that does.
+/// capped) moved them again, to 16; 17 is the first after it since the
+/// housing fix and the street repairs law (2026-12-22).
 #[test]
 fn a_played_arc_decision_carries_its_bill_estimate() {
     let c = std::sync::Arc::new(kit::pack());
-    let mut e = world(&c, 16);
+    let mut e = world(&c, 17);
     e.set_knowledge_start(None, true).unwrap();
     kit::end_turn(&mut e);
     let d = e

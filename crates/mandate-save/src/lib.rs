@@ -149,7 +149,10 @@ pub const MAGIC: &[u8; 4] = b"MNDT";
 /// v67: owner decisions of 2026-12-16: a law's fit to its town's needs as
 /// it passed (`PolicyInstance::fit`, absent when none) and the event
 /// `primary_held`, which an older build cannot read.
-pub const SAVE_FORMAT_VERSION: u16 = 67;
+/// v68: the homes a town's laws made start last month
+/// (`Housing::law_starts`, absent when none; an older save's first month
+/// counts them as the market's).
+pub const SAVE_FORMAT_VERSION: u16 = 68;
 /// Refuse to inflate payloads larger than this (corrupt or hostile files).
 /// A save is read whole into memory, inflated and parsed (into a
 /// `serde_json::Value` too when it is migrated, several times its text), on a
@@ -559,6 +562,8 @@ pub fn migrate(from: u16, value: serde_json::Value) -> Result<serde_json::Value,
         // Owner decisions of 2026-12-16: a law's fit is new and optional (an
         // older law's is read as now); no primary was held before.
         (66, clarity),
+        // The homes a town's laws made start are new and optional.
+        (67, clarity),
     ];
     let mut value = value;
     let mut v = from;

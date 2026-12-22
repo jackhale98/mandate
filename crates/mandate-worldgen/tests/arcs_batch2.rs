@@ -150,7 +150,9 @@ fn a_firm_looks_at_a_closed_works_with_its_own_people() {
 /// the buyer opens in a town (town 0) whose region has another works
 /// waiting, with more gathered toward it: the other town's bid can land.
 /// Played from the opening's frame, as the real game starts there.
-const BUYER_FRAMED: (u64, u32) = (2, 0);
+/// Seed 2 until the housing fix and the street repairs law (2026-12-22)
+/// moved the worlds; of seeds 3 to 24, 24 is the first that holds.
+const BUYER_FRAMED: (u64, u32) = (24, 0);
 
 /// The place a role of the last run of the buyer was cast to.
 fn cast_place(e: &Engine, role: &str) -> mandate_sim::world::PlaceId {

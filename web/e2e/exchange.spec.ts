@@ -24,8 +24,9 @@ import { useWideFont } from "./wide-font";
 // 4242 until the law-impact and elections tuning (2026-12-15) moved the
 // worlds: a favour debt leads its campaign chapter and holds its one scene.
 // 4243 until need added to a police law's approval (2026-12-16) moved the
-// worlds again: no debate in eighty turns; 4245 debates on turn 22.
-const SEED = "4245";
+// worlds again: no debate in eighty turns; 4245 debates on turn 22. 4246 from
+// 2026-12-22 (the housing fix and the street repairs law): turn 22 as before.
+const SEED = "4246";
 const TURN = 22;
 
 /** Nothing raw on screen: no unresolved Fluent key, no engine id. */

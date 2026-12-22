@@ -218,12 +218,12 @@ jobs:
       # 2026-12-15 (progress/2026-12-15-law-impact-tuning.md): towns of
       # comparable size, laws sized per resident, means over the 24 months.
       # Enforced for the laws that pass at 16 and 32 seeds (parks, business
-      # grants, transit); the other four are reported beside them (TUNING_QUEUE,
+      # grants, transit; street repairs from 2026-12-22); the other four are reported beside them (TUNING_QUEUE,
       # F7 rows): police approval falls where crime is worse (-0.89 vs -0.78 at
       # 32 seeds), hardship relief 1.83 vs 1.68 at 16, affordable housing and
       # upzoning relief 0.45 vs 0.28 and 0.28 vs 0.14 at 32.
       - name: Policy responsiveness (F7)
-        run: cargo run -q --release -p mandate-cli -- responsiveness --seeds 16 --policy policy.parks --policy policy.small_business_grants --policy policy.transit_frequency --text
+        run: cargo run -q --release -p mandate-cli -- responsiveness --seeds 16 --policy policy.parks --policy policy.small_business_grants --policy policy.transit_frequency --policy policy.street_repairs --text
       - name: Policy responsiveness (F7, the other laws, report only)
         run: cargo run -q --release -p mandate-cli -- responsiveness --seeds 16 --report-only --policy policy.police_staffing --policy policy.hardship_fund --policy policy.affordable_housing --policy policy.upzoning --text
       # TODO(content workbench): make this blocking (add --strict, drop

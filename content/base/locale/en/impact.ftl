@@ -67,6 +67,11 @@ impact-target-service-level = { $form ->
     [none] Service in { $category } does not rise yet.
    *[exact] Service in { $category } rises { $lo }%.
   }
+impact-target-repairs = { $form ->
+    [words] More street repairs are paid for.
+    [none] No more street repairs are paid for yet.
+   *[exact] Pays for another { $lo }% of the repairs the streets need.
+  }
 impact-target-tax-points = { $direction ->
     [down] { $form ->
         [words] The property tax falls.
@@ -565,6 +570,7 @@ ui-impact-row-target-paid = { $class ->
    *[high] Paid a year to each adult on a high income
   }
 ui-impact-row-target-wage-uplift = Low pay
+ui-impact-row-target-repairs = Street repairs paid for
 ui-impact-row-target-service-level = Service in { $category }
 ui-impact-row-target-tax-points = Property tax, in points of a home's value
 ui-impact-row-target-rent-cap = Most a rent may rise a year

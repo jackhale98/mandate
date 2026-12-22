@@ -369,7 +369,8 @@ fn patches_apply_in_pack_order() {
 fn retired_and_hidden_default_off() {
     let (b, _) = load(&base_sources()).unwrap();
     // The trim and the conversions (§2.19, §2.20) retire seven templates;
-    // the standard menu keeps eight general levers.
+    // the standard menu keeps eight general levers, and street repairs, the
+    // law that answers the upkeep worry (owner, 2026-12-22).
     let retired: Vec<&str> = b
         .policies
         .values()
@@ -388,7 +389,7 @@ fn retired_and_hidden_default_off() {
             "policy.tech_incubator",
         ]
     );
-    assert_eq!(b.policies.values().filter(|t| !t.retired).count(), 8);
+    assert_eq!(b.policies.values().filter(|t| !t.retired).count(), 9);
     assert!(
         b.policies
             .values()

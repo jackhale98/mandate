@@ -955,7 +955,7 @@ pub fn markets(econ: &mut EconomyState, r: &Reads<'_>, out: &mut Outs<'_>) {
         // erode the competitiveness of traded sectors.
         let ulc = (mu.mean_wage / (mu.base_mean_wage.pmax(1.0) * price * avg_prod)).pmax(0.2);
         let competitive = |elasticity: f64| pow(ulc, -elasticity);
-        let construction_driver = pow(housing::starts_index(&mu.housing).pmax(0.1), 0.6)
+        let construction_driver = housing::building_work(&mu.housing, &content.economy.housing)
             * pow(public_index.pmax(0.1), 0.3);
         // Split sectors (DEC-110): their industries and plants, and the
         // sector totals, are the industries' step.

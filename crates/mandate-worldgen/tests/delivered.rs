@@ -5,8 +5,10 @@
 //! something.
 
 use mandate_content::{ContentBundle, Indicator, bundle::read_dir_sources, load};
+use mandate_core::math::PortableFloat;
 use mandate_sim::policy::{PolicyStatus, probe};
 use mandate_sim::scheduler::Reads;
+use mandate_sim::world::MunicipalityId;
 use mandate_sim::{Command, Engine};
 use mandate_worldgen::{WorldConfig, WorldSize, generate};
 use std::path::Path;
@@ -28,6 +30,10 @@ fn world(seed: u64) -> Engine {
 
 fn home(e: &Engine) -> u32 {
     mandate_sim::player::home(e.state()).unwrap().0
+}
+
+fn home_of(st: &mandate_sim::State) -> usize {
+    mandate_sim::player::home(st).unwrap().index()
 }
 
 /// Enact a template at its defaults in the player's town, as a passed law.
@@ -99,6 +105,141 @@ fn the_services_worry_reads_service_levels() {
     let budget = mandate_sim::concerns::services_index(&r, Some(&st.population), m);
     assert!(gains > 0.05, "gains {gains}");
     assert!((shortfall(&e) - (1.0 - budget - gains)).abs() < 1e-9);
+}
+
+/// The roads-and-upkeep worry reads what is paid for repairs: a street
+/// repairs law in effect adds its share of what the streets need to the
+/// Infrastructure line, for the worry and for the crews alike, and no
+/// other law does (transit is on the same line and mends no road).
+#[test]
+fn a_repairs_law_pays_for_upkeep_and_transit_does_not() {
+    let c = content();
+    let upkeep = |e: &Engine| {
+        let r = Reads::of_state(e.state(), &c);
+        let m = MunicipalityId(home(e));
+        let fund = mandate_sim::upkeep::monthly_fund(
+            &r,
+            m,
+            mandate_content::BudgetCategory::Infrastructure,
+        );
+        let short = mandate_sim::concerns::indicator(&r, m.index(), Indicator::UpkeepShortfall);
+        (short, fund, mandate_sim::upkeep::repairs(&r, m))
+    };
+    // In force in full from the day, on the same budget: what the law does
+    // and nothing else.
+    let in_force = |template: &str| {
+        let mut e = world(11);
+        e.setup(|st| {
+            // Short of the streets' need by a third, clear of the cap.
+            let m = home_of(st);
+            let i = mandate_sim::policy::category_index(
+                mandate_content::BudgetCategory::Infrastructure,
+            );
+            let b = &mut st.finance.local[m].budget[i];
+            *b = b.scale(0.65);
+            // None of the laws its history passed (one may be this one).
+            for p in st.policy.instances.iter_mut() {
+                if p.jurisdiction as usize == m {
+                    p.status = PolicyStatus::Ended;
+                }
+            }
+        });
+        let before = upkeep(&e);
+        let id = enact(&mut e, template);
+        e.setup(|st| {
+            let p = &mut st.policy.instances[id];
+            p.status = PolicyStatus::InEffect;
+            p.progress = 1.0;
+            let paid = mandate_sim::finance::Appropriation {
+                municipality: p.jurisdiction,
+                category: mandate_sim::policy::category_index(
+                    mandate_content::BudgetCategory::Infrastructure,
+                ),
+                annual_cost: 1.0,
+                funded_share: 1.0,
+                borrow_share: 0.0,
+            };
+            st.finance.appropriations.insert(p.id.0, paid);
+        });
+        (before, upkeep(&e))
+    };
+    let (before, after) = in_force("policy.street_repairs");
+    let t = c.policies.get("policy.street_repairs").unwrap();
+    let share = t.mechanisms.iter().map(|m| match m {
+        mandate_content::MechanismDef::Repairs { per_unit, .. } => per_unit * t.params[0].default,
+        _ => 0.0,
+    });
+    let share: f64 = share.sum();
+    assert!(share > 0.05);
+    assert!(
+        (after.2 - before.2 - share).abs() < 1e-9,
+        "{before:?} {after:?}"
+    );
+    assert!(
+        (before.0 - after.0 - share).abs() < 1e-9,
+        "{before:?} {after:?}"
+    );
+    assert!(after.1 > before.1 * 1.05, "{before:?} {after:?}");
+    let (before, after) = in_force("policy.transit_frequency");
+    assert_eq!(before, after);
+}
+
+/// The repairs law's price is honest: a level costs a resident about what
+/// that share of the streets' need does.
+#[test]
+fn a_repairs_law_costs_what_it_buys() {
+    let c = content();
+    let t = c.policies.get("policy.street_repairs").unwrap();
+    let mandate_content::MechanismDef::Repairs { per_unit, .. } = &t.mechanisms[0] else {
+        panic!("a repairs law");
+    };
+    let mut needs = Vec::new();
+    for seed in 11..=16 {
+        let e = world(seed);
+        let st = e.state();
+        let r = Reads::of_state(st, &c);
+        let m = MunicipalityId(home(&e));
+        let (_, need) =
+            mandate_sim::upkeep::line(&r, m, mandate_content::BudgetCategory::Infrastructure)
+                .unwrap();
+        needs.push(
+            need / st.economy.national.price_level
+                / st.population.municipality_total(&st.world, m) as f64,
+        );
+    }
+    let need = needs.iter().sum::<f64>() / needs.len() as f64;
+    let worth = per_unit * need;
+    let cost = t.cost.per_capita_per_unit;
+    assert!(
+        (0.8..=1.25).contains(&(cost / worth)),
+        "a level costs {cost} a head and buys {worth:.1} ({needs:?})"
+    );
+}
+
+/// A housing program leaves rents no higher than building nothing (owner,
+/// 2026-12-22): the same towns with the law and without it, at three and
+/// five years, by the median town. The building it pays for used to hire
+/// so many that incomes, households and rents rose before a home was
+/// finished (`housing.law_building`). `audit gate` holds the same on
+/// every world.
+#[test]
+fn a_housing_program_does_not_raise_rents() {
+    let rent = |e: &Engine| e.state().economy.munis[home(e) as usize].housing.rent;
+    let mut change = [Vec::new(), Vec::new()];
+    for seed in 11..=15 {
+        let mut without = world(seed);
+        let mut with = world(seed);
+        enact(&mut with, "policy.affordable_housing");
+        for (i, n) in [36, 24].into_iter().enumerate() {
+            months(&mut without, n);
+            months(&mut with, n);
+            change[i].push(rent(&with) / rent(&without) - 1.0);
+        }
+    }
+    for v in &mut change {
+        v.sort_by(|a, b| a.pcmp(b));
+        assert!(v[v.len() / 2] <= 0.0, "median rent against the twin: {v:?}");
+    }
 }
 
 /// Credit for delivered results is zero without laws and reaches the class

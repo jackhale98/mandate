@@ -183,7 +183,7 @@ The casework ask is cast on a fault near the asker's door: "The light on Ash Lan
 - The Today item has **"See it"** (DEC-099): it walks there, or puts a pin on the map. The cue is on the street: the dark lamp at dusk, the puddle after rain.
 - **"Sort it out"** at the town hall's services desk (1 slot), or on the spot for half a slot while holding a post. In office it **moves the fault up the repair queue**; it does not create money. Out of office it is chasing it up, at today's lower chance.
 - **The trade-off is real.** The queue is finite. Moving one fault up pushes the next one back, and "Why?" says so: "Fixed ahead of the Quarry Road drain." Question 3 asks the owner to confirm this over a cheaper rule.
-- **The real lever is the budget.** When the queue has no money left this month, nothing is fixed until the next month or a budget change. A vote to raise Infrastructure, or a works family that renews a whole district (DEC-099), clears many faults at once. Casework is how the player learns where the budget hurts.
+- **The real lever is the budget.** When the queue has no money left this month, nothing is fixed until the next month or a budget change. A vote to raise Infrastructure, or a works family that renews a whole district (DEC-099), clears many faults at once. Casework is how the player learns where the budget hurts. Since 2026-12-22 a law can do it too: street repairs (`policy.street_repairs`, the `repairs` mechanism) adds a share of what the streets need to the Infrastructure line for as long as it runs. The upkeep domain reads the two together, for the streets' condition and for the queue, and so does the roads-and-upkeep worry.
 
 ### 4.4 The street shows it fixed
 

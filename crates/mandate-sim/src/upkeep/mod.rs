@@ -246,8 +246,11 @@ fn in_winter(d: SimDate) -> bool {
 
 /// A budget line's yearly amount in a town's treasury and its need (its
 /// share of the starting budget indexed to prices × productivity and the
-/// nation's population, as the services worry's budget index reads it).
-fn line(r: &Reads<'_>, m: MunicipalityId, c: BudgetCategory) -> Option<(f64, f64)> {
+/// nation's population, as the services worry's budget index reads it). On
+/// the Infrastructure line, what the laws in effect add for repairs counts
+/// with it (`PolicyMods::repairs`: finance pays the law, this is what the
+/// money buys).
+pub fn line(r: &Reads<'_>, m: MunicipalityId, c: BudgetCategory) -> Option<(f64, f64)> {
     let fin = r.finance();
     let t = crate::finance::treasury(fin, Jurisdiction::town(m))?;
     let i = crate::policy::category_index(c);
@@ -262,7 +265,29 @@ fn line(r: &Reads<'_>, m: MunicipalityId, c: BudgetCategory) -> Option<(f64, f64
         .map(|p| (p.total() as f64 / fin.base_population.pmax(1.0)).pmax(0.1))
         .unwrap_or(1.0);
     let need = t.base_budget_total.units() as f64 * share * wage_index * pop_index;
-    Some((have, need))
+    let extra = if c == BudgetCategory::Infrastructure {
+        repairs(r, m) * need
+    } else {
+        0.0
+    };
+    Some((have + extra, need))
+}
+
+/// What the laws in effect over a town add for street repairs, as a share
+/// of what its streets need a year.
+pub fn repairs(r: &Reads<'_>, m: MunicipalityId) -> f64 {
+    let fin = r.finance();
+    crate::policy::mods_for(r.policy(), r.content, r.world, m.0, &|id| {
+        fin.funded_share(id)
+    })
+    .repairs
+}
+
+/// The Infrastructure line's share of a town's budget at need.
+pub fn line_share(content: &ContentBundle) -> f64 {
+    let shares = &content.economy.treasury_shares.local;
+    let i = crate::policy::category_index(BudgetCategory::Infrastructure);
+    shares.get(i).copied().unwrap_or(0.0) / shares.iter().sum::<f64>().pmax(1e-9)
 }
 
 /// What a fault's repair costs now.

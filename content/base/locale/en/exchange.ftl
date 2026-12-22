@@ -107,6 +107,7 @@ exchange-note-record-effect = { $effect ->
         [rent_held_pct] It holds rents { $amount }% below where they would be.
         [jobs_added] It has added { $amount } jobs.
         [service_gain_pct] It has improved the service by { $amount }%.
+        [repairs_added_pct] It pays for another { $amount }% of the repairs the streets need.
         [damage_reduction_pct] It cuts flood damage by { $amount }%.
         [paid_per_person] It has paid about { $money } to each person it covers so far.
         [low_income_added_pct] It has raised low incomes by { $amount }%.
@@ -118,6 +119,7 @@ exchange-note-record-effect-short = { $effect ->
         [rent_held_pct] Rents held { $amount }% lower
         [jobs_added] { $amount } jobs added
         [service_gain_pct] Service { $amount }% better
+        [repairs_added_pct] { $amount }% more street repairs
         [damage_reduction_pct] Damage cut { $amount }%
         [paid_per_person] { $money } paid per person
         [low_income_added_pct] Low incomes up { $amount }%
