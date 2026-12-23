@@ -134,6 +134,10 @@ export default function TownStreet({ town, map, plan }: TownStreetProps) {
       if (ownMove.current === loc && !moved) ownMove.current = null;
     }
   }, []);
+  // Where a player walking by the keys stood when the street was drawn anew (a hidden place found as they walked in,
+  // a turn's works): the new view stands them there, not back where the engine last had them. Dropped if the engine
+  // moves them some other way meanwhile.
+  const kept = useRef<{ plan: TownPlan | null | undefined; cell: number; focus: boolean } | null>(null);
   const arrive = useRef<(b: TownBuilding | null) => void>(() => {});
   const arriveAt = useRef<(loc: LocationDto) => void>(() => {});
   // A door reached (Enter, or a walk's end) while the engine was still answering another command, often the street's
@@ -241,6 +245,13 @@ export default function TownStreet({ town, map, plan }: TownStreetProps) {
           personHint: (key) => tr.t("ui-talk-street-hint", { name: names.current.get(key) ?? tr.t("ui-talk-street-someone") }),
           onPersonNear: (key) => setNear(key === null ? null : tr.t("ui-talk-street-near", { name: names.current.get(key) ?? tr.t("ui-talk-street-someone") })),
         });
+        // The same plan is the same ground: the walk goes on from its cell, and the keys still have the street.
+        const stood = kept.current;
+        if (stood && stood.plan === plan && (view.scene.grid.cost[stood.cell] ?? 0) > 0) {
+          view.scene.placePlayer(stood.cell);
+          view.walkedByKeys = true;
+          if (stood.focus) view.canvas.focus({ preventScroll: true });
+        } else kept.current = null;
         viewRef.current = view;
         artRef.current = art;
         window.__townStreet = {
@@ -271,6 +282,7 @@ export default function TownStreet({ town, map, plan }: TownStreetProps) {
       .catch((e: unknown) => live && setFailed(e instanceof Error ? e.message : String(e)));
     return () => {
       live = false;
+      if (view?.walkedByKeys) kept.current = { plan, cell: view.scene.playerCell, focus: stage.contains(document.activeElement) };
       view?.destroy();
       viewRef.current = null;
       artRef.current = null;
@@ -534,15 +546,24 @@ export default function TownStreet({ town, map, plan }: TownStreetProps) {
   // engine to those streets, and the player stays where they walked to (or walks on from: the answer to the
   // street's own move, `ownMove`, never stands them anywhere, however late it comes).
   const hereKey = JSON.stringify(here);
+  const seenHere = useRef(hereKey);
   useEffect(() => {
     const loc = JSON.parse(hereKey) as LocationDto;
     const own = ownMove.current;
+    const moved = seenHere.current !== hereKey;
+    seenHere.current = hereKey;
     if (own && sameLocation(own, loc)) {
       ownMove.current = null;
       return;
     }
+    if (moved) kept.current = null;
     const v = viewRef.current;
     if (!v || !ready || v.scene.playerMoving) return;
+    // Drawn anew under a walk: they stand where they walked to, and the rest rule tells the engine.
+    if (kept.current) {
+      kept.current = null;
+      return;
+    }
     if (atLocation(v.map, loc, v.scene.playerCell)) return;
     const cell = locationCell(v.map, loc);
     if (cell !== null && cell !== v.scene.playerCell) {

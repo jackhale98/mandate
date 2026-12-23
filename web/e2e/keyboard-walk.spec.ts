@@ -221,6 +221,9 @@ test("walking on before the engine answers a walk come to rest: the player stays
   });
   expect(hood).toBe(border.to);
   await expect(page.getByTestId("where-zone")).toHaveAttribute("data-hood", String(border.to));
+  // Seed 4242's first border leads out of a neighborhood with a hidden place, found on the way in (2026-12-23): the
+  // street is drawn anew mid-walk, and the keys still have it.
+  await expect(street(page)).toBeFocused();
 });
 
 // Set aside after the pocket rework (2026-11-25) as flaky on CI; restored 2026-12-08 (M6_CHECKLIST note 25,

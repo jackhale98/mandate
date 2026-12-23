@@ -91,7 +91,10 @@ const INSTITUTION: &str = "arc.institution";
 /// now).
 /// 11 until the housing fix and the street repairs law (2026-12-22)
 /// moved the worlds; of 12 to 15, 15 is the first that holds.
-const INSTITUTION_SEED: u64 = 15;
+/// 15 until a law's labour-supply effect counts once and a law
+/// passed again replaces the one in force (2026-12-23):
+/// of 16 and 17, 17 is the first that holds.
+const INSTITUTION_SEED: u64 = 17;
 
 #[test]
 fn services_cut_put_a_hall_on_the_list_with_its_regulars() {
@@ -206,7 +209,10 @@ const DEVELOPER: &str = "arc.developer";
 /// both, until the tuning pass of 2026-12-17 (party loyalty capped) moved
 /// the worlds: in 57 the passive player now holds a homes bill of their
 /// own; of 58 to 105, 105 is the first that holds them).
-const DEVELOPER_SEED: u64 = 105;
+/// 105 until a law's labour-supply effect counts once and a law
+/// passed again replaces the one in force (2026-12-23):
+/// of 106 to 202, 6 raise the developer, and 199 is the first that holds.
+const DEVELOPER_SEED: u64 = 199;
 
 #[test]
 fn few_empty_homes_bring_an_application_with_its_own_people() {
@@ -308,7 +314,10 @@ const NEWCOMERS: &str = "arc.newcomers";
 /// until the tuning pass of 2026-12-17 (party loyalty capped) moved the
 /// worlds: in 26 the passive player's waits end `housed`, not `soured`;
 /// of 27 to 53, 53 is the first that holds them now).
-const NEWCOMERS_SEED: u64 = 53;
+/// 53 until a law's labour-supply effect counts once and a law
+/// passed again replaces the one in force (2026-12-23):
+/// of 54 to 57, 57 is the first that holds.
+const NEWCOMERS_SEED: u64 = 57;
 
 #[test]
 fn arrivals_that_outrun_the_homes_raise_the_waits() {

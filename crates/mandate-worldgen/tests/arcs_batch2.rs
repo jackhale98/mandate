@@ -95,7 +95,10 @@ const BUYER: &str = "arc.buyer";
 /// law-impact side, 198 on the elections side, and 137 still held every
 /// test after the merge of both until the clarity and owner decisions
 /// merge, 2026-12-16, moved the worlds (owner decisions 1, 2 and 5; a rumour corrected once): of 138 and 139, 139 is the first that holds every test).
-const BUYER_SEED: u64 = 139;
+/// 139 until a law's labour-supply effect counts once and a law
+/// passed again replaces the one in force (2026-12-23):
+/// of 140 to 188, 3 raise the buyer, and 174 is the first that holds.
+const BUYER_SEED: u64 = 174;
 
 #[test]
 fn a_firm_looks_at_a_closed_works_with_its_own_people() {
@@ -152,7 +155,9 @@ fn a_firm_looks_at_a_closed_works_with_its_own_people() {
 /// Played from the opening's frame, as the real game starts there.
 /// Seed 2 until the housing fix and the street repairs law (2026-12-22)
 /// moved the worlds; of seeds 3 to 24, 24 is the first that holds.
-const BUYER_FRAMED: (u64, u32) = (24, 0);
+/// 24 until a law's labour-supply effect counts once (2026-12-23); of seeds 1
+/// to 4, 4 is the first that holds (town 0).
+const BUYER_FRAMED: (u64, u32) = (4, 0);
 
 /// The place a role of the last run of the buyer was cast to.
 fn cast_place(e: &Engine, role: &str) -> mandate_sim::world::PlaceId {

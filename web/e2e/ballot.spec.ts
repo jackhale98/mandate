@@ -24,7 +24,11 @@ test("election night when the player was on no ballot", async ({ page }, info) =
   const notes = cal.getByTestId("nomination-notes").first();
   await expect(notes).toContainText(/Held by |Nobody holds it now\./);
   await expect(notes).toContainText(/Your party asks Standing of \d+ for this\. Yours is \d+\./);
-  await expect(notes).not.toContainText("%");
+  // The holder's line: whether they stand again is told in words, never as a chance. (A holder of the player's own
+  // party adds the odds of the primary against them below, which are a figure: seed 4040 has one since 2026-12-23.)
+  const outlook = notes.locator("p").filter({ hasText: /Held by |Nobody holds it now\./ });
+  await expect(outlook).toHaveCount(1);
+  await expect(outlook).not.toContainText("%");
   if (info.project.name === "phone") {
     await notes.scrollIntoViewIfNeeded();
     await page.screenshot({ path: process.env.BALLOT_SHOTS ? `${process.env.BALLOT_SHOTS}/filing-form.png` : info.outputPath("filing-form.png") });

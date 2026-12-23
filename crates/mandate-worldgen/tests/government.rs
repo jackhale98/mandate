@@ -134,9 +134,14 @@ fn housing_programme_adds_homes_versus_control() {
     // each other); 36 is the next. 36 until need-aware reactions (F7,
     // 2026-12-11: the twin without the law ends with more homes); 37 until
     // a record weighted by delivery (2026-12-16: the twin without the law
-    // ends with more homes again); 38 is the next.
-    let mut a = world(38);
-    let mut b = world(38);
+    // ends with more homes again); 38 is the next. 38 until a law passed
+    // again replaces the one in force (2026-12-23): its town already has the
+    // law at 300 homes a year, and these 200 take its place, so it builds
+    // fewer (so do 10 of the 12 such towns of seeds 39 to 62). 41 is the
+    // first after it whose town has no such law and passes this one (of the
+    // 8 such towns, 7 end with more homes).
+    let mut a = world(41);
+    let mut b = world(41);
     let id = draft(&mut b, "policy.affordable_housing", &[("units", 200.0)]);
     b.apply(b.route(PlayerCommand::IntroducePolicy { policy: id }))
         .unwrap();

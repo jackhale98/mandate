@@ -43,6 +43,17 @@ fn enact(e: &mut Engine, template: &str) -> usize {
     let m = home(e);
     let id = e.state().policy.instances.len();
     e.setup(|st| {
+        // The council's own bill for the same law, passing later, would
+        // replace this one (2026-12-23): it is off the table.
+        for q in st.policy.instances.iter_mut() {
+            if q.jurisdiction == m
+                && q.template == template
+                && q.status == PolicyStatus::UnderConsideration
+            {
+                q.status = PolicyStatus::Ended;
+                q.end_reason = Some(mandate_sim::policy::EndReason::Defeated);
+            }
+        }
         let mut p = probe(&t, m, &Default::default());
         p.id = st.policy.ids.alloc();
         p.status = PolicyStatus::Enacted;

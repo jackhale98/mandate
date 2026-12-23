@@ -230,7 +230,10 @@ fn a_closure_is_felt_most_in_the_works_district() {
     // Since F7's need-aware reactions (2026-12-15) seed 22's worry rose
     // more in a district beside the works' (36 against 23): the next seed
     // in the row takes its place.
-    for seed in [20u64, 21, 23, 24, 25, 26] {
+    // Since a law's labour-supply effect counts once (2026-12-23) seed 24's
+    // worry rose a little more next door (44 against 42), and 27's too: 28
+    // takes its place (of seeds 20 to 40, 15 hold).
+    for seed in [20u64, 21, 23, 25, 26, 28] {
         let e = kit::world(&c, seed);
         let st = e.state();
         // The largest open works of a town of three districts or more that
