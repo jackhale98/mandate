@@ -614,6 +614,34 @@ fn works_build_open_stall_and_decay_deterministically() {
     assert_eq!(b.state().policy.works, a.state().policy.works);
 }
 
+/// The same proposal passed again: one law stands, and the wall half built
+/// goes on under it (audit of 2026-12-23). It is not begun a second time.
+#[test]
+fn a_proposal_passed_again_carries_on_the_same_works() {
+    let c = content();
+    let (mut e, id) = game_with(&c, "family.test_flood_wall");
+    let first = enacted(&mut e, id);
+    months(&mut e, 1);
+    fund(&mut e, first);
+    months(&mut e, 1);
+    let built = e.state().policy.works.projects[0].clone();
+    assert_eq!(built.stage, WorksStage::Building);
+    let second = enacted(&mut e, id);
+    for _ in 0..4 {
+        months(&mut e, 1);
+        fund(&mut e, first);
+        fund(&mut e, second);
+    }
+    let st = e.state();
+    let old = st.policy.get(first).unwrap();
+    assert_eq!(old.status, PolicyStatus::Ended);
+    assert!(st.policy.get(second).unwrap().active());
+    let w = &st.policy.works.projects;
+    assert_eq!(w.len(), 1, "one wall, not two");
+    assert_eq!((w[0].id, w[0].policy), (built.id, second));
+    assert!(w[0].progress > built.progress);
+}
+
 #[test]
 fn missing_families_and_options_refuse_a_save() {
     let c = content();

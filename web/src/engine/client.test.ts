@@ -4,6 +4,7 @@ import type { Request } from "./protocol/Request";
 
 class FakeWorker implements WorkerLike {
   onmessage: ((ev: MessageEvent<FromWorker>) => void) | null = null;
+  onerror: ((ev: ErrorEvent) => void) | null = null;
   sent: ToWorker[] = [];
   postMessage(m: ToWorker) {
     this.sent.push(m);
@@ -15,6 +16,17 @@ class FakeWorker implements WorkerLike {
 }
 
 describe("EngineClient", () => {
+  it("a worker that stops fails what is waiting and what comes after, instead of hanging", async () => {
+    const w = new FakeWorker();
+    const c = new EngineClient(w);
+    w.emit({ type: "ready" });
+    const p = c.request({ kind: "query", payload: { type: "overview" } });
+    w.onerror?.({ message: "out of memory" } as ErrorEvent);
+    await expect(p).rejects.toThrow("out of memory");
+    expect(c.failed).toBe(true);
+    await expect(c.request({ kind: "query", payload: { type: "overview" } })).rejects.toThrow("out of memory");
+  });
+
   it("correlates responses by request id", async () => {
     const w = new FakeWorker();
     const c = new EngineClient(w);

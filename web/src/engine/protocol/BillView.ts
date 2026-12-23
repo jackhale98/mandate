@@ -26,9 +26,15 @@ name_args: { [key in string]: string },
  */
 status: string, 
 /**
- * `defeated` | `vetoed` | `withdrawn` | `repealed` | `expired`
+ * `defeated` | `vetoed` | `withdrawn` | `repealed` (a later law of its
+ * kind replaced it) | `expired`
  */
-end_reason: string | null, params: Array<ParamValue>, clauses: Array<ClauseDto>, sponsor_is_player: boolean, 
+end_reason: string | null, 
+/**
+ * A law of its kind is in force: this one replaces it when it starts
+ * (one law of a kind at a time).
+ */
+replaces?: boolean, params: Array<ParamValue>, clauses: Array<ClauseDto>, sponsor_is_player: boolean, 
 /**
  * Empty when the player has not heard of the sponsor.
  */

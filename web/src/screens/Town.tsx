@@ -15,6 +15,7 @@ import type { LocationDto } from "../engine/protocol/LocationDto";
 import type { TownPlacesView } from "../engine/protocol/TownPlacesView";
 import { useGame } from "../state/gameStore";
 import { Loader } from "../components/Brand";
+import { ErrorBoundary } from "../components/ErrorBoundary";
 import { TownMap } from "../components/TownMap";
 import { CountryMap } from "../components/CountryMap";
 import { MunicipalityPanel } from "../components/MunicipalityPanel";
@@ -155,9 +156,11 @@ function TownScreen({ town }: { town: TownPlacesView }) {
           {town.municipality}
         </h1>
         {layout.status === "ready" ? (
-          <Suspense fallback={<Pending label={tr.t("ui-town-street-loading")} />}>
-            <TownStreet town={town} map={layout.map} plan={layout.plan} />
-          </Suspense>
+          <ErrorBoundary inline message="ui-fault-street" fallback="The street could not be shown. Reload to bring it back; the rest of the game still works.">
+            <Suspense fallback={<Pending label={tr.t("ui-town-street-loading")} />}>
+              <TownStreet town={town} map={layout.map} plan={layout.plan} />
+            </Suspense>
+          </ErrorBoundary>
         ) : layout.status === "loading" ? (
           <Pending label={tr.t("ui-town-planning")} />
         ) : (

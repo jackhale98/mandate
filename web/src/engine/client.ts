@@ -24,6 +24,8 @@ export class EngineError extends Error {
 export interface WorkerLike {
   postMessage(message: ToWorker, transfer?: Transferable[]): void;
   onmessage: ((ev: MessageEvent<FromWorker>) => void) | null;
+  /** The worker script did not load, or threw outside a request. */
+  onerror?: ((ev: ErrorEvent) => void) | null;
   terminate(): void;
 }
 
@@ -52,6 +54,13 @@ export class EngineClient {
       markReady = res;
       markFailed = rej;
     });
+    const fail = (message: string) => {
+      this.fatal ??= new Error(message);
+      markFailed(this.fatal);
+      for (const p of this.pending.values()) p.reject(this.fatal);
+      this.pending.clear();
+    };
+    worker.onerror = (ev) => fail(ev.message || "the engine worker stopped");
     worker.onmessage = (ev) => {
       const m = ev.data;
       switch (m.type) {
@@ -62,10 +71,7 @@ export class EngineClient {
           for (const f of this.progressListeners) f(m.stage, m.fraction);
           break;
         case "fatal":
-          this.fatal = new Error(m.message);
-          markFailed(this.fatal);
-          for (const p of this.pending.values()) p.reject(this.fatal);
-          this.pending.clear();
+          fail(m.message);
           break;
         case "response": {
           const res = JSON.parse(m.json) as Response;
@@ -196,6 +202,11 @@ export function engine(): EngineClient {
     shared = new EngineClient(w as unknown as WorkerLike);
   }
   return shared;
+}
+
+/** Whether the app's engine has failed (a panic, or it never started): only a reload brings it back. */
+export function engineFailed(): boolean {
+  return shared?.failed ?? false;
 }
 
 /** Payload type of the response variant with the given kind. */

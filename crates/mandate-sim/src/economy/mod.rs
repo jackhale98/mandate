@@ -705,6 +705,22 @@ pub fn global(econ: &mut EconomyState, r: &Reads<'_>, out: &mut Outs<'_>) {
     industries::step_world(econ, r.content, r.meta.seed, r.date, out);
 }
 
+/// The labour force by class with the laws in force (`labour_supply`): what a
+/// town's `labour_force` holds. Whatever is compared with that figure is
+/// read from here too, so a law's effect counts once, not every month.
+fn labour_supplied(
+    world: &World,
+    pop: &PopulationState,
+    m: MunicipalityId,
+    mods: &crate::policy::PolicyMods,
+) -> [f64; CLASSES] {
+    let mut lf = pop.labour_force_by_class(world, m);
+    for (c, v) in lf.iter_mut().enumerate() {
+        *v *= (1.0 + mods.labour_supply[c]).pmax(0.5);
+    }
+    lf
+}
+
 /// Recompute labour market, wages, and incomes for one municipality.
 fn settle_labour_and_incomes(
     econ: &mut EconomyState,
@@ -721,10 +737,7 @@ fn settle_labour_and_incomes(
     let neutral = e.neutral_real_rate + e.inflation_target;
     let propensity = clamp(1.0 - 2.5 * (econ.national.policy_rate - neutral), 0.85, 1.1);
     let mid = MunicipalityId(m as u32);
-    let mut lf_c = pop.labour_force_by_class(world, mid);
-    for (c, v) in lf_c.iter_mut().enumerate() {
-        *v *= (1.0 + mods.labour_supply[c]).pmax(0.5);
-    }
+    let lf_c = labour_supplied(world, pop, mid, mods);
     let groups = pop.municipality_groups(world, mid);
     let mu = &mut econ.munis[m];
     let lf: f64 = lf_c.iter().sum::<f64>().pmax(1.0);
@@ -927,8 +940,7 @@ pub fn markets(econ: &mut EconomyState, r: &Reads<'_>, out: &mut Outs<'_>) {
         ) {
             split_housing(&mut econ.munis[m].housing, world, pop, m);
         }
-        let lf: f64 = pop
-            .labour_force_by_class(world, MunicipalityId(m as u32))
+        let lf: f64 = labour_supplied(world, pop, MunicipalityId(m as u32), &mods)
             .iter()
             .sum();
         let mu = &mut econ.munis[m];

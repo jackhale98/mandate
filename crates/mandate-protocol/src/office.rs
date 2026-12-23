@@ -373,8 +373,14 @@ pub struct BillView {
     pub name_args: std::collections::BTreeMap<String, String>,
     /// `draft` | `under_consideration` | `enacted` | `in_effect` | `ended`
     pub status: String,
-    /// `defeated` | `vetoed` | `withdrawn` | `repealed` | `expired`
+    /// `defeated` | `vetoed` | `withdrawn` | `repealed` (a later law of its
+    /// kind replaced it) | `expired`
     pub end_reason: Option<String>,
+    /// A law of its kind is in force: this one replaces it when it starts
+    /// (one law of a kind at a time).
+    #[ts(as = "Option<bool>", optional)]
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub replaces: bool,
     pub params: Vec<ParamValue>,
     pub clauses: Vec<ClauseDto>,
     pub sponsor_is_player: bool,
@@ -1478,6 +1484,7 @@ pub(crate) fn bill_view(engine: &Engine, p: &PolicyInstance) -> Option<BillView>
         name_key: t.name_key.clone(),
         status: snake(&p.status),
         end_reason: p.end_reason.map(|r| snake(&r)),
+        replaces: p.status != PolicyStatus::Ended && st.policy.replaces(p).is_some(),
         params: p
             .params
             .iter()
@@ -1514,7 +1521,21 @@ pub(crate) fn bill_view(engine: &Engine, p: &PolicyInstance) -> Option<BillView>
             .map(|d| crate::calendar::TurnClock::of(engine).on(d).0),
         next_stage_key,
         est_annual_cost: mandate_sim::actions::estimate_cost(st, content, p),
-        funded_pct: st.finance.funded_share(p.id.0) * 100.0,
+        // A law giving way keeps running on the money of the one that
+        // replaces it, until that starts.
+        funded_pct: st
+            .policy
+            .instances
+            .iter()
+            .find(|n| {
+                p.active()
+                    && n.active()
+                    && n.same_law(p)
+                    && st.policy.replaces(n).is_some_and(|o| o.id == p.id)
+            })
+            .map_or(0.0, |n| st.finance.funded_share(n.id.0))
+            .max(st.finance.funded_share(p.id.0))
+            * 100.0,
         progress: p.progress as f64,
         awareness: p.awareness as f64,
         expected_yes: if whip_exact {

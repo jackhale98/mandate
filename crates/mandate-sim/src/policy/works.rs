@@ -417,6 +417,48 @@ fn step(
     }
 }
 
+/// The works a family bill builds: its chosen option's, else the base's.
+fn works_of<'a>(
+    content: &'a mandate_content::ContentBundle,
+    p: &super::PolicyInstance,
+) -> Option<&'a mandate_content::policy_family::WorksDef> {
+    let d = p.family.as_ref()?;
+    let f = content.family(&p.template)?;
+    f.axes
+        .iter()
+        .filter_map(|a| d.choice(&a.id).and_then(|o| a.option(o)))
+        .find_map(|o| o.works.as_ref())
+        .or(f.base.works.as_ref())
+}
+
+/// The law `old` gave way to `new` ([`super::supersede`]): what it built or
+/// is building goes on under `new` when that asks for the same kind. A work
+/// that has failed for good stays with the old law, and `new` starts its own.
+pub(super) fn hand_over(
+    st: &mut PolicyState,
+    content: &mandate_content::ContentBundle,
+    old: PolicyInstanceId,
+    new: PolicyInstanceId,
+) {
+    let kind = st
+        .get(new)
+        .and_then(|p| works_of(content, p))
+        .map(|d| d.kind.clone());
+    for w in &mut st.works.projects {
+        let sound = match w.stage {
+            WorksStage::Approved
+            | WorksStage::Building
+            | WorksStage::Open { .. }
+            | WorksStage::Ageing { .. } => true,
+            WorksStage::Stalled { cause, .. } => cause == StallCause::FundingCut,
+            WorksStage::Abandoned { .. } => false,
+        };
+        if w.policy == old && sound && kind.as_ref() == Some(&w.kind) {
+            w.policy = new;
+        }
+    }
+}
+
 /// Approve a work for each enacted family bill that declares one and has none.
 fn approve(st: &mut PolicyState, r: &Reads<'_>) {
     let content = r.content;
@@ -428,7 +470,8 @@ fn approve(st: &mut PolicyState, r: &Reads<'_>) {
         let Some(d) = &p.family else {
             continue;
         };
-        if st.works.projects.iter().any(|w| w.policy == p.id) {
+        // One that is to replace a law in force takes over its works first.
+        if st.works.projects.iter().any(|w| w.policy == p.id) || st.replaces(p).is_some() {
             continue;
         }
         let Some(f) = content.family(&p.template) else {
@@ -437,14 +480,7 @@ fn approve(st: &mut PolicyState, r: &Reads<'_>) {
         let Some(inst) = st.families.get(d.instance) else {
             continue;
         };
-        // The chosen option's works, else the base's.
-        let def = f
-            .axes
-            .iter()
-            .filter_map(|a| d.choice(&a.id).and_then(|o| a.option(o)))
-            .find_map(|o| o.works.as_ref())
-            .or(f.base.works.as_ref());
-        let Some(def) = def else {
+        let Some(def) = works_of(content, p) else {
             continue;
         };
         let (site, hood) = match inst.bound(&def.at) {

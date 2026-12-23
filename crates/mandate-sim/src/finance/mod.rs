@@ -585,7 +585,12 @@ pub fn accrue(fin: &mut FinanceState, r: &Reads<'_>, out: &mut Outs<'_>) {
     fin.appropriations.retain(|id, _| active.contains(id));
     // Income from family bills' `revenue` mechanisms, by town (DEC-092).
     let mut income: Vec<(usize, f64)> = Vec::new();
+    // Laws whose money goes to the law that replaces them this month.
+    let mut replaced = std::collections::BTreeSet::new();
     for p in policy.instances.iter().filter(|p| p.active()) {
+        if replaced.contains(&p.id.0) {
+            continue;
+        }
         let Some(t) = crate::policy::resolve(r.content, policy, p) else {
             continue;
         };
@@ -607,15 +612,23 @@ pub fn accrue(fin: &mut FinanceState, r: &Reads<'_>, out: &mut Outs<'_>) {
             a.borrow_share = borrow;
         } else if let Some(treasury) = fin.local.get(m) {
             // New law: fund what fits in last year's room plus a 3% contingency.
+            // The money of a law it replaces is its to use (`policy::supersede`).
+            let old = policy.replaces(p).map(|o| o.id.0);
             let existing: f64 = fin
                 .appropriations
-                .values()
-                .filter(|a| a.municipality == p.jurisdiction)
-                .map(|a| a.from_budget())
+                .iter()
+                .filter(|(id, a)| a.municipality == p.jurisdiction && Some(**id) != old)
+                .map(|(_, a)| a.from_budget())
                 .sum();
             // A borrowed share needs no room in the budget.
             let needs = cost * (1.0 - borrow);
             let share = first_share(room(treasury, &e.fiscal), existing, needs);
+            if share > 0.0
+                && let Some(old) = old
+            {
+                fin.appropriations.remove(&old);
+                replaced.insert(old);
+            }
             fin.appropriations.insert(
                 p.id.0,
                 Appropriation {

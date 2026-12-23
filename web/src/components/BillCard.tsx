@@ -459,6 +459,11 @@ export function BillCard({
           {tr.t("ui-bill-before-play")}
         </p>
       )}
+      {bill.replaces && (
+        <p className="small" data-testid="bill-replaces">
+          {tr.t("ui-bill-replaces")}
+        </p>
+      )}
       <ImpactLines impact={bill.impact} bill={bill.id} />
       {(bill.status === "enacted" || bill.status === "in_effect") && (
         <ul className="meters">

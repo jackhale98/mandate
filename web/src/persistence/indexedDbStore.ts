@@ -1,5 +1,5 @@
 import Dexie, { type Table } from "dexie";
-import type { RunRecord, RunSummary, SaveStore } from "./saveStore";
+import { SaveConflictError, type RunRecord, type RunSummary, type SaveStore } from "./saveStore";
 
 interface CheckpointRow {
   runId: string;
@@ -43,8 +43,15 @@ export class IndexedDbStore implements SaveStore {
   getRun(runId: string) {
     return this.db.runs.get(runId);
   }
-  async putRun(record: RunRecord) {
-    await this.db.runs.put(record);
+  async putRun(record: RunRecord, onto?: number) {
+    // One transaction for the look and the write: two tabs cannot both pass the check.
+    await this.db.transaction("rw", this.db.runs, async () => {
+      if (onto !== undefined) {
+        const stored = await this.db.runs.get(record.runId);
+        if (stored && stored.revision !== onto) throw new SaveConflictError(record.runId, stored.revision, onto);
+      }
+      await this.db.runs.put(record);
+    });
   }
   async deleteRun(runId: string) {
     await this.db.transaction("rw", [this.db.runs, this.db.checkpoints], async () => {

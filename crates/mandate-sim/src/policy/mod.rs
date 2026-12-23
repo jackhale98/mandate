@@ -302,6 +302,30 @@ impl PolicyInstance {
     pub fn active(&self) -> bool {
         matches!(self.status, PolicyStatus::Enacted | PolicyStatus::InEffect)
     }
+    /// The same law passed again: one template in one jurisdiction, or two
+    /// bills of one proposal (DEC-092).
+    pub fn same_law(&self, other: &PolicyInstance) -> bool {
+        self.id != other.id
+            && self.template == other.template
+            && self.at() == other.at()
+            && self.family.as_ref().map(|f| f.instance) == other.family.as_ref().map(|f| f.instance)
+    }
+    /// How far this law's programme already runs when it takes over from
+    /// `old` (0..1): what `old` had built, against what this one asks for,
+    /// so the effect neither drops nor jumps at the change.
+    fn taken_over(&self, old: &PolicyInstance) -> f32 {
+        let choices = |p: &PolicyInstance| p.family.as_ref().map(|f| f.choices.clone());
+        if choices(self) != choices(old) {
+            return 0.0;
+        }
+        let ratio = self
+            .params
+            .iter()
+            .filter(|(_, new)| **new != 0.0)
+            .map(|(k, new)| old.param(k) / new)
+            .fold(old.pilot_scale() / self.pilot_scale(), |a, b| a.pmin(b));
+        (old.progress as f64 * clamp(ratio, 0.0, 1.0)) as f32
+    }
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -327,6 +351,16 @@ pub struct PolicyState {
 impl PolicyState {
     pub fn get(&self, id: PolicyInstanceId) -> Option<&PolicyInstance> {
         self.instances.get(id.index())
+    }
+    /// The law on the books that `p` replaces once it starts ([`supersede`]):
+    /// the latest of its kind, enacted before it. A draft or a bill answers
+    /// for the day it passes.
+    pub fn replaces(&self, p: &PolicyInstance) -> Option<&PolicyInstance> {
+        let when = |x: &PolicyInstance| (x.enacted_on, x.id);
+        self.instances
+            .iter()
+            .filter(|o| o.active() && o.same_law(p) && (!p.active() || when(o) < when(p)))
+            .max_by_key(|o| when(o))
     }
     pub fn get_mut(&mut self, id: PolicyInstanceId) -> Option<&mut PolicyInstance> {
         self.instances.get_mut(id.index())
@@ -1876,8 +1910,31 @@ fn broker_standing(
     }
 }
 
+/// One law of a kind at a time: a law passed again replaces the one in force
+/// once its own money is there (until then the old one runs on). Its
+/// programme and its works carry over.
+fn supersede(st: &mut PolicyState, r: &Reads<'_>) {
+    let fin = r.finance();
+    for i in 0..st.instances.len() {
+        if !st.instances[i].active() || fin.funded_share(st.instances[i].id.0) <= 0.0 {
+            continue;
+        }
+        while let Some(old) = st.replaces(&st.instances[i]).map(|o| o.id) {
+            let (new, o) = (&st.instances[i], &st.instances[old.index()]);
+            let progress = new.progress.pmax(new.taken_over(o));
+            let id = new.id;
+            st.instances[i].progress = progress;
+            let o = &mut st.instances[old.index()];
+            o.status = PolicyStatus::Ended;
+            o.end_reason = Some(EndReason::Repealed);
+            works::hand_over(st, r.content, old, id);
+        }
+    }
+}
+
 /// Monthly: implementation progress, sunsets, awareness decay, attribution.
 pub fn implementation(st: &mut PolicyState, r: &Reads<'_>, out: &mut Outs<'_>) {
+    supersede(st, r);
     let fin = r.finance();
     let econ = r.economy();
     // Private starts last month in towns where a zoning law is in effect

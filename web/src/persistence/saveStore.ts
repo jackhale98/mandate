@@ -33,10 +33,23 @@ export interface RunPlayer {
 
 export type RunSummary = Omit<RunRecord, "bytes">;
 
+/** The stored run is not the one this writer is continuing: another tab has saved it since. */
+export class SaveConflictError extends Error {
+  constructor(runId: string, stored: number, onto: number) {
+    super(`run ${runId} is stored at revision ${stored}, not ${onto}`);
+    this.name = "SaveConflictError";
+  }
+}
+
 export interface SaveStore {
   listRuns(): Promise<RunSummary[]>;
   getRun(runId: string): Promise<RunRecord | undefined>;
-  putRun(record: RunRecord): Promise<void>;
+  /**
+   * Store a run. `onto`: the revision the writer last saw stored; when the stored run has moved on from it
+   * (another tab played it), nothing is written and the promise rejects with a `SaveConflictError`. Without it
+   * the record replaces whatever is there.
+   */
+  putRun(record: RunRecord, onto?: number): Promise<void>;
   deleteRun(runId: string): Promise<void>;
   /** Story-mode chapter checkpoints (DEC-008). */
   putCheckpoint(runId: string, revision: number, bytes: Uint8Array): Promise<void>;

@@ -2,7 +2,7 @@
 // view model from the engine; the engine stays authoritative.
 import { create } from "zustand";
 import { reducedMotion, useSettings } from "./settings";
-import { engine, expectKind } from "../engine/client";
+import { engine, engineFailed, expectKind } from "../engine/client";
 import type { OverviewView } from "../engine/protocol/OverviewView";
 import type { MapView } from "../engine/protocol/MapView";
 import type { ScenarioView } from "../engine/protocol/ScenarioView";
@@ -48,7 +48,8 @@ import type { RunModeDto } from "../engine/protocol/RunModeDto";
 import type { WorldSizeDto } from "../engine/protocol/WorldSizeDto";
 import { EMPTY_TRANSLATOR, Translator } from "../i18n/fluent";
 import { saveStore } from "../persistence/indexedDbStore";
-import { deviceId, randomHex, type RunSummary } from "../persistence/saveStore";
+import { SaveConflictError, deviceId, randomHex, type RunRecord, type RunSummary } from "../persistence/saveStore";
+import { encodeRunFile } from "../persistence/runFile";
 import { noteCommand, recordError } from "./reportStore";
 import { isWide, placeTab, readFolds, readMapScope, readNotebookTab, readPocketDocked, readPocketTab, readQuickMode, readRecentOpenings, rememberOpening, writeFolds, writeMapScope, writeNotebookTab, writePocketDocked, writePocketTab, writeQuickMode, type MapScope, type NotebookTab, type PocketSide, type PocketTab } from "./devicePrefs";
 import type { DraftView } from "../engine/protocol/DraftView";
@@ -138,11 +139,19 @@ interface ActiveRun {
   revision: number;
 }
 
+/**
+ * What is wrong with saving the running game: `failed` (the device refused it, for example for want of space; play
+ * goes on and every action tries again), `quitting` (the same, as the player leaves: what is not saved would be
+ * lost), `elsewhere` (another tab has played this run on: this one is behind and must not go on).
+ */
+export type SaveTrouble = "failed" | "quitting" | "elsewhere";
+
 interface GameState {
   screen: Screen;
   booting: boolean;
   busy: boolean;
   error: string | null;
+  saveTrouble: SaveTrouble | null;
   tr: Translator;
   overview: OverviewView | null;
   map: MapView | null;
@@ -435,6 +444,14 @@ interface GameState {
   /** The passage is over (or skipped once the engine has answered): what waited for it opens. */
   finishPassage(): void;
   saveAndQuit(): Promise<void>;
+  /** Try again to save the running game. */
+  retrySave(): Promise<void>;
+  /** The running game as its run file (`.mandate`), from the engine: for when it cannot be stored. */
+  runCopy(): Promise<{ name: string; text: string }>;
+  /** Back to the title with what is stored. */
+  quitUnsaved(): Promise<void>;
+  /** Put the save trouble's message away (it comes back if the next action cannot be saved either). */
+  dismissSaveTrouble(): void;
   continueRun(runId: string): Promise<void>;
   deleteRun(runId: string): Promise<void>;
   clearError(): void;
@@ -520,23 +537,22 @@ export const useGame = create<GameState>((set, get) => {
     })();
   }
 
-  /** Persist the running game as the run's next revision (Ironman: every turn). */
-  async function persist(status: "active" | "ended" = "active") {
-    const run = get().run;
-    if (!run) return;
+  /** The running game as the run's next revision. */
+  async function nextRecord(run: { runId: string; mode: RunModeDto; revision: number }, status: "active" | "ended"): Promise<RunRecord> {
     const store = saveStore();
     const revision = run.revision + 1;
     const bytes = await engine().exportSave({
       run_id: run.runId,
       revision,
       parent_revision: run.revision === 0 ? null : run.revision,
-      device_id: await deviceId(store),
+      // An id that cannot be read or kept does not stop a copy being made.
+      device_id: await deviceId(store).catch(() => randomHex(8)),
       saved_at: new Date().toISOString(),
       run_mode: run.mode,
     });
     const meta = await engine().readSaveMeta(bytes);
     const office = get().office;
-    await store.putRun({
+    return {
       runId: run.runId,
       mode: run.mode,
       status,
@@ -547,8 +563,46 @@ export const useGame = create<GameState>((set, get) => {
       name: get().town?.municipality,
       ...(office ? { player: { name: office.player.name, roleKey: office.player.role_key, home: office.player.municipality } } : {}),
       storyteller: get().overview?.storyteller_name_key,
+    };
+  }
+
+  let saving: Promise<unknown> = Promise.resolve();
+  /** Something has happened in the running game that is not stored. */
+  let unsaved = false;
+
+  /**
+   * Save the running game as the run's next revision (Ironman: every turn). Whether it is stored: a save that fails
+   * never stops the game (what the engine did is done, and the screen must show it); it raises `saveTrouble`. Only
+   * a failed engine throws. One at a time, so two saves of this tab never pass for two tabs.
+   */
+  function save(status: "active" | "ended" = "active"): Promise<boolean> {
+    unsaved = true;
+    const mine = saving.then(async () => {
+      const run = get().run;
+      if (!run) return true;
+      try {
+        const record = await nextRecord(run, status);
+        await saveStore().putRun(record, run.revision);
+        unsaved = false;
+        set({ run: { ...run, revision: record.revision }, saveTrouble: null });
+        return true;
+      } catch (e) {
+        if (engineFailed()) throw e;
+        recordError(`save: ${errText(e)}`);
+        set({ saveTrouble: e instanceof SaveConflictError ? "elsewhere" : "failed" });
+        return false;
+      }
     });
-    set({ run: { ...run, revision } });
+    saving = mine.catch(() => undefined);
+    return mine;
+  }
+
+  /** To the title screen, with the runs as they are stored. */
+  async function toTitle() {
+    unsaved = false;
+    clearRunSheets();
+    set({ ...RUN_MOMENT_RESET, screen: "title", overview: null, map: null, office: null, campaign: null, pocket: null, town: null, place: null, character: null, decision: null, story: null, termReview: null, skipSummary: null, recap: null, recapOpen: false, legacy: null, careerCard: null, stepAwayOpen: false, asks: null, promiseMenu: null, arc: null, talk: null, exchange: null, openPlace: null, interior: null, interiorPlace: null, pocketOpen: false, townMapOpen: false, view: "town", electionNight: false, passage: null, afterPassage: { electionNight: false }, run: null, saveTrouble: null });
+    await get().refreshRuns();
   }
 
   /** The town's own view of a location (a place, home, a neighbourhood's streets): what the walk's card names. */
@@ -612,6 +666,7 @@ export const useGame = create<GameState>((set, get) => {
     booting: true,
     busy: false,
     error: null,
+    saveTrouble: null,
     tr: EMPTY_TRANSLATOR,
     overview: null,
     map: null,
@@ -708,7 +763,7 @@ export const useGame = create<GameState>((set, get) => {
           // The run may have been saved or deleted while the worker read it.
           const now = await store.getRun(r.runId);
           if (!now || now.revision !== rec.revision) continue;
-          await store.putRun({ ...now, player: { name: s.player_name, roleKey: s.role_key, home: s.home } });
+          await store.putRun({ ...now, player: { name: s.player_name, roleKey: s.role_key, home: s.home } }, now.revision);
           changed = true;
         } catch {
           // A corrupt or too-new save: its row stays as it is.
@@ -733,7 +788,7 @@ export const useGame = create<GameState>((set, get) => {
         const overview = expectKind(body, "game_started");
         clearRunSheets();
         set({ ...RUN_MOMENT_RESET, overview, office: null, campaign: null, pocket: null, town: null, place: null, character: null, decision: null, story: null, termReview: null, skipSummary: null, recap: null, recapOpen: false, legacy: null, careerCard: null, stepAwayOpen: false, asks: null, promiseMenu: null, notebook: null, notebookFresh: [], people: null, arc: null, notebookQuery: null, talk: null, exchange: null, openPlace: null, interior: null, interiorPlace: null, view: "town", townMapOpen: false, run: { runId: randomHex(16), mode, revision: 0 }, screen: "game" });
-        await persist();
+        await save();
         await get().refreshDesk();
         idleWork();
       } catch (e) {
@@ -813,7 +868,7 @@ export const useGame = create<GameState>((set, get) => {
         rememberOpening(chosen.tag);
         clearRunSheets();
         set({ ...RUN_MOMENT_RESET, overview, office: null, campaign: null, pocket: null, town: null, place: null, character: null, decision: null, story: null, termReview: null, skipSummary: null, recap: null, recapOpen: false, legacy: null, careerCard: null, stepAwayOpen: false, asks: null, promiseMenu: null, notebook: null, notebookFresh: [], people: null, arc: null, notebookQuery: null, talk: null, exchange: null, openPlace: null, interior: null, interiorPlace: null, view: "town", townMapOpen: false, run: { runId: randomHex(16), mode: opts.mode, revision: 0 }, screen: "game", draft: null, draftOpts: null, draftSeed: null });
-        await persist();
+        await save();
         await get().refreshDesk();
         idleWork();
       } catch (e) {
@@ -920,7 +975,7 @@ export const useGame = create<GameState>((set, get) => {
         const applied = expectKind(body, "command_applied");
         // A full save after every action (about 90 ms). Nothing is ever replayed,
         // so an app update can never re-roll an outcome the player already saw.
-        await persist();
+        await save();
         const r = applied.result;
         // A verb whose result is a scene (EXCHANGE_SCENES §17: the interview, the town hall, a speech) names its run
         // and beat: the scene opens, and says what happened itself (no toast over it).
@@ -1189,7 +1244,7 @@ export const useGame = create<GameState>((set, get) => {
       noteCommand(cmd);
       try {
         await engine().request({ kind: "command", payload: cmd });
-        await persist();
+        await save();
         set({ termReview: expectKind(await engine().request({ kind: "query", payload: { type: "term_review" } }), "term_review") });
       } catch (e) {
         set({ error: errText(e) });
@@ -1217,7 +1272,7 @@ export const useGame = create<GameState>((set, get) => {
           // Let the screen paint and a Cancel tap land.
           await new Promise((r) => setTimeout(r, 0));
         }
-        await persist();
+        await save();
         const summary = expectKind(await engine().request({ kind: "query", payload: { type: "skip_summary" } }), "skip_summary");
         set({ skipSummary: summary, termReview: null, skipProgress: null });
         await get().refreshDesk();
@@ -1308,7 +1363,7 @@ export const useGame = create<GameState>((set, get) => {
         const card = expectKind(await engine().request({ kind: "query", payload: { type: "career_card" } }), "career_card");
         set({ careerCard: card });
         // The opening's rating is kept in the run file once measured.
-        if (card) await persist("ended");
+        if (card) await save("ended");
       } catch (e) {
         set({ error: errText(e) });
       } finally {
@@ -1327,7 +1382,7 @@ export const useGame = create<GameState>((set, get) => {
       noteCommand({ type: "step_away" });
       try {
         const applied = expectKind(await engine().request({ kind: "command", payload: { type: "step_away" } }), "command_applied");
-        await persist("ended");
+        await save("ended");
         // Whatever was open (a scene, a talk, a sheet) closes: the run is over.
         useScene.getState().close();
         set({ overview: applied.overview, stepAwayOpen: false, toast: null, decision: null, character: null, talk: null, talkTo: null, exchange: null, openPlace: null, place: null, interior: null, interiorPlace: null, termReview: null, skipSummary: null, recap: null, recapOpen: false, promiseMenu: null, story: null, arc: null, pocketOpen: false, townMapOpen: false });
@@ -1351,7 +1406,7 @@ export const useGame = create<GameState>((set, get) => {
         const overview = expectKind(await engine().request({ kind: "start_from_code", payload: { code } }), "game_started");
         clearRunSheets();
         set({ ...RUN_MOMENT_RESET, overview, office: null, campaign: null, pocket: null, town: null, place: null, character: null, decision: null, story: null, termReview: null, skipSummary: null, recap: null, recapOpen: false, legacy: null, careerCard: null, stepAwayOpen: false, asks: null, promiseMenu: null, notebook: null, notebookFresh: [], people: null, arc: null, notebookQuery: null, talk: null, exchange: null, openPlace: null, interior: null, interiorPlace: null, view: "town", townMapOpen: false, run: { runId: randomHex(16), mode, revision: 0 }, screen: "game" });
-        await persist();
+        await save();
         await get().refreshDesk();
       } catch (e) {
         set({ error: errText(e) });
@@ -1479,7 +1534,7 @@ export const useGame = create<GameState>((set, get) => {
         // A command like any other: the overview (and its state hash) moves with it.
         const applied = expectKind(await engine().request({ kind: "command", payload: { type: "notebook_seen" } }), "command_applied");
         set({ overview: applied.overview });
-        await persist();
+        await save();
         const [pocket, notebook] = await Promise.all([q({ type: "pocket" }), q({ type: "notebook" })]);
         set({ pocket: expectKind(pocket, "pocket"), notebook: expectKind(notebook, "notebook") });
       } catch (e) {
@@ -1605,7 +1660,7 @@ export const useGame = create<GameState>((set, get) => {
       try {
         const body = await engine().request({ kind: "command", payload: { type: "end_turn" } });
         set({ overview: expectKind(body, "command_applied").overview, toast: null });
-        await persist();
+        await save();
         const before = get().campaign?.last_election?.day_number ?? null;
         await get().refreshDesk();
         const after = get().campaign;
@@ -1647,10 +1702,13 @@ export const useGame = create<GameState>((set, get) => {
     async saveAndQuit() {
       set({ busy: true });
       try {
-        await persist();
-        clearRunSheets();
-        set({ ...RUN_MOMENT_RESET, screen: "title", overview: null, map: null, office: null, campaign: null, pocket: null, town: null, place: null, character: null, decision: null, story: null, termReview: null, skipSummary: null, recap: null, recapOpen: false, legacy: null, careerCard: null, stepAwayOpen: false, asks: null, promiseMenu: null, arc: null, talk: null, exchange: null, openPlace: null, interior: null, interiorPlace: null, pocketOpen: false, townMapOpen: false, view: "town", electionNight: false, passage: null, afterPassage: { electionNight: false }, run: null });
-        await get().refreshRuns();
+        // Every action saves: when the last one did, a failure now loses nothing.
+        const pending = unsaved;
+        if (await save()) await toTitle();
+        else if (get().saveTrouble === "failed") {
+          if (pending) set({ saveTrouble: "quitting" });
+          else await toTitle();
+        }
       } catch (e) {
         set({ error: errText(e) });
       } finally {
@@ -1664,8 +1722,9 @@ export const useGame = create<GameState>((set, get) => {
         const rec = await saveStore().getRun(runId);
         if (!rec) throw new Error("Save not found");
         const overview = await engine().importSave(rec.bytes);
+        unsaved = false;
         clearRunSheets();
-        set({ ...RUN_MOMENT_RESET, overview, map: null, office: null, campaign: null, pocket: null, town: null, place: null, character: null, decision: null, story: null, termReview: null, skipSummary: null, recap: null, recapOpen: false, legacy: null, careerCard: null, stepAwayOpen: false, asks: null, promiseMenu: null, notebook: null, notebookFresh: [], people: null, arc: null, notebookQuery: null, talk: null, exchange: null, openPlace: null, interior: null, interiorPlace: null, view: "town", townMapOpen: false, run: { runId, mode: rec.mode, revision: rec.revision }, screen: "game" });
+        set({ ...RUN_MOMENT_RESET, overview, map: null, office: null, campaign: null, pocket: null, town: null, place: null, character: null, decision: null, story: null, termReview: null, skipSummary: null, recap: null, recapOpen: false, legacy: null, careerCard: null, stepAwayOpen: false, asks: null, promiseMenu: null, notebook: null, notebookFresh: [], people: null, arc: null, notebookQuery: null, talk: null, exchange: null, openPlace: null, interior: null, interiorPlace: null, view: "town", townMapOpen: false, run: { runId, mode: rec.mode, revision: rec.revision }, saveTrouble: null, screen: "game" });
         await get().refreshDesk();
         idleWork();
       } catch (e) {
@@ -1678,6 +1737,32 @@ export const useGame = create<GameState>((set, get) => {
     async deleteRun(runId) {
       await saveStore().deleteRun(runId);
       await get().refreshRuns();
+    },
+
+    async retrySave() {
+      if (get().busy || !get().run) return;
+      set({ busy: true });
+      try {
+        await save(get().overview?.act?.ended_key ? "ended" : "active");
+      } catch (e) {
+        set({ error: errText(e) });
+      } finally {
+        set({ busy: false });
+      }
+    },
+
+    async runCopy() {
+      const run = get().run;
+      if (!run) throw new Error("No game is open");
+      return encodeRunFile(await nextRecord(run, get().overview?.act?.ended_key ? "ended" : "active"), __APP_VERSION__);
+    },
+
+    async quitUnsaved() {
+      await toTitle();
+    },
+
+    dismissSaveTrouble() {
+      set({ saveTrouble: null });
     },
 
     clearError() {
