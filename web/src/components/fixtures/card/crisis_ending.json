@@ -1,7 +1,7 @@
 {
   "unfinished": true,
-  "name": "Milo Bakrby",
-  "party": "Liberty Front",
+  "name": "Ida Lark",
+  "party": "Family Alliance",
   "town": "Oakermoor",
   "world": {
     "size": "small",
@@ -28,14 +28,14 @@
         "name": "Oakermoor",
         "name_key": "jurisdiction-municipality"
       },
-      "constituency_number": 5,
+      "constituency_number": 7,
       "label_key": "body-council",
       "role_key": "role-councillor"
     },
     "rating": {
       "plays": 4,
-      "wins": 2,
-      "win_pm": 500,
+      "wins": 3,
+      "win_pm": 750,
       "on_ballot": 4,
       "rated_on": {
         "day_number": 737300,
@@ -45,19 +45,19 @@
       },
       "facts": [
         {
-          "factor": "valence",
-          "key": "factor-valence",
-          "margin_pm": -85
+          "factor": "party",
+          "key": "factor-party",
+          "margin_pm": 252
         },
         {
           "factor": "shock",
           "key": "factor-shock",
-          "margin_pm": 72
+          "margin_pm": -99
         },
         {
-          "factor": "record",
-          "key": "factor-record",
-          "margin_pm": -55
+          "factor": "issues",
+          "key": "factor-issues",
+          "margin_pm": -80
         }
       ]
     }
@@ -73,44 +73,122 @@
       "name": "Oakermoor",
       "name_key": "jurisdiction-municipality"
     },
-    "constituency_number": 5,
+    "constituency_number": 7,
     "label_key": "body-council",
     "role_key": "role-councillor"
   },
-  "days_served": 91,
-  "years_tenths": 2,
+  "days_served": 119,
+  "years_tenths": 3,
   "decisions": [],
   "arcs": [
+    {
+      "title": {
+        "key": "arc-plant",
+        "args": {
+          "chamber_key": "talk-body-council",
+          "crisis_key": "crisis-plant_closure",
+          "day": "1",
+          "founded": "1916",
+          "hall": "Parkgate",
+          "hood": "Parkgate",
+          "industry_key": "industry-metals",
+          "jobs": "1703",
+          "month_key": "month-2",
+          "nation_chamber_key": "talk-body-house",
+          "nation_office_key": "talk-office-president",
+          "office_key": "talk-office-mayor",
+          "owner": "Halle Nash",
+          "owner_role_key": "occupation-plant_manager",
+          "place": "Oakermoor",
+          "plant_key": "plant-name-family",
+          "player": "Ida Lark",
+          "product_key": "product-steel",
+          "region": "Hestamere",
+          "region_chamber_key": "talk-body-regional-assembly",
+          "region_office_key": "talk-office-governor",
+          "site": "Parkgate",
+          "stem": "Thorne",
+          "steward": "Flora Crane",
+          "steward_role_key": "occupation-shop_steward",
+          "town": "Oakermoor",
+          "weeks": "61",
+          "works_key": "works-steelworks",
+          "year": "2019"
+        }
+      },
+      "text": {
+        "key": "legacy-arc-plant-reprieved",
+        "args": {
+          "chamber_key": "talk-body-council",
+          "crisis_key": "crisis-plant_closure",
+          "day": "1",
+          "founded": "1916",
+          "hall": "Parkgate",
+          "hood": "Parkgate",
+          "industry_key": "industry-metals",
+          "jobs": "1703",
+          "month_key": "month-2",
+          "nation_chamber_key": "talk-body-house",
+          "nation_office_key": "talk-office-president",
+          "office_key": "talk-office-mayor",
+          "owner": "Halle Nash",
+          "owner_role_key": "occupation-plant_manager",
+          "place": "Oakermoor",
+          "plant_key": "plant-name-family",
+          "player": "Ida Lark",
+          "product_key": "product-steel",
+          "region": "Hestamere",
+          "region_chamber_key": "talk-body-regional-assembly",
+          "region_office_key": "talk-office-governor",
+          "site": "Parkgate",
+          "stem": "Thorne",
+          "steward": "Flora Crane",
+          "steward_role_key": "occupation-shop_steward",
+          "town": "Oakermoor",
+          "weeks": "61",
+          "works_key": "works-steelworks",
+          "year": "2019"
+        }
+      },
+      "on": {
+        "day_number": 737394,
+        "year": 2020,
+        "month": 4,
+        "day": 5
+      },
+      "under_way": false,
+      "crisis": null
+    },
     {
       "title": {
         "key": "arc-layoffs",
         "args": {
           "chamber_key": "talk-body-council",
-          "clock_day": "23",
-          "clock_month_key": "month-3",
+          "clock_day": "21",
+          "clock_month_key": "month-8",
           "club": "Parkgate",
           "crisis_key": "crisis-plant_closure",
           "crisis_told": "crisis.plant_closure",
           "day": "1",
           "hood": "Parkgate",
-          "member": "Fen Yarrow",
+          "member": "Mateo Westwell",
           "member_cast": "yes",
           "member_role_key": "role-councillor",
-          "month_key": "month-10",
+          "month_key": "month-9",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
           "owner": "Enzo Halewood",
           "owner_role_key": "occupation-business_leader",
           "place": "Oakermoor",
-          "player": "Milo Bakrby",
+          "player": "Ida Lark",
           "region": "Hestamere",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
-          "steward": "Nell Gray",
+          "steward": "Nell Bracken",
           "steward_role_key": "occupation-union_steward",
           "town": "Oakermoor",
-          "weeks": "24",
+          "weeks": "32",
           "year": "2019"
         }
       },
@@ -118,39 +196,39 @@
         "key": "legacy-arc-layoffs-answered",
         "args": {
           "chamber_key": "talk-body-council",
-          "clock_day": "23",
-          "clock_month_key": "month-3",
+          "clock_day": "21",
+          "clock_month_key": "month-8",
           "club": "Parkgate",
           "crisis_key": "crisis-plant_closure",
           "crisis_told": "crisis.plant_closure",
           "day": "1",
           "hood": "Parkgate",
-          "member": "Fen Yarrow",
+          "member": "Mateo Westwell",
           "member_cast": "yes",
           "member_role_key": "role-councillor",
-          "month_key": "month-10",
+          "month_key": "month-9",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
           "owner": "Enzo Halewood",
           "owner_role_key": "occupation-business_leader",
           "place": "Oakermoor",
-          "player": "Milo Bakrby",
+          "player": "Ida Lark",
           "region": "Hestamere",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
-          "steward": "Nell Gray",
+          "steward": "Nell Bracken",
           "steward_role_key": "occupation-union_steward",
           "town": "Oakermoor",
-          "weeks": "24",
+          "weeks": "32",
           "year": "2019"
         }
       },
       "on": {
-        "day_number": 737381,
+        "day_number": 737408,
         "year": 2020,
-        "month": 3,
-        "day": 23
+        "month": 4,
+        "day": 19
       },
       "under_way": false,
       "crisis": {
@@ -160,84 +238,158 @@
     },
     {
       "title": {
-        "key": "arc-plant",
+        "key": "arc-favour",
         "args": {
           "chamber_key": "talk-body-council",
-          "closes_day": "1",
-          "closes_month_key": "month-9",
-          "closes_year": "2020",
+          "colleague": "Abel Wadewell",
+          "colleague_cast": "yes",
+          "colleague_role_key": "role-councillor",
+          "creditor": "Cass Varga",
+          "creditor_role_key": "role-councillor",
           "crisis_key": "crisis-plant_closure",
-          "day": "1",
-          "founded": "1916",
-          "hall": "Parkgate",
-          "hood": "Parkgate",
-          "industry_key": "industry-metals",
-          "jobs": "1691",
-          "month_key": "month-2",
+          "day": "5",
+          "month_key": "month-4",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
-          "owner": "Halle Nash",
-          "owner_role_key": "occupation-plant_manager",
+          "other": "Mateo Westwell",
+          "other_cast": "yes",
+          "other_role_key": "role-councillor",
           "place": "Oakermoor",
-          "plant_key": "plant-name-family",
-          "player": "Milo Bakrby",
-          "product_key": "product-steel",
+          "player": "Ida Lark",
           "region": "Hestamere",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
-          "site": "Parkgate",
-          "stem": "Thorne",
-          "steward": "Flora Crane",
-          "steward_role_key": "occupation-shop_steward",
+          "table": "Oakermoor",
           "town": "Oakermoor",
-          "weeks": "59",
-          "works_key": "works-steelworks",
-          "year": "2019"
+          "weeks": "2",
+          "year": "2020"
         }
       },
       "text": {
-        "key": "arc-plant-notice",
+        "key": "arc-favour-debt",
         "args": {
           "chamber_key": "talk-body-council",
-          "closes_day": "1",
-          "closes_month_key": "month-9",
-          "closes_year": "2020",
+          "colleague": "Abel Wadewell",
+          "colleague_cast": "yes",
+          "colleague_role_key": "role-councillor",
+          "creditor": "Cass Varga",
+          "creditor_role_key": "role-councillor",
+          "crisis_key": "crisis-plant_closure",
+          "day": "5",
+          "month_key": "month-4",
+          "nation_chamber_key": "talk-body-house",
+          "nation_office_key": "talk-office-president",
+          "office_key": "talk-office-mayor",
+          "other": "Mateo Westwell",
+          "other_cast": "yes",
+          "other_role_key": "role-councillor",
+          "place": "Oakermoor",
+          "player": "Ida Lark",
+          "region": "Hestamere",
+          "region_chamber_key": "talk-body-regional-assembly",
+          "region_office_key": "talk-office-governor",
+          "table": "Oakermoor",
+          "town": "Oakermoor",
+          "weeks": "2",
+          "year": "2020"
+        }
+      },
+      "on": {
+        "day_number": 737394,
+        "year": 2020,
+        "month": 4,
+        "day": 5
+      },
+      "under_way": true,
+      "crisis": null
+    },
+    {
+      "title": {
+        "key": "arc-strike",
+        "args": {
+          "chamber_key": "talk-body-council",
+          "clock_day": "30",
+          "clock_month_key": "month-5",
           "crisis_key": "crisis-plant_closure",
           "day": "1",
-          "founded": "1916",
+          "founded": "2017",
           "hall": "Parkgate",
           "hood": "Parkgate",
-          "industry_key": "industry-metals",
-          "jobs": "1691",
+          "industry_key": "industry-food_processing",
+          "jobs": "58",
+          "manager": "Bea Westwell",
+          "manager_role_key": "occupation-plant_manager",
           "month_key": "month-2",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
-          "owner": "Halle Nash",
-          "owner_role_key": "occupation-plant_manager",
+          "official": "Ursel Kemper",
+          "official_cast": "yes",
+          "official_role_key": "role-mayor",
           "place": "Oakermoor",
-          "plant_key": "plant-name-family",
-          "player": "Milo Bakrby",
-          "product_key": "product-steel",
+          "plant_key": "plant-name-word",
+          "player": "Ida Lark",
+          "product_key": "product-dairy",
           "region": "Hestamere",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
-          "site": "Parkgate",
-          "stem": "Thorne",
-          "steward": "Flora Crane",
+          "stem": "Phoenix",
+          "steward": "Hedda Stoneley",
           "steward_role_key": "occupation-shop_steward",
           "town": "Oakermoor",
-          "weeks": "59",
-          "works_key": "works-steelworks",
-          "year": "2019"
+          "union_share": "57",
+          "weeks": "11",
+          "works": "Parkgate",
+          "works_key": "works-creamery",
+          "year": "2020"
+        }
+      },
+      "text": {
+        "key": "arc-strike-claim",
+        "args": {
+          "chamber_key": "talk-body-council",
+          "clock_day": "30",
+          "clock_month_key": "month-5",
+          "crisis_key": "crisis-plant_closure",
+          "day": "1",
+          "founded": "2017",
+          "hall": "Parkgate",
+          "hood": "Parkgate",
+          "industry_key": "industry-food_processing",
+          "jobs": "58",
+          "manager": "Bea Westwell",
+          "manager_role_key": "occupation-plant_manager",
+          "month_key": "month-2",
+          "nation_chamber_key": "talk-body-house",
+          "nation_office_key": "talk-office-president",
+          "office_key": "talk-office-mayor",
+          "official": "Ursel Kemper",
+          "official_cast": "yes",
+          "official_role_key": "role-mayor",
+          "place": "Oakermoor",
+          "plant_key": "plant-name-word",
+          "player": "Ida Lark",
+          "product_key": "product-dairy",
+          "region": "Hestamere",
+          "region_chamber_key": "talk-body-regional-assembly",
+          "region_office_key": "talk-office-governor",
+          "stem": "Phoenix",
+          "steward": "Hedda Stoneley",
+          "steward_role_key": "occupation-shop_steward",
+          "town": "Oakermoor",
+          "union_share": "57",
+          "weeks": "11",
+          "works": "Parkgate",
+          "works_key": "works-creamery",
+          "year": "2020"
         }
       },
       "on": {
-        "day_number": 737303,
+        "day_number": 737408,
         "year": 2020,
-        "month": 1,
-        "day": 4
+        "month": 4,
+        "day": 19
       },
       "under_way": true,
       "crisis": null
@@ -250,10 +402,10 @@
     "text_key": "ending-stepped_away-text",
     "tone": "neutral",
     "date": {
-      "day_number": 737391,
+      "day_number": 737419,
       "year": 2020,
       "month": 4,
-      "day": 2
+      "day": 30
     },
     "facts": [
       {
@@ -286,17 +438,17 @@
       "decisions": "0",
       "elections_won": "0",
       "laws_passed": "0",
-      "months": "3",
+      "months": "4",
       "posts_held": "1",
       "span": "months",
       "years": "0"
     }
   },
   "ended_on": {
-    "day_number": 737391,
+    "day_number": 737419,
     "year": 2020,
     "month": 4,
-    "day": 2
+    "day": 30
   },
   "ended_posts": [
     {
@@ -309,7 +461,7 @@
         "name": "Oakermoor",
         "name_key": "jurisdiction-municipality"
       },
-      "constituency_number": 5,
+      "constituency_number": 7,
       "label_key": "body-council",
       "role_key": "role-councillor"
     }
@@ -320,6 +472,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.U.S0.-.B2GE.BR43.-.3TA51.C7D",
-  "build": "0.1.0 · 19dae1cf"
+  "code": "M1.U.S0.-.B2GE.BR43.-.Q17XC.SIE",
+  "build": "0.1.0 · ab6709e4"
 }

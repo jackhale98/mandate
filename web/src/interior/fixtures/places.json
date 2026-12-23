@@ -7,8 +7,8 @@
       },
       "kind_key": "community_centre",
       "name": "",
-      "neighborhood": 103,
-      "neighborhood_name": "Bridgegate"
+      "neighborhood": 100,
+      "neighborhood_name": "Foundrytown"
     },
     "here": true,
     "plant": null,
@@ -18,7 +18,7 @@
         "late_night": false,
         "slots": 1,
         "health": 1.0,
-        "risk": 0.1622895216005918,
+        "risk": 0.18298918247021076,
         "shady": null
       }
     ],
@@ -31,10 +31,21 @@
     "newspaper": null,
     "people": [
       {
-        "id": 1295,
+        "id": 1358,
         "ambient_slot": null,
-        "name": "Mina Sallow",
+        "name": "Odile Zellerfield",
         "role_key": "occupation-organiser",
+        "tier": "named",
+        "level": "heard",
+        "rumoured": false,
+        "can_talk": true,
+        "has_news": false
+      },
+      {
+        "id": 1359,
+        "ambient_slot": null,
+        "name": "Halle Birch",
+        "role_key": "occupation-clergy",
         "tier": "named",
         "level": "heard",
         "rumoured": false,
@@ -43,6 +54,7 @@
       }
     ],
     "here_as": [
+      "works",
       "works"
     ],
     "interior": {
@@ -917,12 +929,12 @@
         "place": 145
       },
       "kind_key": "news_office",
-      "name": "The Belenmouth Post",
-      "neighborhood": 99,
-      "neighborhood_name": "Belenmouth",
+      "name": "The Pellholm Herald",
+      "neighborhood": 98,
+      "neighborhood_name": "Pellholm",
       "neighborhood_key": "ui-hood-centre",
       "neighborhood_args": {
-        "centre_town": "Belenmouth"
+        "centre_town": "Pellholm"
       }
     },
     "here": true,
@@ -936,9 +948,9 @@
         "risk": 0.1699999928474426,
         "shady": null,
         "with": {
-          "id": 1296,
+          "id": 1360,
           "ambient_slot": null,
-          "name": "Amara Hartwood",
+          "name": "Tess Kaderwell",
           "role_key": "occupation-editor",
           "tier": "principal",
           "level": "heard",
@@ -971,9 +983,9 @@
           "unavailable_key": null
         },
         "with": {
-          "id": 1296,
+          "id": 1360,
           "ambient_slot": null,
-          "name": "Amara Hartwood",
+          "name": "Tess Kaderwell",
           "role_key": "occupation-editor",
           "tier": "principal",
           "level": "heard",
@@ -1013,26 +1025,26 @@
         {
           "id": 8,
           "name_key": "outlet-local_paper",
-          "place": "The Belenmouth Post",
+          "place": "The Pellholm Herald",
           "kind": "town",
           "credibility": "medium"
         },
         {
-          "id": 28,
+          "id": 27,
           "name_key": "outlet-regional_paper",
-          "place": "Ferrmark",
+          "place": "Valevale",
           "kind": "region",
           "credibility": "high"
         },
         {
-          "id": 33,
+          "id": 31,
           "name_key": "outlet-national_broadcaster",
           "place": "",
           "kind": "nation",
           "credibility": "high"
         },
         {
-          "id": 34,
+          "id": 32,
           "name_key": "outlet-social",
           "place": "",
           "kind": "social",
@@ -1043,9 +1055,9 @@
     },
     "people": [
       {
-        "id": 1296,
+        "id": 1360,
         "ambient_slot": null,
-        "name": "Amara Hartwood",
+        "name": "Tess Kaderwell",
         "role_key": "occupation-editor",
         "tier": "principal",
         "level": "heard",
@@ -1054,9 +1066,9 @@
         "has_news": false
       },
       {
-        "id": 1297,
+        "id": 1361,
         "ambient_slot": null,
-        "name": "Teo Farrowley",
+        "name": "Felix Grayer",
         "role_key": "occupation-journalist",
         "tier": "named",
         "level": "heard",
@@ -1739,11 +1751,11 @@
       },
       "kind_key": "party_office",
       "name": "",
-      "neighborhood": 99,
-      "neighborhood_name": "Belenmouth",
+      "neighborhood": 98,
+      "neighborhood_name": "Pellholm",
       "neighborhood_key": "ui-hood-centre",
       "neighborhood_args": {
-        "centre_town": "Belenmouth"
+        "centre_town": "Pellholm"
       }
     },
     "here": true,
@@ -1757,9 +1769,9 @@
         "risk": null,
         "shady": null,
         "with": {
-          "id": 1290,
+          "id": 1354,
           "ambient_slot": null,
-          "name": "Farah Moreauley",
+          "name": "Nico Leachson",
           "role_key": "occupation-party_chair",
           "tier": "principal",
           "level": "heard",
@@ -1777,9 +1789,9 @@
         "risk": null,
         "shady": null,
         "with": {
-          "id": 1290,
+          "id": 1354,
           "ambient_slot": null,
-          "name": "Farah Moreauley",
+          "name": "Nico Leachson",
           "role_key": "occupation-party_chair",
           "tier": "principal",
           "level": "heard",
@@ -1813,17 +1825,17 @@
     "budget": null,
     "internal_poll": {
       "race": null,
-      "ward_awareness": 0.28487228887444116,
-      "ward_approval": 0.08418568848421559,
+      "ward_awareness": 0.30738265263358905,
+      "ward_approval": 0.10141483028640427,
       "margin": 0.03
     },
     "overheard": null,
     "newspaper": null,
     "people": [
       {
-        "id": 1290,
+        "id": 1354,
         "ambient_slot": null,
-        "name": "Farah Moreauley",
+        "name": "Nico Leachson",
         "role_key": "occupation-party_chair",
         "tier": "principal",
         "level": "heard",
@@ -1832,7 +1844,7 @@
         "has_news": false
       },
       {
-        "id": 1298,
+        "id": 1362,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-business_leader",
@@ -1843,7 +1855,7 @@
         "has_news": false
       },
       {
-        "id": 1300,
+        "id": 1364,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-plant_manager",
@@ -1854,7 +1866,7 @@
         "has_news": false
       },
       {
-        "id": 1301,
+        "id": 1600,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-plant_manager",
@@ -1865,11 +1877,22 @@
         "has_news": false
       },
       {
-        "id": 1542,
+        "id": 1613,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-plant_manager",
         "tier": "principal",
+        "level": "unknown",
+        "rumoured": false,
+        "can_talk": true,
+        "has_news": false
+      },
+      {
+        "id": 1691,
+        "ambient_slot": null,
+        "name": "",
+        "role_key": "occupation-hotel_manager",
+        "tier": "named",
         "level": "unknown",
         "rumoured": false,
         "can_talk": true,
@@ -1878,6 +1901,7 @@
     ],
     "here_as": [
       "presiding",
+      "visitor",
       "visitor",
       "visitor",
       "visitor",
@@ -2500,8 +2524,8 @@
       },
       "kind_key": "union_hall",
       "name": "",
-      "neighborhood": 101,
-      "neighborhood_name": "Orchardend"
+      "neighborhood": 99,
+      "neighborhood_name": "Castle Hill"
     },
     "here": true,
     "plant": null,
@@ -2539,32 +2563,33 @@
     "budget": null,
     "internal_poll": null,
     "overheard": {
-      "neighborhood": 101,
-      "neighborhood_name": "Orchardend",
+      "neighborhood": 99,
+      "neighborhood_name": "Castle Hill",
       "lines": [
         {
-          "id": "overheard.young_leaving.grandchildren",
-          "key": "heard-young-grandchildren",
+          "id": "overheard.environment.weir",
+          "key": "heard-environment-weir",
           "args": {
-            "hood": "Orchardend",
-            "town": "Belenmouth"
+            "hood": "Castle Hill",
+            "town": "Pellholm"
           }
         },
         {
-          "id": "overheard.rival.idle",
-          "key": "heard-rival-idle",
+          "id": "overheard.broker.say_so",
+          "key": "heard-broker-say-so",
           "args": {
-            "hood": "Orchardend",
-            "rival": "Ursel Galloway",
-            "town": "Belenmouth"
+            "broker": "Gwen Bakr",
+            "hood": "Castle Hill",
+            "town": "Pellholm"
           }
         },
         {
-          "id": "overheard.environment.air",
-          "key": "heard-environment-air",
+          "id": "overheard.tip.back_room",
+          "key": "heard-tip-back-room",
           "args": {
-            "hood": "Orchardend",
-            "town": "Belenmouth"
+            "broker": "Gwen Bakr",
+            "hood": "Castle Hill",
+            "town": "Pellholm"
           }
         }
       ]
@@ -2572,9 +2597,9 @@
     "newspaper": null,
     "people": [
       {
-        "id": 1299,
+        "id": 1363,
         "ambient_slot": null,
-        "name": "Sana Rasku",
+        "name": "Keir Quinter",
         "role_key": "occupation-union_steward",
         "tier": "principal",
         "level": "known",
@@ -2583,7 +2608,7 @@
         "has_news": false
       },
       {
-        "id": 1624,
+        "id": 1689,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-shop_steward",
@@ -2594,7 +2619,7 @@
         "has_news": false
       },
       {
-        "id": 1761,
+        "id": 1690,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-shop_steward",

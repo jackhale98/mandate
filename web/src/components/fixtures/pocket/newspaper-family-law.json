@@ -50,7 +50,7 @@
         "framing": "straight",
         "hood": "Green Hill",
         "industry_key": "industry-metals",
-        "name": "Rolf Vargafield",
+        "name": "Petra Bakr",
         "no": "2",
         "owner": "Enzo Marsh",
         "plant_key": "plant-name-word",
@@ -64,7 +64,7 @@
       "framing": "straight",
       "about_you": true,
       "text_key": "story-work-law-voted",
-      "event": 3650
+      "event": 3668
     }
   ]
 }

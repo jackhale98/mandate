@@ -3,10 +3,10 @@
     {
       "about_you": true,
       "args": {
-        "framing": "hostile",
-        "name": "Rolf Vargafield",
+        "framing": "straight",
+        "name": "Petra Bakr",
         "no": "0",
-        "policy_key": "policy-transit",
+        "policy_key": "policy-upzoning",
         "town": "Mireenwick",
         "yes": "7"
       },
@@ -16,10 +16,10 @@
         "month": 11,
         "year": 2020
       },
-      "event": 4186,
-      "framing": "hostile",
+      "event": 4216,
+      "framing": "straight",
       "headline_key": "headline-work-law-sponsored",
-      "id": 114,
+      "id": 138,
       "outlet": {
         "credibility": "high",
         "id": 26,
@@ -32,58 +32,10 @@
     {
       "about_you": true,
       "args": {
-        "bill_key": "policy-transit",
-        "name": "Rolf Vargafield",
-        "town": "Mireenwick"
-      },
-      "date": {
-        "day": 15,
-        "day_number": 737618,
-        "month": 11,
-        "year": 2020
-      },
-      "framing": "sympathetic",
-      "headline_key": "headline-statement-bill",
-      "id": 113,
-      "outlet": {
-        "credibility": "high",
-        "id": 8,
-        "kind": "town",
-        "name_key": "outlet-local_paper",
-        "place": "The Mireenwick Chronicle"
-      }
-    },
-    {
-      "about_you": true,
-      "args": {
-        "bill_key": "policy-transit",
-        "name": "Rolf Vargafield",
-        "town": "Mireenwick"
-      },
-      "date": {
-        "day": 15,
-        "day_number": 737618,
-        "month": 11,
-        "year": 2020
-      },
-      "framing": "sympathetic",
-      "headline_key": "headline-statement-bill",
-      "id": 112,
-      "outlet": {
-        "credibility": "high",
-        "id": 8,
-        "kind": "town",
-        "name_key": "outlet-local_paper",
-        "place": "The Mireenwick Chronicle"
-      }
-    },
-    {
-      "about_you": true,
-      "args": {
         "framing": "sympathetic",
-        "name": "Rolf Vargafield",
+        "name": "Petra Bakr",
         "no": "0",
-        "policy_key": "policy-transit",
+        "policy_key": "policy-upzoning",
         "town": "Mireenwick",
         "yes": "7"
       },
@@ -93,10 +45,10 @@
         "month": 11,
         "year": 2020
       },
-      "event": 4186,
+      "event": 4216,
       "framing": "sympathetic",
       "headline_key": "headline-work-law-sponsored",
-      "id": 111,
+      "id": 137,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -111,7 +63,7 @@
       "args": {
         "asker": "Ewan Leachfield",
         "framing": "sympathetic",
-        "name": "Rolf Vargafield",
+        "name": "Petra Bakr",
         "town": "Mireenwick"
       },
       "date": {
@@ -120,10 +72,10 @@
         "month": 11,
         "year": 2020
       },
-      "event": 3888,
+      "event": 3885,
       "framing": "sympathetic",
       "headline_key": "headline-sift-promise-reelected",
-      "id": 110,
+      "id": 136,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -145,10 +97,10 @@
         "month": 11,
         "year": 2020
       },
-      "event": 4153,
+      "event": 4178,
       "framing": "straight",
-      "headline_key": "headline-player-elected",
-      "id": 105,
+      "headline_key": "headline-councillor-elected",
+      "id": 128,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -169,10 +121,10 @@
         "month": 11,
         "year": 2020
       },
-      "event": 4152,
+      "event": 4177,
       "framing": "straight",
       "headline_key": "headline-councillor-elected",
-      "id": 104,
+      "id": 127,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -193,10 +145,10 @@
         "month": 11,
         "year": 2020
       },
-      "event": 4151,
+      "event": 4176,
       "framing": "straight",
       "headline_key": "headline-mayor-elected",
-      "id": 103,
+      "id": 126,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -208,8 +160,8 @@
     {
       "about_you": true,
       "args": {
-        "bill_key": "policy-transit",
-        "name": "Rolf Vargafield",
+        "bill_key": "policy-upzoning",
+        "name": "Petra Bakr",
         "town": "Mireenwick"
       },
       "date": {
@@ -220,7 +172,87 @@
       },
       "framing": "sympathetic",
       "headline_key": "headline-statement-bill",
-      "id": 99,
+      "id": 121,
+      "outlet": {
+        "credibility": "high",
+        "id": 8,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Mireenwick Chronicle"
+      }
+    },
+    {
+      "about_you": false,
+      "args": {
+        "factor": "competitiveness",
+        "industry_key": "industry-metals",
+        "jobs": "356",
+        "month_key": "month-4",
+        "plant_key": "plant-name-place",
+        "product_key": "product-steel",
+        "stem": "Mireenwick",
+        "town": "Mireenwick",
+        "works_key": "works-steelworks",
+        "year": "2021"
+      },
+      "date": {
+        "day": 1,
+        "day_number": 737604,
+        "month": 11,
+        "year": 2020
+      },
+      "event": 4160,
+      "framing": "straight",
+      "headline_key": "headline-plant-threatened",
+      "id": 120,
+      "outlet": {
+        "credibility": "high",
+        "id": 8,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Mireenwick Chronicle"
+      }
+    },
+    {
+      "about_you": true,
+      "args": {
+        "bill_key": "policy-upzoning",
+        "name": "Petra Bakr",
+        "town": "Mireenwick"
+      },
+      "date": {
+        "day": 25,
+        "day_number": 737597,
+        "month": 10,
+        "year": 2020
+      },
+      "framing": "sympathetic",
+      "headline_key": "headline-statement-bill",
+      "id": 116,
+      "outlet": {
+        "credibility": "high",
+        "id": 8,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Mireenwick Chronicle"
+      }
+    },
+    {
+      "about_you": true,
+      "args": {
+        "bill_key": "policy-upzoning",
+        "name": "Petra Bakr",
+        "town": "Mireenwick"
+      },
+      "date": {
+        "day": 25,
+        "day_number": 737597,
+        "month": 10,
+        "year": 2020
+      },
+      "framing": "sympathetic",
+      "headline_key": "headline-statement-bill",
+      "id": 115,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -253,12 +285,12 @@
         "paper": "The Mireenwick Chronicle",
         "paper_cast": "yes",
         "place": "Mireenwick",
-        "player": "Rolf Vargafield",
+        "player": "Petra Bakr",
         "region": "Ferrimark",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
-        "rival": "Ruth Hollis",
-        "rival_role_key": "occupation-clergy",
+        "rival": "Lorcan Ash",
+        "rival_role_key": "occupation-teacher",
         "town": "Mireenwick",
         "ward": "Marketheath",
         "ward_cast": "yes",
@@ -271,10 +303,10 @@
         "month": 9,
         "year": 2020
       },
-      "event": 4055,
+      "event": 4071,
       "framing": "straight",
       "headline_key": "headline-arc-rival-statement",
-      "id": 75,
+      "id": 95,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -295,7 +327,7 @@
         "heat_days": "12",
         "heat_deaths": "0",
         "heat_month_key": "month-8",
-        "heat_old": "30252",
+        "heat_old": "30251",
         "hood": "Market Hill",
         "month_key": "month-8",
         "nation_chamber_key": "talk-body-house",
@@ -307,12 +339,12 @@
         "official_cast": "yes",
         "official_role_key": "occupation-park_keeper",
         "place": "Mireenwick",
-        "player": "Rolf Vargafield",
+        "player": "Petra Bakr",
         "region": "Ferrimark",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
         "town": "Mireenwick",
-        "volunteer": "Neve Sedge",
+        "volunteer": "Tariq Flintby",
         "volunteer_cast": "yes",
         "volunteer_role_key": "occupation-retiree",
         "weeks": "5",
@@ -324,10 +356,10 @@
         "month": 9,
         "year": 2020
       },
-      "event": 3996,
+      "event": 4005,
       "framing": "straight",
       "headline_key": "arc-heatwave-toll",
-      "id": 69,
+      "id": 88,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -349,10 +381,10 @@
         "month": 8,
         "year": 2020
       },
-      "event": 3978,
+      "event": 3983,
       "framing": "straight",
       "headline_key": "headline-disaster",
-      "id": 57,
+      "id": 69,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -365,14 +397,14 @@
       "about_you": false,
       "args": {
         "backers": "5",
-        "books": "over",
+        "books": "level",
         "chamber_key": "talk-body-council",
         "clock_day": "8",
         "clock_month_key": "month-8",
         "day": "24",
-        "gap": "4",
+        "gap": "1",
         "hall": "Mireenwick",
-        "hood": "Westend",
+        "hood": "Mireenwick",
         "member": "Ewan Leachfield",
         "member_role_key": "role-councillor",
         "members": "6",
@@ -381,7 +413,7 @@
         "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
         "place": "Mireenwick",
-        "player": "Rolf Vargafield",
+        "player": "Petra Bakr",
         "proposer": "Cora Esker",
         "proposer_role_key": "occupation-park_keeper",
         "region": "Ferrimark",
@@ -397,10 +429,10 @@
         "month": 8,
         "year": 2020
       },
-      "event": 3949,
+      "event": 3953,
       "framing": "straight",
       "headline_key": "arc-budget-carried",
-      "id": 56,
+      "id": 68,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -422,7 +454,7 @@
         "heat_days": "12",
         "heat_deaths": "0",
         "heat_month_key": "month-8",
-        "heat_old": "30252",
+        "heat_old": "30251",
         "hood": "Market Hill",
         "month_key": "month-8",
         "nation_chamber_key": "talk-body-house",
@@ -435,12 +467,12 @@
         "official_role_key": "occupation-park_keeper",
         "ok": "yes",
         "place": "Mireenwick",
-        "player": "Rolf Vargafield",
+        "player": "Petra Bakr",
         "region": "Ferrimark",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
         "town": "Mireenwick",
-        "volunteer": "Neve Sedge",
+        "volunteer": "Tariq Flintby",
         "volunteer_cast": "yes",
         "volunteer_role_key": "occupation-retiree",
         "weeks": "0",
@@ -452,10 +484,10 @@
         "month": 8,
         "year": 2020
       },
-      "event": 3947,
+      "event": 3951,
       "framing": "straight",
       "headline_key": "headline-arc-heatwave-forecast",
-      "id": 53,
+      "id": 66,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -467,10 +499,10 @@
     {
       "about_you": false,
       "args": {
-        "no": "4",
+        "no": "6",
         "policy_key": "policy-police",
         "town": "Mireenwick",
-        "yes": "3"
+        "yes": "1"
       },
       "date": {
         "day": 7,
@@ -478,10 +510,10 @@
         "month": 6,
         "year": 2020
       },
-      "event": 3878,
+      "event": 3875,
       "framing": "straight",
       "headline_key": "headline-policy-defeated",
-      "id": 43,
+      "id": 51,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -494,15 +526,15 @@
       "about_you": false,
       "args": {
         "backers": "4",
-        "books": "over",
+        "books": "level",
         "chamber_key": "talk-body-council",
         "clock_day": "8",
         "clock_month_key": "month-8",
         "day": "24",
-        "gap": "4",
+        "gap": "1",
         "hall": "Mireenwick",
         "headline_key": "headline-arc-budget-estimates",
-        "hood": "Westend",
+        "hood": "Mireenwick",
         "member": "Ewan Leachfield",
         "member_role_key": "role-councillor",
         "members": "6",
@@ -512,7 +544,7 @@
         "office_key": "talk-office-mayor",
         "ok": "yes",
         "place": "Mireenwick",
-        "player": "Rolf Vargafield",
+        "player": "Petra Bakr",
         "proposer": "Cora Esker",
         "proposer_role_key": "occupation-park_keeper",
         "region": "Ferrimark",
@@ -528,38 +560,10 @@
         "month": 5,
         "year": 2020
       },
-      "event": 3850,
+      "event": 3844,
       "framing": "straight",
       "headline_key": "headline-arc-budget-estimates",
-      "id": 35,
-      "outlet": {
-        "credibility": "high",
-        "id": 8,
-        "kind": "town",
-        "name_key": "outlet-local_paper",
-        "place": "The Mireenwick Chronicle"
-      }
-    },
-    {
-      "about_you": false,
-      "args": {
-        "builders": "Wilma Hale",
-        "hood": "Quarryrow",
-        "no": "1",
-        "policy_key": "family-park",
-        "town": "Mireenwick",
-        "yes": "5"
-      },
-      "date": {
-        "day": 15,
-        "day_number": 737373,
-        "month": 3,
-        "year": 2020
-      },
-      "event": 3763,
-      "framing": "straight",
-      "headline_key": "headline-policy-enacted",
-      "id": 17,
+      "id": 39,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -580,7 +584,7 @@
         "founded": "1954",
         "hood": "Quarryrow",
         "industry_key": "industry-metals",
-        "jobs": "393",
+        "jobs": "392",
         "manager": "Jasper Garrow",
         "manager_role_key": "occupation-plant_manager",
         "month_key": "month-12",
@@ -589,7 +593,7 @@
         "office_key": "talk-office-mayor",
         "place": "Mireenwick",
         "plant_key": "plant-name-place",
-        "player": "Rolf Vargafield",
+        "player": "Petra Bakr",
         "product_key": "product-steel",
         "region": "Ferrimark",
         "region_chamber_key": "talk-body-regional-assembly",
@@ -610,10 +614,10 @@
         "month": 2,
         "year": 2020
       },
-      "event": 3722,
+      "event": 3724,
       "framing": "straight",
       "headline_key": "arc-water-cleaner",
-      "id": 15,
+      "id": 13,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -635,7 +639,7 @@
         "headline_key": "headline-arc-water-colour",
         "hood": "Quarryrow",
         "industry_key": "industry-metals",
-        "jobs": "396",
+        "jobs": "395",
         "manager": "Jasper Garrow",
         "manager_role_key": "occupation-plant_manager",
         "month_key": "month-12",
@@ -645,7 +649,7 @@
         "ok": "yes",
         "place": "Mireenwick",
         "plant_key": "plant-name-place",
-        "player": "Rolf Vargafield",
+        "player": "Petra Bakr",
         "product_key": "product-steel",
         "region": "Ferrimark",
         "region_chamber_key": "talk-body-regional-assembly",
@@ -666,7 +670,7 @@
         "month": 1,
         "year": 2020
       },
-      "event": 3651,
+      "event": 3658,
       "framing": "straight",
       "headline_key": "headline-arc-water-colour",
       "id": 0,

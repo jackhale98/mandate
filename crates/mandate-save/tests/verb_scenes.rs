@@ -281,7 +281,18 @@ fn a_delivered_law_answers_with_its_effect() {
         let me = st.player.as_ref().unwrap().politician;
         let home = st.player.as_ref().unwrap().home();
         let date = st.calendar.date;
-        let Some(mut law) = st.policy.in_municipality(home.0).next().cloned() else {
+        // Not one the player's politician already put forward before play
+        // began: that law, still to deliver, would answer to the same name.
+        let own = |t: &str| {
+            let mut laws = st.policy.instances.iter();
+            laws.any(|p| p.sponsor == Some(me) && p.template == t)
+        };
+        let Some(mut law) = st
+            .policy
+            .in_municipality(home.0)
+            .find(|p| !own(&p.template))
+            .cloned()
+        else {
             continue;
         };
         law.id = mandate_sim::policy::PolicyInstanceId(st.policy.instances.len() as u32);

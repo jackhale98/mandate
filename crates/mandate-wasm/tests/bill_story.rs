@@ -80,22 +80,20 @@ fn the_card_says_why_nothing_shows_and_what_shows_later() {
     }
 }
 
-#[test]
-fn a_law_says_what_it_promised_beside_what_it_did() {
-    let c = no_arcs();
-    let ftl = std::fs::read_to_string(concat!(
-        env!("CARGO_MANIFEST_DIR"),
-        "/../../content/base/locale/en/impact.ftl"
-    ))
-    .unwrap();
-    let mut e = world(&c, 31);
+/// A world with [`LAWS`] passed at home on the first day and 780 days run,
+/// and where each law stands among the instances.
+fn passed(
+    c: &std::sync::Arc<mandate_content::ContentBundle>,
+    seed: u64,
+) -> (mandate_sim::Engine, Vec<(&'static str, usize)>) {
+    let mut e = world(c, seed);
     let home = kit::home(&e);
     let mut ids = Vec::new();
     for id in LAWS {
         let t = c.policies.get(id).unwrap().clone();
         let frozen = {
             let st = e.state();
-            let r = Reads::of_state(st, &c);
+            let r = Reads::of_state(st, c);
             let p = probe(&t, home.0, &Default::default());
             impact::estimate_for(&r, &st.policy, &p).map(|x| x.freeze())
         };
@@ -112,6 +110,27 @@ fn a_law_says_what_it_promised_beside_what_it_did() {
         ids.push((id, at));
     }
     e.apply(Command::AdvanceDays { days: 780 }).unwrap();
+    (e, ids)
+}
+
+#[test]
+fn a_law_says_what_it_promised_beside_what_it_did() {
+    let c = no_arcs();
+    let ftl = std::fs::read_to_string(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../../content/base/locale/en/impact.ftl"
+    ))
+    .unwrap();
+    // The first world where they are all still in force: a council that
+    // passes one of them itself replaces the one passed here (one law of a
+    // kind in force, 2026-12-23), and a law that ended promises nothing.
+    let (e, ids) = (31..=40)
+        .map(|seed| passed(&c, seed))
+        .find(|(e, ids)| {
+            let laws = &e.state().policy.instances;
+            ids.iter().all(|(_, at)| laws[*at].active())
+        })
+        .expect("a world where the three laws stay in force");
     let st = e.state();
     let price = st.economy.national.price_level;
     for (id, at) in ids {

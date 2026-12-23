@@ -12,7 +12,7 @@
       "tier": "local"
     },
     "bills": [
-      609
+      621
     ],
     "bindings": [
       {
@@ -24,7 +24,7 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": true,
-          "id": 1299,
+          "id": 1301,
           "level": "unknown",
           "name": "Sana Rasku",
           "role_key": "occupation-union_steward",
@@ -41,8 +41,8 @@
         "person": {
           "ambient_slot": null,
           "can_talk": false,
-          "has_news": true,
-          "id": 1298,
+          "has_news": false,
+          "id": 1300,
           "level": "heard",
           "name": "Teo Quint",
           "role_key": "occupation-business_leader",
@@ -56,7 +56,7 @@
     "can_draft": true,
     "category": "administration",
     "desc_key": "family-living-wage-desc",
-    "est_annual_cost": 412416.6006210654,
+    "est_annual_cost": 412702.94810112444,
     "family": "family.living_wage_deal",
     "id": 0,
     "knowledge": {
@@ -115,7 +115,7 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": true,
-          "id": 1299,
+          "id": 1301,
           "level": "unknown",
           "name": "Sana Rasku",
           "role_key": "occupation-union_steward",
@@ -129,8 +129,8 @@
         "person": {
           "ambient_slot": null,
           "can_talk": false,
-          "has_news": true,
-          "id": 1298,
+          "has_news": false,
+          "id": 1300,
           "level": "heard",
           "name": "Teo Quint",
           "role_key": "occupation-business_leader",
@@ -277,7 +277,7 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": true,
-          "id": 1299,
+          "id": 1301,
           "level": "unknown",
           "name": "",
           "role_key": "occupation-union_steward",
@@ -292,7 +292,7 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": false,
-          "id": 1301,
+          "id": 1303,
           "level": "unknown",
           "name": "",
           "role_key": "occupation-plant_manager",

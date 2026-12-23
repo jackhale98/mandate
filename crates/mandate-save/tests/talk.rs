@@ -172,8 +172,10 @@ fn every_topic_works() {
     // A world where, by the lobbying below, the player owes the colleague
     // fewer favours than `MAX_FAVOR_DEBT` (so "owe" is offered). 31 until
     // the DEC-106 worries moved the world (it owed two by then); 32 to 41
-    // hold but for 33 and 37.
-    let mut e = game(32, &c);
+    // hold but for 33 and 37. 32 until the balance pass of 2026-12-23: there
+    // and in 33 the colleague's memory is full, and small talk, the weakest
+    // thing in it, is dropped at once; 34 holds.
+    let mut e = game(34, &c);
     // A bill to talk about.
     let template = standard_template(&c);
     let r = e

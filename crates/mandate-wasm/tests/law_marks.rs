@@ -722,7 +722,9 @@ fn a_transit_service_posts_a_timetable_at_the_stops_it_serves() {
     // approval (owner decision 2) moved the worlds, and in SEED's town the
     // council passes a transit service of its own, whose timetables stay up
     // when this one's money stops. 4 is the first after it that holds.
-    let game = || world(&no_arcs(), 4);
+    // 4 until programmes may take 0.7 of a budget (2026-12-23): its council
+    // passes its own service, which replaces this one. 5 is the next.
+    let game = || world(&no_arcs(), 5);
     let mut e = game();
     let id = law(&mut e, "policy.transit_frequency", &[("level", 2.0)], None);
     assert!(until(&mut e, id, WAIT, |e| !with(e, MARK_TRANSIT).is_empty()));

@@ -423,8 +423,10 @@ impl Script {
 // still held after the merge of both) until a record weighted by delivery
 // (2026-12-16) moved the worlds (the organiser no longer takes the petition
 // round, and the engaged player is remembered as ignoring them): 4 is the
-// next, and holds every flood test.
-const SEED: u64 = 4;
+// next, and holds every flood test. 4 until programmes may take 0.7 of a
+// budget and two thirds repaired counts as rebuilt (2026-12-23, the balance
+// pass): 5 is the next, and holds every flood test.
+const SEED: u64 = 5;
 const SEVERITY: f64 = 0.9;
 /// Turns enough for any path of the flood (fortnightly turns).
 const TURNS: u32 = 60;

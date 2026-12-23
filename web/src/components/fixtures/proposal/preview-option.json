@@ -1,7 +1,7 @@
 {
   "available": true,
-  "budget_share": 0.003987687356585426,
-  "est_annual_cost": 1649666.4024842617,
+  "budget_share": 0.0039909011980520945,
+  "est_annual_cost": 1650811.7924044977,
   "family": {
     "axes": [
       {
@@ -11,10 +11,10 @@
         "options": [
           {
             "available": true,
-            "budget_share": 0.0009969218391463566,
+            "budget_share": 0.0009977252995130236,
             "chosen": false,
             "desc_key": "opt-wage-everyone-desc",
-            "est_annual_cost": 412416.6006210654,
+            "est_annual_cost": 412702.94810112444,
             "id": "everyone",
             "impact": {
               "at": {
@@ -40,12 +40,12 @@
                   "gap_key": "impact-room-gap",
                   "key": "impact-room-none",
                   "later_pct": 100,
-                  "needs": 412416.6006210654,
+                  "needs": 412702.94810112444,
                   "paid_by": "rates",
                   "room": 0.0,
-                  "unfunded": 412416.6006210654
+                  "unfunded": 412702.94810112444
                 },
-                "yearly": 412416.6006210654
+                "yearly": 412702.94810112444
               },
               "groups": [],
               "horizon_key": "impact-horizon-y1",
@@ -218,7 +218,7 @@
                     "group": "high"
                   },
                   "direction": "flat",
-                  "form": "words",
+                  "form": "lean-down",
                   "hi": null,
                   "horizon_months": 12,
                   "in_time": false,
@@ -272,7 +272,7 @@
                   "in_time": false,
                   "key": "impact-jobs-down",
                   "lead": false,
-                  "lo": 690.0,
+                  "lo": 610.0,
                   "outcome": "jobs",
                   "tradeoff": true,
                   "unit": "count"
@@ -288,7 +288,7 @@
                   "in_time": false,
                   "key": "impact-rent-down",
                   "lead": false,
-                  "lo": 0.5,
+                  "lo": 0.66,
                   "outcome": "rent",
                   "tradeoff": false,
                   "unit": "percent"
@@ -299,12 +299,12 @@
                   },
                   "direction": "up",
                   "form": "range",
-                  "hi": 8.4,
+                  "hi": 7.800000000000001,
                   "horizon_months": 36,
                   "in_time": false,
                   "key": "impact-low-income-up",
                   "lead": false,
-                  "lo": 5.800000000000001,
+                  "lo": 5.9,
                   "outcome": "low_income",
                   "tradeoff": false,
                   "unit": "percent"
@@ -363,12 +363,12 @@
                   },
                   "direction": "up",
                   "form": "range",
-                  "hi": 19.0,
+                  "hi": 18.0,
                   "horizon_months": 36,
                   "in_time": false,
                   "key": "impact-approval-up",
                   "lead": false,
-                  "lo": 7.1000000000000005,
+                  "lo": 6.800000000000001,
                   "outcome": "approval_low",
                   "tradeoff": false,
                   "unit": "points"
@@ -458,13 +458,13 @@
                     "group": "all"
                   },
                   "direction": "down",
-                  "form": "words",
-                  "hi": null,
+                  "form": "range",
+                  "hi": 2.7,
                   "horizon_months": 60,
                   "in_time": false,
                   "key": "impact-rent-down",
                   "lead": false,
-                  "lo": null,
+                  "lo": 1.1,
                   "outcome": "rent",
                   "tradeoff": false,
                   "unit": "percent"
@@ -475,12 +475,12 @@
                   },
                   "direction": "up",
                   "form": "range",
-                  "hi": 9.4,
+                  "hi": 8.9,
                   "horizon_months": 60,
                   "in_time": false,
                   "key": "impact-low-income-up",
                   "lead": false,
-                  "lo": 5.300000000000001,
+                  "lo": 5.9,
                   "outcome": "low_income",
                   "tradeoff": false,
                   "unit": "percent"
@@ -522,7 +522,7 @@
                     "group": "all"
                   },
                   "direction": "flat",
-                  "form": "words",
+                  "form": "lean-up",
                   "hi": null,
                   "horizon_months": 60,
                   "in_time": false,
@@ -553,16 +553,16 @@
                   "args": {
                     "group": "middle"
                   },
-                  "direction": "flat",
-                  "form": "lean-down",
+                  "direction": "down",
+                  "form": "words",
                   "hi": null,
                   "horizon_months": 60,
                   "in_time": false,
-                  "key": "impact-approval-flat",
+                  "key": "impact-approval-down",
                   "lead": false,
                   "lo": null,
                   "outcome": "approval_middle",
-                  "tradeoff": false,
+                  "tradeoff": true,
                   "unit": "points"
                 },
                 {
@@ -644,10 +644,10 @@
           },
           {
             "available": true,
-            "budget_share": 0.003987687356585426,
+            "budget_share": 0.0039909011980520945,
             "chosen": true,
             "desc_key": "opt-wage-council-desc",
-            "est_annual_cost": 1649666.4024842617,
+            "est_annual_cost": 1650811.7924044977,
             "id": "council",
             "impact": {
               "at": {
@@ -673,12 +673,12 @@
                   "gap_key": "impact-room-gap",
                   "key": "impact-room-none",
                   "later_pct": 100,
-                  "needs": 1649666.4024842617,
+                  "needs": 1650811.7924044977,
                   "paid_by": "rates",
                   "room": 0.0,
-                  "unfunded": 1649666.4024842617
+                  "unfunded": 1650811.7924044977
                 },
-                "yearly": 1649666.4024842617
+                "yearly": 1650811.7924044977
               },
               "groups": [],
               "horizon_key": "impact-horizon-y1",
@@ -708,12 +708,12 @@
                   },
                   "direction": "up",
                   "form": "range",
-                  "hi": 1.6,
+                  "hi": 1.5,
                   "horizon_months": 12,
                   "in_time": false,
                   "key": "impact-low-income-up",
                   "lead": true,
-                  "lo": 0.5700000000000001,
+                  "lo": 0.97,
                   "outcome": "low_income",
                   "tradeoff": false,
                   "unit": "percent"
@@ -932,12 +932,12 @@
                   },
                   "direction": "up",
                   "form": "range",
-                  "hi": 3.3000000000000003,
+                  "hi": 3.1,
                   "horizon_months": 36,
                   "in_time": false,
                   "key": "impact-low-income-up",
                   "lead": false,
-                  "lo": 1.4000000000000001,
+                  "lo": 1.6,
                   "outcome": "low_income",
                   "tradeoff": false,
                   "unit": "percent"
@@ -1027,7 +1027,7 @@
                     "group": "high"
                   },
                   "direction": "flat",
-                  "form": "words",
+                  "form": "lean-down",
                   "hi": null,
                   "horizon_months": 36,
                   "in_time": false,
@@ -1074,16 +1074,16 @@
                   "args": {
                     "group": "all"
                   },
-                  "direction": "flat",
-                  "form": "lean-down",
+                  "direction": "down",
+                  "form": "words",
                   "hi": null,
                   "horizon_months": 60,
                   "in_time": false,
-                  "key": "impact-jobs-flat",
+                  "key": "impact-jobs-down",
                   "lead": false,
                   "lo": null,
                   "outcome": "jobs",
-                  "tradeoff": false,
+                  "tradeoff": true,
                   "unit": "count"
                 },
                 {
@@ -1107,13 +1107,13 @@
                     "group": "all"
                   },
                   "direction": "up",
-                  "form": "words",
-                  "hi": null,
+                  "form": "range",
+                  "hi": 3.7,
                   "horizon_months": 60,
                   "in_time": false,
                   "key": "impact-low-income-up",
                   "lead": false,
-                  "lo": null,
+                  "lo": 1.2000000000000002,
                   "outcome": "low_income",
                   "tradeoff": false,
                   "unit": "percent"
@@ -1277,10 +1277,10 @@
         "options": [
           {
             "available": true,
-            "budget_share": 0.003987687356585426,
+            "budget_share": 0.0039909011980520945,
             "chosen": true,
             "desc_key": "opt-wage-at-once-desc",
-            "est_annual_cost": 1649666.4024842617,
+            "est_annual_cost": 1650811.7924044977,
             "id": "at_once",
             "impact": {
               "at": {
@@ -1306,12 +1306,12 @@
                   "gap_key": "impact-room-gap",
                   "key": "impact-room-none",
                   "later_pct": 100,
-                  "needs": 1649666.4024842617,
+                  "needs": 1650811.7924044977,
                   "paid_by": "rates",
                   "room": 0.0,
-                  "unfunded": 1649666.4024842617
+                  "unfunded": 1650811.7924044977
                 },
-                "yearly": 1649666.4024842617
+                "yearly": 1650811.7924044977
               },
               "groups": [],
               "horizon_key": "impact-horizon-y1",
@@ -1341,12 +1341,12 @@
                   },
                   "direction": "up",
                   "form": "range",
-                  "hi": 1.6,
+                  "hi": 1.5,
                   "horizon_months": 12,
                   "in_time": false,
                   "key": "impact-low-income-up",
                   "lead": true,
-                  "lo": 0.5700000000000001,
+                  "lo": 0.97,
                   "outcome": "low_income",
                   "tradeoff": false,
                   "unit": "percent"
@@ -1565,12 +1565,12 @@
                   },
                   "direction": "up",
                   "form": "range",
-                  "hi": 3.3000000000000003,
+                  "hi": 3.1,
                   "horizon_months": 36,
                   "in_time": false,
                   "key": "impact-low-income-up",
                   "lead": false,
-                  "lo": 1.4000000000000001,
+                  "lo": 1.6,
                   "outcome": "low_income",
                   "tradeoff": false,
                   "unit": "percent"
@@ -1660,7 +1660,7 @@
                     "group": "high"
                   },
                   "direction": "flat",
-                  "form": "words",
+                  "form": "lean-down",
                   "hi": null,
                   "horizon_months": 36,
                   "in_time": false,
@@ -1707,16 +1707,16 @@
                   "args": {
                     "group": "all"
                   },
-                  "direction": "flat",
-                  "form": "lean-down",
+                  "direction": "down",
+                  "form": "words",
                   "hi": null,
                   "horizon_months": 60,
                   "in_time": false,
-                  "key": "impact-jobs-flat",
+                  "key": "impact-jobs-down",
                   "lead": false,
                   "lo": null,
                   "outcome": "jobs",
-                  "tradeoff": false,
+                  "tradeoff": true,
                   "unit": "count"
                 },
                 {
@@ -1740,13 +1740,13 @@
                     "group": "all"
                   },
                   "direction": "up",
-                  "form": "words",
-                  "hi": null,
+                  "form": "range",
+                  "hi": 3.7,
                   "horizon_months": 60,
                   "in_time": false,
                   "key": "impact-low-income-up",
                   "lead": false,
-                  "lo": null,
+                  "lo": 1.2000000000000002,
                   "outcome": "low_income",
                   "tradeoff": false,
                   "unit": "percent"
@@ -1903,10 +1903,10 @@
           },
           {
             "available": true,
-            "budget_share": 0.003987687356585426,
+            "budget_share": 0.0039909011980520945,
             "chosen": false,
             "desc_key": "opt-wage-phased-desc",
-            "est_annual_cost": 1649666.4024842617,
+            "est_annual_cost": 1650811.7924044977,
             "id": "phased",
             "impact": {
               "at": {
@@ -1932,12 +1932,12 @@
                   "gap_key": "impact-room-gap",
                   "key": "impact-room-none",
                   "later_pct": 100,
-                  "needs": 1649666.4024842617,
+                  "needs": 1650811.7924044977,
                   "paid_by": "rates",
                   "room": 0.0,
-                  "unfunded": 1649666.4024842617
+                  "unfunded": 1650811.7924044977
                 },
-                "yearly": 1649666.4024842617
+                "yearly": 1650811.7924044977
               },
               "groups": [],
               "horizon_key": "impact-horizon-y1",
@@ -1965,14 +1965,14 @@
                   "args": {
                     "group": "all"
                   },
-                  "direction": "flat",
-                  "form": "lean-up",
-                  "hi": null,
+                  "direction": "up",
+                  "form": "range",
+                  "hi": 0.63,
                   "horizon_months": 12,
                   "in_time": false,
-                  "key": "impact-low-income-flat",
+                  "key": "impact-low-income-up",
                   "lead": true,
-                  "lo": null,
+                  "lo": 0.31,
                   "outcome": "low_income",
                   "tradeoff": false,
                   "unit": "percent"
@@ -1999,12 +1999,12 @@
                   },
                   "direction": "up",
                   "form": "range",
-                  "hi": 3.3000000000000003,
+                  "hi": 3.1,
                   "horizon_months": 36,
                   "in_time": false,
                   "key": "impact-low-income-up",
                   "lead": true,
-                  "lo": 1.4000000000000001,
+                  "lo": 1.6,
                   "outcome": "low_income",
                   "tradeoff": false,
                   "unit": "percent"
@@ -2286,7 +2286,7 @@
                     "group": "high"
                   },
                   "direction": "flat",
-                  "form": "words",
+                  "form": "lean-down",
                   "hi": null,
                   "horizon_months": 36,
                   "in_time": false,
@@ -2333,16 +2333,16 @@
                   "args": {
                     "group": "all"
                   },
-                  "direction": "flat",
-                  "form": "lean-down",
+                  "direction": "down",
+                  "form": "words",
                   "hi": null,
                   "horizon_months": 60,
                   "in_time": false,
-                  "key": "impact-jobs-flat",
+                  "key": "impact-jobs-down",
                   "lead": false,
                   "lo": null,
                   "outcome": "jobs",
-                  "tradeoff": false,
+                  "tradeoff": true,
                   "unit": "count"
                 },
                 {
@@ -2366,13 +2366,13 @@
                     "group": "all"
                   },
                   "direction": "up",
-                  "form": "words",
-                  "hi": null,
+                  "form": "range",
+                  "hi": 3.7,
                   "horizon_months": 60,
                   "in_time": false,
                   "key": "impact-low-income-up",
                   "lead": false,
-                  "lo": null,
+                  "lo": 1.2000000000000002,
                   "outcome": "low_income",
                   "tradeoff": false,
                   "unit": "percent"
@@ -2557,7 +2557,7 @@
         "tier": "local"
       },
       "bills": [
-        609
+        621
       ],
       "bindings": [
         {
@@ -2569,7 +2569,7 @@
             "ambient_slot": null,
             "can_talk": false,
             "has_news": true,
-            "id": 1299,
+            "id": 1301,
             "level": "unknown",
             "name": "Sana Rasku",
             "role_key": "occupation-union_steward",
@@ -2586,8 +2586,8 @@
           "person": {
             "ambient_slot": null,
             "can_talk": false,
-            "has_news": true,
-            "id": 1298,
+            "has_news": false,
+            "id": 1300,
             "level": "heard",
             "name": "Teo Quint",
             "role_key": "occupation-business_leader",
@@ -2601,7 +2601,7 @@
       "can_draft": true,
       "category": "administration",
       "desc_key": "family-living-wage-desc",
-      "est_annual_cost": 412416.6006210654,
+      "est_annual_cost": 412702.94810112444,
       "family": "family.living_wage_deal",
       "id": 0,
       "knowledge": {
@@ -2660,7 +2660,7 @@
             "ambient_slot": null,
             "can_talk": false,
             "has_news": true,
-            "id": 1299,
+            "id": 1301,
             "level": "unknown",
             "name": "Sana Rasku",
             "role_key": "occupation-union_steward",
@@ -2674,8 +2674,8 @@
           "person": {
             "ambient_slot": null,
             "can_talk": false,
-            "has_news": true,
-            "id": 1298,
+            "has_news": false,
+            "id": 1300,
             "level": "heard",
             "name": "Teo Quint",
             "role_key": "occupation-business_leader",
@@ -2701,7 +2701,7 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": true,
-          "id": 1299,
+          "id": 1301,
           "level": "unknown",
           "name": "Sana Rasku",
           "role_key": "occupation-union_steward",
@@ -2743,8 +2743,8 @@
         "person": {
           "ambient_slot": null,
           "can_talk": false,
-          "has_news": true,
-          "id": 1298,
+          "has_news": false,
+          "id": 1300,
           "level": "heard",
           "name": "Teo Quint",
           "role_key": "occupation-business_leader",
@@ -2801,12 +2801,12 @@
         "gap_key": "impact-room-gap",
         "key": "impact-room-none",
         "later_pct": 100,
-        "needs": 1649666.4024842617,
+        "needs": 1650811.7924044977,
         "paid_by": "rates",
         "room": 0.0,
-        "unfunded": 1649666.4024842617
+        "unfunded": 1650811.7924044977
       },
-      "yearly": 1649666.4024842617
+      "yearly": 1650811.7924044977
     },
     "groups": [],
     "horizon_key": "impact-horizon-y1",
@@ -2836,12 +2836,12 @@
         },
         "direction": "up",
         "form": "range",
-        "hi": 1.6,
+        "hi": 1.5,
         "horizon_months": 12,
         "in_time": false,
         "key": "impact-low-income-up",
         "lead": true,
-        "lo": 0.5700000000000001,
+        "lo": 0.97,
         "outcome": "low_income",
         "tradeoff": false,
         "unit": "percent"
@@ -3060,12 +3060,12 @@
         },
         "direction": "up",
         "form": "range",
-        "hi": 3.3000000000000003,
+        "hi": 3.1,
         "horizon_months": 36,
         "in_time": false,
         "key": "impact-low-income-up",
         "lead": false,
-        "lo": 1.4000000000000001,
+        "lo": 1.6,
         "outcome": "low_income",
         "tradeoff": false,
         "unit": "percent"
@@ -3155,7 +3155,7 @@
           "group": "high"
         },
         "direction": "flat",
-        "form": "words",
+        "form": "lean-down",
         "hi": null,
         "horizon_months": 36,
         "in_time": false,
@@ -3202,16 +3202,16 @@
         "args": {
           "group": "all"
         },
-        "direction": "flat",
-        "form": "lean-down",
+        "direction": "down",
+        "form": "words",
         "hi": null,
         "horizon_months": 60,
         "in_time": false,
-        "key": "impact-jobs-flat",
+        "key": "impact-jobs-down",
         "lead": false,
         "lo": null,
         "outcome": "jobs",
-        "tradeoff": false,
+        "tradeoff": true,
         "unit": "count"
       },
       {
@@ -3235,13 +3235,13 @@
           "group": "all"
         },
         "direction": "up",
-        "form": "words",
-        "hi": null,
+        "form": "range",
+        "hi": 3.7,
         "horizon_months": 60,
         "in_time": false,
         "key": "impact-low-income-up",
         "lead": false,
-        "lo": null,
+        "lo": 1.2000000000000002,
         "outcome": "low_income",
         "tradeoff": false,
         "unit": "percent"

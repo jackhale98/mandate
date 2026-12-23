@@ -1,22 +1,116 @@
 {
   "openings": [
     {
+      "town": 11,
+      "town_name": "Caladale",
+      "town_class": "town",
+      "template": "arc.strike",
+      "title_key": "arc-strike",
+      "args": {
+        "clock_day": "30",
+        "clock_month_key": "month-1",
+        "day": "1",
+        "founded": "1917",
+        "hall": "Queenswood",
+        "hood": "Green Quarter",
+        "industry_key": "industry-quarrying",
+        "jobs": "281",
+        "manager": "Vera Sotofield",
+        "month_key": "month-7",
+        "official": "Ines Yarrower",
+        "official_cast": "yes",
+        "place": "Caladale",
+        "plant_key": "plant-name-hood",
+        "product_key": "product-stone",
+        "stem": "Green Quarter",
+        "steward": "Senna Ibarra",
+        "town": "Caladale",
+        "union_share": "52",
+        "weeks": "26",
+        "works": "Green Quarter",
+        "works_key": "works-quarry",
+        "year": "2019"
+      },
+      "live": false,
+      "post": {
+        "kind": "seat",
+        "id": "council",
+        "at": {
+          "kind": "municipality",
+          "tier": "local",
+          "id": 11,
+          "name": "Caladale",
+          "name_key": "jurisdiction-municipality"
+        },
+        "constituency_number": 7,
+        "label_key": "body-council",
+        "role_key": "role-councillor"
+      },
+      "stands": false,
+      "opens": {
+        "day_number": 737301,
+        "year": 2020,
+        "month": 1,
+        "day": 2
+      },
+      "pitch_key": "pitch-strike",
+      "standfirst_key": "pitch-strike-standfirst",
+      "paper": {
+        "id": 11,
+        "name_key": "outlet-local_paper",
+        "place": "The Caladale Chronicle",
+        "kind": "town",
+        "credibility": "high"
+      },
+      "cast": [
+        {
+          "role": "steward",
+          "id": 1644,
+          "name": "Senna Ibarra",
+          "role_key": "occupation-shop_steward"
+        },
+        {
+          "role": "manager",
+          "id": 1338,
+          "name": "Vera Sotofield",
+          "role_key": "occupation-plant_manager"
+        },
+        {
+          "role": "official",
+          "id": 616,
+          "name": "Ines Yarrower",
+          "role_key": "role-mayor"
+        }
+      ],
+      "tag": {
+        "template": "arc.strike",
+        "matter": "sector.retail",
+        "post": "councillor",
+        "town_class": "town"
+      },
+      "picture": {
+        "kind": "place",
+        "id": 193
+      },
+      "picture_caption_key": "pitch-strike-picture"
+    },
+    {
       "town": 18,
       "town_name": "Gariwick",
       "town_class": "town",
       "template": "arc.team",
       "title_key": "arc-team",
       "args": {
-        "backers": "2",
+        "backers": "1",
         "chair": "Odile Rookson",
         "clock_day": "15",
         "clock_month_key": "month-2",
-        "crowd": "1840",
+        "crowd": "1830",
         "crowd_share": "3",
         "day": "2",
         "fan": "Selma Ever",
         "hood": "Gariwick",
-        "member": "Abel Beckley",
+        "member": "Neve Wareley",
         "member_cast": "yes",
         "members": "4",
         "month_key": "month-1",
@@ -61,20 +155,20 @@
       "cast": [
         {
           "role": "fan",
-          "id": 1404,
+          "id": 1406,
           "name": "Selma Ever",
           "role_key": "occupation-shopkeeper"
         },
         {
           "role": "chair",
-          "id": 1410,
+          "id": 1412,
           "name": "Odile Rookson",
           "role_key": "occupation-business_leader"
         },
         {
           "role": "member",
-          "id": 658,
-          "name": "Abel Beckley",
+          "id": 1158,
+          "name": "Neve Wareley",
           "role_key": "role-councillor"
         }
       ],
@@ -91,8 +185,8 @@
       "picture_caption_key": "pitch-team-picture"
     },
     {
-      "town": 6,
-      "town_name": "Elderford",
+      "town": 1,
+      "town_name": "Pellenwick",
       "town_class": "city",
       "template": "arc.water",
       "title_key": "arc-water",
@@ -102,22 +196,22 @@
         "concern_key": "concern-environment",
         "concern_talk_key": "talk-concern-environment",
         "day": "1",
-        "doctor": "Pavel Farrow",
-        "founded": "1927",
-        "hood": "Orchard Hill",
+        "doctor": "Abel Wexler",
+        "founded": "1978",
+        "hood": "Lowerrow",
         "industry_key": "industry-food_processing",
-        "jobs": "4233",
-        "manager": "Juno Fenn",
-        "month_key": "month-9",
-        "place": "Elderford",
+        "jobs": "17441",
+        "manager": "Una Rasku",
+        "month_key": "month-12",
+        "place": "Pellenwick",
         "plant_key": "plant-name-word",
         "product_key": "product-flour",
-        "site": "Orchard Hill",
-        "stem": "Beacon",
-        "steward": "Jasper Wren",
+        "site": "Lowerrow",
+        "stem": "Albion",
+        "steward": "Edda Wareson",
         "steward_cast": "yes",
-        "town": "Elderford",
-        "weeks": "69",
+        "town": "Pellenwick",
+        "weeks": "56",
         "works_key": "works-flour_mill",
         "year": "2018"
       },
@@ -128,11 +222,11 @@
         "at": {
           "kind": "municipality",
           "tier": "local",
-          "id": 6,
-          "name": "Elderford",
+          "id": 1,
+          "name": "Pellenwick",
           "name_key": "jurisdiction-municipality"
         },
-        "constituency_number": 9,
+        "constituency_number": 11,
         "label_key": "body-council",
         "role_key": "role-councillor"
       },
@@ -146,136 +240,43 @@
       "pitch_key": "pitch-water",
       "standfirst_key": "pitch-water-standfirst",
       "paper": {
-        "id": 6,
+        "id": 1,
         "name_key": "outlet-local_paper",
-        "place": "The Elderford Ledger",
-        "kind": "town",
-        "credibility": "medium"
-      },
-      "cast": [
-        {
-          "role": "doctor",
-          "id": 1607,
-          "name": "Pavel Farrow",
-          "role_key": "occupation-gp"
-        },
-        {
-          "role": "manager",
-          "id": 1277,
-          "name": "Juno Fenn",
-          "role_key": "occupation-plant_manager"
-        },
-        {
-          "role": "steward",
-          "id": 1609,
-          "name": "Jasper Wren",
-          "role_key": "occupation-shop_steward"
-        }
-      ],
-      "tag": {
-        "template": "arc.water",
-        "matter": "sector.retail",
-        "post": "councillor",
-        "town_class": "city"
-      },
-      "picture": {
-        "kind": "place",
-        "id": 115
-      },
-      "picture_caption_key": "pitch-water-picture"
-    },
-    {
-      "town": 10,
-      "town_name": "Calermoor",
-      "town_class": "town",
-      "template": "arc.rival",
-      "title_key": "arc-rival",
-      "args": {
-        "ally": "Nell Ardenwell",
-        "ally_cast": "yes",
-        "backer": "Nils Larkby",
-        "backer_cast": "yes",
-        "chair": "Aurel Rowefield",
-        "chair_cast": "yes",
-        "day": "9",
-        "hall": "Queens Cross",
-        "holder_stands": "no",
-        "margin": "1",
-        "month_key": "month-9",
-        "paper": "The Calermoor Herald",
-        "paper_cast": "yes",
-        "place": "Calermoor",
-        "race_day": "3",
-        "race_month_key": "month-11",
-        "rival": "Perrin Reedwood",
-        "town": "Calermoor",
-        "ward": "Calermoor",
-        "ward_cast": "yes",
-        "weeks": "0",
-        "year": "2020"
-      },
-      "live": false,
-      "post": {
-        "kind": "seat",
-        "id": "council",
-        "at": {
-          "kind": "municipality",
-          "tier": "local",
-          "id": 10,
-          "name": "Calermoor",
-          "name_key": "jurisdiction-municipality"
-        },
-        "constituency_number": 4,
-        "label_key": "body-council",
-        "role_key": "role-councillor"
-      },
-      "stands": true,
-      "opens": {
-        "day_number": 737551,
-        "year": 2020,
-        "month": 9,
-        "day": 9
-      },
-      "pitch_key": "pitch-rival",
-      "standfirst_key": "pitch-rival-standfirst",
-      "paper": {
-        "id": 10,
-        "name_key": "outlet-local_paper",
-        "place": "The Calermoor Herald",
+        "place": "The Pellenwick Courier",
         "kind": "town",
         "credibility": "high"
       },
       "cast": [
         {
-          "role": "chair",
-          "id": 1322,
-          "name": "Aurel Rowefield",
-          "role_key": "occupation-journalist"
+          "role": "doctor",
+          "id": 1569,
+          "name": "Abel Wexler",
+          "role_key": "occupation-gp"
         },
         {
-          "role": "backer",
-          "id": 1323,
-          "name": "Nils Larkby",
-          "role_key": "occupation-business_leader"
+          "role": "manager",
+          "id": 1224,
+          "name": "Una Rasku",
+          "role_key": "occupation-plant_manager"
         },
         {
-          "role": "ally",
-          "id": 1318,
-          "name": "Nell Ardenwell",
-          "role_key": "occupation-teacher"
+          "role": "steward",
+          "id": 1571,
+          "name": "Edda Wareson",
+          "role_key": "occupation-shop_steward"
         }
       ],
       "tag": {
-        "template": "arc.rival",
-        "matter": "sector.retail",
+        "template": "arc.water",
+        "matter": "sector.manufacturing",
         "post": "councillor",
-        "town_class": "town"
+        "town_class": "city"
       },
       "picture": {
         "kind": "place",
-        "id": 173
+        "id": 33
       },
-      "picture_caption_key": "pitch-rival-picture"
+      "picture_caption_key": "pitch-water-picture"
     }
   ],
   "challenger": {
@@ -294,7 +295,7 @@
       "day": "9",
       "hall": "Queens Cross",
       "holder_stands": "no",
-      "margin": "1",
+      "margin": "0",
       "month_key": "month-9",
       "paper": "The Calermoor Herald",
       "paper_cast": "yes",
@@ -342,19 +343,19 @@
     "cast": [
       {
         "role": "chair",
-        "id": 1322,
+        "id": 1324,
         "name": "Aurel Rowefield",
         "role_key": "occupation-journalist"
       },
       {
         "role": "backer",
-        "id": 1323,
+        "id": 1325,
         "name": "Nils Larkby",
         "role_key": "occupation-business_leader"
       },
       {
         "role": "ally",
-        "id": 1318,
+        "id": 1320,
         "name": "Nell Ardenwell",
         "role_key": "occupation-teacher"
       }

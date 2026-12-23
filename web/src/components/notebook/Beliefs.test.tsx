@@ -3,8 +3,8 @@
 // against the engine's views (../fixtures/pocket/*-beliefs.json, written by
 // crates/mandate-wasm/tests/beliefs.rs): a home town where three people said
 // who runs things (two agree on one name, one says another) and a fourth
-// claim was shown wrong by lobbying; the rival said not to be running; and
-// two things said about a townsman. The card shows the believed shape and
+// claim was shown wrong by lobbying; the rival said by one person not to be
+// running and by another to be after the player's seat; and two things said about a townsman. The card shows the believed shape and
 // holder with a confidence word, every claim with who said it and how well
 // placed they are, the refuted claim struck through; nothing counts.
 import { fireEvent, render, screen, within } from "@testing-library/react";
@@ -131,15 +131,35 @@ describe("what the player believes", () => {
   });
 
   it("Town: the rival's plan reads the belief, with its confidence and who said it", () => {
+    // Two people disagree: the seat named by the one believed.
     setup("town");
     const plan = town.character?.rival_plan;
-    expect(plan?.key).toBe("rival-plan-not-standing");
+    expect(plan?.key).toBe("rival-plan-seat");
+    expect(plan?.belief?.claims.map((c) => c.key)).toEqual(["claim-not-standing", "claim-stands"]);
     const line = screen.getByTestId("town-rival-plan");
-    expect(line.textContent).toContain(`${town.character?.rival?.name} doesn't mean to run again.`);
+    expect(line.textContent).toContain(`${town.character?.rival?.name} means to run for your seat in ward ${plan?.post?.constituency_number}.`);
+    expect(within(line).getByTestId("belief-confidence").textContent).toBe("One person says");
+    fireEvent.click(screen.getByTestId("fold-head-town-rival-claims"));
+    const beliefs = screen.getByTestId("town-rival-belief");
+    for (const claim of plan?.belief?.claims ?? []) expect(beliefs.textContent).toContain(claim.sources[0]?.person?.name ?? "?");
+    expectWordsOnly(screen.getByTestId("town-rival"));
+  });
+
+  it("Town: a rival said not to be running reads so", () => {
+    // The first claim alone, believed.
+    const view = structuredClone(town);
+    const plan = view.character?.rival_plan;
+    const claim = plan?.belief?.claims[0];
+    if (!plan?.belief || !claim) throw new Error("the fixture has the rival's claims");
+    Object.assign(plan, { key: "rival-plan-not-standing", post: null });
+    Object.assign(plan.belief, { claims: [{ ...claim, believed: true }], disagree: false });
+    setup("town", { town: view });
+    const line = screen.getByTestId("town-rival-plan");
+    expect(line.textContent).toContain(`${view.character?.rival?.name} doesn't mean to run again.`);
     expect(within(line).getByTestId("belief-confidence").textContent).toBe("One person says");
     fireEvent.click(screen.getByTestId("fold-head-town-rival-claims"));
     const source = within(screen.getByTestId("town-rival-belief")).getByTestId("belief-source");
-    expect(source.textContent).toContain(plan?.belief?.claims[0]?.sources[0]?.person?.name ?? "?");
+    expect(source.textContent).toContain(claim.sources[0]?.person?.name ?? "?");
     expectWordsOnly(screen.getByTestId("town-rival"));
   });
 

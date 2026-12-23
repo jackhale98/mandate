@@ -271,7 +271,10 @@ fn a_passive_player_sees_the_plot_sold_and_an_engaged_one_a_vote() {
     );
     // The engaged player put a bill before the body; the passive one did
     // not. Neither took the fee.
+    // (Since play began: the politician the player takes up may have put
+    // a homes bill of their own before the body years earlier.)
     let mut passive = world(&c, DEVELOPER_SEED);
+    let began = passive.state().calendar.date;
     kit::raised(&mut passive, DEVELOPER);
     kit::play(&mut passive, DEVELOPER, Policy::PASSIVE, TURNS);
     let mut engaged = world(&c, DEVELOPER_SEED);
@@ -281,6 +284,7 @@ fn a_passive_player_sees_the_plot_sold_and_an_engaged_one_a_vote() {
         let pol = e.state().player.as_ref().unwrap().politician;
         e.state().policy.instances.iter().any(|p| {
             p.sponsor == Some(pol)
+                && p.introduced_on.is_some_and(|d| d >= began)
                 && ["policy.upzoning", "policy.affordable_housing"].contains(&p.template.as_str())
         })
     };

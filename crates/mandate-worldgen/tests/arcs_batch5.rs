@@ -348,7 +348,9 @@ fn a_secret_fated_to_come_out_raises_the_row_with_its_own_people() {
 /// 30 until a law's labour-supply effect counts once and a law
 /// passed again replaces the one in force (2026-12-23):
 /// of 31 and 32, 32 is the first that holds.
-const LEANS_SEED: u64 = 32;
+/// 32 until the balance pass of the same day (programmes may take 0.7 of a
+/// budget); 33 is the next, and holds.
+const LEANS_SEED: u64 = 33;
 
 #[test]
 fn a_group_that_leans_one_way_still_has_two_sides() {

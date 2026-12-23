@@ -257,8 +257,10 @@ fn an_insolvent_town_is_taken_over_and_its_executive_removed() {
     // there (3 still held on the elections tuning's side) until the merge
     // of both (2026-12-15) moved them: of 8 and 9, 9 was the first that
     // held until a law's labour-supply effect counts once (2026-12-23); 10
-    // is the next.
-    let mut e = strict_world(10);
+    // was the next until the balance pass of the same day: its books balance
+    // at 0.97. Of 7 to 22, 13 are taken over; 13 is the first after it that
+    // is while the post is still the player's.
+    let mut e = strict_world(13);
     make_executive(&mut e);
     overspend(&mut e);
     // At the edge already, so the takeover comes before the post is next

@@ -4,7 +4,7 @@
   "clauses": [],
   "counts": "cast",
   "end_reason": null,
-  "est_annual_cost": 1649666.4024842617,
+  "est_annual_cost": 1650811.7924044977,
   "expected_yes": 3.0,
   "family": {
     "area": [],
@@ -26,7 +26,7 @@
     "sponsor": null
   },
   "funded_pct": 0.0,
-  "id": 609,
+  "id": 621,
   "impact": {
     "at": {
       "id": 8,
@@ -51,12 +51,12 @@
         "gap_key": "impact-room-gap",
         "key": "impact-room-none",
         "later_pct": 100,
-        "needs": 1649666.4024842617,
+        "needs": 1650811.7924044977,
         "paid_by": "rates",
         "room": 0.0,
-        "unfunded": 1649666.4024842617
+        "unfunded": 1650811.7924044977
       },
-      "yearly": 1649666.4024842617
+      "yearly": 1650811.7924044977
     },
     "groups": [],
     "horizon_key": "impact-horizon-y1",
@@ -86,12 +86,12 @@
         },
         "direction": "up",
         "form": "range",
-        "hi": 1.6,
+        "hi": 1.5,
         "horizon_months": 12,
         "in_time": false,
         "key": "impact-low-income-up",
         "lead": true,
-        "lo": 0.5700000000000001,
+        "lo": 0.97,
         "outcome": "low_income",
         "tradeoff": false,
         "unit": "percent"
@@ -310,12 +310,12 @@
         },
         "direction": "up",
         "form": "range",
-        "hi": 3.3000000000000003,
+        "hi": 3.1,
         "horizon_months": 36,
         "in_time": false,
         "key": "impact-low-income-up",
         "lead": false,
-        "lo": 1.4000000000000001,
+        "lo": 1.6,
         "outcome": "low_income",
         "tradeoff": false,
         "unit": "percent"
@@ -405,7 +405,7 @@
           "group": "high"
         },
         "direction": "flat",
-        "form": "words",
+        "form": "lean-down",
         "hi": null,
         "horizon_months": 36,
         "in_time": false,
@@ -452,16 +452,16 @@
         "args": {
           "group": "all"
         },
-        "direction": "flat",
-        "form": "lean-down",
+        "direction": "down",
+        "form": "words",
         "hi": null,
         "horizon_months": 60,
         "in_time": false,
-        "key": "impact-jobs-flat",
+        "key": "impact-jobs-down",
         "lead": false,
         "lo": null,
         "outcome": "jobs",
-        "tradeoff": false,
+        "tradeoff": true,
         "unit": "count"
       },
       {
@@ -485,13 +485,13 @@
           "group": "all"
         },
         "direction": "up",
-        "form": "words",
-        "hi": null,
+        "form": "range",
+        "hi": 3.7,
         "horizon_months": 60,
         "in_time": false,
         "key": "impact-low-income-up",
         "lead": false,
-        "lo": null,
+        "lo": 1.2000000000000002,
         "outcome": "low_income",
         "tradeoff": false,
         "unit": "percent"
@@ -660,7 +660,7 @@
     }
   ],
   "signer": {
-    "lean": "lean_veto",
+    "lean": "veto",
     "office": {
       "at": {
         "id": 8,
