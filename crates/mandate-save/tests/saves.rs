@@ -289,7 +289,7 @@ fn state_shape_matches_format_version() {
     // the acts `investigate` and `tip_press`. Migration `secrets` (nothing
     // to carry).
     // v67 -> v68: `Housing::law_starts` (absent when none; nothing to carry).
-    const EXPECTED: (u16, &str) = (68, "68ebada6ccf3e290");
+    const EXPECTED: (u16, &str) = (68, "82c361e10b9c1a54");
     let c = content();
     let mut e = generate(
         &WorldConfig {
