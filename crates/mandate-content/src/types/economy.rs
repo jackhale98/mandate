@@ -642,7 +642,7 @@ impl Default for FiscalParams {
     fn default() -> Self {
         FiscalParams {
             contingency: 0.03,
-            programme_cap: 0.5,
+            programme_cap: 0.7,
             reserve: 0.03,
             reserve_cap: 0.15,
             drawdown: 0.5,

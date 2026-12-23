@@ -23,6 +23,9 @@
 //! relief (the support part, the figures at the last month and what the
 //! law did to homes, rents and jobs are reported beside them).
 //!
+//! Only towns without the law are compared: since a law passed again
+//! replaces the one in force (2026-12-23), a town that has it shows nothing.
+//!
 //! Why comparable towns, sized laws and means over the run (the tuning
 //! pass, 2026-12-15, `progress/2026-12-15-law-impact-tuning.md`): the most
 //! and least needy towns of a world were often the capital and a small
@@ -228,8 +231,16 @@ fn world(content: &Arc<ContentBundle>, cfg: &Config, seed: u64) -> Result<Vec<Va
     let mut rows = Vec::new();
     for (ti, t) in ts.iter().enumerate() {
         let st = g.e.state();
+        // A town that has the law already is no test of it: passed again it
+        // replaces itself and changes nothing (2026-12-23).
+        let has = |m: u32| {
+            st.policy.instances.iter().any(|p| {
+                p.active() && p.template == t.id && p.at() == Jurisdiction::town(MunicipalityId(m))
+            })
+        };
         let read: Vec<(u32, Reading)> = towns
             .iter()
+            .filter(|m| !has(**m))
             .map(|m| (*m, reading(content, st, t, *m)))
             .collect();
         // The most and least needy towns of comparable size: of the pairs

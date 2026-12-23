@@ -105,13 +105,21 @@ pub const GATES: [&str; 11] = [
 /// `explorer_coalition` among the best: 8 of 16 before, 10 of 16 (0.625)
 /// after. The numbers were fitted with the labour fault in place. Still
 /// computed and printed.
-pub const ENFORCED: [&str; 7] = [
+///
+/// 2026-12-23, later the same day, the balance pass after those fixes
+/// (`docs/development/balance/
+/// 2026-12-23-a-reckless-council-can-break-the.md`):
+/// `good_styles_vary_b` is back at its threshold (`explorer_coalition` best
+/// in 7 of 16 and 19 of 32, against 0.6). `ladder_learned`,
+/// `knowledge_matters` and `skill_gap` still fail and stay reported.
+pub const ENFORCED: [&str; 8] = [
     "idle_cap",
     "effort_matters",
     "exploring_alone_never_wins",
     "ladder_rote",
     "corrupt_not_dominant",
     "proxy_not_optimal",
+    "good_styles_vary_b",
     "secrets_not_decisive",
 ];
 

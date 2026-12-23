@@ -57,7 +57,7 @@
     // (docs/development/TUNING_QUEUE.md).
     "fiscal": {
       "contingency": 0.03,                  // a new law's room beyond last year's surplus
-      "programme_cap": 0.5,                 // programmes funded in full up to this share; beyond, pro rata
+      "programme_cap": 0.7,                 // programmes funded in full up to this share; beyond, pro rata
       "reserve": 0.03,                      // cash kept before surplus repays debt
       "reserve_cap": 0.15,                  // cash beyond this, with no debt, is handed back through the rate
       "drawdown": 0.5,                      // and a budget with a gap plans to spend this share of it first

@@ -10058,7 +10058,7 @@
             "insolvent": 1.0,
             "lenders": 0.002,
             "paydown": 0.05,
-            "programme_cap": 0.5,
+            "programme_cap": 0.7,
             "rate_cap": 0.025,
             "rate_share": 0.5,
             "rate_step": 0.03,

@@ -173,7 +173,7 @@
           "next": [
             { "to": "defended", "when": [ { "type": "law_in_force", "templates": ["policy.flood_defenses", "family.flood_wall"] }, { "type": "recovered", "slot": "hood", "min": 0.7 } ] },
             { "to": "rebuilt", "when": [ { "type": "recovered", "slot": "hood", "min": 0.85 } ] },
-            { "to": "rebuilt", "when": [ { "type": "recovered", "slot": "hood", "min": 0.72 } ], "clock_within_days": 0 },
+            { "to": "rebuilt", "when": [ { "type": "recovered", "slot": "hood", "min": 0.65 } ], "clock_within_days": 0 },
             { "to": "hollowed", "clock_within_days": 0 } ] },
 
         // Rebuilt, and a wall voted through.
