@@ -66,6 +66,14 @@ Transit, relief where the need is high against low (margin 0.25):
 
 It passes at 32 as well. At 16 worlds the difference is still noisy, so a later change may trip it by chance: judge it at 48.
 
+### What is fitted to the numbers, measured again
+
+- **Storyline grader** (`arcs grade --seeds 16`, report-only bars passed, of 27 storylines): `exits_differ` 18 and 18, `median_agency` 19 and 18, `engaged_exit_share` 9 and 11, `turn_within_a_chapter` 19 and 19, before and after. The coverage check fails with both (11 endings or stages unvisited, then 13). The difference is the newcomers' story, raised in 1 of 16 worlds each time.
+- **Opening draft** (`lab audition --probe`, 19 worlds): three openings each and no kind repeated, before and after. The strike is offered in 16 of 19 (13 before).
+- **`audit gate`** (nightly, not blocking): its policy part fails for police staffing's effect on approval, and passed on the old content. At 24 worlds the effect is −0.5 points (t −1.0) against −0.8 (t −1.9) before: three worlds are too few to judge it, as the queue says.
+- **Start ratings** are played, not fitted: no constant to change, and they were not compared.
+- **Thirty years of towns nobody plays** (`audit stuck --seeds 16`): towns in a debt spiral 5.2% → 5.5%, fiscal holes lasting ten years 18 → 13, towns whose governing party never changes 17.9% → 18.0%. Every verdict is the same, as in `audit believe --seeds 8`.
+
 ## Effect
 
 A council that keeps passing the dearest bills can now ruin its town in about two games in five, where it was one in six, and a careful one never does. Turning up to the flood's hall decides the ending in about a quarter of floods.
