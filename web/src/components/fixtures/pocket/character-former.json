@@ -33,6 +33,21 @@
   "favours_with_others": [
     {
       "counterpart": {
+        "id": 96,
+        "ambient_slot": null,
+        "name": "Cosmo Thatch",
+        "role_key": "role-councillor",
+        "tier": "principal",
+        "level": "known",
+        "rumoured": false,
+        "can_talk": false,
+        "has_news": false
+      },
+      "they_owe": true,
+      "count": 2
+    },
+    {
+      "counterpart": {
         "id": 98,
         "ambient_slot": null,
         "name": "",
@@ -50,10 +65,10 @@
       "counterpart": {
         "id": 101,
         "ambient_slot": null,
-        "name": "",
-        "role_key": "occupation-shop_steward",
-        "tier": "named",
-        "level": "unknown",
+        "name": "Ysolde Whitley",
+        "role_key": "role-councillor",
+        "tier": "principal",
+        "level": "known",
         "rumoured": false,
         "can_talk": false,
         "has_news": false
@@ -63,27 +78,12 @@
     },
     {
       "counterpart": {
-        "id": 102,
+        "id": 366,
         "ambient_slot": null,
-        "name": "Celia Kell",
-        "role_key": "occupation-clergy",
-        "tier": "named",
-        "level": "known",
-        "rumoured": false,
-        "can_talk": false,
-        "has_news": false
-      },
-      "they_owe": true,
-      "count": 2
-    },
-    {
-      "counterpart": {
-        "id": 878,
-        "ambient_slot": null,
-        "name": "Zeno Kaderby",
-        "role_key": "role-mayor",
+        "name": "Thea Quarryfield",
+        "role_key": "role-councillor",
         "tier": "principal",
-        "level": "known",
+        "level": "heard",
         "rumoured": false,
         "can_talk": false,
         "has_news": false
@@ -113,7 +113,7 @@
       "label_key": "body-council",
       "role_key": "role-councillor"
     },
-    "years_in_office": 20,
+    "years_in_office": 24,
     "ended": {
       "day_number": 737606,
       "year": 2020,

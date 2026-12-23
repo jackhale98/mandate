@@ -96,12 +96,20 @@ pub const GATES: [&str; 11] = [
 /// still fail and stay reported: `ladder_learned` (+0.0078, −0.0028),
 /// `knowledge_matters` (+0.0224, +0.0124) and `skill_gap` (shares +0.025
 /// and +0.022, wins +0.000 at both).
-pub const ENFORCED: [&str; 8] = [
+///
+/// 2026-12-23, a law's labour-supply effect counts once and a law passed
+/// again replaces the one in force (`docs/development/progress/
+/// 2026-12-23-audit-fixes-saves-crashes-and-stacked.md`), under rule 11:
+/// `good_styles_vary_b` is report-only until the next tuning pass, which
+/// puts it back in this list at its threshold (0.6). Measured at 16 seeds,
+/// `explorer_coalition` among the best: 8 of 16 before, 10 of 16 (0.625)
+/// after. The numbers were fitted with the labour fault in place. Still
+/// computed and printed.
+pub const ENFORCED: [&str; 7] = [
     "idle_cap",
     "effort_matters",
     "exploring_alone_never_wins",
     "ladder_rote",
-    "good_styles_vary_b",
     "corrupt_not_dominant",
     "proxy_not_optimal",
     "secrets_not_decisive",

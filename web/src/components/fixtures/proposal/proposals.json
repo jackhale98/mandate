@@ -1,141 +1,32 @@
 [
   {
     "args": {
-      "industry_key": "industry-metals",
-      "industry_talk_key": "talk-industry-metals",
-      "owner": "",
-      "plant_key": "plant-name-place",
-      "product_key": "product-steel",
-      "stem": "Mireenwick",
-      "union": "",
-      "works_key": "works-steelworks"
+      "business": "Teo Quint",
+      "union": "Sana Rasku"
     },
     "at": {
       "id": 8,
       "kind": "municipality",
-      "name": "Mireenwick",
-      "name_key": "jurisdiction-municipality",
-      "tier": "local"
-    },
-    "bills": [],
-    "bindings": [],
-    "blocked_key": "proposal-blocked-heard",
-    "can_draft": false,
-    "category": "economic_development",
-    "desc_key": "family-plant-rescue-desc",
-    "est_annual_cost": null,
-    "family": "family.plant_rescue",
-    "id": 0,
-    "knowledge": {
-      "as_of": null,
-      "lead": null,
-      "level": "heard",
-      "stale": false
-    },
-    "lapse_reason": null,
-    "level": "heard",
-    "months": null,
-    "name_key": "family-plant-rescue",
-    "opened": {
-      "day": 1,
-      "day_number": 737331,
-      "month": 2,
-      "year": 2020
-    },
-    "proposers": [
-      {
-        "at": {
-          "id": 8,
-          "kind": "municipality",
-          "name": "Mireenwick",
-          "name_key": "jurisdiction-municipality",
-          "tier": "local"
-        },
-        "constituency_number": null,
-        "id": "council",
-        "kind": "seat",
-        "label_key": "body-council",
-        "role_key": "role-councillor"
-      },
-      {
-        "at": {
-          "id": 8,
-          "kind": "municipality",
-          "name": "Mireenwick",
-          "name_key": "jurisdiction-municipality",
-          "tier": "local"
-        },
-        "constituency_number": null,
-        "id": "mayor",
-        "kind": "office",
-        "label_key": "office-mayor",
-        "role_key": "role-mayor"
-      }
-    ],
-    "reason_key": "reason-plant-in-trouble",
-    "requires": "propose_ordinance",
-    "sponsors": [
-      {
-        "id": "union",
-        "name_key": "sponsor-union-version",
-        "person": {
-          "ambient_slot": null,
-          "can_talk": false,
-          "has_news": false,
-          "id": 1301,
-          "level": "unknown",
-          "name": "",
-          "role_key": "occupation-union_steward",
-          "rumoured": false,
-          "tier": "principal"
-        }
-      },
-      {
-        "id": "owner",
-        "name_key": "sponsor-owner-version",
-        "person": {
-          "ambient_slot": null,
-          "can_talk": false,
-          "has_news": true,
-          "id": 1302,
-          "level": "unknown",
-          "name": "",
-          "role_key": "occupation-plant_manager",
-          "rumoured": false,
-          "tier": "principal"
-        }
-      }
-    ],
-    "status": "open"
-  },
-  {
-    "args": {
-      "business": "Wilma Hale",
-      "union": "Cosmo Stone"
-    },
-    "at": {
-      "id": 8,
-      "kind": "municipality",
-      "name": "Mireenwick",
+      "name": "Belenmouth",
       "name_key": "jurisdiction-municipality",
       "tier": "local"
     },
     "bills": [
-      590
+      609
     ],
     "bindings": [
       {
         "kind": "person",
         "location": null,
-        "name": "Cosmo Stone",
+        "name": "Sana Rasku",
         "name_key": null,
         "person": {
           "ambient_slot": null,
           "can_talk": false,
-          "has_news": false,
-          "id": 1301,
+          "has_news": true,
+          "id": 1299,
           "level": "unknown",
-          "name": "Cosmo Stone",
+          "name": "Sana Rasku",
           "role_key": "occupation-union_steward",
           "rumoured": false,
           "tier": "principal"
@@ -145,15 +36,15 @@
       {
         "kind": "person",
         "location": null,
-        "name": "Wilma Hale",
+        "name": "Teo Quint",
         "name_key": null,
         "person": {
           "ambient_slot": null,
           "can_talk": false,
-          "has_news": false,
-          "id": 1300,
-          "level": "unknown",
-          "name": "Wilma Hale",
+          "has_news": true,
+          "id": 1298,
+          "level": "heard",
+          "name": "Teo Quint",
           "role_key": "occupation-business_leader",
           "rumoured": false,
           "tier": "principal"
@@ -165,9 +56,9 @@
     "can_draft": true,
     "category": "administration",
     "desc_key": "family-living-wage-desc",
-    "est_annual_cost": 436524.12354448176,
+    "est_annual_cost": 412416.6006210654,
     "family": "family.living_wage_deal",
-    "id": 1,
+    "id": 0,
     "knowledge": {
       "as_of": null,
       "lead": null,
@@ -189,7 +80,7 @@
         "at": {
           "id": 8,
           "kind": "municipality",
-          "name": "Mireenwick",
+          "name": "Belenmouth",
           "name_key": "jurisdiction-municipality",
           "tier": "local"
         },
@@ -203,7 +94,7 @@
         "at": {
           "id": 8,
           "kind": "municipality",
-          "name": "Mireenwick",
+          "name": "Belenmouth",
           "name_key": "jurisdiction-municipality",
           "tier": "local"
         },
@@ -223,10 +114,10 @@
         "person": {
           "ambient_slot": null,
           "can_talk": false,
-          "has_news": false,
-          "id": 1301,
+          "has_news": true,
+          "id": 1299,
           "level": "unknown",
-          "name": "Cosmo Stone",
+          "name": "Sana Rasku",
           "role_key": "occupation-union_steward",
           "rumoured": false,
           "tier": "principal"
@@ -238,11 +129,173 @@
         "person": {
           "ambient_slot": null,
           "can_talk": false,
-          "has_news": false,
-          "id": 1300,
-          "level": "unknown",
-          "name": "Wilma Hale",
+          "has_news": true,
+          "id": 1298,
+          "level": "heard",
+          "name": "Teo Quint",
           "role_key": "occupation-business_leader",
+          "rumoured": false,
+          "tier": "principal"
+        }
+      }
+    ],
+    "status": "open"
+  },
+  {
+    "args": {
+      "industry_key": "industry-mining",
+      "manager": "",
+      "mine_key": "plant-name-word",
+      "product_key": "product-ore",
+      "sector_key": "sector-resources",
+      "stem": "Pioneer",
+      "union": "",
+      "works_key": "works-ore_mine"
+    },
+    "at": {
+      "id": 8,
+      "kind": "municipality",
+      "name": "Belenmouth",
+      "name_key": "jurisdiction-municipality",
+      "tier": "local"
+    },
+    "bills": [],
+    "bindings": [],
+    "blocked_key": "proposal-blocked-heard",
+    "can_draft": false,
+    "category": "safety",
+    "desc_key": "family-mine-safety-desc",
+    "est_annual_cost": null,
+    "family": "family.mine_safety",
+    "id": 1,
+    "knowledge": {
+      "as_of": null,
+      "lead": {
+        "args": {
+          "industry_key": "industry-mining",
+          "manager": "",
+          "mine_key": "plant-name-word",
+          "policy_key": "family-mine-safety",
+          "product_key": "product-ore",
+          "proposal": "1",
+          "sector_key": "sector-resources",
+          "stem": "Pioneer",
+          "to_person": "",
+          "to_role_key": "occupation-union_steward",
+          "union": "",
+          "works_key": "works-ore_mine"
+        },
+        "key": "lead-mine-safety",
+        "level": "known",
+        "route": {
+          "action": "go",
+          "here": false,
+          "late_night": false,
+          "neighborhood": 101,
+          "to": {
+            "kind_key": "union_hall",
+            "location": {
+              "place": 147,
+              "type": "place"
+            },
+            "name": "",
+            "neighborhood": 101,
+            "neighborhood_name": "Orchardend"
+          }
+        },
+        "since": {
+          "day": 1,
+          "day_number": 737331,
+          "month": 2,
+          "year": 2020
+        },
+        "subject": {
+          "proposal": 1,
+          "type": "proposal"
+        },
+        "to": {
+          "kind_key": "union_hall",
+          "location": {
+            "place": 147,
+            "type": "place"
+          },
+          "name": "",
+          "neighborhood": 101,
+          "neighborhood_name": "Orchardend"
+        }
+      },
+      "level": "heard",
+      "stale": false
+    },
+    "lapse_reason": null,
+    "level": "heard",
+    "months": null,
+    "name_key": "family-mine-safety",
+    "opened": {
+      "day": 1,
+      "day_number": 737331,
+      "month": 2,
+      "year": 2020
+    },
+    "proposers": [
+      {
+        "at": {
+          "id": 8,
+          "kind": "municipality",
+          "name": "Belenmouth",
+          "name_key": "jurisdiction-municipality",
+          "tier": "local"
+        },
+        "constituency_number": null,
+        "id": "council",
+        "kind": "seat",
+        "label_key": "body-council",
+        "role_key": "role-councillor"
+      },
+      {
+        "at": {
+          "id": 8,
+          "kind": "municipality",
+          "name": "Belenmouth",
+          "name_key": "jurisdiction-municipality",
+          "tier": "local"
+        },
+        "constituency_number": null,
+        "id": "mayor",
+        "kind": "office",
+        "label_key": "office-mayor",
+        "role_key": "role-mayor"
+      }
+    ],
+    "reason_key": "reason-mine-safety",
+    "requires": "propose_ordinance",
+    "sponsors": [
+      {
+        "id": "union",
+        "name_key": "sponsor-union-version",
+        "person": {
+          "ambient_slot": null,
+          "can_talk": false,
+          "has_news": true,
+          "id": 1299,
+          "level": "unknown",
+          "name": "",
+          "role_key": "occupation-union_steward",
+          "rumoured": false,
+          "tier": "principal"
+        }
+      },
+      {
+        "id": "manager",
+        "name_key": "sponsor-owner-version",
+        "person": {
+          "ambient_slot": null,
+          "can_talk": false,
+          "has_news": false,
+          "id": 1301,
+          "level": "unknown",
+          "name": "",
+          "role_key": "occupation-plant_manager",
           "rumoured": false,
           "tier": "principal"
         }

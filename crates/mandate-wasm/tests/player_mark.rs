@@ -255,28 +255,34 @@ fn a_homes_law_the_player_brings_in_names_the_homes_started_in_its_district() {
 
 #[test]
 fn a_homes_law_the_player_voted_for_says_so_and_one_they_did_not_is_not_theirs() {
-    let mut e = world(&no_arcs(), SEED);
-    let voted = homes_law(&mut e, 300.0, None, By::Vote);
-    let theirs = homes_law(&mut e, 300.0, None, By::Nobody);
-    for _ in 0..WAIT {
-        kit::end_turn(&mut e);
-        fund(&mut e, voted);
-        fund(&mut e, theirs);
-        if homes_started(&e, voted) >= 1.0 && homes_started(&e, theirs) >= 1.0 {
-            break;
+    // A world each: the second law of a kind would replace the first
+    // (2026-12-23).
+    let played = |by: By| {
+        let mut e = world(&no_arcs(), SEED);
+        let id = homes_law(&mut e, 300.0, None, by);
+        for _ in 0..WAIT {
+            kit::end_turn(&mut e);
+            fund(&mut e, id);
+            if homes_started(&e, id) >= 1.0 {
+                break;
+            }
         }
-    }
-    assert!(homes_started(&e, theirs) >= 1.0);
+        assert!(homes_started(&e, id) >= 1.0);
+        (e, id)
+    };
+    let (e, theirs) = played(By::Nobody);
+    let lines = impact_lines(&e);
+    assert!(
+        lines.iter().all(|l| l.law != Some(theirs.0)),
+        "a law the player did not back: {lines:?}"
+    );
+    let (e, voted) = played(By::Vote);
     let lines = impact_lines(&e);
     let homes = line_of(&lines, voted, MARK_LINE_HOMES).expect("the voted law's homes");
     // No area: across the town.
     assert_eq!(homes.change.key, "mark-homes-town");
     assert_eq!(homes.hood, None);
     assert_eq!(homes.cause.key, "mark-by-voted");
-    assert!(
-        lines.iter().all(|l| l.law != Some(theirs.0)),
-        "a law the player did not back: {lines:?}"
-    );
     assert_in_locale(&e, &lines);
 }
 

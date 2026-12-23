@@ -6,35 +6,31 @@
     "axes": [],
     "choices": [
       {
-        "axis": "terms",
-        "option": "no_strings"
+        "axis": "inspector",
+        "option": "council"
       },
       {
-        "axis": "reach",
-        "option": "works"
-      },
-      {
-        "axis": "pay",
-        "option": "budget"
+        "axis": "scope",
+        "option": "inspections"
       }
     ],
     "months": 0,
     "param_defs": [],
     "proposal": {
       "args": {
-        "industry_key": "industry-metals",
-        "industry_talk_key": "talk-industry-metals",
-        "owner": "",
-        "plant_key": "plant-name-place",
-        "product_key": "product-steel",
-        "stem": "Mireenwick",
+        "industry_key": "industry-mining",
+        "manager": "",
+        "mine_key": "plant-name-word",
+        "product_key": "product-ore",
+        "sector_key": "sector-resources",
+        "stem": "Pioneer",
         "union": "",
-        "works_key": "works-steelworks"
+        "works_key": "works-ore_mine"
       },
       "at": {
         "id": 8,
         "kind": "municipality",
-        "name": "Mireenwick",
+        "name": "Belenmouth",
         "name_key": "jurisdiction-municipality",
         "tier": "local"
       },
@@ -42,21 +38,74 @@
       "bindings": [],
       "blocked_key": "proposal-blocked-heard",
       "can_draft": false,
-      "category": "economic_development",
-      "desc_key": "family-plant-rescue-desc",
+      "category": "safety",
+      "desc_key": "family-mine-safety-desc",
       "est_annual_cost": null,
-      "family": "family.plant_rescue",
-      "id": 0,
+      "family": "family.mine_safety",
+      "id": 1,
       "knowledge": {
         "as_of": null,
-        "lead": null,
+        "lead": {
+          "args": {
+            "industry_key": "industry-mining",
+            "manager": "",
+            "mine_key": "plant-name-word",
+            "policy_key": "family-mine-safety",
+            "product_key": "product-ore",
+            "proposal": "1",
+            "sector_key": "sector-resources",
+            "stem": "Pioneer",
+            "to_person": "",
+            "to_role_key": "occupation-union_steward",
+            "union": "",
+            "works_key": "works-ore_mine"
+          },
+          "key": "lead-mine-safety",
+          "level": "known",
+          "route": {
+            "action": "go",
+            "here": false,
+            "late_night": false,
+            "neighborhood": 101,
+            "to": {
+              "kind_key": "union_hall",
+              "location": {
+                "place": 147,
+                "type": "place"
+              },
+              "name": "",
+              "neighborhood": 101,
+              "neighborhood_name": "Orchardend"
+            }
+          },
+          "since": {
+            "day": 1,
+            "day_number": 737331,
+            "month": 2,
+            "year": 2020
+          },
+          "subject": {
+            "proposal": 1,
+            "type": "proposal"
+          },
+          "to": {
+            "kind_key": "union_hall",
+            "location": {
+              "place": 147,
+              "type": "place"
+            },
+            "name": "",
+            "neighborhood": 101,
+            "neighborhood_name": "Orchardend"
+          }
+        },
         "level": "heard",
         "stale": false
       },
       "lapse_reason": null,
       "level": "heard",
       "months": null,
-      "name_key": "family-plant-rescue",
+      "name_key": "family-mine-safety",
       "opened": {
         "day": 1,
         "day_number": 737331,
@@ -68,7 +117,7 @@
           "at": {
             "id": 8,
             "kind": "municipality",
-            "name": "Mireenwick",
+            "name": "Belenmouth",
             "name_key": "jurisdiction-municipality",
             "tier": "local"
           },
@@ -82,7 +131,7 @@
           "at": {
             "id": 8,
             "kind": "municipality",
-            "name": "Mireenwick",
+            "name": "Belenmouth",
             "name_key": "jurisdiction-municipality",
             "tier": "local"
           },
@@ -93,7 +142,7 @@
           "role_key": "role-mayor"
         }
       ],
-      "reason_key": "reason-plant-in-trouble",
+      "reason_key": "reason-mine-safety",
       "requires": "propose_ordinance",
       "sponsors": [
         {
@@ -102,8 +151,8 @@
           "person": {
             "ambient_slot": null,
             "can_talk": false,
-            "has_news": false,
-            "id": 1301,
+            "has_news": true,
+            "id": 1299,
             "level": "unknown",
             "name": "",
             "role_key": "occupation-union_steward",
@@ -112,13 +161,13 @@
           }
         },
         {
-          "id": "owner",
+          "id": "manager",
           "name_key": "sponsor-owner-version",
           "person": {
             "ambient_slot": null,
             "can_talk": false,
-            "has_news": true,
-            "id": 1302,
+            "has_news": false,
+            "id": 1301,
             "level": "unknown",
             "name": "",
             "role_key": "occupation-plant_manager",
@@ -144,5 +193,5 @@
     "need": null,
     "overall": null
   },
-  "template": "family.plant_rescue"
+  "template": "family.mine_safety"
 }

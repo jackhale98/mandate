@@ -71,8 +71,10 @@ const SEED: u64 = 3;
 /// capped: the burn-in's votes moved) seed 1727 drafts as play begins; of
 /// seeds 1728 to 1937 none holds both tests, and seed 1938 looks ahead.
 /// Since the housing fix and the street repairs law (2026-12-22) 1938 drafts
-/// as play begins; 1951 is the first after it to look ahead.
-const AHEAD: u64 = 1951;
+/// as play begins; 1951 is the first after it to look ahead. Since a law's
+/// labour-supply effect counts once (2026-12-23) 1951 drafts as play begins;
+/// 2045 is the first after it to look ahead (two months on).
+const AHEAD: u64 = 2045;
 
 /// Step a world's audition a message at a time: the draft, the furthest
 /// month the scan reached, and the messages taken.

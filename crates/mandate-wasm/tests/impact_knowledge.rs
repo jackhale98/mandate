@@ -316,6 +316,15 @@ fn claims_are_scored_against_the_account_and_why_shows_it() {
     let mid = frozen.outcomes["homes"][h][1] as f64 / 1000.0;
     let today = st.calendar.date;
     e.setup(move |st| {
+        // The town's own law of the kind would be the newer one, and replace
+        // this one (2026-12-23): it is over.
+        let at = st.policy.instances[id as usize].jurisdiction;
+        for q in st.policy.instances.iter_mut() {
+            if q.active() && q.jurisdiction == at && q.template == "policy.affordable_housing" {
+                q.status = PolicyStatus::Ended;
+                q.end_reason = Some(mandate_sim::policy::EndReason::Expired);
+            }
+        }
         let p = &mut st.policy.instances[id as usize];
         p.status = PolicyStatus::InEffect;
         p.enacted_on = Some(mandate_core::SimDate(today.0 - HORIZONS[h] * 31));
@@ -497,17 +506,18 @@ fn an_arc_option_and_a_family_option_carry_an_estimate() {
     );
 }
 
-/// A played world, not an injected beat: seed 17 (small, the whole pack,
+/// A played world, not an injected beat: seed 28 (small, the whole pack,
 /// local knowledge) raises the plant layoffs arc, whose decision on turn 2
 /// offers to back the workers with a bill (`web/e2e/impact-choices.spec.ts`
 /// plays the same). Seed 31 until need-aware reactions (F7, 2026-12-11)
 /// moved the worlds; 11 until the tuning pass of 2026-12-17 (party loyalty
 /// capped) moved them again, to 16; 17 is the first after it since the
-/// housing fix and the street repairs law (2026-12-22).
+/// housing fix and the street repairs law (2026-12-22); 28 is the next since
+/// a law's labour-supply effect counts once (2026-12-23).
 #[test]
 fn a_played_arc_decision_carries_its_bill_estimate() {
     let c = std::sync::Arc::new(kit::pack());
-    let mut e = world(&c, 17);
+    let mut e = world(&c, 28);
     e.set_knowledge_start(None, true).unwrap();
     kit::end_turn(&mut e);
     let d = e

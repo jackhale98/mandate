@@ -3,21 +3,127 @@
     {
       "about_you": true,
       "args": {
-        "asker": "Petra Bakr",
-        "framing": "sympathetic",
-        "name": "Maud Bakr",
+        "framing": "hostile",
+        "name": "Rolf Vargafield",
+        "no": "0",
+        "policy_key": "policy-transit",
+        "town": "Mireenwick",
+        "yes": "7"
+      },
+      "date": {
+        "day": 15,
+        "day_number": 737618,
+        "month": 11,
+        "year": 2020
+      },
+      "event": 4186,
+      "framing": "hostile",
+      "headline_key": "headline-work-law-sponsored",
+      "id": 114,
+      "outlet": {
+        "credibility": "high",
+        "id": 26,
+        "kind": "region",
+        "name_key": "outlet-regional_paper",
+        "place": "Ferrimark"
+      },
+      "text_key": "story-work-law-sponsored"
+    },
+    {
+      "about_you": true,
+      "args": {
+        "bill_key": "policy-transit",
+        "name": "Rolf Vargafield",
         "town": "Mireenwick"
       },
       "date": {
-        "day": 4,
-        "day_number": 739067,
+        "day": 15,
+        "day_number": 737618,
         "month": 11,
-        "year": 2024
+        "year": 2020
       },
-      "event": 4596,
+      "framing": "sympathetic",
+      "headline_key": "headline-statement-bill",
+      "id": 113,
+      "outlet": {
+        "credibility": "high",
+        "id": 8,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Mireenwick Chronicle"
+      }
+    },
+    {
+      "about_you": true,
+      "args": {
+        "bill_key": "policy-transit",
+        "name": "Rolf Vargafield",
+        "town": "Mireenwick"
+      },
+      "date": {
+        "day": 15,
+        "day_number": 737618,
+        "month": 11,
+        "year": 2020
+      },
+      "framing": "sympathetic",
+      "headline_key": "headline-statement-bill",
+      "id": 112,
+      "outlet": {
+        "credibility": "high",
+        "id": 8,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Mireenwick Chronicle"
+      }
+    },
+    {
+      "about_you": true,
+      "args": {
+        "framing": "sympathetic",
+        "name": "Rolf Vargafield",
+        "no": "0",
+        "policy_key": "policy-transit",
+        "town": "Mireenwick",
+        "yes": "7"
+      },
+      "date": {
+        "day": 15,
+        "day_number": 737618,
+        "month": 11,
+        "year": 2020
+      },
+      "event": 4186,
+      "framing": "sympathetic",
+      "headline_key": "headline-work-law-sponsored",
+      "id": 111,
+      "outlet": {
+        "credibility": "high",
+        "id": 8,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Mireenwick Chronicle"
+      },
+      "text_key": "story-work-law-sponsored"
+    },
+    {
+      "about_you": true,
+      "args": {
+        "asker": "Ewan Leachfield",
+        "framing": "sympathetic",
+        "name": "Rolf Vargafield",
+        "town": "Mireenwick"
+      },
+      "date": {
+        "day": 8,
+        "day_number": 737611,
+        "month": 11,
+        "year": 2020
+      },
+      "event": 3888,
       "framing": "sympathetic",
       "headline_key": "headline-sift-promise-reelected",
-      "id": 588,
+      "id": 110,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -28,45 +134,21 @@
       "text_key": "story-sift-promise-reelected"
     },
     {
-      "about_you": true,
-      "args": {
-        "name": "Maud Bakr",
-        "town": "Mireenwick"
-      },
-      "date": {
-        "day": 4,
-        "day_number": 739067,
-        "month": 11,
-        "year": 2024
-      },
-      "event": 5991,
-      "framing": "straight",
-      "headline_key": "headline-rumour",
-      "id": 587,
-      "outlet": {
-        "credibility": "low",
-        "id": 33,
-        "kind": "social",
-        "name_key": "outlet-social",
-        "place": ""
-      }
-    },
-    {
       "about_you": false,
       "args": {
-        "name": "Flora Thornewood",
+        "name": "Rolf Vargafield",
         "town": "Mireenwick"
       },
       "date": {
-        "day": 4,
-        "day_number": 739067,
+        "day": 8,
+        "day_number": 737611,
         "month": 11,
-        "year": 2024
+        "year": 2020
       },
-      "event": 6009,
+      "event": 4153,
       "framing": "straight",
-      "headline_key": "headline-councillor-elected",
-      "id": 584,
+      "headline_key": "headline-player-elected",
+      "id": 105,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -82,15 +164,15 @@
         "town": "Mireenwick"
       },
       "date": {
-        "day": 4,
-        "day_number": 739067,
+        "day": 8,
+        "day_number": 737611,
         "month": 11,
-        "year": 2024
+        "year": 2020
       },
-      "event": 6008,
+      "event": 4152,
       "framing": "straight",
       "headline_key": "headline-councillor-elected",
-      "id": 583,
+      "id": 104,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -102,19 +184,19 @@
     {
       "about_you": false,
       "args": {
-        "name": "Cora Esker",
+        "name": "Rania Wrenfield",
         "town": "Mireenwick"
       },
       "date": {
-        "day": 4,
-        "day_number": 739067,
+        "day": 8,
+        "day_number": 737611,
         "month": 11,
-        "year": 2024
+        "year": 2020
       },
-      "event": 6007,
+      "event": 4151,
       "framing": "straight",
       "headline_key": "headline-mayor-elected",
-      "id": 582,
+      "id": 103,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -126,120 +208,19 @@
     {
       "about_you": true,
       "args": {
-        "name": "Maud Bakr",
+        "bill_key": "policy-transit",
+        "name": "Rolf Vargafield",
         "town": "Mireenwick"
       },
       "date": {
-        "day": 28,
-        "day_number": 739060,
-        "month": 10,
-        "year": 2024
-      },
-      "event": 5991,
-      "framing": "straight",
-      "headline_key": "headline-rumour",
-      "id": 579,
-      "outlet": {
-        "credibility": "low",
-        "id": 33,
-        "kind": "social",
-        "name_key": "outlet-social",
-        "place": ""
-      }
-    },
-    {
-      "about_you": true,
-      "args": {
-        "name": "Maud Bakr",
-        "town": "Mireenwick"
-      },
-      "date": {
-        "day": 21,
-        "day_number": 739053,
-        "month": 10,
-        "year": 2024
+        "day": 1,
+        "day_number": 737604,
+        "month": 11,
+        "year": 2020
       },
       "framing": "sympathetic",
-      "headline_key": "headline-statement",
-      "id": 577,
-      "outlet": {
-        "credibility": "high",
-        "id": 8,
-        "kind": "town",
-        "name_key": "outlet-local_paper",
-        "place": "The Mireenwick Chronicle"
-      }
-    },
-    {
-      "about_you": true,
-      "args": {
-        "name": "Maud Bakr",
-        "town": "Mireenwick"
-      },
-      "date": {
-        "day": 14,
-        "day_number": 739046,
-        "month": 10,
-        "year": 2024
-      },
-      "framing": "sympathetic",
-      "headline_key": "headline-statement",
-      "id": 576,
-      "outlet": {
-        "credibility": "high",
-        "id": 8,
-        "kind": "town",
-        "name_key": "outlet-local_paper",
-        "place": "The Mireenwick Chronicle"
-      }
-    },
-    {
-      "about_you": true,
-      "args": {
-        "name": "Maud Bakr",
-        "town": "Mireenwick"
-      },
-      "date": {
-        "day": 7,
-        "day_number": 739039,
-        "month": 10,
-        "year": 2024
-      },
-      "framing": "straight",
-      "headline_key": "headline-rumour",
-      "id": 575,
-      "outlet": {
-        "credibility": "low",
-        "id": 33,
-        "kind": "social",
-        "name_key": "outlet-social",
-        "place": ""
-      }
-    },
-    {
-      "about_you": false,
-      "args": {
-        "factor": "world",
-        "industry_key": "industry-metals",
-        "jobs": "295",
-        "month_key": "month-6",
-        "plant_key": "plant-name-place",
-        "product_key": "product-steel",
-        "stem": "Mireenwick",
-        "town": "Mireenwick",
-        "works_key": "works-steelworks",
-        "year": "2025"
-      },
-      "date": {
-        "day": 7,
-        "day_number": 739039,
-        "month": 10,
-        "year": 2024
-      },
-      "event": 5943,
-      "framing": "straight",
-      "headline_key": "headline-plant-threatened",
-      "id": 573,
+      "headline_key": "headline-statement-bill",
+      "id": 99,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -254,14 +235,14 @@
         "ally": "Anouk Carr",
         "ally_cast": "yes",
         "ally_role_key": "occupation-party_chair",
-        "backer": "Cosmo Stone",
+        "backer": "Benno Nash",
         "backer_cast": "yes",
-        "backer_role_key": "occupation-union_steward",
-        "chair": "Mara Ibarra",
+        "backer_role_key": "occupation-head_teacher",
+        "chair": "Mara Quill",
         "chair_cast": "yes",
         "chair_role_key": "occupation-editor",
         "chamber_key": "talk-body-council",
-        "day": "30",
+        "day": "27",
         "hall": "Harbourgate",
         "headline_key": "headline-arc-rival-statement",
         "month_key": "month-9",
@@ -272,28 +253,106 @@
         "paper": "The Mireenwick Chronicle",
         "paper_cast": "yes",
         "place": "Mireenwick",
-        "player": "Maud Bakr",
+        "player": "Rolf Vargafield",
         "region": "Ferrimark",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
-        "rival": "Nico Marsher",
+        "rival": "Ruth Hollis",
         "rival_role_key": "occupation-clergy",
         "town": "Mireenwick",
-        "ward": "Market Hill",
+        "ward": "Marketheath",
         "ward_cast": "yes",
         "weeks": "0",
-        "year": "2024"
+        "year": "2020"
+      },
+      "date": {
+        "day": 27,
+        "day_number": 737569,
+        "month": 9,
+        "year": 2020
+      },
+      "event": 4055,
+      "framing": "straight",
+      "headline_key": "headline-arc-rival-statement",
+      "id": 75,
+      "outlet": {
+        "credibility": "high",
+        "id": 8,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Mireenwick Chronicle"
+      }
+    },
+    {
+      "about_you": false,
+      "args": {
+        "chamber_key": "talk-body-council",
+        "clock_day": "8",
+        "clock_month_key": "month-9",
+        "day": "1",
+        "hall": "Harbourgate",
+        "heat_day": "30",
+        "heat_days": "12",
+        "heat_deaths": "0",
+        "heat_month_key": "month-8",
+        "heat_old": "30252",
+        "hood": "Market Hill",
+        "month_key": "month-8",
+        "nation_chamber_key": "talk-body-house",
+        "nation_office_key": "talk-office-president",
+        "nurse": "Nell Yates",
+        "nurse_role_key": "occupation-gp",
+        "office_key": "talk-office-mayor",
+        "official": "Cora Esker",
+        "official_cast": "yes",
+        "official_role_key": "occupation-park_keeper",
+        "place": "Mireenwick",
+        "player": "Rolf Vargafield",
+        "region": "Ferrimark",
+        "region_chamber_key": "talk-body-regional-assembly",
+        "region_office_key": "talk-office-governor",
+        "town": "Mireenwick",
+        "volunteer": "Neve Sedge",
+        "volunteer_cast": "yes",
+        "volunteer_role_key": "occupation-retiree",
+        "weeks": "5",
+        "year": "2020"
+      },
+      "date": {
+        "day": 13,
+        "day_number": 737555,
+        "month": 9,
+        "year": 2020
+      },
+      "event": 3996,
+      "framing": "straight",
+      "headline_key": "arc-heatwave-toll",
+      "id": 69,
+      "outlet": {
+        "credibility": "high",
+        "id": 8,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Mireenwick Chronicle"
+      }
+    },
+    {
+      "about_you": false,
+      "args": {
+        "hazard_key": "hazard-heatwave",
+        "severity": "52",
+        "town": "Mireenwick"
       },
       "date": {
         "day": 30,
-        "day_number": 739032,
-        "month": 9,
-        "year": 2024
+        "day_number": 737541,
+        "month": 8,
+        "year": 2020
       },
-      "event": 5932,
+      "event": 3978,
       "framing": "straight",
-      "headline_key": "headline-arc-rival-statement",
-      "id": 567,
+      "headline_key": "headline-disaster",
+      "id": 57,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -305,296 +364,16 @@
     {
       "about_you": false,
       "args": {
-        "against": "Maud Bakr",
-        "broker": "Wilma Hale",
-        "name": "Nico Marsher",
-        "town": "Mireenwick"
-      },
-      "date": {
-        "day": 9,
-        "day_number": 739011,
-        "month": 9,
-        "year": 2024
-      },
-      "event": 5890,
-      "framing": "straight",
-      "headline_key": "headline-broker-funded-rival",
-      "id": 560,
-      "outlet": {
-        "credibility": "high",
-        "id": 8,
-        "kind": "town",
-        "name_key": "outlet-local_paper",
-        "place": "The Mireenwick Chronicle"
-      }
-    },
-    {
-      "about_you": false,
-      "args": {
-        "backers": "6",
-        "books": "short",
+        "backers": "5",
+        "books": "over",
         "chamber_key": "talk-body-council",
-        "clock_day": "2",
-        "clock_month_key": "month-9",
-        "day": "8",
-        "gap": "7",
+        "clock_day": "8",
+        "clock_month_key": "month-8",
+        "day": "24",
+        "gap": "4",
         "hall": "Mireenwick",
-        "hood": "Castlelands",
-        "member": "Petra Bakr",
-        "member_role_key": "role-councillor",
-        "members": "6",
-        "month_key": "month-7",
-        "nation_chamber_key": "talk-body-house",
-        "nation_office_key": "talk-office-president",
-        "office_key": "talk-office-mayor",
-        "place": "Mireenwick",
-        "player": "Maud Bakr",
-        "proposer": "Cora Esker",
-        "proposer_role_key": "role-mayor",
-        "region": "Ferrimark",
-        "region_chamber_key": "talk-body-regional-assembly",
-        "region_office_key": "talk-office-governor",
-        "town": "Mireenwick",
-        "weeks": "8",
-        "year": "2024"
-      },
-      "date": {
-        "day": 2,
-        "day_number": 739004,
-        "month": 9,
-        "year": 2024
-      },
-      "event": 5879,
-      "framing": "straight",
-      "headline_key": "arc-budget-passed",
-      "id": 551,
-      "outlet": {
-        "credibility": "high",
-        "id": 8,
-        "kind": "town",
-        "name_key": "outlet-local_paper",
-        "place": "The Mireenwick Chronicle"
-      }
-    },
-    {
-      "about_you": false,
-      "args": {
-        "backers": "6",
-        "books": "short",
-        "chamber_key": "talk-body-council",
-        "clock_day": "2",
-        "clock_month_key": "month-9",
-        "day": "8",
-        "gap": "7",
-        "hall": "Mireenwick",
-        "headline_key": "headline-arc-budget-estimates",
-        "hood": "Castlelands",
-        "member": "Petra Bakr",
-        "member_role_key": "role-councillor",
-        "members": "6",
-        "month_key": "month-7",
-        "nation_chamber_key": "talk-body-house",
-        "nation_office_key": "talk-office-president",
-        "office_key": "talk-office-mayor",
-        "ok": "yes",
-        "place": "Mireenwick",
-        "player": "Maud Bakr",
-        "proposer": "Cora Esker",
-        "proposer_role_key": "role-mayor",
-        "region": "Ferrimark",
-        "region_chamber_key": "talk-body-regional-assembly",
-        "region_office_key": "talk-office-governor",
-        "town": "Mireenwick",
-        "weeks": "0",
-        "year": "2024"
-      },
-      "date": {
-        "day": 8,
-        "day_number": 738948,
-        "month": 7,
-        "year": 2024
-      },
-      "event": 5802,
-      "framing": "straight",
-      "headline_key": "headline-arc-budget-estimates",
-      "id": 535,
-      "outlet": {
-        "credibility": "high",
-        "id": 8,
-        "kind": "town",
-        "name_key": "outlet-local_paper",
-        "place": "The Mireenwick Chronicle"
-      }
-    },
-    {
-      "about_you": false,
-      "args": {
-        "fact_key": "fact-theft",
-        "name": "Cora Esker",
-        "severity_key": "severity-crime",
-        "town": "Mireenwick"
-      },
-      "date": {
-        "day": 19,
-        "day_number": 738717,
-        "month": 11,
-        "year": 2023
-      },
-      "event": 5490,
-      "framing": "hostile",
-      "headline_key": "headline-scandal",
-      "id": 473,
-      "outlet": {
-        "credibility": "low",
-        "id": 33,
-        "kind": "social",
-        "name_key": "outlet-social",
-        "place": ""
-      }
-    },
-    {
-      "about_you": false,
-      "args": {
-        "fact_key": "fact-theft",
-        "name": "Cora Esker",
-        "severity_key": "severity-crime",
-        "town": "Mireenwick"
-      },
-      "date": {
-        "day": 19,
-        "day_number": 738717,
-        "month": 11,
-        "year": 2023
-      },
-      "event": 5490,
-      "framing": "straight",
-      "headline_key": "headline-scandal",
-      "id": 472,
-      "outlet": {
-        "credibility": "high",
-        "id": 8,
-        "kind": "town",
-        "name_key": "outlet-local_paper",
-        "place": "The Mireenwick Chronicle"
-      }
-    },
-    {
-      "about_you": false,
-      "args": {
-        "fact_key": "fact-theft",
-        "name": "Cora Esker",
-        "severity_key": "severity-crime",
-        "town": "Mireenwick"
-      },
-      "date": {
-        "day": 12,
-        "day_number": 738710,
-        "month": 11,
-        "year": 2023
-      },
-      "event": 5490,
-      "framing": "hostile",
-      "headline_key": "headline-scandal",
-      "id": 471,
-      "outlet": {
-        "credibility": "low",
-        "id": 33,
-        "kind": "social",
-        "name_key": "outlet-social",
-        "place": ""
-      }
-    },
-    {
-      "about_you": false,
-      "args": {
-        "fact_key": "fact-theft",
-        "name": "Cora Esker",
-        "severity_key": "severity-crime",
-        "town": "Mireenwick"
-      },
-      "date": {
-        "day": 12,
-        "day_number": 738710,
-        "month": 11,
-        "year": 2023
-      },
-      "event": 5490,
-      "framing": "straight",
-      "headline_key": "headline-scandal",
-      "id": 470,
-      "outlet": {
-        "credibility": "high",
-        "id": 8,
-        "kind": "town",
-        "name_key": "outlet-local_paper",
-        "place": "The Mireenwick Chronicle"
-      }
-    },
-    {
-      "about_you": false,
-      "args": {
-        "fact_key": "fact-theft",
-        "name": "Cora Esker",
-        "severity_key": "severity-crime",
-        "town": "Mireenwick"
-      },
-      "date": {
-        "day": 5,
-        "day_number": 738703,
-        "month": 11,
-        "year": 2023
-      },
-      "event": 5490,
-      "framing": "hostile",
-      "headline_key": "headline-scandal",
-      "id": 469,
-      "outlet": {
-        "credibility": "low",
-        "id": 33,
-        "kind": "social",
-        "name_key": "outlet-social",
-        "place": ""
-      }
-    },
-    {
-      "about_you": false,
-      "args": {
-        "fact_key": "fact-theft",
-        "name": "Cora Esker",
-        "severity_key": "severity-crime",
-        "town": "Mireenwick"
-      },
-      "date": {
-        "day": 5,
-        "day_number": 738703,
-        "month": 11,
-        "year": 2023
-      },
-      "event": 5490,
-      "framing": "straight",
-      "headline_key": "headline-scandal",
-      "id": 468,
-      "outlet": {
-        "credibility": "high",
-        "id": 26,
-        "kind": "region",
-        "name_key": "outlet-regional_paper",
-        "place": "Ferrimark"
-      }
-    },
-    {
-      "about_you": false,
-      "args": {
-        "backers": "6",
-        "books": "level",
-        "chamber_key": "talk-body-council",
-        "clock_day": "3",
-        "clock_month_key": "month-11",
-        "day": "28",
-        "gap": "0",
-        "hall": "Mireenwick",
-        "hood": "Castlelands",
-        "member": "Ilka Zeller",
+        "hood": "Westend",
+        "member": "Ewan Leachfield",
         "member_role_key": "role-councillor",
         "members": "6",
         "month_key": "month-5",
@@ -602,26 +381,26 @@
         "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
         "place": "Mireenwick",
-        "player": "Maud Bakr",
+        "player": "Rolf Vargafield",
         "proposer": "Cora Esker",
-        "proposer_role_key": "role-mayor",
+        "proposer_role_key": "occupation-park_keeper",
         "region": "Ferrimark",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
         "town": "Mireenwick",
-        "weeks": "22",
-        "year": "2023"
+        "weeks": "10",
+        "year": "2020"
       },
       "date": {
-        "day": 5,
-        "day_number": 738703,
-        "month": 11,
-        "year": 2023
+        "day": 9,
+        "day_number": 737520,
+        "month": 8,
+        "year": 2020
       },
-      "event": 5509,
+      "event": 3949,
       "framing": "straight",
       "headline_key": "arc-budget-carried",
-      "id": 467,
+      "id": 56,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -633,21 +412,50 @@
     {
       "about_you": false,
       "args": {
-        "fact_key": "fact-theft",
-        "name": "Cora Esker",
-        "severity_key": "severity-crime",
-        "town": "Mireenwick"
+        "chamber_key": "talk-body-council",
+        "clock_day": "10",
+        "clock_month_key": "month-8",
+        "day": "1",
+        "hall": "Harbourgate",
+        "headline_key": "headline-arc-heatwave-forecast",
+        "heat_day": "30",
+        "heat_days": "12",
+        "heat_deaths": "0",
+        "heat_month_key": "month-8",
+        "heat_old": "30252",
+        "hood": "Market Hill",
+        "month_key": "month-8",
+        "nation_chamber_key": "talk-body-house",
+        "nation_office_key": "talk-office-president",
+        "nurse": "Nell Yates",
+        "nurse_role_key": "occupation-gp",
+        "office_key": "talk-office-mayor",
+        "official": "Cora Esker",
+        "official_cast": "yes",
+        "official_role_key": "occupation-park_keeper",
+        "ok": "yes",
+        "place": "Mireenwick",
+        "player": "Rolf Vargafield",
+        "region": "Ferrimark",
+        "region_chamber_key": "talk-body-regional-assembly",
+        "region_office_key": "talk-office-governor",
+        "town": "Mireenwick",
+        "volunteer": "Neve Sedge",
+        "volunteer_cast": "yes",
+        "volunteer_role_key": "occupation-retiree",
+        "weeks": "0",
+        "year": "2020"
       },
       "date": {
-        "day": 5,
-        "day_number": 738703,
-        "month": 11,
-        "year": 2023
+        "day": 2,
+        "day_number": 737513,
+        "month": 8,
+        "year": 2020
       },
-      "event": 5490,
+      "event": 3947,
       "framing": "straight",
-      "headline_key": "headline-scandal",
-      "id": 466,
+      "headline_key": "headline-arc-heatwave-forecast",
+      "id": 53,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -659,53 +467,215 @@
     {
       "about_you": false,
       "args": {
-        "fact_key": "fact-theft",
-        "name": "Cora Esker",
-        "severity_key": "severity-crime",
-        "town": "Mireenwick"
+        "no": "4",
+        "policy_key": "policy-police",
+        "town": "Mireenwick",
+        "yes": "3"
       },
       "date": {
-        "day": 29,
-        "day_number": 738696,
-        "month": 10,
-        "year": 2023
+        "day": 7,
+        "day_number": 737457,
+        "month": 6,
+        "year": 2020
       },
-      "event": 5490,
-      "framing": "hostile",
-      "headline_key": "headline-scandal",
-      "id": 464,
+      "event": 3878,
+      "framing": "straight",
+      "headline_key": "headline-policy-defeated",
+      "id": 43,
       "outlet": {
-        "credibility": "low",
-        "id": 33,
-        "kind": "social",
-        "name_key": "outlet-social",
-        "place": ""
+        "credibility": "high",
+        "id": 8,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Mireenwick Chronicle"
       }
     },
     {
       "about_you": false,
       "args": {
-        "fact_key": "fact-theft",
-        "name": "Cora Esker",
-        "severity_key": "severity-crime",
-        "town": "Mireenwick"
+        "backers": "4",
+        "books": "over",
+        "chamber_key": "talk-body-council",
+        "clock_day": "8",
+        "clock_month_key": "month-8",
+        "day": "24",
+        "gap": "4",
+        "hall": "Mireenwick",
+        "headline_key": "headline-arc-budget-estimates",
+        "hood": "Westend",
+        "member": "Ewan Leachfield",
+        "member_role_key": "role-councillor",
+        "members": "6",
+        "month_key": "month-5",
+        "nation_chamber_key": "talk-body-house",
+        "nation_office_key": "talk-office-president",
+        "office_key": "talk-office-mayor",
+        "ok": "yes",
+        "place": "Mireenwick",
+        "player": "Rolf Vargafield",
+        "proposer": "Cora Esker",
+        "proposer_role_key": "occupation-park_keeper",
+        "region": "Ferrimark",
+        "region_chamber_key": "talk-body-regional-assembly",
+        "region_office_key": "talk-office-governor",
+        "town": "Mireenwick",
+        "weeks": "0",
+        "year": "2020"
       },
       "date": {
-        "day": 29,
-        "day_number": 738696,
-        "month": 10,
-        "year": 2023
+        "day": 24,
+        "day_number": 737443,
+        "month": 5,
+        "year": 2020
       },
-      "event": 5490,
+      "event": 3850,
       "framing": "straight",
-      "headline_key": "headline-scandal",
-      "id": 463,
+      "headline_key": "headline-arc-budget-estimates",
+      "id": 35,
       "outlet": {
         "credibility": "high",
-        "id": 26,
-        "kind": "region",
-        "name_key": "outlet-regional_paper",
-        "place": "Ferrimark"
+        "id": 8,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Mireenwick Chronicle"
+      }
+    },
+    {
+      "about_you": false,
+      "args": {
+        "builders": "Wilma Hale",
+        "hood": "Quarryrow",
+        "no": "1",
+        "policy_key": "family-park",
+        "town": "Mireenwick",
+        "yes": "5"
+      },
+      "date": {
+        "day": 15,
+        "day_number": 737373,
+        "month": 3,
+        "year": 2020
+      },
+      "event": 3763,
+      "framing": "straight",
+      "headline_key": "headline-policy-enacted",
+      "id": 17,
+      "outlet": {
+        "credibility": "high",
+        "id": 8,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Mireenwick Chronicle"
+      }
+    },
+    {
+      "about_you": false,
+      "args": {
+        "chamber_key": "talk-body-council",
+        "clock_day": "21",
+        "clock_month_key": "month-3",
+        "day": "1",
+        "doctor": "Nell Yates",
+        "doctor_role_key": "occupation-gp",
+        "founded": "1954",
+        "hood": "Quarryrow",
+        "industry_key": "industry-metals",
+        "jobs": "393",
+        "manager": "Jasper Garrow",
+        "manager_role_key": "occupation-plant_manager",
+        "month_key": "month-12",
+        "nation_chamber_key": "talk-body-house",
+        "nation_office_key": "talk-office-president",
+        "office_key": "talk-office-mayor",
+        "place": "Mireenwick",
+        "plant_key": "plant-name-place",
+        "player": "Rolf Vargafield",
+        "product_key": "product-steel",
+        "region": "Ferrimark",
+        "region_chamber_key": "talk-body-regional-assembly",
+        "region_office_key": "talk-office-governor",
+        "site": "Quarryrow",
+        "stem": "Mireenwick",
+        "steward": "Goran Kader",
+        "steward_cast": "yes",
+        "steward_role_key": "occupation-shop_steward",
+        "town": "Mireenwick",
+        "weeks": "10",
+        "works_key": "works-steelworks",
+        "year": "2019"
+      },
+      "date": {
+        "day": 15,
+        "day_number": 737345,
+        "month": 2,
+        "year": 2020
+      },
+      "event": 3722,
+      "framing": "straight",
+      "headline_key": "arc-water-cleaner",
+      "id": 15,
+      "outlet": {
+        "credibility": "high",
+        "id": 8,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Mireenwick Chronicle"
+      }
+    },
+    {
+      "about_you": false,
+      "args": {
+        "chamber_key": "talk-body-council",
+        "clock_day": "10",
+        "clock_month_key": "month-2",
+        "day": "1",
+        "doctor": "Nell Yates",
+        "doctor_role_key": "occupation-gp",
+        "founded": "1954",
+        "headline_key": "headline-arc-water-colour",
+        "hood": "Quarryrow",
+        "industry_key": "industry-metals",
+        "jobs": "396",
+        "manager": "Jasper Garrow",
+        "manager_role_key": "occupation-plant_manager",
+        "month_key": "month-12",
+        "nation_chamber_key": "talk-body-house",
+        "nation_office_key": "talk-office-president",
+        "office_key": "talk-office-mayor",
+        "ok": "yes",
+        "place": "Mireenwick",
+        "plant_key": "plant-name-place",
+        "player": "Rolf Vargafield",
+        "product_key": "product-steel",
+        "region": "Ferrimark",
+        "region_chamber_key": "talk-body-regional-assembly",
+        "region_office_key": "talk-office-governor",
+        "site": "Quarryrow",
+        "stem": "Mireenwick",
+        "steward": "Goran Kader",
+        "steward_cast": "yes",
+        "steward_role_key": "occupation-shop_steward",
+        "town": "Mireenwick",
+        "weeks": "4",
+        "works_key": "works-steelworks",
+        "year": "2019"
+      },
+      "date": {
+        "day": 4,
+        "day_number": 737303,
+        "month": 1,
+        "year": 2020
+      },
+      "event": 3651,
+      "framing": "straight",
+      "headline_key": "headline-arc-water-colour",
+      "id": 0,
+      "outlet": {
+        "credibility": "high",
+        "id": 8,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Mireenwick Chronicle"
       }
     }
   ],

@@ -70,12 +70,12 @@
     },
     {
       "args": {
-        "hood": "Harbourgate"
+        "hood": "Quarryrow"
       },
       "lead": {
         "args": {
-          "hood": "Harbourgate",
-          "to_hood": "Harbourgate"
+          "hood": "Quarryrow",
+          "to_hood": "Quarryrow"
         },
         "key": "lead-notebook-canvass",
         "level": "known",
@@ -83,16 +83,16 @@
           "action": "go",
           "here": false,
           "late_night": false,
-          "neighborhood": 100,
+          "neighborhood": 99,
           "to": {
             "kind_key": "streets",
             "location": {
-              "neighborhood": 100,
+              "neighborhood": 99,
               "type": "street"
             },
             "name": "",
-            "neighborhood": 100,
-            "neighborhood_name": "Harbourgate"
+            "neighborhood": 99,
+            "neighborhood_name": "Quarryrow"
           }
         },
         "since": {
@@ -102,23 +102,23 @@
           "year": 2020
         },
         "subject": {
-          "hood": 100,
+          "hood": 99,
           "type": "hood_concerns"
         },
         "to": {
           "kind_key": "streets",
           "location": {
-            "neighborhood": 100,
+            "neighborhood": 99,
             "type": "street"
           },
           "name": "",
-          "neighborhood": 100,
-          "neighborhood_name": "Harbourgate"
+          "neighborhood": 99,
+          "neighborhood_name": "Quarryrow"
         }
       },
       "section": "neighbourhoods",
       "subject": {
-        "hood": 100,
+        "hood": 99,
         "type": "hood_concerns"
       },
       "title_key": "notebook-hood-concerns"
@@ -377,7 +377,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1294,
+            "person": 1274,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -410,7 +410,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1295,
+            "person": 1275,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -443,7 +443,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1296,
+            "person": 1276,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -473,7 +473,7 @@
                   "ambient_slot": null,
                   "can_talk": false,
                   "has_news": false,
-                  "id": 1298,
+                  "id": 1278,
                   "level": "unknown",
                   "name": "Bodil Alderwell",
                   "role_key": "occupation-organiser",
@@ -502,7 +502,7 @@
                       "ambient_slot": null,
                       "can_talk": false,
                       "has_news": false,
-                      "id": 1294,
+                      "id": 1274,
                       "level": "heard",
                       "name": "Anouk Carr",
                       "role_key": "occupation-party_chair",
@@ -546,7 +546,7 @@
                       "ambient_slot": null,
                       "can_talk": false,
                       "has_news": false,
-                      "id": 1295,
+                      "id": 1275,
                       "level": "heard",
                       "name": "Hana Kaderson",
                       "role_key": "occupation-diner_owner",
@@ -597,7 +597,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1297,
+            "person": 1277,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -609,8 +609,8 @@
       "entries": [
         {
           "args": {
-            "concern2_key": "concern-housing",
-            "concern3_key": "concern-development",
+            "concern2_key": "concern-development",
+            "concern3_key": "concern-housing",
             "concern_key": "concern-environment",
             "town": "Mireenwick"
           },
@@ -658,9 +658,9 @@
         {
           "args": {
             "concern2_key": "concern-development",
-            "concern3_key": "concern-housing",
+            "concern3_key": "concern-young-leaving",
             "concern_key": "concern-environment",
-            "hood": "Quarryrow"
+            "hood": "Harbourgate"
           },
           "as_of": null,
           "history": [
@@ -698,7 +698,7 @@
           "new_this_turn": false,
           "stale": false,
           "subject": {
-            "hood": 99,
+            "hood": 100,
             "type": "hood_concerns"
           },
           "title_key": "notebook-hood-concerns"
@@ -734,7 +734,7 @@
                   "ambient_slot": null,
                   "can_talk": false,
                   "has_news": false,
-                  "id": 1300,
+                  "id": 1280,
                   "level": "unknown",
                   "name": "Wilma Hale",
                   "role_key": "occupation-business_leader",
@@ -763,7 +763,7 @@
                       "ambient_slot": null,
                       "can_talk": false,
                       "has_news": false,
-                      "id": 1296,
+                      "id": 1276,
                       "level": "heard",
                       "name": "Jonah Ash",
                       "role_key": "occupation-shopkeeper",
@@ -790,7 +790,7 @@
                       "ambient_slot": null,
                       "can_talk": false,
                       "has_news": false,
-                      "id": 1295,
+                      "id": 1275,
                       "level": "heard",
                       "name": "Hana Kaderson",
                       "role_key": "occupation-diner_owner",
@@ -817,7 +817,7 @@
                   "ambient_slot": null,
                   "can_talk": false,
                   "has_news": false,
-                  "id": 1297,
+                  "id": 1277,
                   "level": "known",
                   "name": "Ivo Tamsin",
                   "role_key": "occupation-teacher",
@@ -846,7 +846,7 @@
                       "ambient_slot": null,
                       "can_talk": false,
                       "has_news": false,
-                      "id": 1294,
+                      "id": 1274,
                       "level": "heard",
                       "name": "Anouk Carr",
                       "role_key": "occupation-party_chair",
@@ -873,7 +873,7 @@
                   "ambient_slot": null,
                   "can_talk": false,
                   "has_news": false,
-                  "id": 1298,
+                  "id": 1278,
                   "level": "unknown",
                   "name": "Bodil Alderwell",
                   "role_key": "occupation-organiser",
@@ -910,7 +910,7 @@
                       "ambient_slot": null,
                       "can_talk": false,
                       "has_news": false,
-                      "id": 1294,
+                      "id": 1274,
                       "level": "heard",
                       "name": "Anouk Carr",
                       "role_key": "occupation-party_chair",
@@ -974,7 +974,7 @@
         {
           "args": {
             "not_standing": "true",
-            "rival": "Bram Thorne",
+            "rival": "Leda Tull",
             "town": "Mireenwick"
           },
           "as_of": null,
@@ -1014,7 +1014,7 @@
                       "ambient_slot": null,
                       "can_talk": false,
                       "has_news": false,
-                      "id": 1294,
+                      "id": 1274,
                       "level": "heard",
                       "name": "Anouk Carr",
                       "role_key": "occupation-party_chair",
@@ -1130,7 +1130,7 @@
           "args": {
             "band_key": "support-band-divisive",
             "policy_key": "policy-hardship",
-            "support": "0"
+            "support": "-0"
           },
           "as_of": null,
           "history": [
@@ -1385,7 +1385,7 @@
           "args": {
             "band_key": "support-band-divisive",
             "policy_key": "policy-street-repairs",
-            "support": "-0"
+            "support": "10"
           },
           "as_of": null,
           "history": [
@@ -1485,9 +1485,9 @@
         },
         {
           "args": {
-            "band_key": "support-band-popular",
+            "band_key": "support-band-divisive",
             "policy_key": "policy-upzoning",
-            "support": "20"
+            "support": "10"
           },
           "as_of": null,
           "history": [

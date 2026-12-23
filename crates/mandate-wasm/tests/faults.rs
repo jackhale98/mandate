@@ -157,9 +157,19 @@ fn a_repairs_law_mends_faults_and_eases_the_upkeep_worry() {
     };
     let (mut open, mut mended, mut worry) = ([0usize; 2], [0usize; 2], [0.0f64; 2]);
     for seed in [2026u64, 7, 31] {
-        let a = game(seed, c.clone());
-        let mut b = copy(&a);
+        let mut a = game(seed, c.clone());
         let m = home(&a).0;
+        // A town that has the law already is not a town without it, and a
+        // law passed again replaces it (2026-12-23): both start without.
+        a.setup(|st| {
+            for p in st.policy.instances.iter_mut() {
+                if p.active() && p.jurisdiction == m && p.template == template {
+                    p.status = mandate_sim::policy::PolicyStatus::Ended;
+                    p.end_reason = Some(mandate_sim::policy::EndReason::Expired);
+                }
+            }
+        });
+        let mut b = copy(&a);
         b.setup(|st| {
             let t = &c.policies[template];
             let mut p = mandate_sim::policy::probe(t, m, &Default::default());

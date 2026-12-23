@@ -583,8 +583,9 @@ fn never_gated_with_an_empty_ledger() {
     // Since F7's need-aware reactions (2026-12-15) seed 29's story has one
     // again (a works' hidden stage); of seeds 30 to 34, 34 is the first.
     // 34 lost it to the housing fix and the street repairs law
-    // (2026-12-22); 41 is the first after it.
-    let mut e = game(41);
+    // (2026-12-22); 41 is the first after it. 42 since a law's
+    // labour-supply effect counts once (2026-12-23).
+    let mut e = game(42);
     for _ in 0..14 {
         e.apply(Command::EndTurn).unwrap();
     }

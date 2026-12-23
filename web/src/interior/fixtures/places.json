@@ -7,8 +7,8 @@
       },
       "kind_key": "community_centre",
       "name": "",
-      "neighborhood": 100,
-      "neighborhood_name": "Harbourgate"
+      "neighborhood": 103,
+      "neighborhood_name": "Bridgegate"
     },
     "here": true,
     "plant": null,
@@ -18,7 +18,7 @@
         "late_night": false,
         "slots": 1,
         "health": 1.0,
-        "risk": 0.14567476131404478,
+        "risk": 0.1622895216005918,
         "shady": null
       }
     ],
@@ -31,9 +31,9 @@
     "newspaper": null,
     "people": [
       {
-        "id": 1298,
+        "id": 1295,
         "ambient_slot": null,
-        "name": "Bodil Alderwell",
+        "name": "Mina Sallow",
         "role_key": "occupation-organiser",
         "tier": "named",
         "level": "heard",
@@ -917,12 +917,12 @@
         "place": 145
       },
       "kind_key": "news_office",
-      "name": "The Mireenwick Chronicle",
-      "neighborhood": 98,
-      "neighborhood_name": "Mireenwick",
+      "name": "The Belenmouth Post",
+      "neighborhood": 99,
+      "neighborhood_name": "Belenmouth",
       "neighborhood_key": "ui-hood-centre",
       "neighborhood_args": {
-        "centre_town": "Mireenwick"
+        "centre_town": "Belenmouth"
       }
     },
     "here": true,
@@ -936,9 +936,9 @@
         "risk": 0.1699999928474426,
         "shady": null,
         "with": {
-          "id": 1299,
+          "id": 1296,
           "ambient_slot": null,
-          "name": "Mara Ibarra",
+          "name": "Amara Hartwood",
           "role_key": "occupation-editor",
           "tier": "principal",
           "level": "heard",
@@ -971,9 +971,9 @@
           "unavailable_key": null
         },
         "with": {
-          "id": 1299,
+          "id": 1296,
           "ambient_slot": null,
-          "name": "Mara Ibarra",
+          "name": "Amara Hartwood",
           "role_key": "occupation-editor",
           "tier": "principal",
           "level": "heard",
@@ -1013,26 +1013,26 @@
         {
           "id": 8,
           "name_key": "outlet-local_paper",
-          "place": "The Mireenwick Chronicle",
+          "place": "The Belenmouth Post",
           "kind": "town",
-          "credibility": "high"
+          "credibility": "medium"
         },
         {
-          "id": 26,
+          "id": 28,
           "name_key": "outlet-regional_paper",
-          "place": "Ferrimark",
+          "place": "Ferrmark",
           "kind": "region",
           "credibility": "high"
         },
         {
-          "id": 32,
+          "id": 33,
           "name_key": "outlet-national_broadcaster",
           "place": "",
           "kind": "nation",
           "credibility": "high"
         },
         {
-          "id": 33,
+          "id": 34,
           "name_key": "outlet-social",
           "place": "",
           "kind": "social",
@@ -1043,11 +1043,22 @@
     },
     "people": [
       {
-        "id": 1299,
+        "id": 1296,
         "ambient_slot": null,
-        "name": "Mara Ibarra",
+        "name": "Amara Hartwood",
         "role_key": "occupation-editor",
         "tier": "principal",
+        "level": "heard",
+        "rumoured": false,
+        "can_talk": true,
+        "has_news": false
+      },
+      {
+        "id": 1297,
+        "ambient_slot": null,
+        "name": "Teo Farrowley",
+        "role_key": "occupation-journalist",
+        "tier": "named",
         "level": "heard",
         "rumoured": false,
         "can_talk": true,
@@ -1055,7 +1066,8 @@
       }
     ],
     "here_as": [
-      "presiding"
+      "presiding",
+      "works"
     ],
     "interior": {
       "cast": {
@@ -1727,11 +1739,11 @@
       },
       "kind_key": "party_office",
       "name": "",
-      "neighborhood": 98,
-      "neighborhood_name": "Mireenwick",
+      "neighborhood": 99,
+      "neighborhood_name": "Belenmouth",
       "neighborhood_key": "ui-hood-centre",
       "neighborhood_args": {
-        "centre_town": "Mireenwick"
+        "centre_town": "Belenmouth"
       }
     },
     "here": true,
@@ -1745,9 +1757,9 @@
         "risk": null,
         "shady": null,
         "with": {
-          "id": 1294,
+          "id": 1290,
           "ambient_slot": null,
-          "name": "Anouk Carr",
+          "name": "Farah Moreauley",
           "role_key": "occupation-party_chair",
           "tier": "principal",
           "level": "heard",
@@ -1765,9 +1777,9 @@
         "risk": null,
         "shady": null,
         "with": {
-          "id": 1294,
+          "id": 1290,
           "ambient_slot": null,
-          "name": "Anouk Carr",
+          "name": "Farah Moreauley",
           "role_key": "occupation-party_chair",
           "tier": "principal",
           "level": "heard",
@@ -1801,17 +1813,17 @@
     "budget": null,
     "internal_poll": {
       "race": null,
-      "ward_awareness": 0.3064007834421864,
-      "ward_approval": 0.11793582676754559,
+      "ward_awareness": 0.28487228887444116,
+      "ward_approval": 0.08418568848421559,
       "margin": 0.03
     },
     "overheard": null,
     "newspaper": null,
     "people": [
       {
-        "id": 1294,
+        "id": 1290,
         "ambient_slot": null,
-        "name": "Anouk Carr",
+        "name": "Farah Moreauley",
         "role_key": "occupation-party_chair",
         "tier": "principal",
         "level": "heard",
@@ -1820,7 +1832,7 @@
         "has_news": false
       },
       {
-        "id": 1300,
+        "id": 1298,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-business_leader",
@@ -1831,7 +1843,7 @@
         "has_news": false
       },
       {
-        "id": 1302,
+        "id": 1300,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-plant_manager",
@@ -1842,7 +1854,7 @@
         "has_news": false
       },
       {
-        "id": 1303,
+        "id": 1301,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-plant_manager",
@@ -1853,7 +1865,7 @@
         "has_news": false
       },
       {
-        "id": 1304,
+        "id": 1542,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-plant_manager",
@@ -2488,8 +2500,8 @@
       },
       "kind_key": "union_hall",
       "name": "",
-      "neighborhood": 99,
-      "neighborhood_name": "Quarryrow"
+      "neighborhood": 101,
+      "neighborhood_name": "Orchardend"
     },
     "here": true,
     "plant": null,
@@ -2527,32 +2539,32 @@
     "budget": null,
     "internal_poll": null,
     "overheard": {
-      "neighborhood": 99,
-      "neighborhood_name": "Quarryrow",
+      "neighborhood": 101,
+      "neighborhood_name": "Orchardend",
       "lines": [
         {
-          "id": "overheard.housing.damp",
-          "key": "heard-housing-damp",
+          "id": "overheard.young_leaving.grandchildren",
+          "key": "heard-young-grandchildren",
           "args": {
-            "hood": "Quarryrow",
-            "town": "Mireenwick"
-          }
-        },
-        {
-          "id": "overheard.environment.washing",
-          "key": "heard-environment-washing",
-          "args": {
-            "hood": "Quarryrow",
-            "town": "Mireenwick"
+            "hood": "Orchardend",
+            "town": "Belenmouth"
           }
         },
         {
           "id": "overheard.rival.idle",
           "key": "heard-rival-idle",
           "args": {
-            "hood": "Quarryrow",
-            "rival": "Bram Thorne",
-            "town": "Mireenwick"
+            "hood": "Orchardend",
+            "rival": "Ursel Galloway",
+            "town": "Belenmouth"
+          }
+        },
+        {
+          "id": "overheard.environment.air",
+          "key": "heard-environment-air",
+          "args": {
+            "hood": "Orchardend",
+            "town": "Belenmouth"
           }
         }
       ]
@@ -2560,9 +2572,9 @@
     "newspaper": null,
     "people": [
       {
-        "id": 1301,
+        "id": 1299,
         "ambient_slot": null,
-        "name": "Cosmo Stone",
+        "name": "Sana Rasku",
         "role_key": "occupation-union_steward",
         "tier": "principal",
         "level": "known",
@@ -2571,7 +2583,7 @@
         "has_news": false
       },
       {
-        "id": 1607,
+        "id": 1624,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-shop_steward",
@@ -2582,7 +2594,7 @@
         "has_news": false
       },
       {
-        "id": 1743,
+        "id": 1761,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-shop_steward",

@@ -26,7 +26,9 @@ import { useWideFont } from "./wide-font";
 // 4243 until need added to a police law's approval (2026-12-16) moved the
 // worlds again: no debate in eighty turns; 4245 debates on turn 22. 4246 from
 // 2026-12-22 (the housing fix and the street repairs law): turn 22 as before.
-const SEED = "4246";
+// 4247 from 2026-12-23 (a law's labour-supply effect counts once): 4246 opens
+// its zoning fight instead; 4247 debates on turn 22.
+const SEED = "4247";
 const TURN = 22;
 
 /** Nothing raw on screen: no unresolved Fluent key, no engine id. */

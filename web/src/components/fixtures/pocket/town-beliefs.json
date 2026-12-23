@@ -4,7 +4,7 @@
       "ambient_slot": null,
       "can_talk": false,
       "has_news": false,
-      "id": 1300,
+      "id": 1280,
       "level": "unknown",
       "name": "Wilma Hale",
       "role_key": "occupation-business_leader",
@@ -44,7 +44,7 @@
               "ambient_slot": null,
               "can_talk": false,
               "has_news": false,
-              "id": 1300,
+              "id": 1280,
               "level": "unknown",
               "name": "Wilma Hale",
               "role_key": "occupation-business_leader",
@@ -73,7 +73,7 @@
                   "ambient_slot": null,
                   "can_talk": false,
                   "has_news": false,
-                  "id": 1296,
+                  "id": 1276,
                   "level": "heard",
                   "name": "Jonah Ash",
                   "role_key": "occupation-shopkeeper",
@@ -100,7 +100,7 @@
                   "ambient_slot": null,
                   "can_talk": false,
                   "has_news": false,
-                  "id": 1295,
+                  "id": 1275,
                   "level": "heard",
                   "name": "Hana Kaderson",
                   "role_key": "occupation-diner_owner",
@@ -127,7 +127,7 @@
               "ambient_slot": null,
               "can_talk": false,
               "has_news": false,
-              "id": 1297,
+              "id": 1277,
               "level": "known",
               "name": "Ivo Tamsin",
               "role_key": "occupation-teacher",
@@ -156,7 +156,7 @@
                   "ambient_slot": null,
                   "can_talk": false,
                   "has_news": false,
-                  "id": 1294,
+                  "id": 1274,
                   "level": "heard",
                   "name": "Anouk Carr",
                   "role_key": "occupation-party_chair",
@@ -183,7 +183,7 @@
               "ambient_slot": null,
               "can_talk": false,
               "has_news": false,
-              "id": 1298,
+              "id": 1278,
               "level": "unknown",
               "name": "Bodil Alderwell",
               "role_key": "occupation-organiser",
@@ -220,7 +220,7 @@
                   "ambient_slot": null,
                   "can_talk": false,
                   "has_news": false,
-                  "id": 1294,
+                  "id": 1274,
                   "level": "heard",
                   "name": "Anouk Carr",
                   "role_key": "occupation-party_chair",
@@ -241,7 +241,7 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": false,
-          "id": 1300,
+          "id": 1280,
           "level": "unknown",
           "name": "Wilma Hale",
           "role_key": "occupation-business_leader",
@@ -259,13 +259,13 @@
         "weight": 0.6000000000000001
       },
       {
-        "id": "concern.housing",
-        "name_key": "concern-housing",
-        "weight": 0.4
-      },
-      {
         "id": "concern.development",
         "name_key": "concern-development",
+        "weight": 0.5
+      },
+      {
+        "id": "concern.housing",
+        "name_key": "concern-housing",
         "weight": 0.4
       }
     ],
@@ -279,10 +279,10 @@
       "ambient_slot": null,
       "can_talk": false,
       "has_news": false,
-      "id": 1106,
+      "id": 1094,
       "level": "unknown",
-      "name": "Bram Thorne",
-      "role_key": "occupation-park_keeper",
+      "name": "Leda Tull",
+      "role_key": "occupation-clergy",
       "rumoured": false,
       "tier": "named"
     },
@@ -323,7 +323,7 @@
                   "ambient_slot": null,
                   "can_talk": false,
                   "has_news": false,
-                  "id": 1294,
+                  "id": 1274,
                   "level": "heard",
                   "name": "Anouk Carr",
                   "role_key": "occupation-party_chair",
@@ -370,7 +370,7 @@
       "place": 491
     }
   ],
-  "home_neighborhood": 99,
+  "home_neighborhood": 100,
   "location": {
     "type": "home"
   },
@@ -694,49 +694,16 @@
       "concern_knowledge": {
         "as_of": null,
         "lead": null,
-        "level": "known",
+        "level": "unknown",
         "stale": false
       },
       "doors": 60,
       "id": 99,
-      "in_ward": true,
-      "is_home": true,
+      "in_ward": false,
+      "is_home": false,
       "kind": "industrial",
       "name": "Quarryrow",
       "spots": [
-        {
-          "actions": [
-            "rest"
-          ],
-          "here": true,
-          "late_night": [],
-          "location": {
-            "kind_key": "home",
-            "location": {
-              "type": "home"
-            },
-            "name": "",
-            "neighborhood": 99,
-            "neighborhood_name": "Quarryrow"
-          },
-          "now": [
-            {
-              "arc": null,
-              "args": {},
-              "ask": null,
-              "bill": null,
-              "days_left": null,
-              "decision": null,
-              "due": null,
-              "key": "now-place-here",
-              "kind": "here",
-              "title": null
-            }
-          ],
-          "rank": 0,
-          "services": [],
-          "verbs": []
-        },
         {
           "actions": [
             "canvass",
@@ -820,15 +787,15 @@
           "location": {
             "kind_key": "factory",
             "location": {
-              "place": 557,
+              "place": 561,
               "type": "place"
             },
             "name": "",
             "name_args": {
-              "stem": "Quarryrow",
+              "stem": "Dorne",
               "works_key": "works-creamery"
             },
-            "name_key": "place-plant-hood",
+            "name_key": "place-plant-family",
             "neighborhood": 99,
             "neighborhood_name": "Quarryrow"
           },
@@ -842,23 +809,56 @@
           ]
         }
       ],
-      "top_concern_key": "concern-environment",
+      "top_concern_key": null,
       "ward_number": 6
     },
     {
       "concern_knowledge": {
         "as_of": null,
         "lead": null,
-        "level": "unknown",
+        "level": "known",
         "stale": false
       },
       "doors": 60,
       "id": 100,
-      "in_ward": false,
-      "is_home": false,
+      "in_ward": true,
+      "is_home": true,
       "kind": "suburb",
       "name": "Harbourgate",
       "spots": [
+        {
+          "actions": [
+            "rest"
+          ],
+          "here": true,
+          "late_night": [],
+          "location": {
+            "kind_key": "home",
+            "location": {
+              "type": "home"
+            },
+            "name": "",
+            "neighborhood": 100,
+            "neighborhood_name": "Harbourgate"
+          },
+          "now": [
+            {
+              "arc": null,
+              "args": {},
+              "ask": null,
+              "bill": null,
+              "days_left": null,
+              "decision": null,
+              "due": null,
+              "key": "now-place-here",
+              "kind": "here",
+              "title": null
+            }
+          ],
+          "rank": 0,
+          "services": [],
+          "verbs": []
+        },
         {
           "actions": [
             "canvass",
@@ -925,7 +925,7 @@
           "verbs": []
         }
       ],
-      "top_concern_key": null,
+      "top_concern_key": "concern-environment",
       "ward_number": 2
     },
     {

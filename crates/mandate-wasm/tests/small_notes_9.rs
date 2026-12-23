@@ -383,6 +383,9 @@ fn the_town_s_stories_are_the_heaviest_about_others_at_home() {
                 .iter()
                 .filter(|i| i.group == "press")
                 .map(|i| i.text.key.clone())
+                // A rumour about the player is told in the same group; it is
+                // no story of the papers.
+                .filter(|k| k != "skip-item-rumour")
                 .collect();
             // About the player first (as before), then the town's.
             assert_eq!(press.len(), about_me + want.len(), "{press:?}");

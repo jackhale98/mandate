@@ -11,7 +11,7 @@
         "chair": "Odile Rookson",
         "clock_day": "15",
         "clock_month_key": "month-2",
-        "crowd": "1790",
+        "crowd": "1840",
         "crowd_share": "3",
         "day": "2",
         "fan": "Selma Ever",
@@ -20,7 +20,7 @@
         "member_cast": "yes",
         "members": "4",
         "month_key": "month-1",
-        "other": "Ashgate",
+        "other": "Wexfield",
         "pitch": "Gariwick",
         "place": "Gariwick",
         "town": "Gariwick",
@@ -91,100 +91,6 @@
       "picture_caption_key": "pitch-team-picture"
     },
     {
-      "town": 8,
-      "town_name": "Belenmouth",
-      "town_class": "town",
-      "template": "arc.institution",
-      "title_key": "arc-institution",
-      "args": {
-        "backers": "5",
-        "clock_day": "13",
-        "clock_month_key": "month-2",
-        "cut": "1",
-        "day": "1",
-        "debt": "0",
-        "hood": "Bridgegate",
-        "laws": "3",
-        "member": "Abel Haddadwell",
-        "member_cast": "yes",
-        "members": "6",
-        "month_key": "month-1",
-        "place": "Belenmouth",
-        "proposer": "Sana Moreauley",
-        "proposer_cast": "yes",
-        "rate": "3",
-        "regular": "Anders Varga",
-        "site": "Bridgegate",
-        "spread": "0",
-        "step": "services_cut",
-        "town": "Belenmouth",
-        "weeks": "0",
-        "year": "2020"
-      },
-      "live": false,
-      "post": {
-        "kind": "seat",
-        "id": "council",
-        "at": {
-          "kind": "municipality",
-          "tier": "local",
-          "id": 8,
-          "name": "Belenmouth",
-          "name_key": "jurisdiction-municipality"
-        },
-        "constituency_number": 2,
-        "label_key": "body-council",
-        "role_key": "role-councillor"
-      },
-      "stands": false,
-      "opens": {
-        "day_number": 737301,
-        "year": 2020,
-        "month": 1,
-        "day": 2
-      },
-      "pitch_key": "pitch-institution",
-      "standfirst_key": "pitch-institution-standfirst",
-      "paper": {
-        "id": 8,
-        "name_key": "outlet-local_paper",
-        "place": "The Belenmouth Post",
-        "kind": "town",
-        "credibility": "medium"
-      },
-      "cast": [
-        {
-          "role": "regular",
-          "id": 1293,
-          "name": "Anders Varga",
-          "role_key": "occupation-teacher"
-        },
-        {
-          "role": "member",
-          "id": 941,
-          "name": "Abel Haddadwell",
-          "role_key": "role-councillor"
-        },
-        {
-          "role": "proposer",
-          "id": 937,
-          "name": "Sana Moreauley",
-          "role_key": "role-mayor"
-        }
-      ],
-      "tag": {
-        "template": "arc.institution",
-        "matter": "sector.retail",
-        "post": "councillor",
-        "town_class": "town"
-      },
-      "picture": {
-        "kind": "place",
-        "id": 143
-      },
-      "picture_caption_key": "pitch-institution-picture"
-    },
-    {
       "town": 6,
       "town_name": "Elderford",
       "town_class": "city",
@@ -200,7 +106,7 @@
         "founded": "1927",
         "hood": "Orchard Hill",
         "industry_key": "industry-food_processing",
-        "jobs": "4228",
+        "jobs": "4233",
         "manager": "Juno Fenn",
         "month_key": "month-9",
         "place": "Elderford",
@@ -249,7 +155,7 @@
       "cast": [
         {
           "role": "doctor",
-          "id": 1603,
+          "id": 1607,
           "name": "Pavel Farrow",
           "role_key": "occupation-gp"
         },
@@ -261,7 +167,7 @@
         },
         {
           "role": "steward",
-          "id": 1605,
+          "id": 1609,
           "name": "Jasper Wren",
           "role_key": "occupation-shop_steward"
         }
@@ -277,32 +183,127 @@
         "id": 115
       },
       "picture_caption_key": "pitch-water-picture"
+    },
+    {
+      "town": 10,
+      "town_name": "Calermoor",
+      "town_class": "town",
+      "template": "arc.rival",
+      "title_key": "arc-rival",
+      "args": {
+        "ally": "Nell Ardenwell",
+        "ally_cast": "yes",
+        "backer": "Nils Larkby",
+        "backer_cast": "yes",
+        "chair": "Aurel Rowefield",
+        "chair_cast": "yes",
+        "day": "9",
+        "hall": "Queens Cross",
+        "holder_stands": "no",
+        "margin": "1",
+        "month_key": "month-9",
+        "paper": "The Calermoor Herald",
+        "paper_cast": "yes",
+        "place": "Calermoor",
+        "race_day": "3",
+        "race_month_key": "month-11",
+        "rival": "Perrin Reedwood",
+        "town": "Calermoor",
+        "ward": "Calermoor",
+        "ward_cast": "yes",
+        "weeks": "0",
+        "year": "2020"
+      },
+      "live": false,
+      "post": {
+        "kind": "seat",
+        "id": "council",
+        "at": {
+          "kind": "municipality",
+          "tier": "local",
+          "id": 10,
+          "name": "Calermoor",
+          "name_key": "jurisdiction-municipality"
+        },
+        "constituency_number": 4,
+        "label_key": "body-council",
+        "role_key": "role-councillor"
+      },
+      "stands": true,
+      "opens": {
+        "day_number": 737551,
+        "year": 2020,
+        "month": 9,
+        "day": 9
+      },
+      "pitch_key": "pitch-rival",
+      "standfirst_key": "pitch-rival-standfirst",
+      "paper": {
+        "id": 10,
+        "name_key": "outlet-local_paper",
+        "place": "The Calermoor Herald",
+        "kind": "town",
+        "credibility": "high"
+      },
+      "cast": [
+        {
+          "role": "chair",
+          "id": 1322,
+          "name": "Aurel Rowefield",
+          "role_key": "occupation-journalist"
+        },
+        {
+          "role": "backer",
+          "id": 1323,
+          "name": "Nils Larkby",
+          "role_key": "occupation-business_leader"
+        },
+        {
+          "role": "ally",
+          "id": 1318,
+          "name": "Nell Ardenwell",
+          "role_key": "occupation-teacher"
+        }
+      ],
+      "tag": {
+        "template": "arc.rival",
+        "matter": "sector.retail",
+        "post": "councillor",
+        "town_class": "town"
+      },
+      "picture": {
+        "kind": "place",
+        "id": 173
+      },
+      "picture_caption_key": "pitch-rival-picture"
     }
   ],
   "challenger": {
-    "town": 29,
-    "town_name": "Vellenhaven",
-    "town_class": "rural",
+    "town": 10,
+    "town_name": "Calermoor",
+    "town_class": "town",
     "template": "arc.rival",
     "title_key": "arc-rival",
     "args": {
-      "ally": "Reuben Shawley",
+      "ally": "Nell Ardenwell",
       "ally_cast": "yes",
-      "backer": "Kerstin Birch",
+      "backer": "Nils Larkby",
       "backer_cast": "yes",
-      "chair_cast": "no",
+      "chair": "Aurel Rowefield",
+      "chair_cast": "yes",
       "day": "9",
-      "hall": "Vellenhaven",
-      "holder_stands": "yes",
-      "margin": "0",
+      "hall": "Queens Cross",
+      "holder_stands": "no",
+      "margin": "1",
       "month_key": "month-9",
-      "paper_cast": "no",
-      "place": "Vellenhaven",
+      "paper": "The Calermoor Herald",
+      "paper_cast": "yes",
+      "place": "Calermoor",
       "race_day": "3",
       "race_month_key": "month-11",
-      "rival": "Ilse Birch",
-      "town": "Vellenhaven",
-      "ward": "Vellenhaven",
+      "rival": "Perrin Reedwood",
+      "town": "Calermoor",
+      "ward": "Calermoor",
       "ward_cast": "yes",
       "weeks": "0",
       "year": "2020"
@@ -314,11 +315,11 @@
       "at": {
         "kind": "municipality",
         "tier": "local",
-        "id": 29,
-        "name": "Vellenhaven",
+        "id": 10,
+        "name": "Calermoor",
         "name_key": "jurisdiction-municipality"
       },
-      "constituency_number": 2,
+      "constituency_number": 4,
       "label_key": "body-council",
       "role_key": "role-councillor"
     },
@@ -332,29 +333,29 @@
     "pitch_key": "pitch-rival",
     "standfirst_key": "pitch-rival-standfirst",
     "paper": {
-      "id": 29,
-      "name_key": "outlet-regional_paper",
-      "place": "Hestamark",
-      "kind": "region",
+      "id": 10,
+      "name_key": "outlet-local_paper",
+      "place": "The Calermoor Herald",
+      "kind": "town",
       "credibility": "high"
     },
     "cast": [
       {
-        "role": "rival",
-        "id": 1039,
-        "name": "Ilse Birch",
-        "role_key": "role-councillor"
+        "role": "chair",
+        "id": 1322,
+        "name": "Aurel Rowefield",
+        "role_key": "occupation-journalist"
       },
       {
         "role": "backer",
-        "id": 1530,
-        "name": "Kerstin Birch",
-        "role_key": "occupation-union_steward"
+        "id": 1323,
+        "name": "Nils Larkby",
+        "role_key": "occupation-business_leader"
       },
       {
         "role": "ally",
-        "id": 1527,
-        "name": "Reuben Shawley",
+        "id": 1318,
+        "name": "Nell Ardenwell",
         "role_key": "occupation-teacher"
       }
     ],
@@ -362,11 +363,11 @@
       "template": "arc.rival",
       "matter": "sector.retail",
       "post": "councillor",
-      "town_class": "rural"
+      "town_class": "town"
     },
     "picture": {
       "kind": "place",
-      "id": 453
+      "id": 173
     },
     "picture_caption_key": "pitch-rival-picture"
   },

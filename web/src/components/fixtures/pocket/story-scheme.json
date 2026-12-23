@@ -12,7 +12,7 @@
     "minor": 8,
     "peak_tension": 0.5730980634689331,
     "progress": 1.0,
-    "significant": 2,
+    "significant": 1,
     "start": {
       "day": 13,
       "day_number": 737555,
@@ -31,8 +31,8 @@
       },
       "index": 1,
       "kind": "session",
-      "minor": 2,
-      "peak_tension": 0.4443742334842682,
+      "minor": 0,
+      "peak_tension": 0.444811075925827,
       "progress": 1.0,
       "significant": 3,
       "start": {
@@ -54,8 +54,8 @@
         "month": 10,
         "year": 2020
       },
-      "event": 3817,
-      "id": 53,
+      "event": 3778,
+      "id": 49,
       "text_key": "event-polls-published"
     },
     {
@@ -68,23 +68,9 @@
         "month": 10,
         "year": 2020
       },
-      "event": 3802,
-      "id": 51,
+      "event": 3764,
+      "id": 48,
       "text_key": "event-polls-published"
-    },
-    {
-      "args": {
-        "title_key": "dilemma-club-floodlights"
-      },
-      "date": {
-        "day": 25,
-        "day_number": 737597,
-        "month": 10,
-        "year": 2020
-      },
-      "event": 3815,
-      "id": 50,
-      "text_key": "event-decision-opened"
     },
     {
       "args": {
@@ -96,9 +82,23 @@
         "month": 10,
         "year": 2020
       },
-      "event": 3799,
-      "id": 49,
+      "event": 3760,
+      "id": 46,
       "text_key": "event-polls-published"
+    },
+    {
+      "args": {
+        "title_key": "dilemma-rival-credit"
+      },
+      "date": {
+        "day": 18,
+        "day_number": 737590,
+        "month": 10,
+        "year": 2020
+      },
+      "event": 3762,
+      "id": 45,
+      "text_key": "event-decision-opened"
     },
     {
       "args": {
@@ -110,23 +110,9 @@
         "month": 10,
         "year": 2020
       },
-      "event": 3795,
-      "id": 48,
+      "event": 3754,
+      "id": 42,
       "text_key": "event-polls-published"
-    },
-    {
-      "args": {
-        "title_key": "dilemma-works-lorries"
-      },
-      "date": {
-        "day": 8,
-        "day_number": 737580,
-        "month": 10,
-        "year": 2020
-      },
-      "event": 3797,
-      "id": 47,
-      "text_key": "event-decision-defaulted"
     },
     {
       "args": {
@@ -138,9 +124,23 @@
         "month": 9,
         "year": 2020
       },
-      "event": 3781,
-      "id": 44,
+      "event": 3742,
+      "id": 38,
       "text_key": "event-polls-published"
+    },
+    {
+      "args": {
+        "title_key": "dilemma-market-stalls"
+      },
+      "date": {
+        "day": 1,
+        "day_number": 737573,
+        "month": 10,
+        "year": 2020
+      },
+      "event": 3746,
+      "id": 37,
+      "text_key": "event-decision-defaulted"
     },
     {
       "args": {
@@ -152,8 +152,8 @@
         "month": 9,
         "year": 2020
       },
-      "event": 3767,
-      "id": 39,
+      "event": 3729,
+      "id": 33,
       "text_key": "event-polls-published"
     },
     {
@@ -166,8 +166,8 @@
         "month": 9,
         "year": 2020
       },
-      "event": 3756,
-      "id": 30,
+      "event": 3716,
+      "id": 23,
       "text_key": "event-polls-published"
     },
     {
@@ -180,23 +180,9 @@
         "month": 9,
         "year": 2020
       },
-      "event": 3732,
-      "id": 18,
+      "event": 3697,
+      "id": 11,
       "text_key": "event-polls-published"
-    },
-    {
-      "args": {
-        "title_key": "dilemma-works-lorries"
-      },
-      "date": {
-        "day": 13,
-        "day_number": 737555,
-        "month": 9,
-        "year": 2020
-      },
-      "event": 3753,
-      "id": 17,
-      "text_key": "event-decision-opened"
     },
     {
       "args": {
@@ -208,113 +194,79 @@
         "month": 9,
         "year": 2020
       },
-      "event": 3752,
-      "id": 16,
+      "event": 3713,
+      "id": 10,
       "text_key": "event-chapter-began"
     },
     {
       "args": {
-        "title_key": "dilemma-budget-row"
+        "title_key": "dilemma-market-stalls"
       },
       "date": {
-        "day": 13,
-        "day_number": 737524,
-        "month": 8,
+        "day": 6,
+        "day_number": 737548,
+        "month": 9,
         "year": 2020
       },
-      "event": 3691,
-      "id": 14,
-      "text_key": "event-decision-defaulted"
-    },
-    {
-      "args": {
-        "title_key": "dilemma-budget-row"
-      },
-      "date": {
-        "day": 2,
-        "day_number": 737513,
-        "month": 8,
-        "year": 2020
-      },
-      "event": 3687,
-      "id": 12,
-      "text_key": "event-decision-opened"
-    },
-    {
-      "args": {
-        "title_key": "dilemma-budget-line"
-      },
-      "date": {
-        "day": 30,
-        "day_number": 737510,
-        "month": 7,
-        "year": 2020
-      },
-      "event": 3659,
-      "id": 11,
-      "text_key": "event-decision-defaulted"
-    },
-    {
-      "args": {
-        "title_key": "dilemma-budget-line"
-      },
-      "date": {
-        "day": 19,
-        "day_number": 737499,
-        "month": 7,
-        "year": 2020
-      },
-      "event": 3651,
+      "event": 3693,
       "id": 9,
       "text_key": "event-decision-opened"
     },
     {
       "args": {
-        "title_key": "dilemma-donor-offer"
+        "title_key": "dilemma-budget-hole"
       },
       "date": {
-        "day": 18,
-        "day_number": 737468,
-        "month": 6,
+        "day": 16,
+        "day_number": 737496,
+        "month": 7,
         "year": 2020
       },
-      "event": 3620,
-      "id": 8,
+      "event": 3639,
+      "id": 7,
       "text_key": "event-decision-defaulted"
     },
     {
       "args": {
-        "title_key": "dilemma-donor-offer"
+        "title_key": "dilemma-budget-hole"
       },
       "date": {
-        "day": 31,
-        "day_number": 737450,
-        "month": 5,
+        "day": 5,
+        "day_number": 737485,
+        "month": 7,
         "year": 2020
       },
-      "event": 3605,
+      "event": 3634,
       "id": 6,
       "text_key": "event-decision-opened"
     },
     {
       "args": {
-        "hood": "Halobridge",
-        "market_key": "talk-place-market",
-        "no": "0",
-        "policy_key": "family-market-licences",
-        "town": "Halobridge",
-        "traders": "Sana Vargawell",
-        "yes": "5"
+        "title_key": "dilemma-budget-line"
       },
       "date": {
-        "day": 15,
-        "day_number": 737373,
-        "month": 3,
+        "day": 4,
+        "day_number": 737454,
+        "month": 6,
         "year": 2020
       },
-      "event": 3552,
+      "event": 3605,
       "id": 4,
-      "text_key": "event-policy-enacted"
+      "text_key": "event-decision-defaulted"
+    },
+    {
+      "args": {
+        "title_key": "dilemma-budget-line"
+      },
+      "date": {
+        "day": 24,
+        "day_number": 737443,
+        "month": 5,
+        "year": 2020
+      },
+      "event": 3594,
+      "id": 3,
+      "text_key": "event-decision-opened"
     },
     {
       "args": {
@@ -326,27 +278,9 @@
         "month": 2,
         "year": 2020
       },
-      "event": 3536,
-      "id": 3,
-      "text_key": "event-decision-defaulted"
-    },
-    {
-      "args": {
-        "hood": "Halobridge",
-        "market_key": "talk-place-market",
-        "policy_key": "family-market-licences",
-        "town": "Halobridge",
-        "traders": "Sana Vargawell"
-      },
-      "date": {
-        "day": 12,
-        "day_number": 737342,
-        "month": 2,
-        "year": 2020
-      },
-      "event": 3533,
+      "event": 3486,
       "id": 2,
-      "text_key": "event-policy-introduced"
+      "text_key": "event-decision-defaulted"
     },
     {
       "args": {
@@ -358,7 +292,7 @@
         "month": 2,
         "year": 2020
       },
-      "event": 3530,
+      "event": 3482,
       "id": 1,
       "text_key": "event-decision-opened"
     },
@@ -372,7 +306,7 @@
         "month": 1,
         "year": 2020
       },
-      "event": 3476,
+      "event": 3427,
       "id": 0,
       "text_key": "event-chapter-began"
     }
@@ -382,29 +316,21 @@
       "aftermath": {
         "by_default": true,
         "date": {
-          "day": 8,
-          "day_number": 737580,
+          "day": 1,
+          "day_number": 737573,
           "month": 10,
           "year": 2020
         },
-        "event": 3797,
-        "key": "dilemma-works-lorries-out-after",
-        "label_key": "dilemma-works-lorries-out",
+        "event": 3746,
+        "key": "dilemma-market-stalls-leave-after",
+        "label_key": "dilemma-market-stalls-leave",
         "lines": [
           {
             "args": {
               "delta": "−6",
-              "name": "Lars Nash"
+              "name": "Sana Vargawell"
             },
             "key": "effect-opinion",
-            "tone": "cost"
-          },
-          {
-            "args": {
-              "delta": "−1",
-              "hood": "Wharfvale"
-            },
-            "key": "effect-approval-hood",
             "tone": "cost"
           },
           {
@@ -415,32 +341,24 @@
             "tone": "gain"
           }
         ],
-        "option": "stay_out"
+        "option": "leave_it"
       },
       "args": {
         "chamber_key": "talk-body-council",
-        "concern_key": "concern-environment",
-        "concern_talk_key": "talk-concern-environment",
-        "founded": "1955",
-        "hood": "Wharfvale",
-        "industry_key": "industry-quarrying",
-        "jobs": "367",
-        "manager": "Goran Brackenwood",
-        "manager_role_key": "occupation-business_leader",
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
-        "neighbour": "Lars Nash",
-        "neighbour_role_key": "occupation-retiree",
+        "neighbour": "Aurel Leach",
+        "neighbour_role_key": "occupation-resident",
         "office_key": "talk-office-mayor",
-        "plant_key": "plant-name-place",
-        "player": "Selma Rookley",
-        "product_key": "product-bricks",
+        "player": "Oona Harrow",
+        "proposal_hood": "Halobridge",
+        "proposal_market_key": "talk-place-market",
         "region": "Loreshire",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
-        "stem": "Halobridge",
         "town": "Halobridge",
-        "works_key": "works-brickworks"
+        "trader": "Sana Vargawell",
+        "trader_role_key": "occupation-shopkeeper"
       },
       "days_left": 0,
       "deadline": {
@@ -449,12 +367,12 @@
         "month": 11,
         "year": 2020
       },
-      "default_option": "stay_out",
-      "id": 4,
+      "default_option": "leave_it",
+      "id": 3,
       "kind": "significant",
       "opened": {
-        "day": 13,
-        "day_number": 737555,
+        "day": 6,
+        "day_number": 737548,
         "month": 9,
         "year": 2020
       },
@@ -463,132 +381,36 @@
           "costs": [
             {
               "args": {
-                "delta": "−10",
-                "name": "Lars Nash"
+                "delta": "−6",
+                "name": "Aurel Leach"
               },
               "key": "effect-opinion",
-              "tone": "cost"
-            },
-            {
-              "args": {
-                "delta": "−2",
-                "hood": "Wharfvale"
-              },
-              "key": "effect-approval-hood",
               "tone": "cost"
             }
           ],
           "default": false,
           "gains": [
+            {
+              "args": {
+                "bill_key": "family-market-licences",
+                "hood": "Halobridge",
+                "market_key": "talk-place-market",
+                "traders": "Sana Vargawell"
+              },
+              "key": "effect-draft",
+              "tone": "gain"
+            },
             {
               "args": {
                 "delta": "+10",
-                "name": "Goran Brackenwood"
+                "name": "Sana Vargawell"
               },
               "key": "effect-opinion",
               "tone": "gain"
-            },
-            {
-              "args": {
-                "delta": "+1"
-              },
-              "key": "effect-standing",
-              "tone": "gain"
             }
           ],
-          "id": "back_night_run",
-          "label_key": "dilemma-works-lorries-night",
-          "mixed": [],
-          "unavailable_key": null
-        },
-        {
-          "costs": [
-            {
-              "args": {
-                "delta": "−8",
-                "name": "Goran Brackenwood"
-              },
-              "key": "effect-opinion",
-              "tone": "cost"
-            },
-            {
-              "args": {
-                "delta": "−0.5",
-                "who_key": "effect-who-class-2"
-              },
-              "key": "effect-approval",
-              "tone": "cost"
-            }
-          ],
-          "default": false,
-          "gains": [
-            {
-              "args": {
-                "delta": "+10",
-                "name": "Lars Nash"
-              },
-              "key": "effect-opinion",
-              "tone": "gain"
-            },
-            {
-              "args": {
-                "delta": "+2",
-                "hood": "Wharfvale"
-              },
-              "key": "effect-approval-hood",
-              "tone": "gain"
-            }
-          ],
-          "id": "days_only",
-          "label_key": "dilemma-works-lorries-days",
-          "mixed": [],
-          "unavailable_key": null
-        },
-        {
-          "costs": [
-            {
-              "args": {
-                "n": "1"
-              },
-              "key": "effect-slots",
-              "tone": "cost"
-            },
-            {
-              "args": {
-                "delta": "−2"
-              },
-              "key": "effect-health",
-              "tone": "cost"
-            }
-          ],
-          "default": false,
-          "gains": [
-            {
-              "args": {
-                "delta": "+4",
-                "name": "Goran Brackenwood"
-              },
-              "key": "effect-opinion",
-              "tone": "gain"
-            },
-            {
-              "args": {
-                "delta": "+4",
-                "name": "Lars Nash"
-              },
-              "key": "effect-opinion",
-              "tone": "gain"
-            },
-            {
-              "args": {
-                "delta": "+2"
-              },
-              "key": "effect-record",
-              "tone": "gain"
-            }
-          ],
-          "id": "walk_the_route",
-          "label_key": "dilemma-works-lorries-walk",
+          "id": "draft_it",
+          "label_key": "dilemma-market-stalls-draft",
           "mixed": [],
           "unavailable_key": null
         },
@@ -597,17 +419,44 @@
             {
               "args": {
                 "delta": "−6",
-                "name": "Lars Nash"
+                "name": "Sana Vargawell"
               },
               "key": "effect-opinion",
               "tone": "cost"
+            }
+          ],
+          "default": false,
+          "gains": [
+            {
+              "args": {
+                "delta": "+8",
+                "name": "Aurel Leach"
+              },
+              "key": "effect-opinion",
+              "tone": "gain"
             },
             {
               "args": {
-                "delta": "−1",
-                "hood": "Wharfvale"
+                "delta": "+1",
+                "who_key": "effect-who-class-1"
               },
-              "key": "effect-approval-hood",
+              "key": "effect-approval",
+              "tone": "gain"
+            }
+          ],
+          "id": "fewer_vans",
+          "label_key": "dilemma-market-stalls-vans",
+          "mixed": [],
+          "unavailable_key": null
+        },
+        {
+          "costs": [
+            {
+              "args": {
+                "delta": "−6",
+                "name": "Sana Vargawell"
+              },
+              "key": "effect-opinion",
               "tone": "cost"
             }
           ],
@@ -621,8 +470,8 @@
               "tone": "gain"
             }
           ],
-          "id": "stay_out",
-          "label_key": "dilemma-works-lorries-out",
+          "id": "leave_it",
+          "label_key": "dilemma-market-stalls-leave",
           "mixed": [],
           "unavailable_key": null
         }
@@ -632,101 +481,81 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": true,
-          "id": 1396,
+          "id": 1408,
           "level": "heard",
-          "name": "Goran Brackenwood",
-          "role_key": "occupation-business_leader",
+          "name": "Sana Vargawell",
+          "role_key": "occupation-shopkeeper",
           "rumoured": false,
-          "tier": "principal"
+          "tier": "named"
         },
         {
           "ambient_slot": null,
           "can_talk": false,
-          "has_news": false,
-          "id": 1860,
+          "has_news": true,
+          "id": 1880,
           "level": "heard",
-          "name": "Lars Nash",
-          "role_key": "occupation-retiree",
+          "name": "Aurel Leach",
+          "role_key": "occupation-resident",
           "rumoured": false,
           "tier": "named"
         }
       ],
-      "reasons": [
-        {
-          "args": {
-            "name": "Goran Brackenwood"
-          },
-          "key": "why-memory",
-          "tone": "mixed"
-        },
-        {
-          "args": {},
-          "key": "why-ward",
-          "tone": "mixed"
-        }
-      ],
+      "reasons": [],
       "scene": {
         "beats": [],
         "here": false,
         "place": null
       },
-      "situation_key": "dilemma-works-lorries-situation",
+      "situation_key": "dilemma-market-stalls-situation",
       "status": "defaulted",
       "storyline_args": {},
       "storyline_key": null,
-      "template": "dilemma.works_lorries",
-      "title_key": "dilemma-works-lorries"
+      "template": "dilemma.market_stalls",
+      "title_key": "dilemma-market-stalls"
     },
     {
       "aftermath": {
         "by_default": true,
         "date": {
-          "day": 13,
-          "day_number": 737524,
-          "month": 8,
+          "day": 16,
+          "day_number": 737496,
+          "month": 7,
           "year": 2020
         },
-        "event": 3691,
-        "key": "dilemma-budget-row-abstain-after",
-        "label_key": "dilemma-budget-row-abstain",
+        "event": 3639,
+        "key": "dilemma-budget-hole-leave-after",
+        "label_key": "dilemma-budget-hole-leave",
         "lines": [
           {
             "args": {
-              "delta": "−3",
-              "name": "Linus Tallis"
+              "delta": "+2",
+              "name": "Mina Vaneson"
             },
             "key": "effect-opinion",
-            "tone": "cost"
-          },
-          {
-            "args": {
-              "delta": "−3",
-              "name": "Nadia Gallowaywood"
-            },
-            "key": "effect-opinion",
-            "tone": "cost"
-          },
-          {
-            "args": {
-              "delta": "0"
-            },
-            "key": "effect-health",
             "tone": "gain"
+          },
+          {
+            "args": {
+              "delta": "−3",
+              "name": "Yara Moreauley"
+            },
+            "key": "effect-opinion",
+            "tone": "cost"
           }
         ],
-        "option": "abstain"
+        "option": "leave"
       },
       "args": {
         "chamber_key": "talk-body-council",
-        "hood": "Orchardfield",
-        "member": "Linus Tallis",
+        "hood": "Abbey Green",
+        "member": "Yara Moreauley",
         "member_role_key": "role-councillor",
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
-        "player": "Selma Rookley",
-        "proposer": "Nadia Gallowaywood",
-        "proposer_role_key": "role-mayor",
+        "player": "Oona Harrow",
+        "proposer": "Mina Vaneson",
+        "proposer_role_key": "occupation-clergy",
         "region": "Loreshire",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
@@ -739,13 +568,13 @@
         "month": 11,
         "year": 2020
       },
-      "default_option": "abstain",
-      "id": 3,
+      "default_option": "leave",
+      "id": 2,
       "kind": "significant",
       "opened": {
-        "day": 2,
-        "day_number": 737513,
-        "month": 8,
+        "day": 5,
+        "day_number": 737485,
+        "month": 7,
         "year": 2020
       },
       "options": [
@@ -753,10 +582,18 @@
           "costs": [
             {
               "args": {
-                "delta": "−8",
-                "name": "Nadia Gallowaywood"
+                "delta": "−6",
+                "name": "Mina Vaneson"
               },
               "key": "effect-opinion",
+              "tone": "cost"
+            },
+            {
+              "args": {
+                "delta": "−2",
+                "who_key": "effect-who-class-2"
+              },
+              "key": "effect-approval",
               "tone": "cost"
             }
           ],
@@ -764,23 +601,22 @@
           "gains": [
             {
               "args": {
-                "delta": "+10",
-                "name": "Linus Tallis"
+                "bill_key": "policy-property-tax"
               },
-              "key": "effect-opinion",
+              "key": "effect-draft",
               "tone": "gain"
             },
             {
               "args": {
-                "delta": "+1",
-                "hood": "Orchardfield"
+                "delta": "+8",
+                "name": "Yara Moreauley"
               },
-              "key": "effect-approval-hood",
+              "key": "effect-opinion",
               "tone": "gain"
             }
           ],
-          "id": "back_member",
-          "label_key": "dilemma-budget-row-member",
+          "id": "tax",
+          "label_key": "dilemma-budget-hole-tax",
           "mixed": [],
           "unavailable_key": null
         },
@@ -789,17 +625,17 @@
             {
               "args": {
                 "delta": "−8",
-                "name": "Linus Tallis"
+                "name": "Yara Moreauley"
               },
               "key": "effect-opinion",
               "tone": "cost"
             },
             {
               "args": {
-                "delta": "−1",
-                "hood": "Orchardfield"
+                "delta": "−2",
+                "who_key": "effect-who-class-0"
               },
-              "key": "effect-approval-hood",
+              "key": "effect-approval",
               "tone": "cost"
             }
           ],
@@ -808,21 +644,14 @@
             {
               "args": {
                 "delta": "+8",
-                "name": "Nadia Gallowaywood"
+                "name": "Mina Vaneson"
               },
               "key": "effect-opinion",
               "tone": "gain"
-            },
-            {
-              "args": {
-                "delta": "+1"
-              },
-              "key": "effect-standing",
-              "tone": "gain"
             }
           ],
-          "id": "back_proposer",
-          "label_key": "dilemma-budget-row-proposer",
+          "id": "cuts",
+          "label_key": "dilemma-budget-hole-cuts",
           "mixed": [],
           "unavailable_key": null
         },
@@ -831,15 +660,7 @@
             {
               "args": {
                 "delta": "−3",
-                "name": "Linus Tallis"
-              },
-              "key": "effect-opinion",
-              "tone": "cost"
-            },
-            {
-              "args": {
-                "delta": "−3",
-                "name": "Nadia Gallowaywood"
+                "name": "Yara Moreauley"
               },
               "key": "effect-opinion",
               "tone": "cost"
@@ -849,14 +670,15 @@
           "gains": [
             {
               "args": {
-                "delta": "+1"
+                "delta": "+2",
+                "name": "Mina Vaneson"
               },
-              "key": "effect-health",
+              "key": "effect-opinion",
               "tone": "gain"
             }
           ],
-          "id": "abstain",
-          "label_key": "dilemma-budget-row-abstain",
+          "id": "leave",
+          "label_key": "dilemma-budget-hole-leave",
           "mixed": [],
           "unavailable_key": null
         }
@@ -866,20 +688,20 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": false,
-          "id": 1020,
+          "id": 1024,
           "level": "known",
-          "name": "Nadia Gallowaywood",
-          "role_key": "role-mayor",
+          "name": "Mina Vaneson",
+          "role_key": "occupation-clergy",
           "rumoured": false,
-          "tier": "principal"
+          "tier": "named"
         },
         {
           "ambient_slot": null,
           "can_talk": false,
           "has_news": false,
-          "id": 368,
+          "id": 96,
           "level": "known",
-          "name": "Linus Tallis",
+          "name": "Yara Moreauley",
           "role_key": "role-councillor",
           "rumoured": false,
           "tier": "principal"
@@ -895,16 +717,16 @@
           "args": {
             "chamber_key": "talk-body-council",
             "hall": "Halobridge",
-            "hood": "Orchardfield",
-            "member": "Linus Tallis",
+            "hood": "Abbey Green",
+            "member": "Yara Moreauley",
             "member_role_key": "role-councillor",
             "nation_chamber_key": "talk-body-house",
             "nation_office_key": "talk-office-president",
             "office_key": "talk-office-mayor",
             "place": "Halobridge",
-            "player": "Selma Rookley",
-            "proposer": "Nadia Gallowaywood",
-            "proposer_role_key": "role-mayor",
+            "player": "Oona Harrow",
+            "proposer": "Mina Vaneson",
+            "proposer_role_key": "occupation-clergy",
             "region": "Loreshire",
             "region_chamber_key": "talk-body-regional-assembly",
             "region_office_key": "talk-office-governor",
@@ -933,47 +755,47 @@
           "neighborhood_name": "Halobridge"
         }
       },
-      "situation_key": "dilemma-budget-row-situation",
+      "situation_key": "dilemma-budget-hole-situation",
       "status": "defaulted",
       "storyline_args": {
         "chamber_key": "talk-body-council",
         "hall": "Halobridge",
-        "hood": "Orchardfield",
-        "member": "Linus Tallis",
+        "hood": "Abbey Green",
+        "member": "Yara Moreauley",
         "member_role_key": "role-councillor",
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
         "place": "Halobridge",
-        "player": "Selma Rookley",
-        "proposer": "Nadia Gallowaywood",
-        "proposer_role_key": "role-mayor",
+        "player": "Oona Harrow",
+        "proposer": "Mina Vaneson",
+        "proposer_role_key": "occupation-clergy",
         "region": "Loreshire",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
         "town": "Halobridge"
       },
       "storyline_key": "arc-budget",
-      "template": "dilemma.budget_row",
-      "title_key": "dilemma-budget-row"
+      "template": "dilemma.budget_hole",
+      "title_key": "dilemma-budget-hole"
     },
     {
       "aftermath": {
         "by_default": true,
         "date": {
-          "day": 30,
-          "day_number": 737510,
-          "month": 7,
+          "day": 4,
+          "day_number": 737454,
+          "month": 6,
           "year": 2020
         },
-        "event": 3659,
+        "event": 3605,
         "key": "dilemma-budget-line-wait-after",
         "label_key": "dilemma-budget-line-wait",
         "lines": [
           {
             "args": {
               "delta": "−3",
-              "name": "Linus Tallis"
+              "name": "Yara Moreauley"
             },
             "key": "effect-opinion",
             "tone": "cost"
@@ -990,15 +812,15 @@
       },
       "args": {
         "chamber_key": "talk-body-council",
-        "hood": "Orchardfield",
-        "member": "Linus Tallis",
+        "hood": "Abbey Green",
+        "member": "Yara Moreauley",
         "member_role_key": "role-councillor",
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
-        "player": "Selma Rookley",
-        "proposer": "Nadia Gallowaywood",
-        "proposer_role_key": "role-mayor",
+        "player": "Oona Harrow",
+        "proposer": "Mina Vaneson",
+        "proposer_role_key": "occupation-clergy",
         "region": "Loreshire",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
@@ -1012,12 +834,12 @@
         "year": 2020
       },
       "default_option": "wait",
-      "id": 2,
+      "id": 1,
       "kind": "significant",
       "opened": {
-        "day": 19,
-        "day_number": 737499,
-        "month": 7,
+        "day": 24,
+        "day_number": 737443,
+        "month": 5,
         "year": 2020
       },
       "options": [
@@ -1026,7 +848,7 @@
             {
               "args": {
                 "delta": "−6",
-                "name": "Nadia Gallowaywood"
+                "name": "Mina Vaneson"
               },
               "key": "effect-opinion",
               "tone": "cost"
@@ -1037,7 +859,7 @@
             {
               "args": {
                 "delta": "+2",
-                "hood": "Orchardfield"
+                "hood": "Abbey Green"
               },
               "key": "effect-approval-hood",
               "tone": "gain"
@@ -1045,7 +867,7 @@
             {
               "args": {
                 "delta": "+4",
-                "name": "Linus Tallis"
+                "name": "Yara Moreauley"
               },
               "key": "effect-opinion",
               "tone": "gain"
@@ -1061,7 +883,7 @@
             {
               "args": {
                 "delta": "−4",
-                "name": "Linus Tallis"
+                "name": "Yara Moreauley"
               },
               "key": "effect-opinion",
               "tone": "cost"
@@ -1069,7 +891,7 @@
             {
               "args": {
                 "delta": "−0.5",
-                "hood": "Orchardfield"
+                "hood": "Abbey Green"
               },
               "key": "effect-approval-hood",
               "tone": "cost"
@@ -1080,7 +902,7 @@
             {
               "args": {
                 "delta": "+8",
-                "name": "Nadia Gallowaywood"
+                "name": "Mina Vaneson"
               },
               "key": "effect-opinion",
               "tone": "gain"
@@ -1096,7 +918,7 @@
             {
               "args": {
                 "delta": "−3",
-                "name": "Linus Tallis"
+                "name": "Yara Moreauley"
               },
               "key": "effect-opinion",
               "tone": "cost"
@@ -1123,20 +945,20 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": false,
-          "id": 1020,
+          "id": 1024,
           "level": "known",
-          "name": "Nadia Gallowaywood",
-          "role_key": "role-mayor",
+          "name": "Mina Vaneson",
+          "role_key": "occupation-clergy",
           "rumoured": false,
-          "tier": "principal"
+          "tier": "named"
         },
         {
           "ambient_slot": null,
           "can_talk": false,
           "has_news": false,
-          "id": 368,
+          "id": 96,
           "level": "known",
-          "name": "Linus Tallis",
+          "name": "Yara Moreauley",
           "role_key": "role-councillor",
           "rumoured": false,
           "tier": "principal"
@@ -1152,16 +974,16 @@
           "args": {
             "chamber_key": "talk-body-council",
             "hall": "Halobridge",
-            "hood": "Orchardfield",
-            "member": "Linus Tallis",
+            "hood": "Abbey Green",
+            "member": "Yara Moreauley",
             "member_role_key": "role-councillor",
             "nation_chamber_key": "talk-body-house",
             "nation_office_key": "talk-office-president",
             "office_key": "talk-office-mayor",
             "place": "Halobridge",
-            "player": "Selma Rookley",
-            "proposer": "Nadia Gallowaywood",
-            "proposer_role_key": "role-mayor",
+            "player": "Oona Harrow",
+            "proposer": "Mina Vaneson",
+            "proposer_role_key": "occupation-clergy",
             "region": "Loreshire",
             "region_chamber_key": "talk-body-regional-assembly",
             "region_office_key": "talk-office-governor",
@@ -1195,16 +1017,16 @@
       "storyline_args": {
         "chamber_key": "talk-body-council",
         "hall": "Halobridge",
-        "hood": "Orchardfield",
-        "member": "Linus Tallis",
+        "hood": "Abbey Green",
+        "member": "Yara Moreauley",
         "member_role_key": "role-councillor",
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
         "place": "Halobridge",
-        "player": "Selma Rookley",
-        "proposer": "Nadia Gallowaywood",
-        "proposer_role_key": "role-mayor",
+        "player": "Oona Harrow",
+        "proposer": "Mina Vaneson",
+        "proposer_role_key": "occupation-clergy",
         "region": "Loreshire",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
@@ -1218,234 +1040,12 @@
       "aftermath": {
         "by_default": true,
         "date": {
-          "day": 18,
-          "day_number": 737468,
-          "month": 6,
-          "year": 2020
-        },
-        "event": 3620,
-        "key": "dilemma-donor-offer-lapse-after",
-        "label_key": "dilemma-donor-offer-lapse",
-        "lines": [
-          {
-            "args": {
-              "delta": "−5",
-              "name": "Goran Brackenwood"
-            },
-            "key": "effect-opinion",
-            "tone": "cost"
-          },
-          {
-            "args": {
-              "delta": "−1"
-            },
-            "key": "effect-standing",
-            "tone": "cost"
-          },
-          {
-            "args": {
-              "delta": "0"
-            },
-            "key": "effect-legal",
-            "tone": "gain"
-          }
-        ],
-        "option": "let_lapse"
-      },
-      "args": {
-        "chamber_key": "talk-body-council",
-        "donor": "Goran Brackenwood",
-        "donor_role_key": "occupation-business_leader",
-        "nation_chamber_key": "talk-body-house",
-        "nation_office_key": "talk-office-president",
-        "office_key": "talk-office-mayor",
-        "player": "Selma Rookley",
-        "region": "Loreshire",
-        "region_chamber_key": "talk-body-regional-assembly",
-        "region_office_key": "talk-office-governor",
-        "town": "Halobridge"
-      },
-      "days_left": 0,
-      "deadline": {
-        "day": 13,
-        "day_number": 737616,
-        "month": 11,
-        "year": 2020
-      },
-      "default_option": "let_lapse",
-      "id": 1,
-      "kind": "significant",
-      "opened": {
-        "day": 31,
-        "day_number": 737450,
-        "month": 5,
-        "year": 2020
-      },
-      "options": [
-        {
-          "costs": [
-            {
-              "args": {
-                "name": "Goran Brackenwood"
-              },
-              "key": "effect-favour-owed",
-              "tone": "cost"
-            },
-            {
-              "args": {
-                "delta": "+3"
-              },
-              "key": "effect-legal",
-              "tone": "cost"
-            },
-            {
-              "args": {
-                "risk_key": "risk-low",
-                "severity_key": "severity-ethics"
-              },
-              "key": "effect-hidden",
-              "tone": "cost"
-            }
-          ],
-          "default": false,
-          "gains": [
-            {
-              "args": {
-                "delta": "+3000"
-              },
-              "key": "effect-money",
-              "tone": "gain"
-            },
-            {
-              "args": {
-                "delta": "+8",
-                "name": "Goran Brackenwood"
-              },
-              "key": "effect-opinion",
-              "tone": "gain"
-            }
-          ],
-          "id": "accept",
-          "label_key": "dilemma-donor-offer-accept",
-          "mixed": [],
-          "unavailable_key": null
-        },
-        {
-          "costs": [
-            {
-              "args": {
-                "delta": "−8",
-                "name": "Goran Brackenwood"
-              },
-              "key": "effect-opinion",
-              "tone": "cost"
-            }
-          ],
-          "default": false,
-          "gains": [
-            {
-              "args": {
-                "delta": "+1",
-                "who_key": "effect-who-class-0"
-              },
-              "key": "effect-approval",
-              "tone": "gain"
-            }
-          ],
-          "id": "decline",
-          "label_key": "dilemma-donor-offer-decline",
-          "mixed": [],
-          "unavailable_key": null
-        },
-        {
-          "costs": [
-            {
-              "args": {
-                "delta": "−5",
-                "name": "Goran Brackenwood"
-              },
-              "key": "effect-opinion",
-              "tone": "cost"
-            },
-            {
-              "args": {
-                "delta": "−1"
-              },
-              "key": "effect-standing",
-              "tone": "cost"
-            }
-          ],
-          "default": true,
-          "gains": [
-            {
-              "args": {
-                "delta": "−1"
-              },
-              "key": "effect-legal",
-              "tone": "gain"
-            }
-          ],
-          "id": "let_lapse",
-          "label_key": "dilemma-donor-offer-lapse",
-          "mixed": [],
-          "unavailable_key": null
-        }
-      ],
-      "people": [
-        {
-          "ambient_slot": null,
-          "can_talk": false,
-          "has_news": true,
-          "id": 1396,
-          "level": "heard",
-          "name": "Goran Brackenwood",
-          "role_key": "occupation-business_leader",
-          "rumoured": false,
-          "tier": "principal"
-        }
-      ],
-      "reasons": [
-        {
-          "args": {},
-          "key": "why-election",
-          "tone": "mixed"
-        }
-      ],
-      "scene": {
-        "beats": [],
-        "here": false,
-        "place": {
-          "kind_key": "business_association",
-          "location": {
-            "place": 142,
-            "type": "place"
-          },
-          "name": "",
-          "neighborhood": 100,
-          "neighborhood_args": {
-            "centre_town": "Halobridge"
-          },
-          "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Halobridge"
-        }
-      },
-      "situation_key": "dilemma-donor-offer-situation",
-      "status": "defaulted",
-      "storyline_args": {},
-      "storyline_key": null,
-      "template": "dilemma.donor_offer",
-      "title_key": "dilemma-donor-offer"
-    },
-    {
-      "aftermath": {
-        "by_default": true,
-        "date": {
           "day": 26,
           "day_number": 737356,
           "month": 2,
           "year": 2020
         },
-        "event": 3536,
+        "event": 3486,
         "key": "dilemma-water-inspection-lapse-after",
         "label_key": "dilemma-water-inspection-lapse",
         "lines": [
@@ -1478,7 +1078,7 @@
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
-        "player": "Selma Rookley",
+        "player": "Oona Harrow",
         "region": "Loreshire",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
@@ -1626,7 +1226,7 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": false,
-          "id": 1392,
+          "id": 1409,
           "level": "heard",
           "name": "Basil Teagueer",
           "role_key": "occupation-nurse",
@@ -1637,7 +1237,7 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": false,
-          "id": 1398,
+          "id": 1415,
           "level": "heard",
           "name": "Anders Nashwell",
           "role_key": "occupation-plant_manager",
@@ -1648,7 +1248,7 @@
           "ambient_slot": null,
           "can_talk": false,
           "has_news": false,
-          "id": 1704,
+          "id": 1725,
           "level": "heard",
           "name": "Alba Hartfield",
           "role_key": "occupation-shop_steward",
@@ -1676,7 +1276,7 @@
             "office_key": "talk-office-mayor",
             "place": "Halobridge",
             "plant_key": "plant-name-family",
-            "player": "Selma Rookley",
+            "player": "Oona Harrow",
             "product_key": "product-steel",
             "region": "Loreshire",
             "region_chamber_key": "talk-body-regional-assembly",
@@ -1727,7 +1327,7 @@
         "office_key": "talk-office-mayor",
         "place": "Halobridge",
         "plant_key": "plant-name-family",
-        "player": "Selma Rookley",
+        "player": "Oona Harrow",
         "product_key": "product-steel",
         "region": "Loreshire",
         "region_chamber_key": "talk-body-regional-assembly",
@@ -1748,9 +1348,9 @@
   "profile_key": "storyteller-classic",
   "storylines": [
     {
-      "arc": 6,
+      "arc": 5,
       "args": {
-        "ally": "Maud Ueda",
+        "ally": "Nils Teagueer",
         "ally_cast": "yes",
         "ally_role_key": "role-councillor",
         "broker": "Goran Brackenwood",
@@ -1762,7 +1362,7 @@
         "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
         "place": "Halobridge",
-        "player": "Selma Rookley",
+        "player": "Oona Harrow",
         "region": "Loreshire",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
@@ -1775,18 +1375,18 @@
       },
       "ended": null,
       "next": {
-        "deed": "talk_to",
+        "deed": "statement",
         "from": {
-          "day": 5,
-          "day_number": 737608,
+          "day": 8,
+          "day_number": 737611,
           "month": 11,
           "year": 2020
         },
-        "stage": "favours",
+        "stage": "pressure",
         "target": null,
         "text": {
           "args": {
-            "ally": "Maud Ueda",
+            "ally": "Nils Teagueer",
             "ally_cast": "yes",
             "ally_role_key": "role-councillor",
             "broker": "Goran Brackenwood",
@@ -1798,7 +1398,7 @@
             "nation_office_key": "talk-office-president",
             "office_key": "talk-office-mayor",
             "place": "Halobridge",
-            "player": "Selma Rookley",
+            "player": "Oona Harrow",
             "region": "Loreshire",
             "region_chamber_key": "talk-body-regional-assembly",
             "region_office_key": "talk-office-governor",
@@ -1809,19 +1409,19 @@
             "weeks": "0",
             "year": "2020"
           },
-          "key": "arc-broker-scheme-move-favours"
+          "key": "arc-broker-scheme-move-pressure"
         },
         "until": {
-          "day": 29,
-          "day_number": 737844,
-          "month": 6,
+          "day": 30,
+          "day_number": 737784,
+          "month": 4,
           "year": 2021
         }
       },
       "stages": [
         {
           "args": {
-            "ally": "Maud Ueda",
+            "ally": "Nils Teagueer",
             "ally_cast": "yes",
             "ally_role_key": "role-councillor",
             "broker": "Goran Brackenwood",
@@ -1833,7 +1433,7 @@
             "nation_office_key": "talk-office-president",
             "office_key": "talk-office-mayor",
             "place": "Halobridge",
-            "player": "Selma Rookley",
+            "player": "Oona Harrow",
             "region": "Loreshire",
             "region_chamber_key": "talk-body-regional-assembly",
             "region_office_key": "talk-office-governor",
@@ -1850,17 +1450,52 @@
             "month": 11,
             "year": 2020
           },
-          "event": 3820,
-          "id": 3820,
+          "event": 3781,
+          "id": 3781,
           "text_key": "arc-broker-scheme-dealing"
+        },
+        {
+          "args": {
+            "ally": "Nils Teagueer",
+            "ally_cast": "yes",
+            "ally_role_key": "role-councillor",
+            "broker": "Goran Brackenwood",
+            "broker_role_key": "occupation-business_leader",
+            "chamber_key": "talk-body-council",
+            "day": "1",
+            "month_key": "month-11",
+            "nation_chamber_key": "talk-body-house",
+            "nation_office_key": "talk-office-president",
+            "office_key": "talk-office-mayor",
+            "place": "Halobridge",
+            "player": "Oona Harrow",
+            "region": "Loreshire",
+            "region_chamber_key": "talk-body-regional-assembly",
+            "region_office_key": "talk-office-governor",
+            "reporter": "Imre Rasku",
+            "reporter_cast": "yes",
+            "reporter_role_key": "occupation-journalist",
+            "town": "Halobridge",
+            "weeks": "0",
+            "year": "2020"
+          },
+          "date": {
+            "day": 1,
+            "day_number": 737604,
+            "month": 11,
+            "year": 2020
+          },
+          "event": 3782,
+          "id": 3782,
+          "text_key": "arc-broker-scheme-favours"
         }
       ],
       "title_key": "arc-broker-scheme"
     },
     {
-      "arc": 5,
+      "arc": 4,
       "args": {
-        "ally": "Teo Quarrywood",
+        "ally": "Benno Tull",
         "ally_cast": "yes",
         "ally_role_key": "occupation-retiree",
         "backer": "Goran Brackenwood",
@@ -1870,7 +1505,7 @@
         "chair_cast": "yes",
         "chair_role_key": "occupation-journalist",
         "chamber_key": "talk-body-council",
-        "clock_day": "25",
+        "clock_day": "24",
         "clock_month_key": "month-10",
         "day": "27",
         "hall": "Bridgegate",
@@ -1881,14 +1516,14 @@
         "paper": "The Halobridge Herald",
         "paper_cast": "yes",
         "place": "Halobridge",
-        "player": "Selma Rookley",
+        "player": "Oona Harrow",
         "region": "Loreshire",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
-        "rival": "Oona Harrow",
+        "rival": "Aurel Garrowby",
         "rival_role_key": "role-councillor",
         "town": "Halobridge",
-        "ward": "Orchardfield",
+        "ward": "Abbey Green",
         "ward_cast": "yes",
         "weeks": "5",
         "year": "2020"
@@ -1898,7 +1533,7 @@
       "stages": [
         {
           "args": {
-            "ally": "Teo Quarrywood",
+            "ally": "Benno Tull",
             "ally_cast": "yes",
             "ally_role_key": "occupation-retiree",
             "backer": "Goran Brackenwood",
@@ -1917,14 +1552,14 @@
             "paper": "The Halobridge Herald",
             "paper_cast": "yes",
             "place": "Halobridge",
-            "player": "Selma Rookley",
+            "player": "Oona Harrow",
             "region": "Loreshire",
             "region_chamber_key": "talk-body-regional-assembly",
             "region_office_key": "talk-office-governor",
-            "rival": "Oona Harrow",
+            "rival": "Aurel Garrowby",
             "rival_role_key": "role-councillor",
             "town": "Halobridge",
-            "ward": "Orchardfield",
+            "ward": "Abbey Green",
             "ward_cast": "yes",
             "weeks": "0",
             "year": "2020"
@@ -1935,13 +1570,13 @@
             "month": 9,
             "year": 2020
           },
-          "event": 3776,
-          "id": 3776,
+          "event": 3737,
+          "id": 3737,
           "text_key": "arc-rival-shadow"
         },
         {
           "args": {
-            "ally": "Teo Quarrywood",
+            "ally": "Benno Tull",
             "ally_cast": "yes",
             "ally_role_key": "occupation-retiree",
             "backer": "Goran Brackenwood",
@@ -1960,14 +1595,14 @@
             "paper": "The Halobridge Herald",
             "paper_cast": "yes",
             "place": "Halobridge",
-            "player": "Selma Rookley",
+            "player": "Oona Harrow",
             "region": "Loreshire",
             "region_chamber_key": "talk-body-regional-assembly",
             "region_office_key": "talk-office-governor",
-            "rival": "Oona Harrow",
+            "rival": "Aurel Garrowby",
             "rival_role_key": "role-councillor",
             "town": "Halobridge",
-            "ward": "Orchardfield",
+            "ward": "Abbey Green",
             "ward_cast": "yes",
             "weeks": "1",
             "year": "2020"
@@ -1978,13 +1613,13 @@
             "month": 10,
             "year": 2020
           },
-          "event": 3790,
-          "id": 3790,
+          "event": 3749,
+          "id": 3749,
           "text_key": "arc-rival-offer"
         },
         {
           "args": {
-            "ally": "Teo Quarrywood",
+            "ally": "Benno Tull",
             "ally_cast": "yes",
             "ally_role_key": "occupation-retiree",
             "backer": "Goran Brackenwood",
@@ -2003,14 +1638,14 @@
             "paper": "The Halobridge Herald",
             "paper_cast": "yes",
             "place": "Halobridge",
-            "player": "Selma Rookley",
+            "player": "Oona Harrow",
             "region": "Loreshire",
             "region_chamber_key": "talk-body-regional-assembly",
             "region_office_key": "talk-office-governor",
-            "rival": "Oona Harrow",
+            "rival": "Aurel Garrowby",
             "rival_role_key": "role-councillor",
             "town": "Halobridge",
-            "ward": "Orchardfield",
+            "ward": "Abbey Green",
             "ward_cast": "yes",
             "weeks": "1",
             "year": "2020"
@@ -2021,13 +1656,13 @@
             "month": 10,
             "year": 2020
           },
-          "event": 3791,
-          "id": 3791,
+          "event": 3750,
+          "id": 3750,
           "text_key": "arc-rival-lead-up"
         },
         {
           "args": {
-            "ally": "Teo Quarrywood",
+            "ally": "Benno Tull",
             "ally_cast": "yes",
             "ally_role_key": "occupation-retiree",
             "backer": "Goran Brackenwood",
@@ -2037,7 +1672,7 @@
             "chair_cast": "yes",
             "chair_role_key": "occupation-journalist",
             "chamber_key": "talk-body-council",
-            "clock_day": "25",
+            "clock_day": "24",
             "clock_month_key": "month-10",
             "day": "27",
             "hall": "Bridgegate",
@@ -2048,14 +1683,14 @@
             "paper": "The Halobridge Herald",
             "paper_cast": "yes",
             "place": "Halobridge",
-            "player": "Selma Rookley",
+            "player": "Oona Harrow",
             "region": "Loreshire",
             "region_chamber_key": "talk-body-regional-assembly",
             "region_office_key": "talk-office-governor",
-            "rival": "Oona Harrow",
+            "rival": "Aurel Garrowby",
             "rival_role_key": "role-councillor",
             "town": "Halobridge",
-            "ward": "Orchardfield",
+            "ward": "Abbey Green",
             "ward_cast": "yes",
             "weeks": "1",
             "year": "2020"
@@ -2066,13 +1701,13 @@
             "month": 10,
             "year": 2020
           },
-          "event": 3792,
-          "id": 3792,
+          "event": 3751,
+          "id": 3751,
           "text_key": "arc-rival-showdown"
         },
         {
           "args": {
-            "ally": "Teo Quarrywood",
+            "ally": "Benno Tull",
             "ally_cast": "yes",
             "ally_role_key": "occupation-retiree",
             "backer": "Goran Brackenwood",
@@ -2082,7 +1717,7 @@
             "chair_cast": "yes",
             "chair_role_key": "occupation-journalist",
             "chamber_key": "talk-body-council",
-            "clock_day": "25",
+            "clock_day": "24",
             "clock_month_key": "month-10",
             "day": "27",
             "hall": "Bridgegate",
@@ -2093,14 +1728,14 @@
             "paper": "The Halobridge Herald",
             "paper_cast": "yes",
             "place": "Halobridge",
-            "player": "Selma Rookley",
+            "player": "Oona Harrow",
             "region": "Loreshire",
             "region_chamber_key": "talk-body-regional-assembly",
             "region_office_key": "talk-office-governor",
-            "rival": "Oona Harrow",
+            "rival": "Aurel Garrowby",
             "rival_role_key": "role-councillor",
             "town": "Halobridge",
-            "ward": "Orchardfield",
+            "ward": "Abbey Green",
             "ward_cast": "yes",
             "weeks": "5",
             "year": "2020"
@@ -2111,8 +1746,8 @@
             "month": 11,
             "year": 2020
           },
-          "event": 3838,
-          "id": 3838,
+          "event": 3803,
+          "id": 3803,
           "text_key": "arc-rival-lost"
         }
       ],
@@ -2121,268 +1756,31 @@
     {
       "arc": 2,
       "args": {
+        "backers": "5",
+        "books": "short",
         "chamber_key": "talk-body-council",
-        "clock_day": "4",
-        "clock_month_key": "month-9",
-        "day": "22",
-        "developer": "Goran Brackenwood",
-        "developer_role_key": "occupation-business_leader",
-        "hall": "Bridgegate",
-        "hood": "Orchardfield",
-        "member": "Linus Tallis",
-        "member_cast": "yes",
-        "member_role_key": "role-councillor",
-        "month_key": "month-3",
-        "nation_chamber_key": "talk-body-house",
-        "nation_office_key": "talk-office-president",
-        "neighbour": "Petra Ardenson",
-        "neighbour_role_key": "occupation-resident",
-        "office_key": "talk-office-mayor",
-        "organiser": "Delphine Harrow",
-        "organiser_role_key": "occupation-organiser",
-        "place": "Halobridge",
-        "player": "Selma Rookley",
-        "region": "Loreshire",
-        "region_chamber_key": "talk-body-regional-assembly",
-        "region_office_key": "talk-office-governor",
-        "town": "Halobridge",
-        "weeks": "23",
-        "year": "2020"
-      },
-      "ended": "ended",
-      "next": null,
-      "stages": [
-        {
-          "args": {
-            "chamber_key": "talk-body-council",
-            "clock_day": "29",
-            "clock_month_key": "month-4",
-            "day": "22",
-            "developer": "Goran Brackenwood",
-            "developer_role_key": "occupation-business_leader",
-            "hall": "Bridgegate",
-            "hood": "Orchardfield",
-            "member": "Linus Tallis",
-            "member_cast": "yes",
-            "member_role_key": "role-councillor",
-            "month_key": "month-3",
-            "nation_chamber_key": "talk-body-house",
-            "nation_office_key": "talk-office-president",
-            "neighbour": "Petra Ardenson",
-            "neighbour_role_key": "occupation-resident",
-            "office_key": "talk-office-mayor",
-            "organiser": "Delphine Harrow",
-            "organiser_role_key": "occupation-organiser",
-            "place": "Halobridge",
-            "player": "Selma Rookley",
-            "region": "Loreshire",
-            "region_chamber_key": "talk-body-regional-assembly",
-            "region_office_key": "talk-office-governor",
-            "town": "Halobridge",
-            "weeks": "0",
-            "year": "2020"
-          },
-          "date": {
-            "day": 22,
-            "day_number": 737380,
-            "month": 3,
-            "year": 2020
-          },
-          "event": 3557,
-          "id": 3557,
-          "text_key": "arc-zoning-plans"
-        },
-        {
-          "args": {
-            "chamber_key": "talk-body-council",
-            "clock_day": "2",
-            "clock_month_key": "month-6",
-            "day": "22",
-            "developer": "Goran Brackenwood",
-            "developer_role_key": "occupation-business_leader",
-            "hall": "Bridgegate",
-            "hood": "Orchardfield",
-            "member": "Linus Tallis",
-            "member_cast": "yes",
-            "member_role_key": "role-councillor",
-            "month_key": "month-3",
-            "nation_chamber_key": "talk-body-house",
-            "nation_office_key": "talk-office-president",
-            "neighbour": "Petra Ardenson",
-            "neighbour_role_key": "occupation-resident",
-            "office_key": "talk-office-mayor",
-            "organiser": "Delphine Harrow",
-            "organiser_role_key": "occupation-organiser",
-            "place": "Halobridge",
-            "player": "Selma Rookley",
-            "region": "Loreshire",
-            "region_chamber_key": "talk-body-regional-assembly",
-            "region_office_key": "talk-office-governor",
-            "town": "Halobridge",
-            "weeks": "5",
-            "year": "2020"
-          },
-          "date": {
-            "day": 29,
-            "day_number": 737418,
-            "month": 4,
-            "year": 2020
-          },
-          "event": 3587,
-          "id": 3587,
-          "text_key": "arc-zoning-split"
-        },
-        {
-          "args": {
-            "chamber_key": "talk-body-council",
-            "clock_day": "21",
-            "clock_month_key": "month-6",
-            "day": "22",
-            "developer": "Goran Brackenwood",
-            "developer_role_key": "occupation-business_leader",
-            "hall": "Bridgegate",
-            "hood": "Orchardfield",
-            "member": "Linus Tallis",
-            "member_cast": "yes",
-            "member_role_key": "role-councillor",
-            "month_key": "month-3",
-            "nation_chamber_key": "talk-body-house",
-            "nation_office_key": "talk-office-president",
-            "neighbour": "Petra Ardenson",
-            "neighbour_role_key": "occupation-resident",
-            "office_key": "talk-office-mayor",
-            "organiser": "Delphine Harrow",
-            "organiser_role_key": "occupation-organiser",
-            "place": "Halobridge",
-            "player": "Selma Rookley",
-            "region": "Loreshire",
-            "region_chamber_key": "talk-body-regional-assembly",
-            "region_office_key": "talk-office-governor",
-            "town": "Halobridge",
-            "weeks": "10",
-            "year": "2020"
-          },
-          "date": {
-            "day": 2,
-            "day_number": 737452,
-            "month": 6,
-            "year": 2020
-          },
-          "event": 3612,
-          "id": 3612,
-          "text_key": "arc-zoning-meeting"
-        },
-        {
-          "args": {
-            "chamber_key": "talk-body-council",
-            "clock_day": "4",
-            "clock_month_key": "month-9",
-            "day": "22",
-            "developer": "Goran Brackenwood",
-            "developer_role_key": "occupation-business_leader",
-            "hall": "Bridgegate",
-            "hood": "Orchardfield",
-            "member": "Linus Tallis",
-            "member_cast": "yes",
-            "member_role_key": "role-councillor",
-            "month_key": "month-3",
-            "nation_chamber_key": "talk-body-house",
-            "nation_office_key": "talk-office-president",
-            "neighbour": "Petra Ardenson",
-            "neighbour_role_key": "occupation-resident",
-            "office_key": "talk-office-mayor",
-            "organiser": "Delphine Harrow",
-            "organiser_role_key": "occupation-organiser",
-            "place": "Halobridge",
-            "player": "Selma Rookley",
-            "region": "Loreshire",
-            "region_chamber_key": "talk-body-regional-assembly",
-            "region_office_key": "talk-office-governor",
-            "town": "Halobridge",
-            "weeks": "13",
-            "year": "2020"
-          },
-          "date": {
-            "day": 21,
-            "day_number": 737471,
-            "month": 6,
-            "year": 2020
-          },
-          "event": 3629,
-          "id": 3629,
-          "text_key": "arc-zoning-chamber"
-        },
-        {
-          "args": {
-            "chamber_key": "talk-body-council",
-            "clock_day": "4",
-            "clock_month_key": "month-9",
-            "day": "22",
-            "developer": "Goran Brackenwood",
-            "developer_role_key": "occupation-business_leader",
-            "hall": "Bridgegate",
-            "hood": "Orchardfield",
-            "member": "Linus Tallis",
-            "member_cast": "yes",
-            "member_role_key": "role-councillor",
-            "month_key": "month-3",
-            "nation_chamber_key": "talk-body-house",
-            "nation_office_key": "talk-office-president",
-            "neighbour": "Petra Ardenson",
-            "neighbour_role_key": "occupation-resident",
-            "office_key": "talk-office-mayor",
-            "organiser": "Delphine Harrow",
-            "organiser_role_key": "occupation-organiser",
-            "place": "Halobridge",
-            "player": "Selma Rookley",
-            "region": "Loreshire",
-            "region_chamber_key": "talk-body-regional-assembly",
-            "region_office_key": "talk-office-governor",
-            "town": "Halobridge",
-            "weeks": "23",
-            "year": "2020"
-          },
-          "date": {
-            "day": 4,
-            "day_number": 737546,
-            "month": 9,
-            "year": 2020
-          },
-          "event": 3725,
-          "id": 3725,
-          "text_key": "arc-zoning-shelved"
-        }
-      ],
-      "title_key": "arc-zoning"
-    },
-    {
-      "arc": 3,
-      "args": {
-        "backers": "1",
-        "books": "level",
-        "chamber_key": "talk-body-council",
-        "clock_day": "25",
-        "clock_month_key": "month-8",
-        "day": "28",
-        "gap": "0",
+        "clock_day": "28",
+        "clock_month_key": "month-7",
+        "day": "3",
+        "gap": "1",
         "hall": "Halobridge",
-        "hood": "Orchardfield",
-        "member": "Linus Tallis",
+        "hood": "Abbey Green",
+        "member": "Yara Moreauley",
         "member_role_key": "role-councillor",
         "members": "5",
-        "month_key": "month-6",
+        "month_key": "month-5",
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
         "place": "Halobridge",
-        "player": "Selma Rookley",
-        "proposer": "Nadia Gallowaywood",
-        "proposer_role_key": "role-mayor",
+        "player": "Oona Harrow",
+        "proposer": "Mina Vaneson",
+        "proposer_role_key": "occupation-clergy",
         "region": "Loreshire",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
         "town": "Halobridge",
-        "weeks": "8",
+        "weeks": "12",
         "year": "2020"
       },
       "ended": "ended",
@@ -2390,26 +1788,26 @@
       "stages": [
         {
           "args": {
-            "backers": "1",
-            "books": "level",
+            "backers": "5",
+            "books": "short",
             "chamber_key": "talk-body-council",
-            "clock_day": "25",
-            "clock_month_key": "month-8",
-            "day": "28",
-            "gap": "0",
+            "clock_day": "28",
+            "clock_month_key": "month-7",
+            "day": "3",
+            "gap": "1",
             "hall": "Halobridge",
-            "hood": "Orchardfield",
-            "member": "Linus Tallis",
+            "hood": "Abbey Green",
+            "member": "Yara Moreauley",
             "member_role_key": "role-councillor",
             "members": "5",
-            "month_key": "month-6",
+            "month_key": "month-5",
             "nation_chamber_key": "talk-body-house",
             "nation_office_key": "talk-office-president",
             "office_key": "talk-office-mayor",
             "place": "Halobridge",
-            "player": "Selma Rookley",
-            "proposer": "Nadia Gallowaywood",
-            "proposer_role_key": "role-mayor",
+            "player": "Oona Harrow",
+            "proposer": "Mina Vaneson",
+            "proposer_role_key": "occupation-clergy",
             "region": "Loreshire",
             "region_chamber_key": "talk-body-regional-assembly",
             "region_office_key": "talk-office-governor",
@@ -2418,37 +1816,37 @@
             "year": "2020"
           },
           "date": {
-            "day": 28,
-            "day_number": 737478,
-            "month": 6,
+            "day": 3,
+            "day_number": 737422,
+            "month": 5,
             "year": 2020
           },
-          "event": 3633,
-          "id": 3633,
+          "event": 3580,
+          "id": 3580,
           "text_key": "arc-budget-estimates"
         },
         {
           "args": {
-            "backers": "1",
-            "books": "level",
+            "backers": "5",
+            "books": "short",
             "chamber_key": "talk-body-council",
-            "clock_day": "25",
-            "clock_month_key": "month-8",
-            "day": "28",
-            "gap": "0",
+            "clock_day": "28",
+            "clock_month_key": "month-7",
+            "day": "3",
+            "gap": "1",
             "hall": "Halobridge",
-            "hood": "Orchardfield",
-            "member": "Linus Tallis",
+            "hood": "Abbey Green",
+            "member": "Yara Moreauley",
             "member_role_key": "role-councillor",
             "members": "5",
-            "month_key": "month-6",
+            "month_key": "month-5",
             "nation_chamber_key": "talk-body-house",
             "nation_office_key": "talk-office-president",
             "office_key": "talk-office-mayor",
             "place": "Halobridge",
-            "player": "Selma Rookley",
-            "proposer": "Nadia Gallowaywood",
-            "proposer_role_key": "role-mayor",
+            "player": "Oona Harrow",
+            "proposer": "Mina Vaneson",
+            "proposer_role_key": "occupation-clergy",
             "region": "Loreshire",
             "region_chamber_key": "talk-body-regional-assembly",
             "region_office_key": "talk-office-governor",
@@ -2457,174 +1855,95 @@
             "year": "2020"
           },
           "date": {
-            "day": 19,
-            "day_number": 737499,
+            "day": 24,
+            "day_number": 737443,
+            "month": 5,
+            "year": 2020
+          },
+          "event": 3587,
+          "id": 3587,
+          "text_key": "arc-budget-line"
+        },
+        {
+          "args": {
+            "backers": "5",
+            "books": "short",
+            "chamber_key": "talk-body-council",
+            "clock_day": "28",
+            "clock_month_key": "month-7",
+            "day": "3",
+            "gap": "1",
+            "hall": "Halobridge",
+            "hood": "Abbey Green",
+            "member": "Yara Moreauley",
+            "member_role_key": "role-councillor",
+            "members": "5",
+            "month_key": "month-5",
+            "nation_chamber_key": "talk-body-house",
+            "nation_office_key": "talk-office-president",
+            "office_key": "talk-office-mayor",
+            "place": "Halobridge",
+            "player": "Oona Harrow",
+            "proposer": "Mina Vaneson",
+            "proposer_role_key": "occupation-clergy",
+            "region": "Loreshire",
+            "region_chamber_key": "talk-body-regional-assembly",
+            "region_office_key": "talk-office-governor",
+            "town": "Halobridge",
+            "weeks": "9",
+            "year": "2020"
+          },
+          "date": {
+            "day": 5,
+            "day_number": 737485,
+            "month": 7,
+            "year": 2020
+          },
+          "event": 3632,
+          "id": 3632,
+          "text_key": "arc-budget-turn-hole"
+        },
+        {
+          "args": {
+            "backers": "5",
+            "books": "short",
+            "chamber_key": "talk-body-council",
+            "clock_day": "28",
+            "clock_month_key": "month-7",
+            "day": "3",
+            "gap": "1",
+            "hall": "Halobridge",
+            "hood": "Abbey Green",
+            "member": "Yara Moreauley",
+            "member_role_key": "role-councillor",
+            "members": "5",
+            "month_key": "month-5",
+            "nation_chamber_key": "talk-body-house",
+            "nation_office_key": "talk-office-president",
+            "office_key": "talk-office-mayor",
+            "place": "Halobridge",
+            "player": "Oona Harrow",
+            "proposer": "Mina Vaneson",
+            "proposer_role_key": "occupation-clergy",
+            "region": "Loreshire",
+            "region_chamber_key": "talk-body-regional-assembly",
+            "region_office_key": "talk-office-governor",
+            "town": "Halobridge",
+            "weeks": "12",
+            "year": "2020"
+          },
+          "date": {
+            "day": 28,
+            "day_number": 737508,
             "month": 7,
             "year": 2020
           },
           "event": 3647,
           "id": 3647,
-          "text_key": "arc-budget-line"
-        },
-        {
-          "args": {
-            "backers": "1",
-            "books": "level",
-            "chamber_key": "talk-body-council",
-            "clock_day": "25",
-            "clock_month_key": "month-8",
-            "day": "28",
-            "gap": "0",
-            "hall": "Halobridge",
-            "hood": "Orchardfield",
-            "member": "Linus Tallis",
-            "member_role_key": "role-councillor",
-            "members": "5",
-            "month_key": "month-6",
-            "nation_chamber_key": "talk-body-house",
-            "nation_office_key": "talk-office-president",
-            "office_key": "talk-office-mayor",
-            "place": "Halobridge",
-            "player": "Selma Rookley",
-            "proposer": "Nadia Gallowaywood",
-            "proposer_role_key": "role-mayor",
-            "region": "Loreshire",
-            "region_chamber_key": "talk-body-regional-assembly",
-            "region_office_key": "talk-office-governor",
-            "town": "Halobridge",
-            "weeks": "5",
-            "year": "2020"
-          },
-          "date": {
-            "day": 2,
-            "day_number": 737513,
-            "month": 8,
-            "year": 2020
-          },
-          "event": 3686,
-          "id": 3686,
-          "text_key": "arc-budget-turn-line"
-        },
-        {
-          "args": {
-            "backers": "1",
-            "books": "level",
-            "chamber_key": "talk-body-council",
-            "clock_day": "25",
-            "clock_month_key": "month-8",
-            "day": "28",
-            "gap": "0",
-            "hall": "Halobridge",
-            "hood": "Orchardfield",
-            "member": "Linus Tallis",
-            "member_role_key": "role-councillor",
-            "members": "5",
-            "month_key": "month-6",
-            "nation_chamber_key": "talk-body-house",
-            "nation_office_key": "talk-office-president",
-            "office_key": "talk-office-mayor",
-            "place": "Halobridge",
-            "player": "Selma Rookley",
-            "proposer": "Nadia Gallowaywood",
-            "proposer_role_key": "role-mayor",
-            "region": "Loreshire",
-            "region_chamber_key": "talk-body-regional-assembly",
-            "region_office_key": "talk-office-governor",
-            "town": "Halobridge",
-            "weeks": "8",
-            "year": "2020"
-          },
-          "date": {
-            "day": 25,
-            "day_number": 737536,
-            "month": 8,
-            "year": 2020
-          },
-          "event": 3706,
-          "id": 3706,
           "text_key": "arc-budget-passed"
         }
       ],
       "title_key": "arc-budget"
-    },
-    {
-      "arc": 0,
-      "args": {
-        "chamber_key": "talk-body-council",
-        "day": "1",
-        "founded": "1907",
-        "hall": "Abbey Green",
-        "hood": "Abbey Green",
-        "industry_key": "industry-metals",
-        "jobs": "1617",
-        "month_key": "month-4",
-        "nation_chamber_key": "talk-body-house",
-        "nation_office_key": "talk-office-president",
-        "office_key": "talk-office-mayor",
-        "owner": "Anders Nashwell",
-        "owner_role_key": "occupation-plant_manager",
-        "place": "Halobridge",
-        "plant_key": "plant-name-family",
-        "player": "Selma Rookley",
-        "product_key": "product-steel",
-        "region": "Loreshire",
-        "region_chamber_key": "talk-body-regional-assembly",
-        "region_office_key": "talk-office-governor",
-        "site": "Abbey Green",
-        "stem": "Yates",
-        "steward": "Alba Hartfield",
-        "steward_role_key": "occupation-shop_steward",
-        "town": "Halobridge",
-        "weeks": "52",
-        "works_key": "works-steelworks",
-        "year": "2019"
-      },
-      "ended": "ended",
-      "next": null,
-      "stages": [
-        {
-          "args": {
-            "chamber_key": "talk-body-council",
-            "day": "1",
-            "founded": "1907",
-            "hall": "Abbey Green",
-            "hood": "Abbey Green",
-            "industry_key": "industry-metals",
-            "jobs": "1617",
-            "month_key": "month-4",
-            "nation_chamber_key": "talk-body-house",
-            "nation_office_key": "talk-office-president",
-            "office_key": "talk-office-mayor",
-            "owner": "Anders Nashwell",
-            "owner_role_key": "occupation-plant_manager",
-            "place": "Halobridge",
-            "plant_key": "plant-name-family",
-            "player": "Selma Rookley",
-            "product_key": "product-steel",
-            "region": "Loreshire",
-            "region_chamber_key": "talk-body-regional-assembly",
-            "region_office_key": "talk-office-governor",
-            "site": "Abbey Green",
-            "stem": "Yates",
-            "steward": "Alba Hartfield",
-            "steward_role_key": "occupation-shop_steward",
-            "town": "Halobridge",
-            "weeks": "52",
-            "works_key": "works-steelworks",
-            "year": "2019"
-          },
-          "date": {
-            "day": 5,
-            "day_number": 737394,
-            "month": 4,
-            "year": 2020
-          },
-          "event": 3579,
-          "id": 3579,
-          "text_key": "arc-plant-scare"
-        }
-      ],
-      "title_key": "arc-plant"
     },
     {
       "arc": 1,
@@ -2638,16 +1957,16 @@
         "founded": "1907",
         "hood": "Abbey Green",
         "industry_key": "industry-metals",
-        "jobs": "1608",
+        "jobs": "1437",
         "manager": "Anders Nashwell",
         "manager_role_key": "occupation-plant_manager",
-        "month_key": "month-4",
+        "month_key": "month-3",
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
         "place": "Halobridge",
         "plant_key": "plant-name-family",
-        "player": "Selma Rookley",
+        "player": "Oona Harrow",
         "product_key": "product-steel",
         "region": "Loreshire",
         "region_chamber_key": "talk-body-regional-assembly",
@@ -2658,7 +1977,7 @@
         "steward_cast": "yes",
         "steward_role_key": "occupation-shop_steward",
         "town": "Halobridge",
-        "weeks": "50",
+        "weeks": "55",
         "works_key": "works-steelworks",
         "year": "2019"
       },
@@ -2676,61 +1995,16 @@
             "founded": "1907",
             "hood": "Abbey Green",
             "industry_key": "industry-metals",
-            "jobs": "1605",
+            "jobs": "1593",
             "manager": "Anders Nashwell",
             "manager_role_key": "occupation-plant_manager",
-            "month_key": "month-4",
+            "month_key": "month-3",
             "nation_chamber_key": "talk-body-house",
             "nation_office_key": "talk-office-president",
             "office_key": "talk-office-mayor",
             "place": "Halobridge",
             "plant_key": "plant-name-family",
-            "player": "Selma Rookley",
-            "product_key": "product-steel",
-            "region": "Loreshire",
-            "region_chamber_key": "talk-body-regional-assembly",
-            "region_office_key": "talk-office-governor",
-            "site": "Abbey Green",
-            "stem": "Yates",
-            "steward": "Alba Hartfield",
-            "steward_cast": "yes",
-            "steward_role_key": "occupation-shop_steward",
-            "town": "Halobridge",
-            "weeks": "39",
-            "works_key": "works-steelworks",
-            "year": "2019"
-          },
-          "date": {
-            "day": 4,
-            "day_number": 737303,
-            "month": 1,
-            "year": 2020
-          },
-          "event": 3474,
-          "id": 3474,
-          "text_key": "arc-water-colour"
-        },
-        {
-          "args": {
-            "chamber_key": "talk-body-council",
-            "clock_day": "24",
-            "clock_month_key": "month-3",
-            "day": "1",
-            "doctor": "Basil Teagueer",
-            "doctor_role_key": "occupation-nurse",
-            "founded": "1907",
-            "hood": "Abbey Green",
-            "industry_key": "industry-metals",
-            "jobs": "1602",
-            "manager": "Anders Nashwell",
-            "manager_role_key": "occupation-plant_manager",
-            "month_key": "month-4",
-            "nation_chamber_key": "talk-body-house",
-            "nation_office_key": "talk-office-president",
-            "office_key": "talk-office-mayor",
-            "place": "Halobridge",
-            "plant_key": "plant-name-family",
-            "player": "Selma Rookley",
+            "player": "Oona Harrow",
             "product_key": "product-steel",
             "region": "Loreshire",
             "region_chamber_key": "talk-body-regional-assembly",
@@ -2746,13 +2020,58 @@
             "year": "2019"
           },
           "date": {
+            "day": 4,
+            "day_number": 737303,
+            "month": 1,
+            "year": 2020
+          },
+          "event": 3425,
+          "id": 3425,
+          "text_key": "arc-water-colour"
+        },
+        {
+          "args": {
+            "chamber_key": "talk-body-council",
+            "clock_day": "24",
+            "clock_month_key": "month-3",
+            "day": "1",
+            "doctor": "Basil Teagueer",
+            "doctor_role_key": "occupation-nurse",
+            "founded": "1907",
+            "hood": "Abbey Green",
+            "industry_key": "industry-metals",
+            "jobs": "1590",
+            "manager": "Anders Nashwell",
+            "manager_role_key": "occupation-plant_manager",
+            "month_key": "month-3",
+            "nation_chamber_key": "talk-body-house",
+            "nation_office_key": "talk-office-president",
+            "office_key": "talk-office-mayor",
+            "place": "Halobridge",
+            "plant_key": "plant-name-family",
+            "player": "Oona Harrow",
+            "product_key": "product-steel",
+            "region": "Loreshire",
+            "region_chamber_key": "talk-body-regional-assembly",
+            "region_office_key": "talk-office-governor",
+            "site": "Abbey Green",
+            "stem": "Yates",
+            "steward": "Alba Hartfield",
+            "steward_cast": "yes",
+            "steward_role_key": "occupation-shop_steward",
+            "town": "Halobridge",
+            "weeks": "49",
+            "works_key": "works-steelworks",
+            "year": "2019"
+          },
+          "date": {
             "day": 9,
             "day_number": 737339,
             "month": 2,
             "year": 2020
           },
-          "event": 3529,
-          "id": 3529,
+          "event": 3481,
+          "id": 3481,
           "text_key": "arc-water-report"
         },
         {
@@ -2766,16 +2085,16 @@
             "founded": "1907",
             "hood": "Abbey Green",
             "industry_key": "industry-metals",
-            "jobs": "1608",
+            "jobs": "1437",
             "manager": "Anders Nashwell",
             "manager_role_key": "occupation-plant_manager",
-            "month_key": "month-4",
+            "month_key": "month-3",
             "nation_chamber_key": "talk-body-house",
             "nation_office_key": "talk-office-president",
             "office_key": "talk-office-mayor",
             "place": "Halobridge",
             "plant_key": "plant-name-family",
-            "player": "Selma Rookley",
+            "player": "Oona Harrow",
             "product_key": "product-steel",
             "region": "Loreshire",
             "region_chamber_key": "talk-body-regional-assembly",
@@ -2786,7 +2105,7 @@
             "steward_cast": "yes",
             "steward_role_key": "occupation-shop_steward",
             "town": "Halobridge",
-            "weeks": "50",
+            "weeks": "55",
             "works_key": "works-steelworks",
             "year": "2019"
           },
@@ -2796,12 +2115,91 @@
             "month": 3,
             "year": 2020
           },
-          "event": 3555,
-          "id": 3555,
+          "event": 3528,
+          "id": 3528,
           "text_key": "arc-water-exposed"
         }
       ],
       "title_key": "arc-water"
+    },
+    {
+      "arc": 0,
+      "args": {
+        "chamber_key": "talk-body-council",
+        "day": "1",
+        "founded": "1907",
+        "hall": "Abbey Green",
+        "hood": "Abbey Green",
+        "industry_key": "industry-metals",
+        "jobs": "1437",
+        "month_key": "month-3",
+        "nation_chamber_key": "talk-body-house",
+        "nation_office_key": "talk-office-president",
+        "office_key": "talk-office-mayor",
+        "owner": "Anders Nashwell",
+        "owner_role_key": "occupation-plant_manager",
+        "place": "Halobridge",
+        "plant_key": "plant-name-family",
+        "player": "Oona Harrow",
+        "product_key": "product-steel",
+        "region": "Loreshire",
+        "region_chamber_key": "talk-body-regional-assembly",
+        "region_office_key": "talk-office-governor",
+        "site": "Abbey Green",
+        "stem": "Yates",
+        "steward": "Alba Hartfield",
+        "steward_role_key": "occupation-shop_steward",
+        "town": "Halobridge",
+        "weeks": "53",
+        "works_key": "works-steelworks",
+        "year": "2019"
+      },
+      "ended": "ended",
+      "next": null,
+      "stages": [
+        {
+          "args": {
+            "chamber_key": "talk-body-council",
+            "day": "1",
+            "founded": "1907",
+            "hall": "Abbey Green",
+            "hood": "Abbey Green",
+            "industry_key": "industry-metals",
+            "jobs": "1437",
+            "month_key": "month-3",
+            "nation_chamber_key": "talk-body-house",
+            "nation_office_key": "talk-office-president",
+            "office_key": "talk-office-mayor",
+            "owner": "Anders Nashwell",
+            "owner_role_key": "occupation-plant_manager",
+            "place": "Halobridge",
+            "plant_key": "plant-name-family",
+            "player": "Oona Harrow",
+            "product_key": "product-steel",
+            "region": "Loreshire",
+            "region_chamber_key": "talk-body-regional-assembly",
+            "region_office_key": "talk-office-governor",
+            "site": "Abbey Green",
+            "stem": "Yates",
+            "steward": "Alba Hartfield",
+            "steward_role_key": "occupation-shop_steward",
+            "town": "Halobridge",
+            "weeks": "53",
+            "works_key": "works-steelworks",
+            "year": "2019"
+          },
+          "date": {
+            "day": 8,
+            "day_number": 737366,
+            "month": 3,
+            "year": 2020
+          },
+          "event": 3524,
+          "id": 3524,
+          "text_key": "arc-plant-scare"
+        }
+      ],
+      "title_key": "arc-plant"
     }
   ],
   "tension": 0.5730980634689331

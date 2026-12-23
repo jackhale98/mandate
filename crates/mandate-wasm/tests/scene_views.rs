@@ -142,7 +142,9 @@ fn say(s: &mut Session, v: &ArcSceneView, option: &str) {
 /// and 4243 and 4244 hold no debate in eighty turns; 4245 debates on turn 22.
 /// 4246 from 2026-12-22: the housing fix and the street repairs law moved the
 /// worlds, and 4245 holds none; 4246 debates on turn 22, first about upkeep.
-const SEED: u64 = 4246;
+/// 4247 from 2026-12-23 (a law's labour-supply effect counts once): 4246 opens
+/// its zoning fight instead; 4247 debates on turn 22.
+const SEED: u64 = 4247;
 
 /// Every key a scene view names, with the keys its arguments name.
 fn keys(v: &ArcSceneView) -> BTreeSet<String> {

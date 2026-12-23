@@ -1,6 +1,6 @@
 {
   "unfinished": true,
-  "name": "Quin Dorne",
+  "name": "Milo Bakrby",
   "party": "Liberty Front",
   "town": "Oakermoor",
   "world": {
@@ -28,14 +28,14 @@
         "name": "Oakermoor",
         "name_key": "jurisdiction-municipality"
       },
-      "constituency_number": 7,
+      "constituency_number": 5,
       "label_key": "body-council",
       "role_key": "role-councillor"
     },
     "rating": {
       "plays": 4,
-      "wins": 1,
-      "win_pm": 250,
+      "wins": 2,
+      "win_pm": 500,
       "on_ballot": 4,
       "rated_on": {
         "day_number": 737300,
@@ -45,19 +45,19 @@
       },
       "facts": [
         {
-          "factor": "party",
-          "key": "factor-party",
-          "margin_pm": -296
+          "factor": "valence",
+          "key": "factor-valence",
+          "margin_pm": -85
+        },
+        {
+          "factor": "shock",
+          "key": "factor-shock",
+          "margin_pm": 72
         },
         {
           "factor": "record",
           "key": "factor-record",
-          "margin_pm": 95
-        },
-        {
-          "factor": "valence",
-          "key": "factor-valence",
-          "margin_pm": 66
+          "margin_pm": -55
         }
       ]
     }
@@ -73,7 +73,7 @@
       "name": "Oakermoor",
       "name_key": "jurisdiction-municipality"
     },
-    "constituency_number": 7,
+    "constituency_number": 5,
     "label_key": "body-council",
     "role_key": "role-councillor"
   },
@@ -93,17 +93,17 @@
           "crisis_told": "crisis.plant_closure",
           "day": "1",
           "hood": "Parkgate",
-          "member": "Lio Harrow",
+          "member": "Fen Yarrow",
           "member_cast": "yes",
           "member_role_key": "role-councillor",
           "month_key": "month-10",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
-          "owner": "Linus Alder",
-          "owner_role_key": "occupation-plant_manager",
+          "owner": "Enzo Halewood",
+          "owner_role_key": "occupation-business_leader",
           "place": "Oakermoor",
-          "player": "Quin Dorne",
+          "player": "Milo Bakrby",
           "region": "Hestamere",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
@@ -125,17 +125,17 @@
           "crisis_told": "crisis.plant_closure",
           "day": "1",
           "hood": "Parkgate",
-          "member": "Lio Harrow",
+          "member": "Fen Yarrow",
           "member_cast": "yes",
           "member_role_key": "role-councillor",
           "month_key": "month-10",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
-          "owner": "Linus Alder",
-          "owner_role_key": "occupation-plant_manager",
+          "owner": "Enzo Halewood",
+          "owner_role_key": "occupation-business_leader",
           "place": "Oakermoor",
-          "player": "Quin Dorne",
+          "player": "Milo Bakrby",
           "region": "Hestamere",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
@@ -172,7 +172,7 @@
           "hall": "Parkgate",
           "hood": "Parkgate",
           "industry_key": "industry-metals",
-          "jobs": "1706",
+          "jobs": "1691",
           "month_key": "month-2",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
@@ -181,7 +181,7 @@
           "owner_role_key": "occupation-plant_manager",
           "place": "Oakermoor",
           "plant_key": "plant-name-family",
-          "player": "Quin Dorne",
+          "player": "Milo Bakrby",
           "product_key": "product-steel",
           "region": "Hestamere",
           "region_chamber_key": "talk-body-regional-assembly",
@@ -209,7 +209,7 @@
           "hall": "Parkgate",
           "hood": "Parkgate",
           "industry_key": "industry-metals",
-          "jobs": "1706",
+          "jobs": "1691",
           "month_key": "month-2",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
@@ -218,7 +218,7 @@
           "owner_role_key": "occupation-plant_manager",
           "place": "Oakermoor",
           "plant_key": "plant-name-family",
-          "player": "Quin Dorne",
+          "player": "Milo Bakrby",
           "product_key": "product-steel",
           "region": "Hestamere",
           "region_chamber_key": "talk-body-regional-assembly",
@@ -309,7 +309,7 @@
         "name": "Oakermoor",
         "name_key": "jurisdiction-municipality"
       },
-      "constituency_number": 7,
+      "constituency_number": 5,
       "label_key": "body-council",
       "role_key": "role-councillor"
     }
@@ -320,6 +320,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.U.S0.-.B2GE.BR43.-.6TBFE.MXD",
-  "build": "0.1.0 · 5fcdc184"
+  "code": "M1.U.S0.-.B2GE.BR43.-.3TA51.C7D",
+  "build": "0.1.0 · 19dae1cf"
 }

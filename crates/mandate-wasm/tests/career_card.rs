@@ -355,7 +355,8 @@ fn a_world_code_starts_the_same_opening() {
 /// to a police law's approval (owner decision 2) moved the worlds, and 4243
 /// holds no debate in eighty turns (4244 none in the scene tests).
 /// 4246 from 2026-12-22 (the housing fix and the street repairs law).
-const SCENE_SEED: u64 = 4246;
+/// 4247 from 2026-12-23 (a law's labour-supply effect counts once).
+const SCENE_SEED: u64 = 4247;
 
 /// Mid-race and mid-scene: in the campaign, a round into the debate, the
 /// player steps away. The race was rated as it opened; the card names it
