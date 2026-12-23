@@ -274,10 +274,20 @@ pub fn book(
 
 // --- What the estimator may read ----------------------------------------------------
 
+/// A law's identity within its jurisdiction.
+pub type LawKey = (String, Option<super::families::FamilyInstanceId>);
+
+fn law_key(p: &PolicyInstance) -> LawKey {
+    (p.template.clone(), p.family.as_ref().map(|f| f.instance))
+}
+
 /// A programme the jurisdiction already funds.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Programme {
     pub policy: u32,
+    /// Which law it is (its template, and its proposal): a bill for the same
+    /// one replaces it ([`super::PolicyState::replaces`]).
+    pub law: LawKey,
     /// Its yearly cost in full, and the share of it borrowed.
     pub annual_cost: f64,
     pub borrow_share: f64,
@@ -418,11 +428,14 @@ pub fn inputs(r: &Reads<'_>, policy: &PolicyState, at: Jurisdiction) -> Option<I
             .appropriations
             .iter()
             .filter(|(_, a)| a.municipality == town.0)
-            .map(|(id, a)| Programme {
-                policy: *id,
-                annual_cost: a.annual_cost,
-                borrow_share: a.borrow_share,
-                funded_share: a.funded_share,
+            .filter_map(|(id, a)| {
+                Some(Programme {
+                    policy: *id,
+                    law: law_key(policy.get(super::PolicyInstanceId(*id))?),
+                    annual_cost: a.annual_cost,
+                    borrow_share: a.borrow_share,
+                    funded_share: a.funded_share,
+                })
             })
             .collect(),
         competence: policy.agencies.get(m).map(|a| a.competence).unwrap_or(0.6) as f64,
@@ -577,18 +590,35 @@ pub fn project(
     let borrow = super::borrow_share(t);
     // Funding: finance's two rules, with this bill beside the programmes
     // already running (its own appropriation, if it has one, set aside).
-    let others = || x.programmes.iter().filter(|a| a.policy != p.id.0);
+    // A law it would replace gives way, and leaves it at least its money.
+    let law = law_key(p);
+    let others = || {
+        x.programmes
+            .iter()
+            .filter(|a| a.policy != p.id.0 && a.law != law)
+    };
+    let replaced = || {
+        x.programmes
+            .iter()
+            .filter(|a| a.policy != p.id.0 && a.law == law)
+    };
+    let from_budget = |a: &Programme| a.annual_cost * a.funded_share * (1.0 - a.borrow_share);
     let needs = yearly * (1.0 - borrow);
-    let existing: f64 = others()
-        .map(|a| a.annual_cost * a.funded_share * (1.0 - a.borrow_share))
-        .sum();
+    let existing: f64 = others().map(from_budget).sum();
     let full: f64 = others()
         .map(|a| a.annual_cost * (1.0 - a.borrow_share))
         .sum();
-    let funded_first = crate::finance::first_share(x.room, existing, needs);
+    let mut funded_first = crate::finance::first_share(x.room, existing, needs);
+    if needs > 0.0 {
+        let kept: f64 = replaced().map(from_budget).sum();
+        funded_first = funded_first.pmax((kept / needs).pmin(1.0));
+    }
     let cap = e.fiscal.programme_cap;
     let funded_later = crate::finance::capped_share(cap, x.budget, full + needs);
-    let funded_without = crate::finance::capped_share(cap, x.budget, full);
+    let given_up: f64 = replaced()
+        .map(|a| a.annual_cost * (1.0 - a.borrow_share))
+        .sum();
+    let funded_without = crate::finance::capped_share(cap, x.budget, full + given_up);
     let turn = budget_step(x.date);
     let funded_at = |step: u32| -> f64 {
         if step <= 1 {

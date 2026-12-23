@@ -4,7 +4,11 @@
 //! labour-supply side effect counts once, not every month.
 
 use mandate_content::{ContentBundle, bundle::read_dir_sources, load};
-use mandate_sim::policy::{EndReason, PolicyInstanceId, PolicyMods, PolicyStatus, mods_for, probe};
+use mandate_sim::policy::{
+    EndReason, PolicyInstanceId, PolicyMods, PolicyStatus, impact, mods_for, probe, resolve,
+};
+use mandate_sim::scheduler::Reads;
+use mandate_sim::world::{Jurisdiction, MunicipalityId};
 use mandate_sim::{Command, Engine};
 use mandate_worldgen::{WorldConfig, WorldSize, generate};
 use std::path::Path;
@@ -133,23 +137,71 @@ fn a_programme_carries_over_to_the_law_that_replaces_it() {
     let new = enact(&mut e, TRANSIT, "level", 4.0);
     for _ in 0..14 {
         days(&mut e, 10);
+        let now = service(&e);
+        assert!(now > before * 0.97, "a dip on the way: {before} -> {now}");
         let st = e.state();
-        let paid = st
-            .policy
-            .instances
+        let charged = st
+            .finance
+            .appropriations
             .iter()
-            .filter(|p| p.jurisdiction == home(&e) && p.template == TRANSIT)
-            .filter(|p| st.finance.appropriations.contains_key(&p.id.0))
+            .filter(|(id, a)| {
+                a.annual_cost > 0.0
+                    && st.policy.get(PolicyInstanceId(**id)).unwrap().template == TRANSIT
+                    && a.municipality == home(&e)
+            })
             .count();
-        assert!(paid <= 1, "{paid} transit laws are paid for");
+        assert_eq!(charged, 1, "one transit law is paid for");
     }
     assert_eq!(in_force(&e, TRANSIT), vec![new]);
-    // Funding can differ between the two; the programme itself carried on.
-    let p = e.state().policy.get(new).unwrap();
-    assert!(p.progress >= 0.5, "started from nothing: {}", p.progress);
-    assert!(service(&e) >= before, "{} -> {}", before, service(&e));
     days(&mut e, 420);
     assert!(service(&e) > before * 1.2, "{} -> {}", before, service(&e));
+}
+
+/// A town with no room for a larger programme: the new law still has the old
+/// one's money, so asking for more never delivers less.
+#[test]
+fn a_larger_law_in_a_poor_town_delivers_no_less() {
+    let mut e = world(11);
+    enact(&mut e, TRANSIT, "level", 2.0);
+    days(&mut e, 420);
+    let service = |e: &Engine| mods(e).services.iter().sum::<f64>();
+    let before = service(&e);
+    let m = home(&e) as usize;
+    let poor = |e: &mut Engine| {
+        e.setup(|st| {
+            let year = &mut st.finance.local[m].last_year;
+            year.revenue = year.spending.scale(0.5);
+        });
+    };
+    poor(&mut e);
+    // The estimate before the vote says the same.
+    let shown = {
+        let c = content();
+        let st = e.state();
+        let at = Jurisdiction::town(MunicipalityId(m as u32));
+        let x = impact::inputs(&Reads::of_state(st, &c), &st.policy, at).unwrap();
+        let bill = probe(
+            c.policies.get(TRANSIT).unwrap(),
+            m as u32,
+            &[("level".to_string(), 5.0)].into(),
+        );
+        let t = resolve(&c, &st.policy, &bill).unwrap();
+        impact::project(&x, &c, &t, &bill).cost.funded_first
+    };
+    let new = enact(&mut e, TRANSIT, "level", 5.0);
+    for _ in 0..9 {
+        poor(&mut e);
+        days(&mut e, 10);
+        let now = service(&e);
+        assert!(now > before * 0.97, "a dip on the way: {before} -> {now}");
+    }
+    let share = e.state().finance.funded_share(new.0);
+    assert!(share > 0.0 && share < 0.9, "there is no room: {share}");
+    assert!(
+        (share - shown).abs() < 0.02,
+        "shown {shown}, funded {share}"
+    );
+    assert_eq!(in_force(&e, TRANSIT), vec![new]);
 }
 
 /// A law of another kind, or the same kind in another town, is left alone.

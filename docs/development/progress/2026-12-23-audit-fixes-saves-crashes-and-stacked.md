@@ -15,7 +15,7 @@
 ## One law of a kind at a time (engine)
 - **Rule.** A law passed again replaces the one in force. Before, the player's laws added up without limit, while other politicians never proposed a law already in force (`npc.rs`, `policy/tabled.rs`). "The same law" is one template in one jurisdiction, or two bills of one proposal.
 - **Why replace, not refuse.** There is no repeal, so refusing would leave a permanent law unchangeable.
-- **No gap, no double cost.** The old law runs until the new one is funded and starts (`policy::supersede`). The town pays for one of them. The programme carries over as far as the old one had built it for what the new one asks, so raising a level does not skip its ramp. A work being built goes on under the new law.
+- **No gap, no double cost.** The old law runs until the new one is funded and starts (`policy::supersede`). The town pays for one of them, and the new law has at least the old one's money, so asking for more never delivers less. The programme starts from what the old law delivered, so raising a level neither dips nor skips its ramp. A work being built goes on under the new law.
 - The old law ends as `repealed`, shown as "Replaced by a newer law". A bill that would replace a law says so (`BillView.replaces`). Its estimate is still for the whole new law, and the text says that.
 - Saves that already hold stacked laws come down to the latest within two months. No save format change.
 

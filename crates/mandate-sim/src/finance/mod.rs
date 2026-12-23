@@ -612,7 +612,6 @@ pub fn accrue(fin: &mut FinanceState, r: &Reads<'_>, out: &mut Outs<'_>) {
             a.borrow_share = borrow;
         } else if let Some(treasury) = fin.local.get(m) {
             // New law: fund what fits in last year's room plus a 3% contingency.
-            // The money of a law it replaces is its to use (`policy::supersede`).
             let old = policy.replaces(p).map(|o| o.id.0);
             let existing: f64 = fin
                 .appropriations
@@ -622,12 +621,18 @@ pub fn accrue(fin: &mut FinanceState, r: &Reads<'_>, out: &mut Outs<'_>) {
                 .sum();
             // A borrowed share needs no room in the budget.
             let needs = cost * (1.0 - borrow);
-            let share = first_share(room(treasury, &e.fiscal), existing, needs);
-            if share > 0.0
-                && let Some(old) = old
-            {
-                fin.appropriations.remove(&old);
-                replaced.insert(old);
+            let mut share = first_share(room(treasury, &e.fiscal), existing, needs);
+            // A law that replaces one in force has at least that one's money
+            // (`policy::supersede`). The old one runs on at the share it had
+            // until then, and is charged for no more.
+            if let Some((id, a)) = old.and_then(|id| Some((id, fin.appropriations.get_mut(&id)?))) {
+                if needs > 0.0 {
+                    share = share.pmax((a.from_budget() / needs).pmin(1.0));
+                }
+                if share > 0.0 {
+                    a.annual_cost = 0.0;
+                    replaced.insert(id);
+                }
             }
             fin.appropriations.insert(
                 p.id.0,

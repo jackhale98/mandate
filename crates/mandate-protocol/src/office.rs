@@ -1521,21 +1521,7 @@ pub(crate) fn bill_view(engine: &Engine, p: &PolicyInstance) -> Option<BillView>
             .map(|d| crate::calendar::TurnClock::of(engine).on(d).0),
         next_stage_key,
         est_annual_cost: mandate_sim::actions::estimate_cost(st, content, p),
-        // A law giving way keeps running on the money of the one that
-        // replaces it, until that starts.
-        funded_pct: st
-            .policy
-            .instances
-            .iter()
-            .find(|n| {
-                p.active()
-                    && n.active()
-                    && n.same_law(p)
-                    && st.policy.replaces(n).is_some_and(|o| o.id == p.id)
-            })
-            .map_or(0.0, |n| st.finance.funded_share(n.id.0))
-            .max(st.finance.funded_share(p.id.0))
-            * 100.0,
+        funded_pct: st.finance.funded_share(p.id.0) * 100.0,
         progress: p.progress as f64,
         awareness: p.awareness as f64,
         expected_yes: if whip_exact {

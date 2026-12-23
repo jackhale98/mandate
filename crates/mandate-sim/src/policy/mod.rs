@@ -311,9 +311,10 @@ impl PolicyInstance {
             && self.family.as_ref().map(|f| f.instance) == other.family.as_ref().map(|f| f.instance)
     }
     /// How far this law's programme already runs when it takes over from
-    /// `old` (0..1): what `old` had built, against what this one asks for,
-    /// so the effect neither drops nor jumps at the change.
-    fn taken_over(&self, old: &PolicyInstance) -> f32 {
+    /// `old` (0..1): what `old` delivered, against what this one asks for
+    /// (`funded`: the old law's funded share over this one's), so the effect
+    /// neither drops nor jumps at the change.
+    fn taken_over(&self, old: &PolicyInstance, funded: f64) -> f32 {
         let choices = |p: &PolicyInstance| p.family.as_ref().map(|f| f.choices.clone());
         if choices(self) != choices(old) {
             return 0.0;
@@ -324,7 +325,7 @@ impl PolicyInstance {
             .filter(|(_, new)| **new != 0.0)
             .map(|(k, new)| old.param(k) / new)
             .fold(old.pilot_scale() / self.pilot_scale(), |a, b| a.pmin(b));
-        (old.progress as f64 * clamp(ratio, 0.0, 1.0)) as f32
+        clamp(old.progress as f64 * ratio * funded, 0.0, 1.0) as f32
     }
 }
 
@@ -1916,12 +1917,15 @@ fn broker_standing(
 fn supersede(st: &mut PolicyState, r: &Reads<'_>) {
     let fin = r.finance();
     for i in 0..st.instances.len() {
-        if !st.instances[i].active() || fin.funded_share(st.instances[i].id.0) <= 0.0 {
+        let share = fin.funded_share(st.instances[i].id.0);
+        if !st.instances[i].active() || share <= 0.0 {
             continue;
         }
         while let Some(old) = st.replaces(&st.instances[i]).map(|o| o.id) {
             let (new, o) = (&st.instances[i], &st.instances[old.index()]);
-            let progress = new.progress.pmax(new.taken_over(o));
+            let progress = new
+                .progress
+                .pmax(new.taken_over(o, fin.funded_share(old.0) / share));
             let id = new.id;
             st.instances[i].progress = progress;
             let o = &mut st.instances[old.index()];
