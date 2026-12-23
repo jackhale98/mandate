@@ -1475,7 +1475,7 @@ pub(crate) fn recorded_event(engine: &Engine, f: &mandate_sim::narrative::Fact) 
     use mandate_sim::events::EventKind as K;
     let log = &engine.state().events;
     if let FactKind::TownEvent { event } = &f.kind {
-        return crate::why::askable(log, *event);
+        return crate::why::askable(engine, *event);
     }
     let mut spotlight = None;
     for e in log.iter().rev() {
@@ -1499,11 +1499,11 @@ pub(crate) fn recorded_event(engine: &Engine, f: &mandate_sim::narrative::Fact) 
             }
             _ => false,
         };
-        if own && let Some(id) = crate::why::askable(log, e.id) {
+        if own && let Some(id) = crate::why::askable(engine, e.id) {
             return Some(id);
         }
     }
-    crate::why::askable(log, spotlight?)
+    crate::why::askable(engine, spotlight?)
 }
 
 /// The arcs as the story sheet lists them, newest first (storylines are
@@ -1561,7 +1561,7 @@ fn arc_stories(engine: &Engine) -> Vec<StorylineView> {
                 })
                 .map(|e| {
                     let mut v = crate::views::event_view(e, engine);
-                    v.event = crate::why::askable(&st.events, e.id);
+                    v.event = crate::why::askable(engine, e.id);
                     v
                 })
                 .collect();

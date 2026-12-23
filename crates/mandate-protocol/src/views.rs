@@ -1350,7 +1350,12 @@ pub fn overview(engine: &Engine) -> OverviewView {
         .events
         .iter()
         .rev()
-        .filter(|e| listed(&e.kind) && !spotlight_of_a_listed_event(engine, &e.kind))
+        .filter(|e| {
+            listed(&e.kind)
+                && !spotlight_of_a_listed_event(engine, &e.kind)
+                // A storyline's hidden stage is not theirs to read.
+                && crate::arcs::event_known(engine, e)
+        })
         .take(15)
         .map(|e| event_view(e, engine))
         .collect();

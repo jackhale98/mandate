@@ -723,7 +723,7 @@ fn decided_lately(
         if at != town.0 || !bills.iter().any(|b| b.id == bill) {
             continue;
         }
-        if let Some(event) = crate::why::askable(&st.events, e.id) {
+        if let Some(event) = crate::why::askable(engine, e.id) {
             out.push(DecidedBillView {
                 bill,
                 outcome: outcome.into(),

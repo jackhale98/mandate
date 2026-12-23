@@ -1,7 +1,7 @@
 # Audit fixes: saves, crashes and stacked laws
 
 **Date:** 2026-12-23
-**Status:** done: items 1, 2, 3, 4 and 6 of `docs/development/AUDIT_2026-12-23.md` §1. Item 5 (hidden storylines in the Overview) and the rest of the audit are open.
+**Status:** done: items 1, 2, 3, 4 and 6 of `docs/development/AUDIT_2026-12-23.md` §1. Item 5 has its own entry (`2026-12-23-a-hidden-storyline-is-told-nowhere.md`); the rest of the audit is open.
 
 ## Saves (web)
 - **Two tabs.** `SaveStore.putRun(record, onto)` writes only if the stored run is still at the revision this tab last stored, in one transaction. A tab left behind is told so and can open the latest save. It writes nothing.

@@ -41,7 +41,7 @@ use mandate_core::StableSort;
 use mandate_sim::Engine;
 use mandate_sim::arcs::beats::{self, BeatAction};
 use mandate_sim::arcs::{ArcActor, ArcCastEntry, ArcId, ArcRun, BeatRef, cast};
-use mandate_sim::events::EventKind;
+use mandate_sim::events::{DomainEvent, EventKind};
 use mandate_sim::narrative::{Actor, CastEntry};
 use mandate_sim::places::Location;
 use mandate_sim::player::knowledge::{Level, Source};
@@ -388,6 +388,73 @@ pub fn arc_level(engine: &Engine, run: &ArcRun, def: &ArcDef) -> Level {
         }
     }
     level
+}
+
+/// Whether the player may read a storyline's event: the one rule for every
+/// list and chain that tells events (the arc's own `history` holds to it
+/// too). A step in a hidden stage reads only to a player who knows the run in
+/// detail (a scheme's, who knows the schemer's plans), or who took it
+/// themself; a story's raising, once they know the story. Any other event is
+/// not this rule's.
+pub(crate) fn event_known(engine: &Engine, e: &DomainEvent) -> bool {
+    let (arc, template, stage) = match &e.kind {
+        EventKind::ArcRaised { arc, template, .. } => (*arc, template, None),
+        EventKind::ArcStage {
+            arc,
+            template,
+            stage,
+            ..
+        }
+        | EventKind::ArcBeat {
+            arc,
+            template,
+            stage,
+            ..
+        }
+        | EventKind::ArcExchange {
+            arc,
+            template,
+            stage,
+            ..
+        }
+        | EventKind::ArcExchangeEnded {
+            arc,
+            template,
+            stage,
+            ..
+        }
+        | EventKind::ArcEnded {
+            arc,
+            template,
+            exit: stage,
+            ..
+        } => (*arc, template, Some(stage)),
+        _ => return true,
+    };
+    let Some(def) = engine.content().arc(template) else {
+        return true;
+    };
+    if stage.is_some_and(|id| def.stage(id).is_none_or(|s| !s.hidden))
+        || e.causes.iter().any(|c| matches!(c, Cause::Player(_)))
+    {
+        return true;
+    }
+    let st = engine.state();
+    let id = ArcId(arc);
+    let level = if let Some(run) = st.arcs.run(id) {
+        arc_level(engine, run, def)
+    } else if let Some(past) = st.arcs.past.iter().find(|p| p.id == id) {
+        past_level(engine, past, def)
+    } else {
+        // No longer on record: a raising is old news, a hidden step stays so.
+        return stage.is_none();
+    };
+    let needs = if stage.is_none() || def.scheme.is_some() {
+        Level::Known
+    } else {
+        Level::Detailed
+    };
+    level >= needs
 }
 
 // --- Text ---------------------------------------------------------------------------------------

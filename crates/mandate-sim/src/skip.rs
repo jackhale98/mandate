@@ -1166,6 +1166,24 @@ pub fn observe(run: &mut SkipRun, state: &crate::State, content: &ContentBundle)
             .and_then(|d| d.stage(stage))
             .is_some_and(|s| !s.hidden)
     };
+    // A story's raising, once it is in the open: one still in a hidden stage,
+    // or that ended in one, is not told.
+    let in_the_open = |arc: u32, template: &str| {
+        let id = crate::arcs::ArcId(arc);
+        let stage = state.arcs.run(id).map(|r| r.stage.as_str()).or_else(|| {
+            let past = state.arcs.past.iter().find(|p| p.id == id);
+            past.map(|p| p.exit.as_str())
+        });
+        stage.is_some_and(|s| shown(template, s))
+    };
+    // An ending in a hidden stage is told to who knew of the scheme.
+    let ending_known = |template: &str, exit: &str, at: crate::world::Jurisdiction| {
+        shown(template, exit)
+            || content.arc(template).is_some_and(|d| {
+                crate::arcs::scheme::plans_level(state, d, at)
+                    >= crate::player::knowledge::Level::Known
+            })
+    };
     let cursor = run.cursor;
     let mut last = cursor;
     let mine = |policy: u32| {
@@ -1329,12 +1347,16 @@ pub fn observe(run: &mut SkipRun, state: &crate::State, content: &ContentBundle)
                 was: *was,
                 why: why.clone(),
             }),
-            K::ArcRaised { arc, template, at } if focus.contains(at) => Some(SummaryItem::Arc {
-                run: *arc,
-                template: template.clone(),
-                stage: String::new(),
-                step: "raised".into(),
-            }),
+            K::ArcRaised { arc, template, at }
+                if focus.contains(at) && in_the_open(*arc, template) =>
+            {
+                Some(SummaryItem::Arc {
+                    run: *arc,
+                    template: template.clone(),
+                    stage: String::new(),
+                    step: "raised".into(),
+                })
+            }
             K::ArcStage {
                 arc,
                 template,
@@ -1353,12 +1375,14 @@ pub fn observe(run: &mut SkipRun, state: &crate::State, content: &ContentBundle)
                 exit,
                 at,
                 ..
-            } if focus.contains(at) => Some(SummaryItem::Arc {
-                run: *arc,
-                template: template.clone(),
-                stage: exit.clone(),
-                step: "ended".into(),
-            }),
+            } if focus.contains(at) && ending_known(template, exit, *at) => {
+                Some(SummaryItem::Arc {
+                    run: *arc,
+                    template: template.clone(),
+                    stage: exit.clone(),
+                    step: "ended".into(),
+                })
+            }
             K::PlantThreatened {
                 municipality,
                 plant,

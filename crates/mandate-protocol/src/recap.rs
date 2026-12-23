@@ -420,7 +420,7 @@ fn votes(engine: &Engine, r: &Recap, out: &mut Vec<Ranked>) {
                     _ => false,
                 })
                 .last()
-                .and_then(|e| crate::why::askable(&st.events, e.id));
+                .and_then(|e| crate::why::askable(engine, e.id));
             it.item.vote = Some(view);
             out.push(it);
         }

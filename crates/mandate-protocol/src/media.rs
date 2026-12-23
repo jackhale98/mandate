@@ -188,12 +188,12 @@ fn story_event(engine: &Engine, s: &Story) -> Option<u32> {
     match &s.source {
         StorySource::Town { event }
         | StorySource::Exchange { event }
-        | StorySource::Work { event, .. } => crate::why::askable(log, *event),
+        | StorySource::Work { event, .. } => crate::why::askable(engine, *event),
         // A story that happened (W3.4): "Why?" opens its chain, walked back
         // from the chain's last event (the events beside it are not linked).
         StorySource::Sifted { events, chain, .. } => events
             .get(usize::from(*chain).saturating_sub(1))
-            .and_then(|e| crate::why::askable(log, *e)),
+            .and_then(|e| crate::why::askable(engine, *e)),
         StorySource::Scandal { id }
         | StorySource::Response { scandal: id, .. }
         | StorySource::Backfire { scandal: id } => {

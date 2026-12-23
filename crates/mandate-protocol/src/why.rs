@@ -273,8 +273,14 @@ fn law_of(kind: &EventKind) -> Option<u32> {
 pub const WHY_DEPTH: u8 = 6;
 pub const WHY_MAX_DEPTH: u8 = 12;
 
+/// An event the player never reads here: a diagnostic, or a storyline's
+/// step they have not learned of ([`crate::arcs::event_known`]).
+fn hidden(engine: &Engine, e: &DomainEvent) -> bool {
+    diagnostic(&e.kind) || !crate::arcs::event_known(engine, e)
+}
+
 /// Diagnostics the player never sees as events.
-fn hidden(kind: &EventKind) -> bool {
+fn diagnostic(kind: &EventKind) -> bool {
     matches!(
         kind,
         EventKind::DirectorIntervention { .. } | EventKind::FactDiscoverable { .. }
@@ -305,9 +311,10 @@ pub fn public_result(kind: &EventKind) -> bool {
 }
 
 /// An event the player may ask "Why?" about, as a view carries it: one the
-/// log still keeps and that is not a diagnostic.
-pub(crate) fn askable(log: &EventLog, id: EventId) -> Option<u32> {
-    log.get(id).filter(|e| !hidden(&e.kind)).map(|e| e.id.0)
+/// log still keeps and that is not hidden from them.
+pub(crate) fn askable(engine: &Engine, id: EventId) -> Option<u32> {
+    let log = &engine.state().events;
+    log.get(id).filter(|e| !hidden(engine, e)).map(|e| e.id.0)
 }
 
 /// The latest event of a matter (a bill, an ask, a decision, a scandal, a
@@ -318,11 +325,7 @@ pub(crate) fn thread_event(
     is: impl Fn(&EventKind) -> bool,
 ) -> Option<u32> {
     let e = log.get(log.head(thread)?)?;
-    if is(&e.kind) {
-        askable(log, e.id)
-    } else {
-        None
-    }
+    (is(&e.kind) && !diagnostic(&e.kind)).then_some(e.id.0)
 }
 
 /// The latest event that holds `is`, looking back no further than `since`
@@ -336,7 +339,8 @@ pub(crate) fn event_since(
         .rev()
         .take_while(|e| e.date >= since)
         .find(|e| is(e))
-        .and_then(|e| askable(log, e.id))
+        .filter(|e| !diagnostic(&e.kind))
+        .map(|e| e.id.0)
 }
 
 /// An event's causes as the player may see them: a link to a hidden event
@@ -345,7 +349,8 @@ pub(crate) fn event_since(
 /// dropped). A hidden event is never returned, however long the run of
 /// them: past [`WHY_MAX_DEPTH`] hidden events in a row the walk stops
 /// there and says so (`cut`).
-fn visible_causes(log: &EventLog, id: EventId) -> (Vec<Cause>, bool) {
+fn visible_causes(engine: &Engine, id: EventId) -> (Vec<Cause>, bool) {
+    let log = &engine.state().events;
     let mut out: Vec<Cause> = Vec::new();
     let mut cut = false;
     // The event, then the hidden events behind it, breadth-first: (event,
@@ -364,7 +369,7 @@ fn visible_causes(log: &EventLog, id: EventId) -> (Vec<Cause>, bool) {
                 (c, _) => c,
             };
             match c {
-                Cause::Event(to, link) if log.get(to).is_some_and(|x| hidden(&x.kind)) => {
+                Cause::Event(to, link) if log.get(to).is_some_and(|x| hidden(engine, x)) => {
                     if through.iter().any(|t| t.0 == to) {
                         continue;
                     }
@@ -432,7 +437,7 @@ fn reads_as(engine: &Engine, log: &EventLog, id: EventId) -> EventId {
     let facts = &engine.state().narrative.facts;
     match facts.iter().find(|f| f.id == *fact).map(|f| &f.kind) {
         Some(mandate_sim::narrative::FactKind::TownEvent { event })
-            if log.get(*event).is_some_and(|x| !hidden(&x.kind)) =>
+            if log.get(*event).is_some_and(|x| !hidden(engine, x)) =>
         {
             *event
         }
@@ -458,14 +463,14 @@ pub fn why_view(engine: &Engine, event: u32, depth: Option<u8>) -> Option<WhyVie
     let st = engine.state();
     let log = &st.events;
     let start = log.get(EventId(event))?;
-    if hidden(&start.kind) {
+    if hidden(engine, start) {
         return None;
     }
     let max = depth.unwrap_or(WHY_DEPTH).clamp(1, WHY_MAX_DEPTH);
     let gate = crate::knowledge::Gate::of(engine);
     // Breadth-first over the visible graph: (event shown, read as, depth, led to).
     let src = reads_as(engine, log, start.id);
-    let (first, mut truncated) = visible_causes(log, src);
+    let (first, mut truncated) = visible_causes(engine, src);
     let mut steps: Vec<Visited> = vec![(start.id, src, 0, None, first)];
     let mut i = 0;
     while i < steps.len() {
@@ -474,7 +479,7 @@ pub fn why_view(engine: &Engine, event: u32, depth: Option<u8>) -> Option<WhyVie
         for c in &causes {
             let Cause::Event(to, link) = c else { continue };
             // (A hidden event is never among the causes: `visible_causes`.)
-            let Some(next) = log.get(*to).filter(|x| !hidden(&x.kind)) else {
+            let Some(next) = log.get(*to).filter(|x| !hidden(engine, x)) else {
                 continue;
             };
             let src = reads_as(engine, log, next.id);
@@ -485,7 +490,7 @@ pub fn why_view(engine: &Engine, event: u32, depth: Option<u8>) -> Option<WhyVie
                 truncated = true;
                 continue;
             }
-            let (causes, cut) = visible_causes(log, src);
+            let (causes, cut) = visible_causes(engine, src);
             truncated |= cut;
             steps.push((src, src, d + 1, Some((at, *link)), causes));
         }

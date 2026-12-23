@@ -400,7 +400,7 @@ pub(crate) fn item_line(engine: &Engine, it: &SummaryItem, kept: Option<EventId>
             text_key: v.text_key,
             args: v.args,
             decision: None,
-            event: crate::why::askable(&engine.state().events, e.id),
+            event: crate::why::askable(engine, e.id),
         };
     }
     let mut args = BTreeMap::new();
@@ -578,7 +578,7 @@ fn item_event(engine: &Engine, it: &SummaryItem, kept: Option<EventId>) -> Optio
     use mandate_sim::spine::Thread;
     let log = &engine.state().events;
     if let Some(id) = kept {
-        return crate::why::askable(log, id);
+        return crate::why::askable(engine, id);
     }
     let at = |thread: Thread, is: fn(&K) -> bool| crate::why::thread_event(log, thread, is);
     match it {
@@ -919,7 +919,7 @@ pub(crate) fn entry_line(
         text_key: key.into(),
         args,
         decision,
-        event: source.and_then(|id| crate::why::askable(&engine.state().events, id)),
+        event: source.and_then(|id| crate::why::askable(engine, id)),
     }
 }
 
