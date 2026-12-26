@@ -1,6 +1,7 @@
 import { existsSync, mkdirSync } from "node:fs";
 import path from "node:path";
 import { expect, test, type Page } from "@playwright/test";
+import { streetDrawn } from "./street";
 
 // The walkable town prototype (DEC-080, M6 groundwork), published unlinked at
 // <base>spike-hub/ beside the game. It runs the real engine in its worker,
@@ -91,6 +92,7 @@ test.describe("hub town prototype", () => {
     if (!target) return;
     const box = await page.locator("#stage").boundingBox();
     if (!box) throw new Error("no stage");
+    await streetDrawn(page);
     await page.mouse.click(box.x + target.x, box.y + target.y);
     await expect(page.locator("#panel")).toBeVisible({ timeout: 30_000 });
     const cell = await page.evaluate(() => (window as unknown as { __hub: HubProbe }).__hub.view?.scene.playerCell);

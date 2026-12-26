@@ -1,5 +1,6 @@
 import { expect, test, type Page, type TestInfo } from "@playwright/test";
 import { showPlaces } from "./pocket";
+import { streetDrawn } from "./street";
 
 // The night between turns plays once (owner, 2026-12-09, on an iPhone: "when
 // a day ends while you are in a building, and then you leave it, it plays the
@@ -78,6 +79,7 @@ const tapHome = async (page: Page, info: TestInfo) => {
   });
   const box = await page.locator(".town-street-stage").boundingBox();
   if (!box || !at) throw new Error("no street or no home");
+  await streetDrawn(page);
   if (info.project.name === "phone") await page.touchscreen.tap(box.x + at.x, box.y + at.y);
   else await page.mouse.click(box.x + at.x, box.y + at.y);
 };

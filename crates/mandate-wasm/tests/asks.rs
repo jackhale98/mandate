@@ -303,6 +303,125 @@ fn ask_commands_through_the_protocol() {
     );
 }
 
+/// A line said on a kept promise ("A meeting in { $asker_hood }: I said it,
+/// and I did it.") takes the ask's own words in the command's result too: a
+/// screen reader is read the result (2026-12-26: it read a raw
+/// `{$asker_hood}`). The town hall meeting asked for is held, and every
+/// line said has all its option's arguments.
+#[test]
+fn a_line_on_a_kept_promise_is_told_whole() {
+    let mut s = Session::new().unwrap();
+    let send = |s: &mut Session, body: RequestBody| -> ResponseBody {
+        let j = serde_json::to_string(&Request {
+            protocol_version: PROTOCOL_VERSION,
+            request_id: 1,
+            body,
+        })
+        .unwrap();
+        let r: Response = serde_json::from_str(&s.handle_json(&j)).unwrap();
+        match r.result {
+            ResponseResult::Ok { body } => body,
+            ResponseResult::Err { error } => panic!("{}", error.message),
+        }
+    };
+    let command = |s: &mut Session, c: CommandDto| -> ActionResultView {
+        match send(s, RequestBody::Command(c)) {
+            ResponseBody::CommandApplied(c) => c.result.unwrap(),
+            b => panic!("{b:?}"),
+        }
+    };
+    send(
+        &mut s,
+        RequestBody::NewGame(NewGameParams {
+            seed: mandate_seeds::seed("ask_town_hall_and_another_offered"),
+            size: WorldSizeDto::Small,
+            scenario: None,
+            storyteller: None,
+            local_knowledge: false,
+            recent_openings: Vec::new(),
+        }),
+    );
+    let mut offer = None;
+    for _ in 0..4 {
+        let ResponseBody::Pocket(p) = send(&mut s, RequestBody::Query(QueryDto::Pocket)) else {
+            panic!("no pocket");
+        };
+        offer = p
+            .asks
+            .iter()
+            .find(|a| a.template == "ask.town_hall_here" && a.status == "offered")
+            .cloned();
+        if offer.is_some() {
+            break;
+        }
+        send(&mut s, RequestBody::Command(CommandDto::EndTurn));
+    }
+    let offer = offer.expect("a town hall asked for within four turns");
+    command(
+        &mut s,
+        CommandDto::RespondAsk {
+            ask: offer.id,
+            accept: true,
+        },
+    );
+    // Where the ask is kept now, as its button goes there.
+    let ResponseBody::Asks(Some(asks)) = send(&mut s, RequestBody::Query(QueryDto::Asks)) else {
+        panic!("no asks view");
+    };
+    let how = asks.open.iter().find(|a| a.id == offer.id).unwrap();
+    let how = how.how.clone().expect("a route to the meeting");
+    let hood = how.neighborhood.expect("a neighborhood's meeting");
+    let r = command(
+        &mut s,
+        CommandDto::Go {
+            location: how.to.unwrap().location,
+            then: Some(Box::new(CommandDto::Scene {
+                verb: SceneVerbDto::TownHall {
+                    neighborhood: hood,
+                    policy: None,
+                },
+            })),
+        },
+    );
+    let (arc, beat) = (r.created.unwrap(), r.args["beat"].clone());
+    let mut on_the_promise = 0;
+    for _ in 0..8 {
+        let ResponseBody::ArcExchange(v) = send(
+            &mut s,
+            RequestBody::Query(QueryDto::ArcExchange {
+                arc,
+                beat: beat.clone(),
+            }),
+        ) else {
+            panic!("no scene");
+        };
+        // The kept promise where it is among the answers, else the first.
+        let named = v.options.iter().find(|o| o.args.contains_key("ask"));
+        let Some(o) = named.or(v.options.first()) else {
+            break;
+        };
+        on_the_promise += usize::from(named.is_some());
+        let said = command(
+            &mut s,
+            CommandDto::ArcExchange {
+                arc,
+                beat: beat.clone(),
+                act: SceneActDto::Say {
+                    option: o.id.clone(),
+                },
+            },
+        );
+        for k in o.args.keys() {
+            assert!(
+                said.args.contains_key(k),
+                "`{}` lacks `{k}`",
+                said.outcome_key
+            );
+        }
+    }
+    assert!(on_the_promise > 0, "the kept promise is never an answer");
+}
+
 #[test]
 fn promises_are_picked_while_campaigning_and_kept_on_record() {
     let c = content();

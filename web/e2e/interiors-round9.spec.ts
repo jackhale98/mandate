@@ -2,6 +2,7 @@ import { mkdirSync } from "node:fs";
 import { expect, test } from "./csp";
 import type { Page, TestInfo } from "@playwright/test";
 import { pocketMenu, showPlaces } from "./pocket";
+import { streetDrawn } from "./street";
 
 // Round 9's interiors (DEC-088): the news office, the party office, the
 // community centre and the union hall. Walked to (a tap on the building, the
@@ -95,6 +96,7 @@ async function tapPlace(page: Page, info: TestInfo, kind: string) {
   expect(target, kind).not.toBeNull();
   const box = await page.locator(".town-street-stage").boundingBox();
   if (!box || !target) throw new Error("no street");
+  await streetDrawn(page);
   if (info.project.name === "phone") await page.touchscreen.tap(box.x + target.x, box.y + target.y);
   else await page.mouse.click(box.x + target.x, box.y + target.y);
 }

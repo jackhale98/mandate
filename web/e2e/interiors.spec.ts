@@ -1,6 +1,7 @@
 import { mkdirSync } from "node:fs";
 import { expect, test, type Page, type TestInfo } from "@playwright/test";
 import { pocketMenu, showPlaces } from "./pocket";
+import { streetDrawn } from "./street";
 
 // Enterable places (DEC-088): in the street, the door of the town hall, the
 // council chamber or the diner (a tap, or Enter at it) leads inside: a short
@@ -101,6 +102,7 @@ const tapPlace = async (page: Page, info: TestInfo, kind: string) => {
   expect(target, kind).not.toBeNull();
   const box = await page.locator(".town-street-stage").boundingBox();
   if (!box || !target) throw new Error("no street");
+  await streetDrawn(page);
   if (info.project.name === "phone") await page.touchscreen.tap(box.x + target.at.x, box.y + target.at.y);
   else await page.mouse.click(box.x + target.at.x, box.y + target.at.y);
   return target.b;

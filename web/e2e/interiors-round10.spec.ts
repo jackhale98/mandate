@@ -3,6 +3,7 @@ import { expect, test } from "./csp";
 import type { Locator, Page, TestInfo } from "@playwright/test";
 import { showPlaces } from "./pocket";
 import { seedFor } from "./seeds";
+import { streetDrawn } from "./street";
 
 // Round 10's interiors (DEC-088; M6 checklist, "More indoor places"): the works (one room for the factory,
 // the mill, the mine and the port), the clinic, the school and the business association. Each is walked
@@ -73,6 +74,7 @@ async function tapPlace(page: Page, info: TestInfo, kinds: readonly string[]) {
   expect(target, kinds.join("/")).not.toBeNull();
   const box = await page.locator(".town-street-stage").boundingBox();
   if (!box || !target) throw new Error("no street");
+  await streetDrawn(page);
   if (info.project.name === "phone") await page.touchscreen.tap(box.x + target.x, box.y + target.y);
   else await page.mouse.click(box.x + target.x, box.y + target.y);
 }

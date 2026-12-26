@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { quickMode, showPlaces } from "./pocket";
+import { streetDrawn } from "./street";
 
 // This spec opens places' panels (the Places tab, an event's Go): quick mode (otherwise a place with a room is walked into, M6 note 6).
 test.beforeEach(async ({ page }) => quickMode(page));
@@ -106,6 +107,7 @@ test("a tap on open ground in your neighbourhood: you stay where you walked to (
   });
   const box = await page.locator(".town-street-stage").boundingBox();
   if (!box) throw new Error("no street");
+  await streetDrawn(page);
   if (info.project.name === "phone") await page.touchscreen.tap(box.x + goal.at.x, box.y + goal.at.y);
   else await page.mouse.click(box.x + goal.at.x, box.y + goal.at.y);
   // The walk ends there; the engine moves to the neighbourhood's streets; the player stays put.

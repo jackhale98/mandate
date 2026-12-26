@@ -105,9 +105,14 @@ test("asks: accept one, decline one, keep one and see it kept", async ({ page },
   for (let round = 0; round < 6; round++) {
     await expect(option.or(result)).toBeVisible({ timeout: 15_000 });
     if (await result.isVisible()) break;
+    const asked = await scene.getAttribute("data-round");
     await option.click();
+    // The answers stand a moment after the tap: go on once the scene has (the next round, or its result).
+    await expect.poll(async () => (await result.isVisible()) || (await scene.getAttribute("data-round")) !== asked, { timeout: 15_000 }).toBe(true);
   }
   await expect(result).toBeVisible({ timeout: 15_000 });
+  // What the screen reader was told of the last line has every name filled in (2026-12-26: "A meeting in {$asker_hood}").
+  await expect(page.getByTestId("announcer")).not.toContainText("{");
   await scene.getByTestId("scene-close").click();
   await expect(scene).toHaveCount(0);
   if (await panel.isVisible()) await panel.getByRole("button", { name: "Close" }).click();

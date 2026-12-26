@@ -351,6 +351,10 @@ impl Session {
                         if about_ask && let Some(id) = r.created {
                             outcome_args(engine, id, &mut r.args);
                         }
+                        // A line said on a kept promise names its ask (`arcs::exchange::moves`).
+                        if let Some(id) = r.args.get("ask").and_then(|x| x.parse().ok()) {
+                            outcome_args(engine, id, &mut r.args);
+                        }
                         command_bill_args(engine, &named, &mut r.args);
                         ActionResultView {
                             created: r.created,

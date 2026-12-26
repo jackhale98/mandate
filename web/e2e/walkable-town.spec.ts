@@ -2,6 +2,7 @@ import { copyFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
 import { expect, test, type Page, type TestInfo } from "@playwright/test";
 import { openPocket, quickMode, showPlaces } from "./pocket";
+import { streetDrawn } from "./street";
 
 // This spec opens places' panels (the Places tab, an event's Go): quick mode (otherwise a place with a room is walked into, M6 note 6).
 test.beforeEach(async ({ page }) => quickMode(page));
@@ -108,6 +109,7 @@ const tapBuilding = async (page: Page, info: TestInfo, which: "home" | "nearest-
   expect(target).not.toBeNull();
   const box = await page.locator(".town-street-stage").boundingBox();
   if (!box || !target) throw new Error("no street");
+  await streetDrawn(page);
   if (info.project.name === "phone") await page.touchscreen.tap(box.x + target.at.x, box.y + target.at.y);
   else await page.mouse.click(box.x + target.at.x, box.y + target.at.y);
   return target.b;
