@@ -43,7 +43,7 @@ describe("works rules", () => {
   it("name every kind and phase, and bump the pack", () => {
     assert.deepEqual([...WORKS_KINDS].sort(), ["berths", "bridge", "civic", "factory", "flood_wall", "housing", "levee", "mine", "park", "reservoir", "road"]);
     assert.deepEqual([...WORKS_PHASES], ["building", "open", "stalled", "cleared"]);
-    assert.equal(PACK_VERSION, "mandate-p0.10");
+    assert.equal(PACK_VERSION, "mandate-p0.11");
     for (const k of WORKS_KINDS) assert.equal(WORKS_RULES[k].build.length, 5, k);
   });
   it("are deterministic and plain data (the same inputs give the same parts; JSON round-trips)", () => {

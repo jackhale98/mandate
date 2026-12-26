@@ -18,7 +18,7 @@ import { WORKS_KINDS, WORKS_PHASES, WORKS_RULES_VERSION } from "./works";
 import { buildWorksParts, type WorksSprite } from "./worksParts";
 
 /** Bump when any drawing or rule changes what an existing look or building looks like (§3.5 rule 8). */
-export const PACK_VERSION = "mandate-p0.10";
+export const PACK_VERSION = "mandate-p0.11";
 
 export interface ArtPack {
   version: string;

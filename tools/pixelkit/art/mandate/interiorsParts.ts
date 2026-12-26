@@ -27,6 +27,7 @@
 //   1 2 3 4 5  the view through a window: high sky, low sky, far roofs, far
 //            walls, far windows (lit at night). Graded as outdoors.
 import { blank, blit, crop, gridFrames, gridToIndexed, mirrorX, type Indexed } from "../../src/core/image";
+import { PARTS_R11 } from "./interiorsParts2";
 
 export type VarRole = "wood" | "uph" | "acc" | "acc2" | "wall" | "trim";
 export const VAR_ROLES: readonly VarRole[] = ["wood", "uph", "acc", "acc2", "wall", "trim"];
@@ -2650,6 +2651,8 @@ export const PARTS: readonly PartDef[] = [
       .RYYYYYYYYYYYYR.
       ..RRRRRRRRRRRR..`,
   },
+  // ---- art round 11: the market hall, the hotel, the university, the tech campus, the galleries, the back room, the residence
+  ...PARTS_R11,
 ];
 
 export const PART_BY_ID: ReadonlyMap<string, PartDef> = new Map(PARTS.map((p) => [p.id, p]));

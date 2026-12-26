@@ -62,6 +62,13 @@ fn base_recipes_load_and_places_name_them() {
             "interior.clinic@1",
             "interior.school@1",
             "interior.business_association@1",
+            "interior.market@1",
+            "interior.hotel@1",
+            "interior.university@1",
+            "interior.tech_campus@1",
+            "interior.assembly@1",
+            "interior.executive_residence@1",
+            "interior.back_room@1",
         ]
     );
     for key in [
@@ -75,6 +82,12 @@ fn base_recipes_load_and_places_name_them() {
         "clinic",
         "school",
         "business_association",
+        "market",
+        "hotel",
+        "university",
+        "tech_campus",
+        "executive_residence",
+        "back_room",
     ] {
         let kind = b.place_kind(key).unwrap();
         assert_eq!(
@@ -97,8 +110,113 @@ fn base_recipes_load_and_places_name_them() {
         .unwrap();
     assert_eq!(works.place, "factory");
     assert_eq!(works.also, ["mill", "mine", "port"]);
-    // Places without a recipe keep the panel.
-    assert_eq!(b.place_kind("park").unwrap().interior, None);
+    // One public gallery for the seats of the tiers above (round 11).
+    for key in ["regional_assembly", "parliament"] {
+        assert_eq!(
+            b.place_kind(key).unwrap().interior.as_deref(),
+            Some("interior.assembly"),
+            "{key}"
+        );
+    }
+    // What is out of doors, and the player's own home, keep the panel; every other place has a room.
+    let without: Vec<&str> = b
+        .places
+        .iter()
+        .filter(|k| k.interior.is_none())
+        .map(|k| k.key.as_str())
+        .collect();
+    assert_eq!(
+        without,
+        [
+            "home",
+            "streets",
+            "park",
+            "farm",
+            "club",
+            "works_yard",
+            "allotments",
+            "lookout"
+        ]
+    );
+}
+
+#[test]
+fn every_room_offers_what_its_place_offers() {
+    // Someone who walks in can do all that the place's panel lists, whatever
+    // arrangement the seed picked. Two are had another way: the whips' count
+    // comes with the vote, and a tip to the press is a conversation.
+    const ELSEWHERE: [&str; 2] = ["whip_exact", "tip_press"];
+    let (b, _) = load(&base_sources()).unwrap();
+    let mut missing = Vec::new();
+    for k in &b.places {
+        let Some(id) = &k.interior else { continue };
+        let r = b.interiors.iter().find(|r| &r.id == id).unwrap();
+        let named = |h: &mandate_content::interiors::HotspotDef| -> Vec<String> {
+            [&h.actions, &h.services, &h.verbs]
+                .into_iter()
+                .flatten()
+                .cloned()
+                .collect()
+        };
+        let agenda = r.hotspots.iter().any(|h| h.agenda)
+            || r.choices.iter().any(|c| {
+                c.options
+                    .iter()
+                    .all(|o| o.hotspots.iter().any(|h| h.agenda))
+            });
+        for what in k.actions.iter().chain(&k.services).chain(&k.verbs) {
+            let at_all = r
+                .hotspots
+                .iter()
+                .any(|h| !h.late && named(h).contains(what));
+            let in_a_choice = r.choices.iter().any(|c| {
+                c.options.iter().all(|o| {
+                    o.hotspots
+                        .iter()
+                        .any(|h| !h.late && named(h).contains(what))
+                })
+            });
+            let late = k.late_night.contains(what)
+                && r.hotspots.iter().any(|h| h.late && named(h).contains(what));
+            // An agenda hotspot lists the place's other verbs.
+            let on_the_agenda = agenda && k.verbs.contains(what);
+            if !(at_all
+                || in_a_choice
+                || late
+                || on_the_agenda
+                || ELSEWHERE.contains(&what.as_str()))
+            {
+                missing.push(format!("{}: {what}", k.key));
+            }
+        }
+    }
+    assert!(missing.is_empty(), "{missing:?}");
+}
+
+#[test]
+fn every_hotspot_has_its_name() {
+    let (b, _) = load(&base_sources()).unwrap();
+    let ui = std::fs::read_to_string(
+        std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../../content/base/locale/en/ui.ftl"),
+    )
+    .unwrap();
+    for r in &b.interiors {
+        let chosen = r
+            .choices
+            .iter()
+            .flat_map(|c| &c.options)
+            .flat_map(|o| &o.hotspots);
+        for h in r.hotspots.iter().chain(chosen) {
+            let key = format!("\ninterior-hotspot-{} = ", h.id);
+            assert!(
+                ui.contains(&key),
+                "{}: {} has no name in ui.ftl",
+                r.id,
+                h.id
+            );
+        }
+    }
 }
 
 #[test]
@@ -190,8 +308,8 @@ fn a_spot_out_of_reach_of_the_door_is_refused() {
 #[test]
 fn a_spot_on_furniture_is_refused() {
     let e = errors(&with_change(
-        r#"{ "id": "forms1", "role": "public", "x": 9, "y": 6, "facing": "down" },"#,
-        r#"{ "id": "forms1", "role": "public", "x": 9, "y": 7, "facing": "down" },"#,
+        r#"{ "id": "forms1", "role": "public", "x": 8, "y": 7, "facing": "right" },"#,
+        r#"{ "id": "forms1", "role": "public", "x": 9, "y": 7, "facing": "right" },"#,
     ));
     assert!(
         e.contains("spot forms1 at (9, 7) is not on walkable floor"),

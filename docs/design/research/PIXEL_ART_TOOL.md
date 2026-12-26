@@ -1093,6 +1093,16 @@ Owner (2026-12-26): people "more distinct and charming"; "audit the building and
 
 **Left open:** 100 of 115 towns have a mine, a worldgen matter for the owner; biome and snow are still unused by the art.
 
+### Round 11: rooms for the places without one (2026-12-26, agent-drawn parts)
+
+Owner (2026-12-26): "generate indoors for the places that are missing them like the market". Pack version `mandate-p0.11`. No room that existed changed by a pixel.
+
+- **Seven recipes** (`content/base/interiors.jsonc`), each with two arrangements: the market hall, the hotel, the university, the tech campus, the assembly (one public gallery for the regional assembly and the parliament), the executive residence and the back room. What is out of doors keeps its panel: farm, park, club, works yard, allotments, lookout.
+- **24 parts** (`interiorsParts2.ts`): market stalls and their goods, awnings, bunting, sacks, flowers; lift, key rack, sofa, chandelier, laid table, piano; fireplace, globe; server rack, beanbag, table tennis; card table's cards, barrel, dartboard. The cap goes from 85 to 106 parts, for 18 rooms.
+- **A room offers all its place offers.** Digging into what you have heard and casework were only in the list; they are now had at the town hall's offices, the paper's front desk and the steward's table. A content test keeps it so for every room (`every_room_offers_what_its_place_offers`), and another that every hotspot has its name.
+- **A full room never closes the player's way** (`web/src/interior/round11.test.ts`, every recipe). In a busy town hall one visitor stood where they shut off window 2 and the forms counter; they moved.
+- **Reach today:** a career starts in a small town, so the player's own town always has the market and a back room (once found), and some have the hotel (5 of 25) or the regional assembly (4 of 25). The university, the tech campus, the parliament and the executive residence stand in cities, and their rooms wait for the tiers above.
+
 ### P1 — MVP for M6 (about 16 tasks)
 
 | Task | Output | Tasks |

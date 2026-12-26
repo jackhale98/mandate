@@ -100,6 +100,7 @@
       "actions": ["lobby", "trade_favor"],
       "services": ["overheard"],
       "layout": { "slot": "square", "footprint": [[4, 3], [6, 3]], "place": ["on_square", "near_square"], "signature": "stalls", "with": ["stalls"], "landmark": false, "art": { "kit": "kit.market", "family": "commercial" } },
+      "interior": "interior.market",
     },
     {
       "id": "place.union_hall", "key": "union_hall", "name_key": "place-union_hall",
@@ -116,7 +117,9 @@
     // and `service` grants read). `drivers` are its sector drivers, which
     // policy-family selectors read (DEC-092). Round 10 gave the school, the
     // clinic, the business association and the works (one room for the
-    // factory, the mill, the mine and the port) their interiors.
+    // factory, the mill, the mine and the port) their interiors; round 11 the
+    // market, the hotel, the university, the tech campus, the assemblies, the
+    // executive residence and the back room. What is out of doors has none.
     {
       "id": "place.school", "key": "school", "name_key": "place-school",
       "verbs": ["verb.visit_service", "verb.talk_to_head"],
@@ -185,12 +188,14 @@
       "late_night": ["fundraise"],
       "sector": "sector.tourism", "drivers": ["visitor"],
       "layout": { "slot": "commercial", "footprint": [[4, 4], [5, 5]], "place": ["near_square", "by_water", "central"], "landmark": false, "art": { "kit": "kit.hotel", "family": "commercial" } },
+      "interior": "interior.hotel",
     },
     {
       "id": "place.university", "key": "university", "name_key": "place-university",
       "verbs": ["verb.visit_service", "verb.talk_to_head", "verb.meet_young_staff"],
       "sector": "sector.knowledge", "drivers": ["knowledge"], "addresses": ["concern.jobs"],
       "layout": { "slot": "civic", "footprint": [[7, 4], [9, 5]], "place": ["near_square", "high_ground", "quiet"], "signature": "tower", "landmark": true, "art": { "kit": "kit.university", "family": "civic" } },
+      "interior": "interior.university",
     },
     {
       // Donors with stock options, and young voters.
@@ -199,22 +204,26 @@
       "verbs": ["verb.meet_young_staff"],
       "sector": "sector.knowledge", "drivers": ["knowledge"],
       "layout": { "slot": "works", "footprint": [[6, 4], [8, 5]], "place": ["edge", "arterial", "by_water"], "landmark": false, "art": { "kit": "kit.campus", "family": "commercial" } },
+      "interior": "interior.tech_campus",
     },
     {
       // Seats of the tiers above (M7, M8): the public gallery until then.
       "id": "place.regional_assembly", "key": "regional_assembly", "name_key": "place-regional_assembly",
       "verbs": ["verb.public_gallery"],
       "layout": { "slot": "square", "footprint": [[7, 4], [9, 5]], "place": ["on_square", "near_square"], "signature": "dome", "with": ["flag"], "landmark": true, "art": { "kit": "kit.assembly", "family": "civic" } },
+      "interior": "interior.assembly",
     },
     {
       "id": "place.parliament", "key": "parliament", "name_key": "place-parliament",
       "verbs": ["verb.public_gallery"],
       "layout": { "slot": "square", "footprint": [[9, 5], [11, 6]], "place": ["on_square", "near_square"], "signature": "dome", "with": ["flag"], "landmark": true, "art": { "kit": "kit.parliament", "family": "civic" } },
+      "interior": "interior.assembly",
     },
     {
       "id": "place.executive_residence", "key": "executive_residence", "name_key": "place-executive_residence",
       "verbs": ["verb.be_seen"],
       "layout": { "slot": "civic", "footprint": [[7, 4], [9, 5]], "place": ["near_square", "high_ground", "quiet"], "signature": "portico", "with": ["flag"], "landmark": true, "art": { "kit": "kit.residence", "family": "civic" } },
+      "interior": "interior.executive_residence",
     },
     {
       // A club's ground (STAGED_ARCS §8 item 10, the team): never generated
@@ -251,6 +260,7 @@
       "services": ["overheard"],
       "hidden": { "hoods": ["core", "inner"], "walk": ["evening", "late_night"], "looks_like": "shop" },
       "layout": { "slot": "commercial", "footprint": [[3, 2], [3, 3]], "place": ["central", "quiet"], "landmark": false, "art": { "kit": "kit.diner", "family": "commercial" } },
+      "interior": "interior.back_room",
     },
     {
       // A yard behind the old works on the industrial edge: meetings away

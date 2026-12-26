@@ -25,10 +25,12 @@ describe("interior recipes", () => {
   it("are valid for every option combination", () => {
     for (const r of RECIPES) assert.deepEqual(validateRecipe(r), [], r.id);
   });
-  it("cover the eleven rooms (the three of M6, round 9's four, round 10's four), each once per version, and are plain data (JSON round-trip)", () => {
-    assert.deepEqual(RECIPES.map((r) => r.place).sort(), ["business_association", "clinic", "community_centre", "council_chamber", "diner", "factory", "news_office", "party_office", "school", "town_hall", "union_hall"]);
+  it("cover the eighteen rooms (the three of M6, round 9's four, round 10's four, round 11's seven), each once per version, and are plain data (JSON round-trip)", () => {
+    assert.deepEqual(RECIPES.map((r) => r.place).sort(), ["back_room", "business_association", "clinic", "community_centre", "council_chamber", "diner", "executive_residence", "factory", "hotel", "market", "news_office", "party_office", "regional_assembly", "school", "tech_campus", "town_hall", "union_hall", "university"]);
     // One room for the works: the factory's, also the mill's, the mine's and the port's.
     assert.deepEqual(furnishes(recipeFor(RECIPES, "factory") as InteriorRecipe), ["factory", "mill", "mine", "port"]);
+    // One public gallery for the seats of the tiers above.
+    assert.deepEqual(furnishes(recipeFor(RECIPES, "parliament") as InteriorRecipe), ["regional_assembly", "parliament"]);
     for (const r of RECIPES) assert.deepEqual(JSON.parse(JSON.stringify(r)), r, r.id);
   });
   it("come from the game's content (content/base/interiors.jsonc), the highest version per place", () => {
@@ -62,7 +64,8 @@ describe("interior recipes", () => {
     assert.deepEqual(at("party_office", "accounts")?.actions, ["dip_funds"]);
     assert.deepEqual(at("party_office", "canvass_map")?.services, ["internal_polls"]);
     assert.deepEqual(at("community_centre", "lectern")?.actions, ["town_hall"]);
-    assert.deepEqual(at("union_hall", "stewards_table")?.actions, ["lobby", "trade_favor"]);
+    // The old union archive is dug into there too (round 11).
+    assert.deepEqual(at("union_hall", "stewards_table")?.actions, ["lobby", "trade_favor", "investigate"]);
     assert.deepEqual(at("union_hall", "tea_urn")?.services, ["overheard"]);
     for (const [place, id] of [["news_office", "editor_desk"], ["party_office", "chairs_desk"], ["community_centre", "lectern"], ["union_hall", "stewards_table"]] as const) assert.equal(at(place, id)?.agenda, true, `${place} ${id}`);
     // Whoever heads the place (the place view's `presiding`) has the head's spot.
@@ -225,9 +228,12 @@ describe("interior palette", () => {
   });
   // The cap: round 9's seven parts took it from 70 to 75 (72 parts); round 10's ten (the lathe, the workbench,
   // crates, the time clock and its card rack, small chairs, children's paintings, wall bars, the whiteboard, a
-  // bookcase) for its four rooms take it to 85 (82 parts).
-  it("draws every part (30–60 interior parts, as round 7 asks, plus round 9's seven and round 10's ten for eight rooms: 85 at most) and every part parses at its strip lengths", () => {
-    assert.ok(PARTS.length + SURFACES.length >= 30 && PARTS.length <= 85, `${PARTS.length} parts`);
+  // bookcase) for its four rooms take it to 85 (82 parts). Round 11's twenty-four (the market's stalls, their
+  // goods, awnings, bunting, sacks and flowers; the hotel's lift, keys, sofa, chandelier, laid table and piano; the
+  // globe; the campus's servers, beanbags and table tennis; the back room's cards, barrel and dartboard; a fireplace)
+  // for its seven rooms take it to 106.
+  it("draws every part (30–60 interior parts, as round 7 asks, plus round 9's seven, round 10's ten and round 11's twenty-four for fifteen rooms: 106 at most) and every part parses at its strip lengths", () => {
+    assert.ok(PARTS.length + SURFACES.length >= 30 && PARTS.length <= 106, `${PARTS.length} parts`);
     for (const p of PARTS) for (const len of p.strip ? [1, 2, 5] : [1]) assert.ok(partSlots(p.id, len).px.some((v) => v !== 0), p.id);
   });
 });
@@ -279,9 +285,37 @@ describe("interior goldens", () => {
     "interior.business_association@1 23": "492005ee",
     "interior.business_association@1 47": "a564b88c",
     "interior.business_association@1 90": "43594229",
+    "interior.market@1 11": "5159794f",
+    "interior.market@1 23": "31506d6f",
+    "interior.market@1 47": "56778e5f",
+    "interior.market@1 90": "1605b1f1",
+    "interior.hotel@1 11": "123b45b9",
+    "interior.hotel@1 23": "1e0e81e8",
+    "interior.hotel@1 47": "99246681",
+    "interior.hotel@1 90": "18165d3b",
+    "interior.university@1 11": "c5acce89",
+    "interior.university@1 23": "c5b35ea5",
+    "interior.university@1 47": "91f436a1",
+    "interior.university@1 90": "aedc6f4a",
+    "interior.tech_campus@1 11": "2a7dfcf5",
+    "interior.tech_campus@1 23": "d496bc51",
+    "interior.tech_campus@1 47": "96b296a5",
+    "interior.tech_campus@1 90": "11660863",
+    "interior.assembly@1 11": "fe6d7848",
+    "interior.assembly@1 23": "14e1fc81",
+    "interior.assembly@1 47": "6f48be46",
+    "interior.assembly@1 90": "fc1be01",
+    "interior.executive_residence@1 11": "5e0b6b3c",
+    "interior.executive_residence@1 23": "7a7a4762",
+    "interior.executive_residence@1 47": "1ec5c530",
+    "interior.executive_residence@1 90": "72f5ddd1",
+    "interior.back_room@1 11": "7f839a2a",
+    "interior.back_room@1 23": "3d7f0705",
+    "interior.back_room@1 47": "436cce28",
+    "interior.back_room@1 90": "23a32ca3",
   };
   it("match the pinned rooms", () => {
-    assert.equal(PACK_VERSION, "mandate-p0.10");
+    assert.equal(PACK_VERSION, "mandate-p0.11");
     const now: Record<string, string> = {};
     for (const r of RECIPES) for (const s of INTERIOR_SEEDS) now[`${r.id}@${r.version} ${s}`] = h(flattenInterior(compose(r, s)));
     if (process.env.UPDATE_GOLDENS) {

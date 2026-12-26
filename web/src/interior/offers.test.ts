@@ -66,12 +66,12 @@ describe("round 9's rooms come with their place views", () => {
 });
 
 describe("hotspotOffers", () => {
-  it("offers the press and the leak at the editor's desk; the paper at the front desk, advertising only in a campaign", () => {
+  it("offers the press and the leak at the editor's desk; the paper and its files at the front desk, advertising only in a campaign", () => {
     const v = views.news_office;
     expect(hotspotOffers(spot(v, "editor_desk"), v, { inCampaign: false }).actions).toEqual(["press", "leak_file"]);
     const front = spot(v, "front_desk");
-    expect(hotspotOffers(front, v, { inCampaign: false })).toMatchObject({ actions: [], services: ["newspaper"] });
-    expect(hotspotOffers(front, v, { inCampaign: true }).actions).toEqual(["advertise"]);
+    expect(hotspotOffers(front, v, { inCampaign: false })).toMatchObject({ actions: ["investigate"], services: ["newspaper"] });
+    expect(hotspotOffers(front, v, { inCampaign: true }).actions).toEqual(["advertise", "investigate"]);
   });
 
   it("offers fundraising at the chair's desk (by day and late), the polls at the canvass map, the funds at the accounts", () => {
@@ -81,9 +81,9 @@ describe("hotspotOffers", () => {
     expect(hotspotOffers(spot(v, "accounts"), v).actions).toEqual(["dip_funds"]);
   });
 
-  it("offers the public meeting at the lectern, lobbying at the steward's table, the talk at the tea urn", () => {
+  it("offers the public meeting at the lectern, lobbying and the old archive at the steward's table, the talk at the tea urn", () => {
     expect(hotspotOffers(spot(views.community_centre, "lectern"), views.community_centre).actions).toEqual(["town_hall"]);
-    expect(hotspotOffers(spot(views.union_hall, "stewards_table"), views.union_hall).actions).toEqual(["lobby", "trade_favor"]);
+    expect(hotspotOffers(spot(views.union_hall, "stewards_table"), views.union_hall).actions).toEqual(["lobby", "trade_favor", "investigate"]);
     expect(hotspotOffers(spot(views.union_hall, "tea_urn"), views.union_hall).services).toEqual(["overheard"]);
   });
 

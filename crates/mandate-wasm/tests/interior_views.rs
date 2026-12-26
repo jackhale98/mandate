@@ -269,3 +269,72 @@ fn round_ten_places_carry_their_rooms_and_heads_preside() {
         k
     });
 }
+
+// ---- Round 11 ------------------------------------------------------------------
+
+/// Round 11's rooms with people of their own that a player's own town can
+/// have in the open: the market always, the hotel in some. (The other
+/// recipes are checked in `mandate-content/tests/interiors.rs` and
+/// `web/src/interior/round11.test.ts`; most of their places stand in cities,
+/// where no career starts yet.)
+const KINDS_11: [&str; 2] = ["hotel", "market"];
+
+#[test]
+fn round_eleven_places_carry_their_rooms() {
+    // Each view is from the first world whose player's town has the place,
+    // with someone who works there in.
+    let mut views: BTreeMap<&'static str, PlacePanelView> = BTreeMap::new();
+    for seed in 1..60u64 {
+        if views.len() == KINDS_11.len() {
+            break;
+        }
+        let mut e = game(seed);
+        let home = mandate_sim::player::home(e.state()).unwrap().0;
+        for kind in KINDS_11 {
+            if views.contains_key(kind) {
+                continue;
+            }
+            let places = &e.state().world.places;
+            let Some(p) = places
+                .iter()
+                .find(|p| p.municipality.0 == home && p.kind.key() == kind)
+            else {
+                continue;
+            };
+            let loc = Location::Place { place: p.id };
+            e.apply(Command::Player(PlayerCommand::MoveTo { location: loc }))
+                .unwrap();
+            let v = place_panel_view(&e, LocationDto::of(loc)).unwrap();
+            assert!(v.here, "{kind}");
+            let recipe = v
+                .interior
+                .as_ref()
+                .expect("the room's recipe comes with the view");
+            assert_eq!(recipe["id"], format!("interior.{kind}"), "{kind}");
+            assert_eq!(v.here_as.len(), v.people.len());
+            // Traders and the hotel's manager work at theirs.
+            if v.here_as.iter().any(|h| h == "works") {
+                views.insert(kind, v);
+            }
+        }
+    }
+    assert_eq!(views.len(), KINDS_11.len(), "{:?}", views.keys());
+    // The web fixture (`web/src/interior/round11.test.ts`).
+    let path = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../../web/src/interior/fixtures/places-round11.json");
+    if std::env::var_os("MANDATE_WRITE_FIXTURES").is_some() {
+        let mut text = serde_json::to_string_pretty(&views).unwrap();
+        text.push('\n');
+        std::fs::write(&path, text).unwrap();
+    }
+    let text = std::fs::read_to_string(&path).unwrap_or_else(|_| {
+        panic!("places-round11.json is missing: MANDATE_WRITE_FIXTURES=1 cargo test -p mandate-wasm --test interior_views")
+    });
+    let read: BTreeMap<String, PlacePanelView> = serde_json::from_str(&text)
+        .expect("the fixture no longer reads as the view: write it again");
+    assert_eq!(read.keys().map(String::as_str).collect::<Vec<_>>(), {
+        let mut k = KINDS_11.to_vec();
+        k.sort_unstable();
+        k
+    });
+}

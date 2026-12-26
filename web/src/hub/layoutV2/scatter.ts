@@ -32,6 +32,9 @@ const FLAT = new Set<PropKind>(["flowers", "bush", "rock", "flower_bed", "cat", 
 /** How many spots of each kind the engine asks for (`faults.jsonc` `spot.slots`; a law's stops and greens come after a fault's). */
 const SPOT_SLOTS: Readonly<Record<string, readonly number[]>> = { pavement: [6], kerb: [4], road: [5], stop: [1, 2, 3], green: [3, 7] };
 
+/** Ground dressed cell by cell (the streets' furniture and the cars have their own passes). */
+const DRESSED = new Set<number>([Terrain.Park, Terrain.Grass, Terrain.Field, Terrain.Yard, Terrain.Quay, Terrain.Sand, Terrain.Water]);
+
 /** Colours of the parked cars (`car` lists each facing left, a van last, then the same facing right). */
 const CARS = 5;
 const CAR_KINDS = CARS + 1;
@@ -270,7 +273,10 @@ function scatter(plan: TownPlan): Scatter[] {
       const c = y * W + x;
       if (taken[c]) continue;
       const t = plan.terrain[c] as number;
+      if (!DRESSED.has(t)) continue;
       const r = pm(x, y, 51);
+      // Over every bar below (the highest is a beach hut's): the ground stays bare.
+      if (r >= 420) continue;
       const v = pick(x, y, 52);
       switch (t) {
         case Terrain.Park:

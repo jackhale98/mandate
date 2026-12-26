@@ -28,6 +28,33 @@
    "strip": null,
    "h": 24
   },
+  "banquet_table": {
+   "kind": "furniture",
+   "foot": [
+    2,
+    1
+   ],
+   "strip": null,
+   "h": 20
+  },
+  "barrel": {
+   "kind": "furniture",
+   "foot": [
+    1,
+    1
+   ],
+   "strip": null,
+   "h": 17
+  },
+  "beanbag": {
+   "kind": "seat",
+   "foot": [
+    1,
+    1
+   ],
+   "strip": null,
+   "h": 12
+  },
   "bin": {
    "kind": "furniture",
    "foot": [
@@ -64,6 +91,15 @@
    "strip": null,
    "h": 32
   },
+  "bunting": {
+   "kind": "wall",
+   "foot": [
+    1,
+    1
+   ],
+   "strip": null,
+   "h": 7
+  },
   "cafe_table": {
    "kind": "furniture",
    "foot": [
@@ -72,6 +108,15 @@
    ],
    "strip": null,
    "h": 12
+  },
+  "cards": {
+   "kind": "top",
+   "foot": [
+    1,
+    1
+   ],
+   "strip": null,
+   "h": 4
   },
   "chair_back": {
    "kind": "seat",
@@ -99,6 +144,15 @@
    ],
    "strip": null,
    "h": 23
+  },
+  "chandelier": {
+   "kind": "wall",
+   "foot": [
+    1,
+    1
+   ],
+   "strip": null,
+   "h": 14
   },
   "clerk_table": {
    "kind": "furniture",
@@ -190,6 +244,24 @@
    "strip": "v",
    "h": 16
   },
+  "crate_fruit": {
+   "kind": "top",
+   "foot": [
+    1,
+    1
+   ],
+   "strip": null,
+   "h": 7
+  },
+  "crate_greens": {
+   "kind": "top",
+   "foot": [
+    1,
+    1
+   ],
+   "strip": null,
+   "h": 7
+  },
   "crates": {
    "kind": "furniture",
    "foot": [
@@ -207,6 +279,15 @@
    ],
    "strip": null,
    "h": 20
+  },
+  "dartboard": {
+   "kind": "wall",
+   "foot": [
+    1,
+    1
+   ],
+   "strip": null,
+   "h": 16
   },
   "desk": {
    "kind": "furniture",
@@ -307,6 +388,24 @@
    "strip": null,
    "h": 20
   },
+  "fireplace": {
+   "kind": "wall",
+   "foot": [
+    1,
+    1
+   ],
+   "strip": null,
+   "h": 24
+  },
+  "fish_tray": {
+   "kind": "top",
+   "foot": [
+    1,
+    1
+   ],
+   "strip": null,
+   "h": 6
+  },
   "flag_stand": {
    "kind": "furniture",
    "foot": [
@@ -315,6 +414,15 @@
    ],
    "strip": null,
    "h": 29
+  },
+  "flower_buckets": {
+   "kind": "furniture",
+   "foot": [
+    1,
+    1
+   ],
+   "strip": null,
+   "h": 16
   },
   "form_desk": {
    "kind": "furniture",
@@ -334,6 +442,15 @@
    "strip": null,
    "h": 18
   },
+  "globe": {
+   "kind": "furniture",
+   "foot": [
+    1,
+    1
+   ],
+   "strip": null,
+   "h": 17
+  },
   "jukebox": {
    "kind": "furniture",
    "foot": [
@@ -342,6 +459,15 @@
    ],
    "strip": null,
    "h": 22
+  },
+  "key_rack": {
+   "kind": "wall",
+   "foot": [
+    1,
+    1
+   ],
+   "strip": null,
+   "h": 16
   },
   "kitchen_pass": {
    "kind": "wall",
@@ -378,6 +504,24 @@
    ],
    "strip": null,
    "h": 17
+  },
+  "lift": {
+   "kind": "wall",
+   "foot": [
+    1,
+    1
+   ],
+   "strip": null,
+   "h": 26
+  },
+  "loaves": {
+   "kind": "top",
+   "foot": [
+    1,
+    1
+   ],
+   "strip": null,
+   "h": 6
   },
   "machine": {
    "kind": "furniture",
@@ -496,6 +640,15 @@
    "strip": "h",
    "h": 14
   },
+  "piano": {
+   "kind": "furniture",
+   "foot": [
+    2,
+    1
+   ],
+   "strip": null,
+   "h": 20
+  },
   "pie_case": {
    "kind": "top",
    "foot": [
@@ -568,6 +721,24 @@
    "strip": null,
    "h": 7
   },
+  "sacks": {
+   "kind": "furniture",
+   "foot": [
+    1,
+    1
+   ],
+   "strip": null,
+   "h": 13
+  },
+  "scales": {
+   "kind": "top",
+   "foot": [
+    1,
+    1
+   ],
+   "strip": null,
+   "h": 9
+  },
   "school_chair": {
    "kind": "seat",
    "foot": [
@@ -586,6 +757,24 @@
    "strip": null,
    "h": 8
   },
+  "server_rack": {
+   "kind": "furniture",
+   "foot": [
+    1,
+    1
+   ],
+   "strip": null,
+   "h": 22
+  },
+  "sofa": {
+   "kind": "seat",
+   "foot": [
+    1,
+    1
+   ],
+   "strip": "h",
+   "h": 15
+  },
   "stacked_chairs": {
    "kind": "furniture",
    "foot": [
@@ -594,6 +783,24 @@
    ],
    "strip": null,
    "h": 20
+  },
+  "stall": {
+   "kind": "furniture",
+   "foot": [
+    1,
+    1
+   ],
+   "strip": "h",
+   "h": 15
+  },
+  "stall_awning": {
+   "kind": "wall",
+   "foot": [
+    1,
+    1
+   ],
+   "strip": null,
+   "h": 12
   },
   "stanchion": {
    "kind": "furniture",
@@ -621,6 +828,15 @@
    ],
    "strip": null,
    "h": 6
+  },
+  "table_tennis": {
+   "kind": "furniture",
+   "foot": [
+    2,
+    1
+   ],
+   "strip": null,
+   "h": 16
   },
   "tea_urn": {
    "kind": "top",

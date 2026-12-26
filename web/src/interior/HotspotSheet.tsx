@@ -19,6 +19,8 @@ import { useScene } from "../components/exchange/sceneStore";
 import { ChamberWhip } from "../components/Chamber";
 import { Catalog, MyBills } from "../components/Desk";
 import { DeskProposals } from "../components/proposal/ProposalList";
+import { CaseworkHere } from "../components/asks/Asks";
+import { DigHere } from "../components/notebook/Secrets";
 import { Calendar } from "../components/CampaignCards";
 import { ActionForm, type FormAction } from "../components/ActionForm";
 import { capital } from "../components/DecisionSheet";
@@ -196,7 +198,7 @@ export function HotspotSheet({ hotspot, view, onClose, ctx }: { hotspot: Hotspot
           {services.map((s) => (
             <section key={s} className="card" data-testid={`hotspot-service-${s}`}>
               <h2>{tr.t(`service-${s}`)}</h2>
-              <p className="muted small">{tr.t("ui-interior-read-note")}</p>
+              <p className="muted small">{tr.t(s === "overheard" ? "ui-interior-listen-note" : "ui-interior-read-note")}</p>
               <button
                 type="button"
                 className="btn"
@@ -205,10 +207,12 @@ export function HotspotSheet({ hotspot, view, onClose, ctx }: { hotspot: Hotspot
                   void openPanel(view.location.location);
                 }}
               >
-                {tr.t("ui-interior-read")}
+                {tr.t(s === "overheard" ? "ui-interior-listen" : "ui-interior-read")}
               </button>
             </section>
           ))}
+          {has("casework") && <CaseworkHere />}
+          {has("investigate") && <DigHere />}
         </div>
       </aside>
     </>

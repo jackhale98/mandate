@@ -157,6 +157,8 @@ interface SpotPlan {
   lamps: Map<number, number>;
   /** Pavement cells beside a road. */
   kerbside: Uint8Array;
+  /** Each district's cells a spot may take, nearest its streets' cell first (`byDistance`). */
+  sorted: Map<number, readonly number[]>;
 }
 
 /** Rows above a plot that its building can cover (the art draws up to three roof rows: `PixelkitArt.maxRoofRows`). */
@@ -197,11 +199,18 @@ function spotPlan(plan: TownPlan): SpotPlan {
     const y = Math.floor(c / W);
     if ([t(x, y - 1), t(x, y + 1), t(x - 1, y), t(x + 1, y)].includes(Terrain.Road)) kerbside[c] = 1;
   }
-  return { plan, taken, lamps, kerbside };
+  return { plan, taken, lamps, kerbside, sorted: new Map() };
 }
 
 /** A district's cells passing a test, nearest its streets' cell first (ties by cell). */
 function near(p: SpotPlan, district: number, test: (c: number) => boolean): number[] {
+  return byDistance(p, district).filter(test);
+}
+
+/** A district's cells a spot may take (free, or a lamp's), nearest its streets' cell first (ties by cell), sorted once: every kind of spot searches them. */
+function byDistance(p: SpotPlan, district: number): readonly number[] {
+  const done = p.sorted.get(district);
+  if (done) return done;
   const plan = p.plan;
   const W = plan.width;
   const d = plan.districts[district];
@@ -213,11 +222,12 @@ function near(p: SpotPlan, district: number, test: (c: number) => boolean): numb
   for (let y = b.y; y < b.y + b.h; y++) {
     for (let x = b.x; x < b.x + b.w; x++) {
       const c = y * W + x;
-      if (plan.district[c] !== district || !test(c)) continue;
-      out.push({ c, k: Math.abs(x - sx) + Math.abs(y - sy) });
+      if (plan.district[c] === district && (p.taken[c] === 0 || p.lamps.has(c))) out.push({ c, k: Math.abs(x - sx) + Math.abs(y - sy) });
     }
   }
-  return out.sort((a, b2) => a.k - b2.k || a.c - b2.c).map((o) => o.c);
+  const cells = out.sort((a, b2) => a.k - b2.k || a.c - b2.c).map((o) => o.c);
+  p.sorted.set(district, cells);
+  return cells;
 }
 
 /** Road cells beside a kerb (the gutter) and the road's middle, split between drains and potholes by the chequer. */
@@ -230,7 +240,7 @@ function roadSide(p: SpotPlan, c: number): boolean {
 }
 
 const free = (p: SpotPlan, c: number) => p.taken[c] === 0;
-const terrainIs = (p: SpotPlan, c: number, ...ts: number[]) => ts.includes(p.plan.terrain[c] as number);
+const terrainIs = (p: SpotPlan, c: number, t: number) => p.plan.terrain[c] === t;
 
 /** A rural lane's cells (no road, no kerb) are shared out among the street kinds in four fixed classes. */
 const LANE = (c: number, W: number) => ((c % W) + Math.floor(c / W)) % 4;
@@ -315,7 +325,7 @@ function besideMainRoad(p: SpotPlan, c: number): boolean {
   ].some(([xx, yy]) => (xx as number) >= 0 && (yy as number) >= 0 && (xx as number) < W && (yy as number) < p.plan.height && p.plan.mainRoad[(yy as number) * W + (xx as number)] === 1 && p.plan.terrain[(yy as number) * W + (xx as number)] === Terrain.Road);
 }
 
-const plans = new WeakMap<TownPlan, { sp: SpotPlan; slots: Map<string, number[]> }>();
+const plans = new WeakMap<TownPlan, { sp: SpotPlan; slots: Map<string, number[]>; cands: Map<string, number[]> }>();
 
 /**
  * The cells of a district's spots of a kind, slot by slot (`slots` of them,
@@ -325,7 +335,7 @@ const plans = new WeakMap<TownPlan, { sp: SpotPlan; slots: Map<string, number[]>
 export function spotCells(plan: TownPlan, district: number, kind: string, slots: number): number[] {
   let hit = plans.get(plan);
   if (!hit) {
-    hit = { sp: spotPlan(plan), slots: new Map() };
+    hit = { sp: spotPlan(plan), slots: new Map(), cands: new Map() };
     plans.set(plan, hit);
   }
   const key = `${district}|${kind}|${slots}`;
@@ -335,7 +345,9 @@ export function spotCells(plan: TownPlan, district: number, kind: string, slots:
   const out: number[] = [];
   if (rule) {
     const W = plan.width;
-    const cands = [...new Set(rule.cells(hit.sp, district))];
+    const list = `${district}|${kind}`;
+    const cands = hit.cands.get(list) ?? [...new Set(rule.cells(hit.sp, district))];
+    hit.cands.set(list, cands);
     // Spaced apart; where the neighbourhood is too small for that, the rest closer together.
     for (const spacing of [rule.spacing, 1]) {
       for (const c of cands) {
