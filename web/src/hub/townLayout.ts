@@ -19,7 +19,7 @@ import type { HoodKind, TownLocation } from "./townInput";
  * pre-release note) and the pinned plan hashes are refreshed as needed; at
  * release the shipped version is frozen and later changes ship as a new one.
  */
-export const LAYOUT_VERSION = 3;
+export const LAYOUT_VERSION = 2;
 
 /** Art pixels per tile. */
 export const TILE = 16;

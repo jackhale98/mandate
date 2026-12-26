@@ -1064,7 +1064,7 @@ This round draws every kind in the flat three-quarter style of rounds 1–5, on 
 
 ### Round 10: people, buildings and the town between them (2026-12-26, agent-drawn parts)
 
-Owner (2026-12-26): people "more distinct and charming"; "audit the building and town art and generation code"; "improve the art around the town as well". Pack version `mandate-p0.10`, layout version 3. No new dependency; the palette is 114 of 128 colours.
+Owner (2026-12-26): people "more distinct and charming"; "audit the building and town art and generation code"; "improve the art around the town as well". Pack version `mandate-p0.10`; the layout version stays 2 (DEC-085, pre-release). No new dependency; the palette is 114 of 128 colours.
 
 **People** (`characterParts.ts`, `characters.ts`, `dress.ts`, `web/src/components/portrait/look.ts`)
 

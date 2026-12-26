@@ -35,7 +35,7 @@ interface Probes {
   __interior?: {
     view: {
       talking: string | null;
-      shows(key: string): boolean;
+      lookOf(key: string): number | null;
       room: { door: { x: number; y: number }; w: number; h: number; cols: number; rows: number; floor: { x: number; y: number } };
       toScreen(px: number, py: number): { x: number; y: number };
       crowd: { walkers: Map<string, { key: string; x: number; y: number; leaving: boolean }> };
@@ -478,7 +478,7 @@ test("leaving a conversation: someone whose time here ran out stays for it, then
     i?.view.setPeople(i.people.filter((p) => p.key !== key), true);
   }, someone.key);
   // They stay for the conversation: still shown, nobody walking.
-  expect(await page.evaluate((key) => (window as unknown as Probes).__interior?.view.shows(key) ?? false, someone.key)).toBe(true);
+  expect(await page.evaluate((key) => (window as unknown as Probes).__interior?.view.lookOf(key) ?? null, someone.key)).not.toBeNull();
   expect(await probe(page, (w) => w.__interior?.view.crowd.walkers.size ?? -1)).toBe(0);
   // The conversation ends: they walk towards the door and out.
   await page.keyboard.press("Escape");
@@ -495,6 +495,6 @@ test("leaving a conversation: someone whose time here ran out stays for it, then
     return w ? Math.abs(w.x - door.x) + Math.abs(w.y - door.y) : 0;
   }).toBeLessThan(d0);
   await expect.poll(walker, { timeout: 20_000 }).toBeNull();
-  expect(await page.evaluate((key) => (window as unknown as Probes).__interior?.view.shows(key) ?? true, someone.key)).toBe(false);
+  expect(await page.evaluate((key) => (window as unknown as Probes).__interior?.view.lookOf(key), someone.key)).toBeNull();
   expect(errors).toEqual([]);
 });
