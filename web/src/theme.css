@@ -1,0 +1,137 @@
+/* The look (DEC-048): the landing page's front page, carried into the game.
+   Dark is the night edition and the default; light, the morning edition,
+   follows the OS unless overridden with data-theme. Colour is never the only
+   signal (DEC-051).
+
+   The palette has the landing page's names and values
+   (web/landing/src/styles.css); theme.test.ts holds the two together, the two
+   light blocks below to each other, and every text colour to 4.5:1 on every
+   ground it stands on. The rest of the file gives those colours their roles.
+
+   Conversations and debates keep the pixel look they had: `.dlg-layer`
+   (components/talk/talk.css) sets back what they share with the page. */
+:root {
+  --paper: #11131a;
+  --paper-2: #1a1d27;
+  --paper-3: #232736;
+  --ink: #e9eaf0;
+  --ink-2: #a3a9bc;
+  --rule: #2f3446;
+  --gold: #e8b44c;
+  --gold-text: #e8b44c;
+  --button: #e8b44c;
+  --button-ink: #1b1405;
+  --focus: #5fa8e5;
+  --for: #5b9cf0;
+  --against: #e4703f;
+  --good: #63b97c;
+  --bad: #f08468;
+  --danger: #f28079;
+  --danger-fill: #a8443d;
+  --party-0: #3987e5;
+  --party-1: #d95926;
+  --party-2: #199e70;
+  --scrim: rgba(5, 6, 10, 0.6);
+  --shade: rgba(0, 0, 0, 0.45);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --paper: #f5f2ea;
+    --paper-2: #fffdf8;
+    --paper-3: #ebe5d8;
+    --ink: #1d1f27;
+    --ink-2: #555a6b;
+    --rule: #cfc7b6;
+    --gold: #a8721a;
+    --gold-text: #8a5a10;
+    --button: #8a5a10;
+    --button-ink: #ffffff;
+    --focus: #1f6fb8;
+    --for: #2a6fc4;
+    --against: #c2501f;
+    --good: #25703f;
+    --bad: #a83c26;
+    --danger: #a8322a;
+    --danger-fill: #a8322a;
+    --party-0: #2a78d6;
+    --party-1: #eb6834;
+    --party-2: #1baf7a;
+    --scrim: rgba(29, 31, 39, 0.42);
+    --shade: rgba(29, 31, 39, 0.28);
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --paper: #f5f2ea;
+  --paper-2: #fffdf8;
+  --paper-3: #ebe5d8;
+  --ink: #1d1f27;
+  --ink-2: #555a6b;
+  --rule: #cfc7b6;
+  --gold: #a8721a;
+  --gold-text: #8a5a10;
+  --button: #8a5a10;
+  --button-ink: #ffffff;
+  --focus: #1f6fb8;
+  --for: #2a6fc4;
+  --against: #c2501f;
+  --good: #25703f;
+  --bad: #a83c26;
+  --danger: #a8322a;
+  --danger-fill: #a8322a;
+  --party-0: #2a78d6;
+  --party-1: #eb6834;
+  --party-2: #1baf7a;
+  --scrim: rgba(29, 31, 39, 0.42);
+  --shade: rgba(29, 31, 39, 0.28);
+  color-scheme: light;
+}
+
+:root {
+  /* Grounds: the page (and every sheet), a box on it, a fill inside a box. */
+  --bg: var(--paper);
+  --surface: var(--paper-2);
+  --surface-2: var(--paper-3);
+  /* Inks. */
+  --text: var(--ink);
+  --muted: var(--ink-2);
+  --border: var(--rule);
+  --accent: var(--gold-text);
+  --accent-ink: var(--button-ink);
+  --info: var(--focus);
+  --party-none: #8a8f9e;
+  --pos: var(--for);
+  --neg: var(--against);
+  --spark: var(--muted);
+
+  /* Type: Georgia for what is read (headings, names, figures, stories), the
+     system font for what is used (buttons, labels, tables, small print). No web fonts. */
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font: var(--sans);
+  --font-display: var(--serif);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* A label: small spaced capitals, as over the landing page's columns. */
+  --label-size: 0.72rem;
+  --label-track: 0.09em;
+
+  /* Rules: a page's masthead, a section, a box's inside, a list. */
+  --rule-head: 4px double var(--ink);
+  --rule-section: 1px solid var(--ink);
+  --rule-line: 1px solid var(--rule);
+  --rule-list: 1px dotted color-mix(in srgb, var(--ink-2) 75%, transparent);
+
+  /* Print has square corners; a button is just off square. */
+  --radius: 0px;
+  --gap: 16px;
+  --btn-corner: 3px;
+  --btn-edge: var(--ink-2);
+  --btn-face: var(--paper-2);
+  --btn-shadow: 3px 3px 0 var(--ink);
+  --btn-shadow-sm: 2px 2px 0 var(--ink);
+  --btn-shadow-pressed: 1px 1px 0 var(--ink);
+  --btn-press: translate(1px, 1px);
+  /* A sheet of paper lying on another. */
+  --lift: 4px 4px 0 var(--shade);
+}

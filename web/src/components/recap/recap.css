@@ -4,24 +4,30 @@
 /* Over the pocket and the place panel it may be opened from. */
 .recap-scrim { z-index: 7; }
 .sheet.recap-sheet { z-index: 7; }
-.recap-sheet h2 { margin: 0; }
-.recap-masthead { margin: 0 0 2px; font-family: var(--font-display); font-size: 0.85rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); overflow-wrap: anywhere; }
-.recap-group { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.recap-group .sub { margin: 6px 0 0; }
-.recap-item { padding: 4px 0 8px; border-bottom: 1px solid var(--border); min-width: 0; }
+/* The town's paper: its name as a nameplate, the span under the double rule. */
+.recap-sheet .sheet-head { display: block; padding-bottom: 6px; }
+.recap-sheet .sheet-head > .btn { position: absolute; right: 16px; top: 14px; }
+.recap-sheet .sheet-head > div > :first-child { display: flex; align-items: center; min-height: 48px; padding-right: 56px; }
+.recap-sheet .sheet-head > div > .recap-masthead { margin: 0 0 8px; padding-bottom: 5px; border-bottom: var(--rule-head); font-family: var(--serif); font-size: 1.12rem; font-weight: 700; line-height: 1.15; overflow-wrap: anywhere; }
+.recap-group { display: flex; flex-direction: column; gap: 0; min-width: 0; border-top: 2px solid var(--ink); padding-top: 6px; }
+.recap-group:first-child { border-top: 0; padding-top: 0; }
+.recap-group .sub { margin: 0; padding-bottom: 5px; border-bottom: var(--rule-line); }
+.recap-item { padding: 4px 0 8px; border-bottom: var(--rule-list); min-width: 0; }
 .recap-item:last-child { border-bottom: 0; }
 .recap-line { display: flex; align-items: center; gap: 6px; margin: 0; overflow-wrap: anywhere; }
 .recap-line > span:first-child { flex: 1; padding: 6px 0; }
-.recap-line .link-btn { flex: 1; min-height: 44px; }
+.recap-line > .link-btn:not(.why-btn) { flex: 1; min-width: 0; min-height: 44px; text-decoration: none; }
+.recap-line > .link-btn:not(.why-btn):hover { text-decoration: underline; }
 .recap-why { margin: 0; color: var(--muted); line-height: 1.35; }
 .recap-why li { margin-top: 2px; }
-.recap-vote { margin-top: 6px; padding: 6px 10px; border-radius: 8px; background: var(--surface-2); }
+.recap-vote { margin-top: 6px; padding: 8px 12px; border: var(--rule-section); background: var(--surface); }
 .recap-vote p { margin: 0; }
-.recap-blocs { display: flex; flex-direction: column; gap: 2px; margin: 4px 0; font-size: 0.875rem; }
+.recap-blocs { display: flex; flex-direction: column; gap: 2px; margin: 4px 0; font-family: var(--sans); font-size: 0.875rem; }
 .recap-bloc { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.recap-swatch { width: 10px; height: 10px; border-radius: 2px; flex: none; }
+.recap-swatch { width: 10px; height: 10px; flex: none; }
 .recap-bloc-name { font-weight: 600; }
 .recap-bloc-count { font-variant-numeric: tabular-nums; }
-.recap-change { padding: 4px 0; }
+.recap-change { padding: 6px 0; border-bottom: var(--rule-list); }
+.recap-change:last-child { border-bottom: 0; }
 .recap-nights { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 4px 0 0; }
 .recap-front { display: flex; flex-direction: column; gap: 6px; }

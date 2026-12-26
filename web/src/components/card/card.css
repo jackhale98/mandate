@@ -1,4 +1,5 @@
-/* The career card and stepping away (M6 note 23). */
+/* The career card as a front page (the owner's queue of 2026-11-26), and stepping away (M6 note 23). */
+.sheet .card.career-card-wrap { padding: 14px; border: 4px double var(--ink); background: var(--surface); }
 .career-card { display: flex; flex-direction: column; gap: 10px; }
 .career-card section { display: flex; flex-direction: column; gap: 2px; }
 .career-card p { margin: 0; overflow-wrap: anywhere; }
@@ -6,22 +7,22 @@
 .career-card ul { margin: 0; }
 /* What the player changed: one line each, a little apart (each wraps to two or three). */
 .career-card-impact li + li { margin-top: 6px; }
-.career-card-head { border-bottom: 1px solid var(--border); padding-bottom: 8px; }
-.career-card-kicker { display: flex; gap: 8px; align-items: center; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
-.career-card-unfinished { border: 1px solid currentColor; border-radius: 999px; padding: 1px 8px; font-size: 0.72rem; }
-.career-card-name { margin: 2px 0; font-size: 1.4rem; }
+.career-card-head { border-bottom: var(--rule-head); padding-bottom: 10px; }
+.career-card-kicker { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; font-family: var(--sans); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+.career-card-unfinished { border: 1px solid currentColor; padding: 1px 6px; font-size: 0.66rem; letter-spacing: 0.08em; }
+.career-card-name { margin: 2px 0; font-size: 1.9rem; line-height: 1.05; }
 .career-card-figure p { font-weight: 700; }
-.career-card-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9rem; user-select: all; }
+.career-card-code { font-family: var(--font-mono); font-size: 0.9rem; user-select: all; }
 .career-card-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .career-card-actions .btn { flex: 1 1 120px; }
-.career-card-text { width: 100%; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8rem; }
+.career-card-text { width: 100%; font-family: var(--font-mono); font-size: 0.8rem; }
 .step-away { gap: 12px; }
 .step-away h2 { margin: 0; }
 .step-away p { margin: 0; }
 .step-away-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
 .step-away-actions .btn { flex: 1 1 140px; }
-.btn-danger { background: color-mix(in srgb, var(--danger) 70%, black); color: #fff; border-color: transparent; }
+.btn-danger { background: var(--danger-fill); color: #fff; border-color: transparent; }
 .code-start { display: flex; flex-direction: column; gap: 8px; }
-.code-start .input { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.code-start .input { font-family: var(--font-mono); }
 .code-start-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .code-start-row .btn { flex: 1 1 140px; }

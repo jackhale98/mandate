@@ -23,7 +23,21 @@
   --dlg-shadow: rgba(0, 0, 0, 0.45);
   --dlg-veil: rgba(6, 8, 18, 0.5);
   --dlg-backdrop: rgba(6, 8, 18, 0.62);
+  /* Conversations and debates keep the look they had when the rest of the game took the landing page's
+     (2026-12-26): what they share with it (../../theme.css) is set back here. */
+  --muted: #9aa0b4;
+  --btn-corner: 10px;
+  --btn-edge: var(--border);
+  --btn-face: var(--surface-2);
+  --btn-shadow: none;
+  --btn-shadow-sm: none;
+  --btn-shadow-pressed: none;
+  --btn-press: none;
+  font-family: var(--sans);
 }
+.dlg-layer :is(h1, h2, h3) { font-family: inherit; line-height: 1.2; text-wrap-style: auto; }
+.dlg-layer .field > span:first-child { font-size: 0.85rem; font-weight: 400; letter-spacing: 0; text-transform: none; line-height: inherit; }
+.dlg-layer .plain { font-size: 0.9rem; }
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) .dlg-layer {
     --dlg-ink: #2a2117;
@@ -42,6 +56,9 @@
     --dlg-shadow: rgba(42, 33, 23, 0.35);
     --dlg-veil: rgba(20, 22, 34, 0.42);
     --dlg-backdrop: rgba(20, 22, 34, 0.5);
+    --muted: #5d6273;
+    --border: #d9d2c3;
+    --surface-2: #efeae0;
   }
 }
 :root[data-theme="light"] .dlg-layer {
@@ -60,6 +77,9 @@
   --dlg-shadow: rgba(42, 33, 23, 0.35);
   --dlg-veil: rgba(20, 22, 34, 0.42);
   --dlg-backdrop: rgba(20, 22, 34, 0.5);
+  --muted: #5d6273;
+  --border: #d9d2c3;
+  --surface-2: #efeae0;
 }
 
 /* A pixel frame: an ink edge, a coloured rim inside it, notched corners. */

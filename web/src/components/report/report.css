@@ -7,6 +7,6 @@
 .report-items { margin: 6px 0 8px; padding-left: 1.25em; }
 .report-items li { margin: 2px 0; }
 .report-privacy { border-left: 3px solid var(--accent); padding-left: 8px; }
-.report-dialog textarea { width: 100%; box-sizing: border-box; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px; resize: vertical; }
+.report-dialog textarea { width: 100%; box-sizing: border-box; font: inherit; font-family: var(--sans); color: var(--text); background: var(--surface); border: 1px solid var(--btn-edge); border-radius: var(--btn-corner); padding: 8px; resize: vertical; }
 .report-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .banner-actions { display: flex; flex-wrap: wrap; gap: 8px; }

@@ -1,9 +1,9 @@
 /* The title page and the draft as front pages: the landing page's broadsheet
    (web/landing/src/styles.css: the nameplate, the double rule, Georgia for
-   headings and the system font in small capitals for labels), in the app's
-   own tokens, so the night and morning editions follow the app's theme. */
+   headings and the system font in small capitals for labels), in the look the
+   whole game shares (../theme.css). */
 
-.front { --rule: var(--border); --ink: var(--text); --ink-2: var(--muted); --newsprint: var(--surface); }
+.front { --newsprint: var(--surface); }
 .front-label, .front-kicker, .front-strip, .front-dateline, .paper-dateline, .paper-kicker, .paper-tags, .paper-seat,
 .paper-person-name, .paper-person-role, .paper-photo figcaption, .presses-stage {
   font-family: var(--font);

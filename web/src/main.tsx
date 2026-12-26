@@ -2,6 +2,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
 import { applyMotion } from "./state/settings";
+import "./theme.css";
 import "./styles.css";
 
 // The content workbench (dev only): `?dev=1` under `npm run dev`, or in a

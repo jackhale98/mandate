@@ -5,19 +5,21 @@
 .settings h2:focus { outline: none; }
 .settings h2:focus-visible { outline: 3px solid var(--info); outline-offset: 2px; }
 .settings-intro { margin: 0 0 4px; }
+/* Inside the dialog each group is a section, not a box in a box. */
+.settings .settings-group.card { background: none; border: 0; border-top: var(--rule-section); padding: 14px 0 0; }
 .settings-group { gap: 8px; }
 .settings-group > .hint { margin: 0; }
 
 /* A choice: the radio beside its name and help, the whole row a target (44 px at least). */
 .settings-choice {
   display: flex; gap: 12px; align-items: flex-start; min-height: 44px; padding: 10px 12px;
-  border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); cursor: pointer;
+  border: var(--rule-line); background: var(--surface); cursor: pointer;
 }
 .settings-choice input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--accent); }
 .settings-choice:focus-within { outline: 3px solid var(--info); outline-offset: 2px; }
-.settings-choice-on { border-color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
+.settings-choice-on { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
 .settings-choice-text { display: flex; flex-direction: column; min-width: 0; }
-.settings-choice-name { font-weight: 600; }
+.settings-choice-name { font-family: var(--serif); font-size: 1.05rem; font-weight: 700; line-height: 1.25; }
 .settings-choice-text .hint { margin: 2px 0 0; }
 
 /* The offer: two large choices, walking first (the default). */
