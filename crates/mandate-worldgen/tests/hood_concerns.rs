@@ -81,7 +81,12 @@ fn polluting_places(st: &State, h: usize) -> usize {
         .filter(|p| {
             matches!(
                 p.kind,
-                PlaceKind::Factory | PlaceKind::Mill | PlaceKind::Mine | PlaceKind::Port
+                PlaceKind::Factory
+                    | PlaceKind::Mill
+                    | PlaceKind::Mine
+                    | PlaceKind::Quarry
+                    | PlaceKind::OilField
+                    | PlaceKind::Port
             )
         })
         .count()

@@ -323,7 +323,8 @@ pub fn scores(world: &World, content: &ContentBundle, seed: u64, m: usize) -> Ve
             }
             let mut x = s.base;
             for (t, w) in &s.geo {
-                x += w * geo_term(world, m, *t);
+                let from = s.geo_from.get(t).copied().unwrap_or(0.0);
+                x += w * (geo_term(world, m, *t) - from).pmax(0.0);
             }
             for (f, w) in &s.likes {
                 if has_flag(world, m, *f) {

@@ -287,7 +287,9 @@ const ROW_SEED: u64 = 3;
 /// 52 until a law's labour-supply effect counts once and a law
 /// passed again replaces the one in force (2026-12-23):
 /// of 53 to 76, 76 is the first that holds.
-const BRANCH_SEED: u64 = 76;
+/// 76 until mines became rarer (DEC-119, 2026-12-26): of 77 on, 81 is the
+/// first that holds.
+const BRANCH_SEED: u64 = 81;
 
 /// A colleague of the player's party with a secret fated to come out; its
 /// subject.

@@ -2,17 +2,12 @@
   "gaps": [
     {
       "args": {
-        "centre_town": "Mireenwick",
-        "hood": "Mireenwick",
-        "hood_key": "ui-hood-centre"
+        "hood": "Bridgeside"
       },
       "lead": {
         "args": {
-          "centre_town": "Mireenwick",
-          "hood": "Mireenwick",
-          "hood_key": "ui-hood-centre",
-          "to_hood": "Mireenwick",
-          "to_hood_key": "ui-hood-centre"
+          "hood": "Bridgeside",
+          "to_hood": "Bridgeside"
         },
         "key": "lead-notebook-canvass",
         "level": "known",
@@ -20,20 +15,16 @@
           "action": "go",
           "here": false,
           "late_night": false,
-          "neighborhood": 98,
+          "neighborhood": 82,
           "to": {
             "kind_key": "streets",
             "location": {
-              "neighborhood": 98,
+              "neighborhood": 82,
               "type": "street"
             },
             "name": "",
-            "neighborhood": 98,
-            "neighborhood_args": {
-              "centre_town": "Mireenwick"
-            },
-            "neighborhood_key": "ui-hood-centre",
-            "neighborhood_name": "Mireenwick"
+            "neighborhood": 82,
+            "neighborhood_name": "Bridgeside"
           }
         },
         "since": {
@@ -43,39 +34,35 @@
           "year": 2020
         },
         "subject": {
-          "hood": 98,
+          "hood": 82,
           "type": "hood_concerns"
         },
         "to": {
           "kind_key": "streets",
           "location": {
-            "neighborhood": 98,
+            "neighborhood": 82,
             "type": "street"
           },
           "name": "",
-          "neighborhood": 98,
-          "neighborhood_args": {
-            "centre_town": "Mireenwick"
-          },
-          "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Mireenwick"
+          "neighborhood": 82,
+          "neighborhood_name": "Bridgeside"
         }
       },
       "section": "neighbourhoods",
       "subject": {
-        "hood": 98,
+        "hood": 82,
         "type": "hood_concerns"
       },
       "title_key": "notebook-hood-concerns"
     },
     {
       "args": {
-        "hood": "Quarryrow"
+        "hood": "Orchard Green"
       },
       "lead": {
         "args": {
-          "hood": "Quarryrow",
-          "to_hood": "Quarryrow"
+          "hood": "Orchard Green",
+          "to_hood": "Orchard Green"
         },
         "key": "lead-notebook-canvass",
         "level": "known",
@@ -83,16 +70,16 @@
           "action": "go",
           "here": false,
           "late_night": false,
-          "neighborhood": 99,
+          "neighborhood": 83,
           "to": {
             "kind_key": "streets",
             "location": {
-              "neighborhood": 99,
+              "neighborhood": 83,
               "type": "street"
             },
             "name": "",
-            "neighborhood": 99,
-            "neighborhood_name": "Quarryrow"
+            "neighborhood": 83,
+            "neighborhood_name": "Orchard Green"
           }
         },
         "since": {
@@ -102,35 +89,35 @@
           "year": 2020
         },
         "subject": {
-          "hood": 99,
+          "hood": 83,
           "type": "hood_concerns"
         },
         "to": {
           "kind_key": "streets",
           "location": {
-            "neighborhood": 99,
+            "neighborhood": 83,
             "type": "street"
           },
           "name": "",
-          "neighborhood": 99,
-          "neighborhood_name": "Quarryrow"
+          "neighborhood": 83,
+          "neighborhood_name": "Orchard Green"
         }
       },
       "section": "neighbourhoods",
       "subject": {
-        "hood": 99,
+        "hood": 83,
         "type": "hood_concerns"
       },
       "title_key": "notebook-hood-concerns"
     },
     {
       "args": {
-        "hood": "Harbourgate"
+        "hood": "Hillvale"
       },
       "lead": {
         "args": {
-          "hood": "Harbourgate",
-          "to_hood": "Harbourgate"
+          "hood": "Hillvale",
+          "to_hood": "Hillvale"
         },
         "key": "lead-notebook-canvass",
         "level": "known",
@@ -138,16 +125,16 @@
           "action": "go",
           "here": false,
           "late_night": false,
-          "neighborhood": 100,
+          "neighborhood": 84,
           "to": {
             "kind_key": "streets",
             "location": {
-              "neighborhood": 100,
+              "neighborhood": 84,
               "type": "street"
             },
             "name": "",
-            "neighborhood": 100,
-            "neighborhood_name": "Harbourgate"
+            "neighborhood": 84,
+            "neighborhood_name": "Hillvale"
           }
         },
         "since": {
@@ -157,35 +144,35 @@
           "year": 2020
         },
         "subject": {
-          "hood": 100,
+          "hood": 84,
           "type": "hood_concerns"
         },
         "to": {
           "kind_key": "streets",
           "location": {
-            "neighborhood": 100,
+            "neighborhood": 84,
             "type": "street"
           },
           "name": "",
-          "neighborhood": 100,
-          "neighborhood_name": "Harbourgate"
+          "neighborhood": 84,
+          "neighborhood_name": "Hillvale"
         }
       },
       "section": "neighbourhoods",
       "subject": {
-        "hood": 100,
+        "hood": 84,
         "type": "hood_concerns"
       },
       "title_key": "notebook-hood-concerns"
     },
     {
       "args": {
-        "hood": "Westend"
+        "hood": "Crosslands"
       },
       "lead": {
         "args": {
-          "hood": "Westend",
-          "to_hood": "Westend"
+          "hood": "Crosslands",
+          "to_hood": "Crosslands"
         },
         "key": "lead-notebook-canvass",
         "level": "known",
@@ -193,16 +180,16 @@
           "action": "go",
           "here": false,
           "late_night": false,
-          "neighborhood": 101,
+          "neighborhood": 85,
           "to": {
             "kind_key": "streets",
             "location": {
-              "neighborhood": 101,
+              "neighborhood": 85,
               "type": "street"
             },
             "name": "",
-            "neighborhood": 101,
-            "neighborhood_name": "Westend"
+            "neighborhood": 85,
+            "neighborhood_name": "Crosslands"
           }
         },
         "since": {
@@ -212,35 +199,35 @@
           "year": 2020
         },
         "subject": {
-          "hood": 101,
+          "hood": 85,
           "type": "hood_concerns"
         },
         "to": {
           "kind_key": "streets",
           "location": {
-            "neighborhood": 101,
+            "neighborhood": 85,
             "type": "street"
           },
           "name": "",
-          "neighborhood": 101,
-          "neighborhood_name": "Westend"
+          "neighborhood": 85,
+          "neighborhood_name": "Crosslands"
         }
       },
       "section": "neighbourhoods",
       "subject": {
-        "hood": 101,
+        "hood": 85,
         "type": "hood_concerns"
       },
       "title_key": "notebook-hood-concerns"
     },
     {
       "args": {
-        "hood": "Marketheath"
+        "hood": "Southend"
       },
       "lead": {
         "args": {
-          "hood": "Marketheath",
-          "to_hood": "Marketheath"
+          "hood": "Southend",
+          "to_hood": "Southend"
         },
         "key": "lead-notebook-canvass",
         "level": "known",
@@ -248,16 +235,16 @@
           "action": "go",
           "here": false,
           "late_night": false,
-          "neighborhood": 102,
+          "neighborhood": 86,
           "to": {
             "kind_key": "streets",
             "location": {
-              "neighborhood": 102,
+              "neighborhood": 86,
               "type": "street"
             },
             "name": "",
-            "neighborhood": 102,
-            "neighborhood_name": "Marketheath"
+            "neighborhood": 86,
+            "neighborhood_name": "Southend"
           }
         },
         "since": {
@@ -267,35 +254,35 @@
           "year": 2020
         },
         "subject": {
-          "hood": 102,
+          "hood": 86,
           "type": "hood_concerns"
         },
         "to": {
           "kind_key": "streets",
           "location": {
-            "neighborhood": 102,
+            "neighborhood": 86,
             "type": "street"
           },
           "name": "",
-          "neighborhood": 102,
-          "neighborhood_name": "Marketheath"
+          "neighborhood": 86,
+          "neighborhood_name": "Southend"
         }
       },
       "section": "neighbourhoods",
       "subject": {
-        "hood": 102,
+        "hood": 86,
         "type": "hood_concerns"
       },
       "title_key": "notebook-hood-concerns"
     },
     {
       "args": {
-        "hood": "Market Hill"
+        "hood": "Lower Hill"
       },
       "lead": {
         "args": {
-          "hood": "Market Hill",
-          "to_hood": "Market Hill"
+          "hood": "Lower Hill",
+          "to_hood": "Lower Hill"
         },
         "key": "lead-notebook-canvass",
         "level": "known",
@@ -303,16 +290,16 @@
           "action": "go",
           "here": false,
           "late_night": false,
-          "neighborhood": 104,
+          "neighborhood": 87,
           "to": {
             "kind_key": "streets",
             "location": {
-              "neighborhood": 104,
+              "neighborhood": 87,
               "type": "street"
             },
             "name": "",
-            "neighborhood": 104,
-            "neighborhood_name": "Market Hill"
+            "neighborhood": 87,
+            "neighborhood_name": "Lower Hill"
           }
         },
         "since": {
@@ -322,23 +309,23 @@
           "year": 2020
         },
         "subject": {
-          "hood": 104,
+          "hood": 87,
           "type": "hood_concerns"
         },
         "to": {
           "kind_key": "streets",
           "location": {
-            "neighborhood": 104,
+            "neighborhood": 87,
             "type": "street"
           },
           "name": "",
-          "neighborhood": 104,
-          "neighborhood_name": "Market Hill"
+          "neighborhood": 87,
+          "neighborhood_name": "Lower Hill"
         }
       },
       "section": "neighbourhoods",
       "subject": {
-        "hood": 104,
+        "hood": 87,
         "type": "hood_concerns"
       },
       "title_key": "notebook-hood-concerns"
@@ -351,14 +338,14 @@
       "entries": [
         {
           "args": {
-            "name": "Anouk Carr",
+            "name": "Hector Tallis",
             "role_key": "occupation-party_chair"
           },
           "as_of": null,
           "history": [
             {
               "args": {
-                "person": "Anouk Carr",
+                "person": "Hector Tallis",
                 "topic": "topic.who_runs"
               },
               "exchange": null,
@@ -377,21 +364,21 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1273,
+            "person": 1288,
             "type": "person"
           },
           "title_key": "notebook-person"
         },
         {
           "args": {
-            "name": "Hana Kaderson",
+            "name": "Keir Goldley",
             "role_key": "occupation-diner_owner"
           },
           "as_of": null,
           "history": [
             {
               "args": {
-                "person": "Hana Kaderson",
+                "person": "Keir Goldley",
                 "topic": "topic.who_runs"
               },
               "exchange": null,
@@ -410,21 +397,21 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1274,
+            "person": 1289,
             "type": "person"
           },
           "title_key": "notebook-person"
         },
         {
           "args": {
-            "name": "Jonah Ash",
+            "name": "Zeno Birchley",
             "role_key": "occupation-shopkeeper"
           },
           "as_of": null,
           "history": [
             {
               "args": {
-                "person": "Jonah Ash",
+                "person": "Zeno Birchley",
                 "topic": "topic.who_runs"
               },
               "exchange": null,
@@ -443,14 +430,14 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1275,
+            "person": 1290,
             "type": "person"
           },
           "title_key": "notebook-person"
         },
         {
           "args": {
-            "name": "Ivo Tamsin",
+            "name": "Marek Fenn",
             "role_key": "occupation-teacher"
           },
           "as_of": null,
@@ -458,7 +445,7 @@
             "claims": [
               {
                 "args": {
-                  "other": "Bodil Alderwell"
+                  "other": "Pia Calder"
                 },
                 "believed": false,
                 "confidence": "one_says",
@@ -472,11 +459,11 @@
                 "person": {
                   "ambient_slot": null,
                   "can_talk": false,
-                  "elder": true,
+                  "elder": false,
                   "has_news": false,
-                  "id": 1277,
+                  "id": 1292,
                   "level": "unknown",
-                  "name": "Bodil Alderwell",
+                  "name": "Pia Calder",
                   "role_key": "occupation-organiser",
                   "rumoured": false,
                   "tier": "named"
@@ -486,7 +473,7 @@
                 "sources": [
                   {
                     "args": {
-                      "person": "Anouk Carr",
+                      "person": "Hector Tallis",
                       "topic": "topic.who_runs"
                     },
                     "closeness": "far",
@@ -504,9 +491,9 @@
                       "can_talk": false,
                       "elder": false,
                       "has_news": false,
-                      "id": 1273,
+                      "id": 1288,
                       "level": "heard",
-                      "name": "Anouk Carr",
+                      "name": "Hector Tallis",
                       "role_key": "occupation-party_chair",
                       "rumoured": false,
                       "tier": "principal"
@@ -531,7 +518,7 @@
                 "sources": [
                   {
                     "args": {
-                      "person": "Hana Kaderson",
+                      "person": "Keir Goldley",
                       "topic": "topic.who_runs"
                     },
                     "closeness": "far",
@@ -549,9 +536,9 @@
                       "can_talk": false,
                       "elder": false,
                       "has_news": false,
-                      "id": 1274,
+                      "id": 1289,
                       "level": "heard",
-                      "name": "Hana Kaderson",
+                      "name": "Keir Goldley",
                       "role_key": "occupation-diner_owner",
                       "rumoured": false,
                       "tier": "named"
@@ -566,7 +553,7 @@
           "history": [
             {
               "args": {
-                "person": "Anouk Carr",
+                "person": "Hector Tallis",
                 "topic": "topic.who_runs"
               },
               "exchange": null,
@@ -581,7 +568,7 @@
             },
             {
               "args": {
-                "person": "Anouk Carr",
+                "person": "Hector Tallis",
                 "topic": "topic.who_runs"
               },
               "exchange": null,
@@ -600,7 +587,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "person": 1276,
+            "person": 1291,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -612,10 +599,10 @@
       "entries": [
         {
           "args": {
-            "concern2_key": "concern-development",
-            "concern3_key": "concern-young-leaving",
-            "concern_key": "concern-environment",
-            "town": "Mireenwick"
+            "concern2_key": "concern-newcomers",
+            "concern3_key": "concern-housing",
+            "concern_key": "concern-development",
+            "town": "Vellenbridge"
           },
           "as_of": null,
           "history": [
@@ -653,17 +640,19 @@
           "new_this_turn": false,
           "stale": false,
           "subject": {
-            "town": 8,
+            "town": 6,
             "type": "town_concerns"
           },
           "title_key": "notebook-town-concerns"
         },
         {
           "args": {
-            "concern2_key": "concern-young-leaving",
-            "concern3_key": "concern-housing",
+            "centre_town": "Vellenbridge",
+            "concern2_key": "concern-housing",
+            "concern3_key": "concern-newcomers",
             "concern_key": "concern-development",
-            "hood": "Castlelands"
+            "hood": "Vellenbridge",
+            "hood_key": "ui-hood-centre"
           },
           "as_of": null,
           "history": [
@@ -701,7 +690,7 @@
           "new_this_turn": false,
           "stale": false,
           "subject": {
-            "hood": 103,
+            "hood": 81,
             "type": "hood_concerns"
           },
           "title_key": "notebook-hood-concerns"
@@ -713,16 +702,16 @@
       "entries": [
         {
           "args": {
-            "name": "Wilma Hale",
+            "name": "Ewan Tallis",
             "rumoured": "false",
-            "town": "Mireenwick"
+            "town": "Vellenbridge"
           },
           "as_of": null,
           "belief": {
             "claims": [
               {
                 "args": {
-                  "name": "Wilma Hale"
+                  "name": "Ewan Tallis"
                 },
                 "believed": true,
                 "confidence": "people_agree",
@@ -736,12 +725,12 @@
                 "person": {
                   "ambient_slot": null,
                   "can_talk": false,
-                  "elder": false,
+                  "elder": true,
                   "has_news": false,
-                  "id": 1279,
+                  "id": 596,
                   "level": "unknown",
-                  "name": "Wilma Hale",
-                  "role_key": "occupation-business_leader",
+                  "name": "Ewan Tallis",
+                  "role_key": "role-mayor",
                   "rumoured": false,
                   "tier": "principal"
                 },
@@ -750,35 +739,7 @@
                 "sources": [
                   {
                     "args": {
-                      "person": "Jonah Ash",
-                      "topic": "topic.who_runs"
-                    },
-                    "closeness": "far",
-                    "exchange": null,
-                    "first_hand": false,
-                    "key": "learned-talk",
-                    "on": {
-                      "day": 1,
-                      "day_number": 737300,
-                      "month": 1,
-                      "year": 2020
-                    },
-                    "person": {
-                      "ambient_slot": null,
-                      "can_talk": false,
-                      "elder": true,
-                      "has_news": false,
-                      "id": 1275,
-                      "level": "heard",
-                      "name": "Jonah Ash",
-                      "role_key": "occupation-shopkeeper",
-                      "rumoured": false,
-                      "tier": "named"
-                    }
-                  },
-                  {
-                    "args": {
-                      "person": "Hana Kaderson",
+                      "person": "Zeno Birchley",
                       "topic": "topic.who_runs"
                     },
                     "closeness": "far",
@@ -796,9 +757,37 @@
                       "can_talk": false,
                       "elder": false,
                       "has_news": false,
-                      "id": 1274,
+                      "id": 1290,
                       "level": "heard",
-                      "name": "Hana Kaderson",
+                      "name": "Zeno Birchley",
+                      "role_key": "occupation-shopkeeper",
+                      "rumoured": false,
+                      "tier": "named"
+                    }
+                  },
+                  {
+                    "args": {
+                      "person": "Keir Goldley",
+                      "topic": "topic.who_runs"
+                    },
+                    "closeness": "far",
+                    "exchange": null,
+                    "first_hand": false,
+                    "key": "learned-talk",
+                    "on": {
+                      "day": 1,
+                      "day_number": 737300,
+                      "month": 1,
+                      "year": 2020
+                    },
+                    "person": {
+                      "ambient_slot": null,
+                      "can_talk": false,
+                      "elder": false,
+                      "has_news": false,
+                      "id": 1289,
+                      "level": "heard",
+                      "name": "Keir Goldley",
                       "role_key": "occupation-diner_owner",
                       "rumoured": false,
                       "tier": "named"
@@ -808,7 +797,7 @@
               },
               {
                 "args": {
-                  "name": "Ivo Tamsin"
+                  "name": "Marek Fenn"
                 },
                 "believed": false,
                 "confidence": "one_says",
@@ -822,11 +811,11 @@
                 "person": {
                   "ambient_slot": null,
                   "can_talk": false,
-                  "elder": false,
+                  "elder": true,
                   "has_news": false,
-                  "id": 1276,
+                  "id": 1291,
                   "level": "known",
-                  "name": "Ivo Tamsin",
+                  "name": "Marek Fenn",
                   "role_key": "occupation-teacher",
                   "rumoured": false,
                   "tier": "named"
@@ -836,7 +825,7 @@
                 "sources": [
                   {
                     "args": {
-                      "person": "Anouk Carr",
+                      "person": "Hector Tallis",
                       "topic": "topic.who_runs"
                     },
                     "closeness": "near",
@@ -854,9 +843,9 @@
                       "can_talk": false,
                       "elder": false,
                       "has_news": false,
-                      "id": 1273,
+                      "id": 1288,
                       "level": "heard",
-                      "name": "Anouk Carr",
+                      "name": "Hector Tallis",
                       "role_key": "occupation-party_chair",
                       "rumoured": false,
                       "tier": "principal"
@@ -866,7 +855,7 @@
               },
               {
                 "args": {
-                  "name": "Bodil Alderwell"
+                  "name": "Pia Calder"
                 },
                 "believed": false,
                 "confidence": "one_says",
@@ -880,11 +869,11 @@
                 "person": {
                   "ambient_slot": null,
                   "can_talk": false,
-                  "elder": true,
+                  "elder": false,
                   "has_news": false,
-                  "id": 1277,
+                  "id": 1292,
                   "level": "unknown",
-                  "name": "Bodil Alderwell",
+                  "name": "Pia Calder",
                   "role_key": "occupation-organiser",
                   "rumoured": false,
                   "tier": "named"
@@ -902,7 +891,7 @@
                 "sources": [
                   {
                     "args": {
-                      "person": "Anouk Carr",
+                      "person": "Hector Tallis",
                       "topic": "topic.who_runs"
                     },
                     "closeness": "near",
@@ -920,9 +909,9 @@
                       "can_talk": false,
                       "elder": false,
                       "has_news": false,
-                      "id": 1273,
+                      "id": 1288,
                       "level": "heard",
-                      "name": "Anouk Carr",
+                      "name": "Hector Tallis",
                       "role_key": "occupation-party_chair",
                       "rumoured": false,
                       "tier": "principal"
@@ -937,7 +926,7 @@
           "history": [
             {
               "args": {
-                "person": "Anouk Carr",
+                "person": "Hector Tallis",
                 "topic": "topic.who_runs"
               },
               "exchange": null,
@@ -952,7 +941,7 @@
             },
             {
               "args": {
-                "person": "Anouk Carr",
+                "person": "Hector Tallis",
                 "topic": "topic.who_runs"
               },
               "exchange": null,
@@ -971,7 +960,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "town": 8,
+            "town": 6,
             "type": "broker"
           },
           "title_key": "notebook-broker"
@@ -983,10 +972,10 @@
       "entries": [
         {
           "args": {
-            "rival": "Ida Reedwell",
+            "rival": "Dita Kader",
             "seat_key": "rival-seat-ward",
-            "town": "Mireenwick",
-            "ward": "5"
+            "town": "Vellenbridge",
+            "ward": "1"
           },
           "as_of": null,
           "belief": {
@@ -1008,7 +997,7 @@
                 "sources": [
                   {
                     "args": {
-                      "person": "Anouk Carr",
+                      "person": "Hector Tallis",
                       "topic": "topic.who_runs"
                     },
                     "closeness": "far",
@@ -1026,9 +1015,9 @@
                       "can_talk": false,
                       "elder": false,
                       "has_news": false,
-                      "id": 1273,
+                      "id": 1288,
                       "level": "heard",
-                      "name": "Anouk Carr",
+                      "name": "Hector Tallis",
                       "role_key": "occupation-party_chair",
                       "rumoured": false,
                       "tier": "principal"
@@ -1039,7 +1028,7 @@
               {
                 "args": {
                   "seat_key": "rival-seat-ward",
-                  "ward": "5"
+                  "ward": "1"
                 },
                 "believed": true,
                 "confidence": "one_says",
@@ -1053,13 +1042,13 @@
                 "person": null,
                 "post": {
                   "at": {
-                    "id": 8,
+                    "id": 6,
                     "kind": "municipality",
-                    "name": "Mireenwick",
+                    "name": "Vellenbridge",
                     "name_key": "jurisdiction-municipality",
                     "tier": "local"
                   },
-                  "constituency_number": 5,
+                  "constituency_number": 1,
                   "id": "council",
                   "kind": "seat",
                   "label_key": "body-council",
@@ -1069,7 +1058,7 @@
                 "sources": [
                   {
                     "args": {
-                      "person": "Hana Kaderson",
+                      "person": "Keir Goldley",
                       "topic": "topic.who_runs"
                     },
                     "closeness": "far",
@@ -1087,9 +1076,9 @@
                       "can_talk": false,
                       "elder": false,
                       "has_news": false,
-                      "id": 1274,
+                      "id": 1289,
                       "level": "heard",
-                      "name": "Hana Kaderson",
+                      "name": "Keir Goldley",
                       "role_key": "occupation-diner_owner",
                       "rumoured": false,
                       "tier": "named"
@@ -1104,7 +1093,7 @@
           "history": [
             {
               "args": {
-                "person": "Anouk Carr",
+                "person": "Hector Tallis",
                 "topic": "topic.who_runs"
               },
               "exchange": null,
@@ -1119,7 +1108,7 @@
             },
             {
               "args": {
-                "person": "Anouk Carr",
+                "person": "Hector Tallis",
                 "topic": "topic.who_runs"
               },
               "exchange": null,
@@ -1138,7 +1127,7 @@
           "new_this_turn": true,
           "stale": false,
           "subject": {
-            "town": 8,
+            "town": 6,
             "type": "rival_plans"
           },
           "title_key": "notebook-rival-plans"
@@ -1150,9 +1139,9 @@
       "entries": [
         {
           "args": {
-            "band_key": "support-band-popular",
+            "band_key": "support-band-divisive",
             "policy_key": "policy-affordable-housing",
-            "support": "20"
+            "support": "0"
           },
           "as_of": null,
           "history": [
@@ -1194,7 +1183,7 @@
               "template": "policy.affordable_housing",
               "type": "template"
             },
-            "town": 8,
+            "town": 6,
             "type": "policy_support"
           },
           "title_key": "notebook-policy-support"
@@ -1245,16 +1234,16 @@
               "template": "policy.hardship_fund",
               "type": "template"
             },
-            "town": 8,
+            "town": 6,
             "type": "policy_support"
           },
           "title_key": "notebook-policy-support"
         },
         {
           "args": {
-            "band_key": "support-band-popular",
+            "band_key": "support-band-divisive",
             "policy_key": "policy-parks",
-            "support": "20"
+            "support": "0"
           },
           "as_of": null,
           "history": [
@@ -1296,7 +1285,7 @@
               "template": "policy.parks",
               "type": "template"
             },
-            "town": 8,
+            "town": 6,
             "type": "policy_support"
           },
           "title_key": "notebook-policy-support"
@@ -1305,7 +1294,7 @@
           "args": {
             "band_key": "support-band-divisive",
             "policy_key": "policy-police",
-            "support": "-0"
+            "support": "-10"
           },
           "as_of": null,
           "history": [
@@ -1347,7 +1336,7 @@
               "template": "policy.police_staffing",
               "type": "template"
             },
-            "town": 8,
+            "town": 6,
             "type": "policy_support"
           },
           "title_key": "notebook-policy-support"
@@ -1356,7 +1345,7 @@
           "args": {
             "band_key": "support-band-divisive",
             "policy_key": "policy-property-tax",
-            "support": "10"
+            "support": "-10"
           },
           "as_of": null,
           "history": [
@@ -1398,7 +1387,7 @@
               "template": "policy.property_tax",
               "type": "template"
             },
-            "town": 8,
+            "town": 6,
             "type": "policy_support"
           },
           "title_key": "notebook-policy-support"
@@ -1407,7 +1396,7 @@
           "args": {
             "band_key": "support-band-divisive",
             "policy_key": "policy-small-business",
-            "support": "-10"
+            "support": "-0"
           },
           "as_of": null,
           "history": [
@@ -1449,16 +1438,16 @@
               "template": "policy.small_business_grants",
               "type": "template"
             },
-            "town": 8,
+            "town": 6,
             "type": "policy_support"
           },
           "title_key": "notebook-policy-support"
         },
         {
           "args": {
-            "band_key": "support-band-popular",
+            "band_key": "support-band-divisive",
             "policy_key": "policy-street-repairs",
-            "support": "20"
+            "support": "-10"
           },
           "as_of": null,
           "history": [
@@ -1500,7 +1489,7 @@
               "template": "policy.street_repairs",
               "type": "template"
             },
-            "town": 8,
+            "town": 6,
             "type": "policy_support"
           },
           "title_key": "notebook-policy-support"
@@ -1509,7 +1498,7 @@
           "args": {
             "band_key": "support-band-divisive",
             "policy_key": "policy-transit",
-            "support": "10"
+            "support": "-0"
           },
           "as_of": null,
           "history": [
@@ -1551,7 +1540,7 @@
               "template": "policy.transit_frequency",
               "type": "template"
             },
-            "town": 8,
+            "town": 6,
             "type": "policy_support"
           },
           "title_key": "notebook-policy-support"
@@ -1560,7 +1549,7 @@
           "args": {
             "band_key": "support-band-divisive",
             "policy_key": "policy-upzoning",
-            "support": "10"
+            "support": "-0"
           },
           "as_of": null,
           "history": [
@@ -1602,7 +1591,7 @@
               "template": "policy.upzoning",
               "type": "template"
             },
-            "town": 8,
+            "town": 6,
             "type": "policy_support"
           },
           "title_key": "notebook-policy-support"
@@ -1611,5 +1600,5 @@
       "key": "support"
     }
   ],
-  "zone": "Mireenwick"
+  "zone": "Vellenbridge"
 }

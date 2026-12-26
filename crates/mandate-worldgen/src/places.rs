@@ -76,9 +76,8 @@ pub fn plan(rng: &mut SimRng, c: &Ctx<'_>) -> Vec<PlacePlan> {
     if c.geo.fertility > 0.45 && !big {
         add(K::Farm, A::Rural, String::new());
     }
-    if c.geo.minerals > 0.45 {
-        add(K::Mine, A::Rural, String::new());
-    }
+    // What the ground gives (a mine, a quarry, an oil field) depends on the
+    // town's industries: `economy::plants::found_works` founds it (DEC-119).
     if c.geo.timber > 0.5 {
         add(K::Mill, A::Rural, String::new());
     }
@@ -102,8 +101,8 @@ pub fn plan(rng: &mut SimRng, c: &Ctx<'_>) -> Vec<PlacePlan> {
 }
 
 /// The kind of district a works of this kind stands in (as `plan` puts the
-/// first): a factory in the industrial district, a mine, mill or farm in
-/// the countryside. `None` for every other kind, the port among them (a
+/// first): a factory in the industrial district; a mill, a farm and a works
+/// that digs or drills in the countryside. `None` for every other kind, the port among them (a
 /// town has one harbour): worldgen opens no second one (DEC-110 I2). The
 /// engine's rule, which a works opened on a new plot in a run reads too (I3).
 pub fn works_area(kind: PlaceKind) -> Option<NeighborhoodKind> {

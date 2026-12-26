@@ -48,6 +48,30 @@ describe("the scene's screen", () => {
     expect(c.begin).toHaveBeenCalled();
   });
 
+  it("a press on 'Take your place' while the game is still saving is kept, and turns up once", async () => {
+    const real = useScene.getInitialState().begin;
+    const v = load("open");
+    setup(v);
+    const command = vi.fn(() => Promise.resolve(null));
+    act(() => {
+      useGame.setState({ command, busy: true });
+      useScene.setState({ begin: real, refresh: () => Promise.resolve() });
+    });
+    const begin = screen.getByTestId("scene-begin");
+    expect(begin.getAttribute("aria-disabled")).toBeNull();
+    fireEvent.click(begin);
+    fireEvent.click(begin);
+    await act(() => Promise.resolve());
+    expect(command).not.toHaveBeenCalled();
+    await act(async () => {
+      useGame.setState({ busy: false });
+      await Promise.resolve();
+    });
+    expect(command).toHaveBeenCalledTimes(1);
+    const sent = JSON.stringify(command.mock.calls[0]);
+    expect(sent).toContain('"type":"begin"');
+  });
+
   it("a crowd shows the faces in the room; an interview, two people across a desk (EXCHANGE_SCENES §17)", () => {
     const v = load("round");
     expect(v.layout).toBe("crowd");

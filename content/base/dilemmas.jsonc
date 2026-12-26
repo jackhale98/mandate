@@ -964,7 +964,7 @@
             { "type": "opinion", "role": "doctor", "delta": 3 } ] },
       ],
     },
-    // An open proposal for inspectors at the mine.
+    // An open proposal for inspectors at the mine or the quarry.
     {
       "id": "dilemma.mine_inspectors", "category": "significant", "themes": ["local_life"],
       "title_key": "dilemma-mine-inspectors", "situation_key": "dilemma-mine-inspectors-situation",

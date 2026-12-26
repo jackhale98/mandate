@@ -306,6 +306,22 @@ fn story_lines_name_their_events() {
     }
 }
 
+/// The full names of everyone the player has not heard of.
+fn strangers(e: &Engine) -> std::collections::BTreeSet<String> {
+    use mandate_sim::player::knowledge::{Level, Subject, knows};
+    let st = e.state();
+    let me = mandate_sim::characters::player_character(st);
+    st.politics
+        .characters
+        .people
+        .iter()
+        .filter(|c| Some(c.id) != me)
+        .filter(|c| knows(st, &Subject::Person { person: c.id }) < Level::Heard)
+        .filter_map(|c| mandate_sim::characters::profile(&st.politics, &st.world, c.id))
+        .map(|p| p.full_name())
+        .collect()
+}
+
 /// An ask dropped from those kept still reads in full in a chain: the
 /// asks domain keeps its text while the log keeps its events, and prunes
 /// it with them.
@@ -314,12 +330,6 @@ fn an_old_ask_still_explains_itself() {
     // Keep two ended asks rather than sixty, so a short game drops some.
     let mut c = (*content()).clone();
     c.ask_params.history = 2;
-    // Seed 50 until power shapes (2026-12-10): its world moved. Of seeds 50
-    // to 55, 52 holds; 51 and 53 fail on the base too (an ended ask's
-    // event loses a cast member's name: a follow-up, not this test's).
-    // The housing fix and the street repairs law (2026-12-22) moved the
-    // worlds and 52 meets that same lost name (the asker's); 58 is the first after it that holds.
-    // 58 until the balance pass of 2026-12-23 (the same lost name); 59 is the next, and holds.
     let mut e = generate(&WorldConfig::new(59, WorldSize::Small), Arc::new(c)).unwrap();
     // Each ask event's arguments while its ask is still kept.
     let mut seen: BTreeMap<u32, BTreeMap<String, String>> = BTreeMap::new();
@@ -345,11 +355,24 @@ fn an_old_ask_still_explains_itself() {
             } else if let Some(before) = seen.get(&ev.id.0) {
                 assert!(st.asks.past(mandate_sim::asks::AskId(ask)).is_some());
                 assert_eq!(&args, before, "ask {ask}'s event {}", ev.id.0);
-                // In a chain too.
+                // In a chain too, where the name of someone the player has
+                // not heard of is left empty (DEC-091) and nothing else is.
                 let v = why_view(&e, ev.id.0, None).unwrap();
                 let mut chain_args = v.chain[0].args.clone();
                 chain_args.remove("days");
-                assert_eq!(&chain_args, before);
+                let unheard = strangers(&e);
+                let gated: BTreeMap<String, String> = before
+                    .iter()
+                    .map(|(k, value)| {
+                        let shown = if unheard.contains(value) {
+                            String::new()
+                        } else {
+                            value.clone()
+                        };
+                        (k.clone(), shown)
+                    })
+                    .collect();
+                assert_eq!(chain_args, gated);
                 checked += 1;
             }
         }

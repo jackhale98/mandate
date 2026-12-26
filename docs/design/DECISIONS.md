@@ -125,6 +125,7 @@ Accepted decisions are not changed silently. Revisions get a new entry that supe
 | [DEC-116](decisions/DEC-116.md) | Housing by neighbourhood: stock, pipeline and vacancy kept per neighbourhood (the town's their sums), rent the town's; a law's `area` builds there; movers settle where homes stand empty | Accepted |
 | [DEC-117](decisions/DEC-117.md) | Power shapes: how power is held in a town varies by run (a patron, in the open, two camps, a family, the paper's owner, nobody), as data from the town's character; built with fallible answers | Accepted |
 | [DEC-118](decisions/DEC-118.md) | One save format until launch: no upgrade steps; an older save is refused by its number, and the title screen says so | Accepted |
+| [DEC-119](decisions/DEC-119.md) | Rarer mines: a town on rich ground begins with a mine, a quarry or an oil field, as its industries are | Accepted |
 
 ---
 

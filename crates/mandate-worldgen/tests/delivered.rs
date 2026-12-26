@@ -232,12 +232,13 @@ fn a_repairs_law_costs_what_it_buys() {
 /// five years, by the median town. The building it pays for used to hire
 /// so many that incomes, households and rents rose before a home was
 /// finished (`housing.law_building`). `audit gate` holds the same on
-/// every world.
+/// every world. Ten towns: most see no change at three years, so in five the
+/// median is as often a hair above nothing as below it.
 #[test]
 fn a_housing_program_does_not_raise_rents() {
     let rent = |e: &Engine| e.state().economy.munis[home(e) as usize].housing.rent;
     let mut change = [Vec::new(), Vec::new()];
-    for seed in 11..=15 {
+    for seed in 11..=20 {
         let mut without = world(seed);
         let mut with = world(seed);
         enact(&mut with, "policy.affordable_housing");

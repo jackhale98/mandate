@@ -295,7 +295,7 @@ describe("layout v2 (round 4)", () => {
 
   it("draws the layout v2 props from the pack, not the placeholder", () => {
     const art = new PixelkitArt(pack, { createCanvas: stubCanvasFactory(newLog()) });
-    for (const k of ["headframe", "spoil_heap", "reeds", "stepping_stones", "stall"]) {
+    for (const k of ["headframe", "spoil_heap", "stone_crane", "quarry_face", "oil_derrick", "oil_tank", "reeds", "stepping_stones", "stall"]) {
       const list = pack.props[k] ?? [];
       expect(list.length).toBeGreaterThan(0);
       for (let v = 0; v < list.length + 2; v++) expect(art.prop(k, v).albedo.w).toBe(list[v % list.length]?.albedo.w);

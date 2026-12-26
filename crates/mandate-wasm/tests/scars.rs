@@ -20,7 +20,10 @@ use mandate_sim::environment::{DeferredHazard, HazardKind};
 use mandate_sim::world::{Area, NeighborhoodId};
 use mandate_testkit::{self as kit, Policy, no_arcs, only, world};
 
-const SEED: u64 = 4;
+/// A world whose home town can sink (tests/seeds.json).
+fn seed() -> u64 {
+    mandate_seeds::seed("home_over_old_workings")
+}
 const TURNS: u32 = 40;
 
 /// The sinkhole's arc alone, and the ground giving way only where a test
@@ -141,7 +144,7 @@ fn the_cue_table_names_every_stage_of_the_sinkhole() {
 #[test]
 fn the_hole_shows_on_its_spot_from_the_night_the_street_drops() {
     let c = only(&[SINKHOLE_ARC]);
-    let mut e = world(&c, SEED);
+    let mut e = world(&c, seed());
     assert!(
         hoods(&e).iter().all(|h| h.scar.is_none()),
         "no scar before the ground gives way"
@@ -192,7 +195,7 @@ fn the_hole_shows_on_its_spot_from_the_night_the_street_drops() {
 fn the_cue_follows_the_story_to_its_exit_and_clears_with_the_repairs() {
     let c = sinkhole_only();
     let start = |c: &std::sync::Arc<mandate_content::ContentBundle>| {
-        let mut e = world(c, SEED);
+        let mut e = world(c, seed());
         plant_sinkhole(&mut e);
         kit::raised(&mut e, SINKHOLE_ARC);
         e
@@ -232,7 +235,7 @@ fn a_filled_street_shows_works_then_a_patch_for_good() {
     // The fill, chosen at the turn by whoever answers the dilemma with
     // `fill`: play the run to its climax and answer it so.
     let c = sinkhole_only();
-    let mut e = world(&c, SEED);
+    let mut e = world(&c, seed());
     plant_sinkhole(&mut e);
     kit::raised(&mut e, SINKHOLE_ARC);
     let at = district(&e);
@@ -299,7 +302,7 @@ fn a_filled_street_shows_works_then_a_patch_for_good() {
 fn a_sinkhole_with_no_story_shows_while_its_damage_lasts() {
     // No arcs: nobody tells the story, and the hole still shows.
     let c = no_arcs();
-    let mut e = world(&c, SEED);
+    let mut e = world(&c, seed());
     plant_sinkhole(&mut e);
     let mut at = None;
     for _ in 0..4 {

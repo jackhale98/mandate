@@ -1,20 +1,19 @@
 {
-  "id": 97,
-  "name": "Ursel Galloway",
+  "id": 96,
+  "name": "Cosmo Thatch",
   "role_key": "occupation-teacher",
   "ward_number": null,
   "party": 1,
   "tier": "named",
-  "age": 72,
-  "home_neighborhood": "Lowerwood",
+  "age": 75,
+  "home_neighborhood": "Castlelands",
   "place": null,
   "personality": [
-    "personality-ambition-high",
-    "personality-boldness-high",
+    "personality-integrity-high",
+    "personality-warmth-high",
     "personality-loyalty-high"
   ],
   "traits": [
-    "trait-reformer",
     "trait-charmer"
   ],
   "expertise_key": "issue-social_liberalism",
@@ -23,8 +22,20 @@
   "familiar_key": null,
   "bonds": [],
   "owes_you": 0,
-  "you_owe": 0,
-  "favours": [],
+  "you_owe": 1,
+  "favours": [
+    {
+      "you_owe": true,
+      "count": 1,
+      "context_key": "favour-broker",
+      "subject": {
+        "key": "policy-street-repairs",
+        "n": null,
+        "post": null
+      },
+      "since_year": 2017
+    }
+  ],
   "memories": [],
   "is_player": false,
   "is_rival": false,
@@ -33,50 +44,34 @@
   "favours_with_others": [
     {
       "counterpart": {
-        "id": 96,
+        "id": 97,
         "ambient_slot": null,
-        "name": "Cosmo Thatch",
-        "role_key": "role-councillor",
+        "name": "Ursel Galloway",
+        "role_key": "occupation-teacher",
         "elder": true,
-        "tier": "principal",
+        "tier": "named",
         "level": "known",
         "rumoured": false,
         "can_talk": false,
         "has_news": false
       },
-      "they_owe": true,
-      "count": 2
-    },
-    {
-      "counterpart": {
-        "id": 98,
-        "ambient_slot": null,
-        "name": "",
-        "role_key": "occupation-shopkeeper",
-        "elder": false,
-        "tier": "named",
-        "level": "unknown",
-        "rumoured": false,
-        "can_talk": false,
-        "has_news": false
-      },
-      "they_owe": true,
+      "they_owe": false,
       "count": 1
     },
     {
       "counterpart": {
-        "id": 101,
+        "id": 362,
         "ambient_slot": null,
-        "name": "Ysolde Whitley",
+        "name": "Lena Tull",
         "role_key": "role-councillor",
-        "elder": true,
+        "elder": false,
         "tier": "principal",
         "level": "known",
         "rumoured": false,
         "can_talk": false,
         "has_news": false
       },
-      "they_owe": true,
+      "they_owe": false,
       "count": 1
     },
     {
@@ -93,7 +88,39 @@
         "has_news": false
       },
       "they_owe": true,
-      "count": 2
+      "count": 1
+    },
+    {
+      "counterpart": {
+        "id": 868,
+        "ambient_slot": null,
+        "name": "Enzo Gold",
+        "role_key": "role-councillor",
+        "elder": true,
+        "tier": "principal",
+        "level": "known",
+        "rumoured": false,
+        "can_talk": false,
+        "has_news": false
+      },
+      "they_owe": false,
+      "count": 1
+    },
+    {
+      "counterpart": {
+        "id": 1228,
+        "ambient_slot": null,
+        "name": "Rolf Gold",
+        "role_key": "role-councillor",
+        "elder": false,
+        "tier": "principal",
+        "level": "known",
+        "rumoured": false,
+        "can_talk": false,
+        "has_news": false
+      },
+      "they_owe": false,
+      "count": 1
     }
   ],
   "knowledge": {
@@ -113,11 +140,11 @@
         "name": "Pellmoor",
         "name_key": "jurisdiction-municipality"
       },
-      "constituency_number": 2,
+      "constituency_number": 1,
       "label_key": "body-council",
       "role_key": "role-councillor"
     },
-    "years_in_office": 24,
+    "years_in_office": 28,
     "ended": {
       "day_number": 737606,
       "year": 2020,

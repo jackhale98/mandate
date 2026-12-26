@@ -575,7 +575,7 @@ function Scene({ v }: { v: ArcSceneView }) {
           <ul className="dlg-choices" ref={listRef} onKeyDown={onListKey}>
             {v.phase === "open" && (
               <li className="dlg-item dlg-item-go">
-                <button type="button" className="dlg-choice" data-choice="begin" aria-disabled={!v.available || busy || undefined} onClick={() => v.available && !busy && void begin()} data-testid="scene-begin">
+                <button type="button" className="dlg-choice" data-choice="begin" aria-disabled={!v.available || undefined} onClick={() => v.available && void begin()} data-testid="scene-begin">
                   <span className="dlg-choice-label">{tr.t("ui-scene-begin", { place: v.place ? placeName(tr, v.place) : "" })}</span>
                   <span className="dlg-tag">{tr.t(v.halves <= 1 ? "ui-verb-cost-half" : "ui-verb-cost-slot")}</span>
                 </button>

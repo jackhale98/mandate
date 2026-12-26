@@ -1,42 +1,42 @@
 {
-  "arc": 3,
+  "arc": 5,
   "beat": "showdown.debate",
   "phase": "open",
   "layout": "crowd",
   "title": {
     "key": "exchange-debate-title",
     "args": {
-      "ally": "Rosa Novak",
+      "ally": "Jalen Larker",
       "ally_cast": "yes",
       "ally_role_key": "occupation-party_chair",
-      "backer": "Nico Bracken",
+      "backer": "Jalen Flintwell",
       "backer_cast": "yes",
       "backer_role_key": "occupation-union_steward",
-      "chair": "Pia Zeller",
+      "chair": "Rhea Everer",
       "chair_cast": "yes",
       "chair_role_key": "occupation-editor",
       "chamber_key": "talk-body-council",
-      "clock_day": "18",
+      "clock_day": "25",
       "clock_month_key": "month-10",
       "day": "20",
-      "hall": "Foundryrow",
+      "hall": "Hill Green",
       "month_key": "month-9",
       "nation_chamber_key": "talk-body-house",
       "nation_office_key": "talk-office-president",
       "office_key": "talk-office-mayor",
-      "other": "Agnes Warefield",
-      "paper": "The Taligate Gazette",
+      "other": "Jalen Wren",
+      "paper": "The Dunford Chronicle",
       "paper_cast": "yes",
-      "place": "Taligate",
-      "player": "Zia Thorneley",
-      "region": "Meromere",
+      "place": "Dunford",
+      "player": "Agnes Flintby",
+      "region": "Iverland",
       "region_chamber_key": "talk-body-regional-assembly",
       "region_office_key": "talk-office-governor",
-      "rival": "Agnes Warefield",
+      "rival": "Jalen Wren",
       "rival_role_key": "role-candidate",
-      "second": "Nico Bracken",
-      "town": "Taligate",
-      "ward": "Oldgate",
+      "second": "Jalen Flintwell",
+      "town": "Dunford",
+      "ward": "Hill Green",
       "ward_cast": "yes",
       "weeks": "2",
       "year": "2020"
@@ -45,37 +45,37 @@
   "offer": {
     "key": "exchange-debate-offer",
     "args": {
-      "ally": "Rosa Novak",
+      "ally": "Jalen Larker",
       "ally_cast": "yes",
       "ally_role_key": "occupation-party_chair",
-      "backer": "Nico Bracken",
+      "backer": "Jalen Flintwell",
       "backer_cast": "yes",
       "backer_role_key": "occupation-union_steward",
-      "chair": "Pia Zeller",
+      "chair": "Rhea Everer",
       "chair_cast": "yes",
       "chair_role_key": "occupation-editor",
       "chamber_key": "talk-body-council",
-      "clock_day": "18",
+      "clock_day": "25",
       "clock_month_key": "month-10",
       "day": "20",
-      "hall": "Foundryrow",
+      "hall": "Hill Green",
       "month_key": "month-9",
       "nation_chamber_key": "talk-body-house",
       "nation_office_key": "talk-office-president",
       "office_key": "talk-office-mayor",
-      "other": "Agnes Warefield",
-      "paper": "The Taligate Gazette",
+      "other": "Jalen Wren",
+      "paper": "The Dunford Chronicle",
       "paper_cast": "yes",
-      "place": "Taligate",
-      "player": "Zia Thorneley",
-      "region": "Meromere",
+      "place": "Dunford",
+      "player": "Agnes Flintby",
+      "region": "Iverland",
       "region_chamber_key": "talk-body-regional-assembly",
       "region_office_key": "talk-office-governor",
-      "rival": "Agnes Warefield",
+      "rival": "Jalen Wren",
       "rival_role_key": "role-candidate",
-      "second": "Nico Bracken",
-      "town": "Taligate",
-      "ward": "Oldgate",
+      "second": "Jalen Flintwell",
+      "town": "Dunford",
+      "ward": "Hill Green",
       "ward_cast": "yes",
       "weeks": "2",
       "year": "2020"
@@ -84,74 +84,74 @@
   "opening": {
     "key": "exchange-debate-open",
     "args": {
-      "ally": "Rosa Novak",
+      "ally": "Jalen Larker",
       "ally_cast": "yes",
       "ally_role_key": "occupation-party_chair",
-      "backer": "Nico Bracken",
+      "backer": "Jalen Flintwell",
       "backer_cast": "yes",
       "backer_role_key": "occupation-union_steward",
-      "chair": "Pia Zeller",
+      "chair": "Rhea Everer",
       "chair_cast": "yes",
       "chair_role_key": "occupation-editor",
       "chamber_key": "talk-body-council",
-      "clock_day": "18",
+      "clock_day": "25",
       "clock_month_key": "month-10",
       "day": "20",
-      "hall": "Foundryrow",
+      "hall": "Hill Green",
       "month_key": "month-9",
       "nation_chamber_key": "talk-body-house",
       "nation_office_key": "talk-office-president",
       "office_key": "talk-office-mayor",
-      "other": "Agnes Warefield",
-      "paper": "The Taligate Gazette",
+      "other": "Jalen Wren",
+      "paper": "The Dunford Chronicle",
       "paper_cast": "yes",
-      "place": "Taligate",
-      "player": "Zia Thorneley",
-      "region": "Meromere",
+      "place": "Dunford",
+      "player": "Agnes Flintby",
+      "region": "Iverland",
       "region_chamber_key": "talk-body-regional-assembly",
       "region_office_key": "talk-office-governor",
-      "rival": "Agnes Warefield",
+      "rival": "Jalen Wren",
       "rival_role_key": "role-candidate",
-      "second": "Nico Bracken",
-      "town": "Taligate",
-      "ward": "Oldgate",
+      "second": "Jalen Flintwell",
+      "town": "Dunford",
+      "ward": "Hill Green",
       "ward_cast": "yes",
       "weeks": "2",
       "year": "2020"
     }
   },
   "args": {
-    "ally": "Rosa Novak",
+    "ally": "Jalen Larker",
     "ally_cast": "yes",
     "ally_role_key": "occupation-party_chair",
-    "backer": "Nico Bracken",
+    "backer": "Jalen Flintwell",
     "backer_cast": "yes",
     "backer_role_key": "occupation-union_steward",
-    "chair": "Pia Zeller",
+    "chair": "Rhea Everer",
     "chair_cast": "yes",
     "chair_role_key": "occupation-editor",
     "chamber_key": "talk-body-council",
-    "clock_day": "18",
+    "clock_day": "25",
     "clock_month_key": "month-10",
     "day": "20",
-    "hall": "Foundryrow",
+    "hall": "Hill Green",
     "month_key": "month-9",
     "nation_chamber_key": "talk-body-house",
     "nation_office_key": "talk-office-president",
     "office_key": "talk-office-mayor",
-    "other": "Agnes Warefield",
-    "paper": "The Taligate Gazette",
+    "other": "Jalen Wren",
+    "paper": "The Dunford Chronicle",
     "paper_cast": "yes",
-    "place": "Taligate",
-    "player": "Zia Thorneley",
-    "region": "Meromere",
+    "place": "Dunford",
+    "player": "Agnes Flintby",
+    "region": "Iverland",
     "region_chamber_key": "talk-body-regional-assembly",
     "region_office_key": "talk-office-governor",
-    "rival": "Agnes Warefield",
+    "rival": "Jalen Wren",
     "rival_role_key": "role-candidate",
-    "second": "Nico Bracken",
-    "town": "Taligate",
-    "ward": "Oldgate",
+    "second": "Jalen Flintwell",
+    "town": "Dunford",
+    "ward": "Hill Green",
     "ward_cast": "yes",
     "weeks": "2",
     "year": "2020"
@@ -159,26 +159,26 @@
   "place": {
     "location": {
       "type": "place",
-      "place": 121
+      "place": 135
     },
     "kind_key": "community_centre",
     "name": "",
-    "neighborhood": 89,
-    "neighborhood_name": "Foundryrow"
+    "neighborhood": 99,
+    "neighborhood_name": "Hill Green"
   },
   "route": {
     "action": "visit",
     "late_night": false,
-    "neighborhood": 89,
+    "neighborhood": 99,
     "to": {
       "location": {
         "type": "place",
-        "place": 121
+        "place": 135
       },
       "kind_key": "community_centre",
       "name": "",
-      "neighborhood": 89,
-      "neighborhood_name": "Foundryrow"
+      "neighborhood": 99,
+      "neighborhood_name": "Hill Green"
     },
     "here": false
   },
@@ -186,16 +186,16 @@
   "available": true,
   "blocked_key": null,
   "before": {
-    "day_number": 737590,
+    "day_number": 737597,
     "year": 2020,
     "month": 10,
-    "day": 18
+    "day": 25
   },
-  "days_left": 9,
+  "days_left": 16,
   "other": {
-    "id": 344,
+    "id": 348,
     "ambient_slot": null,
-    "name": "Agnes Warefield",
+    "name": "Jalen Wren",
     "role_key": "role-candidate",
     "elder": false,
     "tier": "principal",
@@ -205,11 +205,11 @@
     "has_news": true
   },
   "chair": {
-    "id": 1266,
+    "id": 1411,
     "ambient_slot": null,
-    "name": "Pia Zeller",
+    "name": "Rhea Everer",
     "role_key": "occupation-editor",
-    "elder": false,
+    "elder": true,
     "tier": "principal",
     "level": "unknown",
     "rumoured": false,
@@ -217,9 +217,9 @@
     "has_news": true
   },
   "second": {
-    "id": 1268,
+    "id": 1413,
     "ambient_slot": null,
-    "name": "Nico Bracken",
+    "name": "Jalen Flintwell",
     "role_key": "occupation-union_steward",
     "elder": false,
     "tier": "principal",
@@ -230,12 +230,12 @@
   },
   "groups": [
     {
-      "key": "hood.93.c0",
+      "key": "hood.102.c0",
       "label": {
         "key": "exchange-group-class",
         "args": {
           "class_key": "exchange-class-0",
-          "name": "Queenstown"
+          "name": "Harbour Green"
         }
       },
       "short": {
@@ -243,10 +243,10 @@
         "args": {}
       },
       "person": null,
-      "size": 3,
+      "size": 2,
       "lean": {
         "step": 0,
-        "points": 2,
+        "points": 3,
         "key": "exchange-lean-even"
       },
       "lean_key": "exchange-lean-even",
@@ -254,12 +254,12 @@
       "moved_points": null
     },
     {
-      "key": "hood.93.c1",
+      "key": "hood.102.c1",
       "label": {
         "key": "exchange-group-class",
         "args": {
           "class_key": "exchange-class-1",
-          "name": "Queenstown"
+          "name": "Harbour Green"
         }
       },
       "short": {
@@ -270,7 +270,7 @@
       "size": 3,
       "lean": {
         "step": 0,
-        "points": 4,
+        "points": 3,
         "key": "exchange-lean-even"
       },
       "lean_key": "exchange-lean-even",
@@ -278,12 +278,12 @@
       "moved_points": null
     },
     {
-      "key": "hood.93.c2",
+      "key": "hood.102.c2",
       "label": {
         "key": "exchange-group-class",
         "args": {
           "class_key": "exchange-class-2",
-          "name": "Queenstown"
+          "name": "Harbour Green"
         }
       },
       "short": {
@@ -291,10 +291,10 @@
         "args": {}
       },
       "person": null,
-      "size": 2,
+      "size": 3,
       "lean": {
         "step": 0,
-        "points": 4,
+        "points": 3,
         "key": "exchange-lean-even"
       },
       "lean_key": "exchange-lean-even",
@@ -304,21 +304,9 @@
   ],
   "room": [
     {
-      "id": 1265,
+      "id": 1900,
       "ambient_slot": null,
-      "name": "Olek Oak",
-      "role_key": "occupation-organiser",
-      "elder": false,
-      "tier": "named",
-      "level": "heard",
-      "rumoured": false,
-      "can_talk": false,
-      "has_news": false
-    },
-    {
-      "id": 1744,
-      "ambient_slot": null,
-      "name": "Milo Sedge",
+      "name": "Dorian Dorne",
       "role_key": "occupation-resident",
       "elder": false,
       "tier": "named",
@@ -328,9 +316,9 @@
       "has_news": false
     },
     {
-      "id": 1745,
+      "id": 1901,
       "ambient_slot": null,
-      "name": "Sofi Garrower",
+      "name": "Perrin Langfield",
       "role_key": "occupation-retiree",
       "elder": true,
       "tier": "named",

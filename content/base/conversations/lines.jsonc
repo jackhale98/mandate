@@ -1595,7 +1595,7 @@
                 { "type": "opinion", "slot": "speaker", "min": -15 } ] },
     { "id": "line.about.place.works", "priority": 1, "part": "substance", "topic": "topic.about", "weight": 3,
       "key": "talk-about-place-works",
-      "when": [ { "type": "about", "kinds": ["place"], "places": ["factory", "mill", "mine"], "workplace": false },
+      "when": [ { "type": "about", "kinds": ["place"], "places": ["factory", "mill", "mine", "quarry", "oil_field"], "workplace": false },
                 { "type": "opinion", "slot": "speaker", "min": -15 } ] },
     { "id": "line.about.place.port", "priority": 1, "part": "substance", "topic": "topic.about", "weight": 3,
       "key": "talk-about-place-port",

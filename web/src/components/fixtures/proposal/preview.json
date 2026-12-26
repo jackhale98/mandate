@@ -1,7 +1,7 @@
 {
   "available": true,
-  "budget_share": 0.0009977252995130236,
-  "est_annual_cost": 412702.94810112444,
+  "budget_share": 0.000978505078672537,
+  "est_annual_cost": 422200.08546119125,
   "family": {
     "axes": [
       {
@@ -11,10 +11,10 @@
         "options": [
           {
             "available": true,
-            "budget_share": 0.0009977252995130236,
+            "budget_share": 0.000978505078672537,
             "chosen": true,
             "desc_key": "opt-wage-everyone-desc",
-            "est_annual_cost": 412702.94810112444,
+            "est_annual_cost": 422200.08546119125,
             "id": "everyone",
             "impact": {
               "at": {
@@ -27,7 +27,7 @@
               "claims": [],
               "cost": {
                 "borrowed_pct": 0,
-                "budget_pct": 0.099,
+                "budget_pct": 0.097,
                 "funded_first_pct": 0,
                 "funded_later_pct": 100,
                 "key": "impact-cost",
@@ -40,12 +40,12 @@
                   "gap_key": "impact-room-gap",
                   "key": "impact-room-none",
                   "later_pct": 100,
-                  "needs": 412702.94810112444,
+                  "needs": 422200.08546119125,
                   "paid_by": "rates",
                   "room": 0.0,
-                  "unfunded": 412702.94810112444
+                  "unfunded": 422200.08546119125
                 },
-                "yearly": 412702.94810112444
+                "yearly": 422200.08546119125
               },
               "groups": [],
               "horizon_key": "impact-horizon-y1",
@@ -272,7 +272,7 @@
                   "in_time": false,
                   "key": "impact-jobs-down",
                   "lead": false,
-                  "lo": 610.0,
+                  "lo": 620.0,
                   "outcome": "jobs",
                   "tradeoff": true,
                   "unit": "count"
@@ -644,10 +644,10 @@
           },
           {
             "available": true,
-            "budget_share": 0.0039909011980520945,
+            "budget_share": 0.003914020314690148,
             "chosen": false,
             "desc_key": "opt-wage-council-desc",
-            "est_annual_cost": 1650811.7924044977,
+            "est_annual_cost": 1688800.341844765,
             "id": "council",
             "impact": {
               "at": {
@@ -673,12 +673,12 @@
                   "gap_key": "impact-room-gap",
                   "key": "impact-room-none",
                   "later_pct": 100,
-                  "needs": 1650811.7924044977,
+                  "needs": 1688800.341844765,
                   "paid_by": "rates",
                   "room": 0.0,
-                  "unfunded": 1650811.7924044977
+                  "unfunded": 1688800.341844765
                 },
-                "yearly": 1650811.7924044977
+                "yearly": 1688800.341844765
               },
               "groups": [],
               "horizon_key": "impact-horizon-y1",
@@ -1074,16 +1074,16 @@
                   "args": {
                     "group": "all"
                   },
-                  "direction": "down",
-                  "form": "words",
+                  "direction": "flat",
+                  "form": "lean-down",
                   "hi": null,
                   "horizon_months": 60,
                   "in_time": false,
-                  "key": "impact-jobs-down",
+                  "key": "impact-jobs-flat",
                   "lead": false,
                   "lo": null,
                   "outcome": "jobs",
-                  "tradeoff": true,
+                  "tradeoff": false,
                   "unit": "count"
                 },
                 {
@@ -1277,10 +1277,10 @@
         "options": [
           {
             "available": true,
-            "budget_share": 0.0009977252995130236,
+            "budget_share": 0.000978505078672537,
             "chosen": true,
             "desc_key": "opt-wage-at-once-desc",
-            "est_annual_cost": 412702.94810112444,
+            "est_annual_cost": 422200.08546119125,
             "id": "at_once",
             "impact": {
               "at": {
@@ -1293,7 +1293,7 @@
               "claims": [],
               "cost": {
                 "borrowed_pct": 0,
-                "budget_pct": 0.099,
+                "budget_pct": 0.097,
                 "funded_first_pct": 0,
                 "funded_later_pct": 100,
                 "key": "impact-cost",
@@ -1306,12 +1306,12 @@
                   "gap_key": "impact-room-gap",
                   "key": "impact-room-none",
                   "later_pct": 100,
-                  "needs": 412702.94810112444,
+                  "needs": 422200.08546119125,
                   "paid_by": "rates",
                   "room": 0.0,
-                  "unfunded": 412702.94810112444
+                  "unfunded": 422200.08546119125
                 },
-                "yearly": 412702.94810112444
+                "yearly": 422200.08546119125
               },
               "groups": [],
               "horizon_key": "impact-horizon-y1",
@@ -1538,7 +1538,7 @@
                   "in_time": false,
                   "key": "impact-jobs-down",
                   "lead": false,
-                  "lo": 610.0,
+                  "lo": 620.0,
                   "outcome": "jobs",
                   "tradeoff": true,
                   "unit": "count"
@@ -1910,10 +1910,10 @@
           },
           {
             "available": true,
-            "budget_share": 0.0009977252995130236,
+            "budget_share": 0.000978505078672537,
             "chosen": false,
             "desc_key": "opt-wage-phased-desc",
-            "est_annual_cost": 412702.94810112444,
+            "est_annual_cost": 422200.08546119125,
             "id": "phased",
             "impact": {
               "at": {
@@ -1926,7 +1926,7 @@
               "claims": [],
               "cost": {
                 "borrowed_pct": 0,
-                "budget_pct": 0.099,
+                "budget_pct": 0.097,
                 "funded_first_pct": 0,
                 "funded_later_pct": 100,
                 "key": "impact-cost",
@@ -1939,12 +1939,12 @@
                   "gap_key": "impact-room-gap",
                   "key": "impact-room-none",
                   "later_pct": 100,
-                  "needs": 412702.94810112444,
+                  "needs": 422200.08546119125,
                   "paid_by": "rates",
                   "room": 0.0,
-                  "unfunded": 412702.94810112444
+                  "unfunded": 422200.08546119125
                 },
-                "yearly": 412702.94810112444
+                "yearly": 422200.08546119125
               },
               "groups": [],
               "horizon_key": "impact-horizon-y1",
@@ -2171,7 +2171,7 @@
                   "in_time": false,
                   "key": "impact-jobs-down",
                   "lead": false,
-                  "lo": 610.0,
+                  "lo": 620.0,
                   "outcome": "jobs",
                   "tradeoff": true,
                   "unit": "count"
@@ -2561,8 +2561,8 @@
     ],
     "proposal": {
       "args": {
-        "business": "Teo Quint",
-        "union": "Sana Rasku"
+        "business": "Cora Farrow",
+        "union": "Bianca Loweley"
       },
       "at": {
         "id": 8,
@@ -2572,22 +2572,22 @@
         "tier": "local"
       },
       "bills": [
-        621
+        607
       ],
       "bindings": [
         {
           "kind": "person",
           "location": null,
-          "name": "Sana Rasku",
+          "name": "Bianca Loweley",
           "name_key": null,
           "person": {
             "ambient_slot": null,
             "can_talk": false,
             "elder": false,
             "has_news": true,
-            "id": 1301,
+            "id": 1310,
             "level": "unknown",
-            "name": "Sana Rasku",
+            "name": "Bianca Loweley",
             "role_key": "occupation-union_steward",
             "rumoured": false,
             "tier": "principal"
@@ -2597,16 +2597,16 @@
         {
           "kind": "person",
           "location": null,
-          "name": "Teo Quint",
+          "name": "Cora Farrow",
           "name_key": null,
           "person": {
             "ambient_slot": null,
             "can_talk": false,
             "elder": false,
-            "has_news": false,
-            "id": 1300,
+            "has_news": true,
+            "id": 1309,
             "level": "heard",
-            "name": "Teo Quint",
+            "name": "Cora Farrow",
             "role_key": "occupation-business_leader",
             "rumoured": false,
             "tier": "principal"
@@ -2618,7 +2618,7 @@
       "can_draft": true,
       "category": "administration",
       "desc_key": "family-living-wage-desc",
-      "est_annual_cost": 412702.94810112444,
+      "est_annual_cost": 422200.08546119125,
       "family": "family.living_wage_deal",
       "id": 0,
       "knowledge": {
@@ -2678,9 +2678,9 @@
             "can_talk": false,
             "elder": false,
             "has_news": true,
-            "id": 1301,
+            "id": 1310,
             "level": "unknown",
-            "name": "Sana Rasku",
+            "name": "Bianca Loweley",
             "role_key": "occupation-union_steward",
             "rumoured": false,
             "tier": "principal"
@@ -2693,10 +2693,10 @@
             "ambient_slot": null,
             "can_talk": false,
             "elder": false,
-            "has_news": false,
-            "id": 1300,
+            "has_news": true,
+            "id": 1309,
             "level": "heard",
-            "name": "Teo Quint",
+            "name": "Cora Farrow",
             "role_key": "occupation-business_leader",
             "rumoured": false,
             "tier": "principal"
@@ -2721,9 +2721,9 @@
           "can_talk": false,
           "elder": false,
           "has_news": true,
-          "id": 1301,
+          "id": 1310,
           "level": "unknown",
-          "name": "Sana Rasku",
+          "name": "Bianca Loweley",
           "role_key": "occupation-union_steward",
           "rumoured": false,
           "tier": "principal"
@@ -2764,10 +2764,10 @@
           "ambient_slot": null,
           "can_talk": false,
           "elder": false,
-          "has_news": false,
-          "id": 1300,
+          "has_news": true,
+          "id": 1309,
           "level": "heard",
-          "name": "Teo Quint",
+          "name": "Cora Farrow",
           "role_key": "occupation-business_leader",
           "rumoured": false,
           "tier": "principal"
@@ -2809,7 +2809,7 @@
     "claims": [],
     "cost": {
       "borrowed_pct": 0,
-      "budget_pct": 0.099,
+      "budget_pct": 0.097,
       "funded_first_pct": 0,
       "funded_later_pct": 100,
       "key": "impact-cost",
@@ -2822,12 +2822,12 @@
         "gap_key": "impact-room-gap",
         "key": "impact-room-none",
         "later_pct": 100,
-        "needs": 412702.94810112444,
+        "needs": 422200.08546119125,
         "paid_by": "rates",
         "room": 0.0,
-        "unfunded": 412702.94810112444
+        "unfunded": 422200.08546119125
       },
-      "yearly": 412702.94810112444
+      "yearly": 422200.08546119125
     },
     "groups": [],
     "horizon_key": "impact-horizon-y1",
@@ -3054,7 +3054,7 @@
         "in_time": false,
         "key": "impact-jobs-down",
         "lead": false,
-        "lo": 610.0,
+        "lo": 620.0,
         "outcome": "jobs",
         "tradeoff": true,
         "unit": "count"

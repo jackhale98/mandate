@@ -67,7 +67,11 @@ fn game_with_works(c: &Arc<ContentBundle>) -> (Engine, Plant) {
             .filter(|p| {
                 matches!(
                     st.world.places[p.place.index()].kind,
-                    PlaceKind::Factory | PlaceKind::Mill | PlaceKind::Mine
+                    PlaceKind::Factory
+                        | PlaceKind::Mill
+                        | PlaceKind::Mine
+                        | PlaceKind::Quarry
+                        | PlaceKind::OilField
                 )
             })
             .max_by(|a, b| {

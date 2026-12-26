@@ -133,18 +133,11 @@ fn say(s: &mut Session, v: &ArcSceneView, option: &str) {
     );
 }
 
-/// The seed the browser test plays (`web/e2e/exchange.spec.ts`). Seed 4242
-/// until the law-impact and elections tuning (2026-12-15) moved the worlds:
-/// a favour debt now leads its campaign chapter, and a chapter holds only
-/// its lead's scene (DEC-112), so the debate is never on offer; 4243 is
-/// the next, its debate on turn 22 as before. 4245 from 2026-12-16: need
-/// adding to a police law's approval (owner decision 2) moved the worlds,
-/// and 4243 and 4244 hold no debate in eighty turns; 4245 debates on turn 22.
-/// 4246 from 2026-12-22: the housing fix and the street repairs law moved the
-/// worlds, and 4245 holds none; 4246 debates on turn 22, first about upkeep.
-/// 4247 from 2026-12-23 (a law's labour-supply effect counts once): 4246 opens
-/// its zoning fight instead; 4247 debates on turn 22.
-const SEED: u64 = 4247;
+/// The world the browser test plays too (`web/e2e/exchange.spec.ts`): its
+/// debate needs the player on turn 22 (tests/seeds.json).
+fn seed() -> u64 {
+    mandate_seeds::seed("campaign_debate_on_turn_22")
+}
 
 /// Every key a scene view names, with the keys its arguments name.
 fn keys(v: &ArcSceneView) -> BTreeSet<String> {
@@ -257,9 +250,12 @@ fn fixture(name: &str, v: &ArcSceneView) {
 
 #[test]
 fn a_debate_is_played_on_the_wire_and_shown_as_rolled() {
-    let mut s = session(SEED, false);
+    let mut s = session(seed(), false);
     let (arc, beat, turn) = to_scene(&mut s);
-    println!("seed {SEED}: a scene needs the player on turn {turn} ({arc} {beat})");
+    println!(
+        "seed {}: a scene needs the player on turn {turn} ({arc} {beat})",
+        seed()
+    );
     let v = scene(&mut s, arc, &beat);
     assert_eq!(v.phase, "open");
     assert!(v.available, "{:?}", v.blocked_key);
@@ -435,7 +431,7 @@ fn blank(e: &mut mandate_sim::Engine) {
 
 #[test]
 fn a_group_the_player_does_not_know_is_a_range_and_the_change_is_inside_it() {
-    let mut s = session(SEED, false);
+    let mut s = session(seed(), false);
     let (arc, beat, _) = to_scene(&mut s);
     let mut e = mandate_sim::Engine::from_state(
         s.engine().unwrap().state().clone(),
@@ -499,7 +495,7 @@ fn a_group_the_player_does_not_know_is_a_range_and_the_change_is_inside_it() {
 
 #[test]
 fn today_drops_the_alerts_its_rows_already_say() {
-    let mut s = session(SEED, false);
+    let mut s = session(seed(), false);
     for _ in 0..40 {
         let p = pocket(&mut s);
         let decisions = p
@@ -522,12 +518,10 @@ fn today_drops_the_alerts_its_rows_already_say() {
 /// A law of the player's that has delivered on a worry answers it with what
 /// it did (playtest 2026-12-15): the round's record line names the effect in
 /// the law's own measure. The fixture is the debate's first round with such
-/// a law in force (the screenshot of the clarity pass swaps it in). `SEED`
-/// again from 2026-12-22: its debate opens on upkeep, which a street
-/// repairs law now answers.
+/// a law in force (the screenshot of the clarity pass swaps it in).
 #[test]
 fn a_debate_answers_with_a_law_that_delivered() {
-    let mut s = session(SEED, false);
+    let mut s = session(seed(), false);
     let (arc, beat, _) = to_scene(&mut s);
     let base = s.engine().unwrap();
     let content = base.content_arc();

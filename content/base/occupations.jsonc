@@ -42,7 +42,7 @@
       "personality": { "loyalty": 0.2 },
       "competencies": { "organising": 0.15, "intrigue": 0.15 } },
     { "id": "occupation.plant_manager", "name_key": "occupation-plant_manager",
-      "places": ["factory", "mill", "mine"], "chance": 0.8, "leader": true, "influence": 0.6,
+      "places": ["factory", "mill", "mine", "quarry", "oil_field"], "chance": 0.8, "leader": true, "influence": 0.6,
       "stake": { "drivers": ["industrial", "extraction"], "crises": ["crisis.plant_closure"] },
       "class": [0.0, 0.5, 0.5], "age": [38, 64],
       "competencies": { "administration": 0.2 } },
@@ -100,7 +100,7 @@
     // renumber the people a town already had (their draws are keyed by place
     // and occupation, so those do not shift either).
     { "id": "occupation.shop_steward", "name_key": "occupation-shop_steward",
-      "places": ["factory", "mill", "mine", "port"], "chance": 1.0, "round": 1,
+      "places": ["factory", "mill", "mine", "quarry", "oil_field", "port"], "chance": 1.0, "round": 1,
       "class": [0.8, 0.2, 0.0], "age": [28, 62],
       "personality": { "boldness": 0.1, "loyalty": 0.1 },
       "competencies": { "organising": 0.15 },
@@ -156,7 +156,7 @@
     // seeded with a town (`chance` 0); `hired` of them are made Named at a
     // works on a new plot, beside its manager and steward.
     { "id": "occupation.works_hand", "name_key": "occupation-works_hand",
-      "places": ["factory", "mill", "mine"], "chance": 0.0, "round": 1, "hired": 3,
+      "places": ["factory", "mill", "mine", "quarry", "oil_field"], "chance": 0.0, "round": 1, "hired": 3,
       "class": [0.85, 0.15, 0.0], "age": [18, 60],
       "personality": { "loyalty": 0.05 } },
   ],

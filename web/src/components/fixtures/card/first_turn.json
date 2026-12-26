@@ -1,7 +1,7 @@
 {
   "unfinished": true,
-  "name": "Gabe Varga",
-  "party": "New Dawn League",
+  "name": "Gabe Kader",
+  "party": "Heritage Alliance",
   "town": "Belenmouth",
   "world": {
     "size": "small",
@@ -34,8 +34,8 @@
     },
     "rating": {
       "plays": 4,
-      "wins": 0,
-      "win_pm": 0,
+      "wins": 4,
+      "win_pm": 1000,
       "on_ballot": 4,
       "rated_on": {
         "day_number": 737300,
@@ -47,17 +47,17 @@
         {
           "factor": "party",
           "key": "factor-party",
-          "margin_pm": -322
+          "margin_pm": 288
         },
         {
-          "factor": "valence",
-          "key": "factor-valence",
-          "margin_pm": 101
+          "factor": "record",
+          "key": "factor-record",
+          "margin_pm": 82
         },
         {
-          "factor": "shock",
-          "key": "factor-shock",
-          "margin_pm": -91
+          "factor": "issues",
+          "key": "factor-issues",
+          "margin_pm": -50
         }
       ]
     }
@@ -158,6 +158,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.3.S0.-.B2GE.BR43.-.NSBBM.LZE",
-  "build": "0.1.0 · 019197e3"
+  "code": "M1.3.S0.-.B2GE.BR43.-.AYTJT.J1V",
+  "build": "0.1.0 · 1b90248e"
 }

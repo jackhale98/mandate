@@ -280,6 +280,8 @@ fn named_people_work_at_these_places_and_routines_bring_them_there() {
         PlaceKind::Factory,
         PlaceKind::Mill,
         PlaceKind::Mine,
+        PlaceKind::Quarry,
+        PlaceKind::OilField,
         PlaceKind::Port,
         PlaceKind::Farm,
         PlaceKind::School,

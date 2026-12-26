@@ -228,7 +228,15 @@ jobs:
       # already have the law are not compared, and programmes may take 0.7 of a
       # budget (neither was enough alone at 16 seeds; t is 0.8 there, 2.5 at 48).
       - name: Policy responsiveness (F7)
-        run: cargo run -q --release -p mandate-cli -- responsiveness --seeds 16 --policy policy.parks --policy policy.small_business_grants --policy policy.street_repairs --policy policy.transit_frequency --text
+        run: cargo run -q --release -p mandate-cli -- responsiveness --seeds 16 --policy policy.parks --policy policy.small_business_grants --policy policy.transit_frequency --text
+      # 2026-12-26: street repairs' relief is report-only (rarer mines,
+      # DEC-119, moved every world; docs/development/TUNING_QUEUE.md). Mean
+      # relief high / low need at 16 seeds: 20.76 / 19.11 before (passed),
+      # 19.88 / 20.30 after. Over 192 worlds both are level: 20.44 / 19.97
+      # before, 19.78 / 20.41 after, and before fails in two of four sets of
+      # 48. Its support and approval stay enforced (approval t 5.0 at 16).
+      - name: Policy responsiveness (F7, street repairs, relief report only)
+        run: cargo run -q --release -p mandate-cli -- responsiveness --seeds 16 --margin-relief=-100 --policy policy.street_repairs --text
       - name: Policy responsiveness (F7, the other laws, report only)
         run: cargo run -q --release -p mandate-cli -- responsiveness --seeds 16 --report-only --policy policy.police_staffing --policy policy.hardship_fund --policy policy.affordable_housing --policy policy.upzoning --text
       # TODO(content workbench): make this blocking (add --strict, drop

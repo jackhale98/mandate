@@ -318,8 +318,9 @@ fn the_whip_names_a_members_own_view_and_the_lobbying() {
     // day's record weighted by delivery, which moved the worlds again (in
     // 33 the member left unknown is named; 34 and 35 do not hold). 40
     // from 2026-12-17: the tuning pass (party loyalty capped) moved the
-    // worlds; 37 to 39 do not hold.
-    let mut e = world(&no_arcs(), 40);
+    // worlds; 37 to 39 do not hold. 41 since mines became rarer (DEC-119,
+    // 2026-12-26).
+    let mut e = world(&no_arcs(), 41);
     let bill = table(&mut e);
     kit::end_turn(&mut e);
     let people: Vec<_> = whip_parts(&e, bill)

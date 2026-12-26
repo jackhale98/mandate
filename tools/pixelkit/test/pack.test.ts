@@ -256,9 +256,12 @@ describe("layout v2 (round 4)", () => {
       }
     }
   });
-  it("has the layout v2 props: a headframe, three spoil heaps, reeds, stepping stones, and market stalls with round 1's first", () => {
+  it("has the layout v2 props: a headframe, three spoil heaps, a quarry's crane and face, an oil field's derrick and tanks, reeds, stepping stones, and market stalls with round 1's first", () => {
     assert.equal(pack.props.headframe?.length, 1);
     assert.equal(pack.props.spoil_heap?.length, 3);
+    assert.equal(pack.props.quarry_face?.length, 2);
+    assert.equal(pack.props.oil_tank?.length, 2);
+    for (const tall of ["stone_crane", "oil_derrick"]) assert.ok((pack.props[tall]?.[0]?.albedo.h ?? 0) >= 56, `a ${tall} stands tall`);
     assert.ok((pack.props.reeds?.length ?? 0) >= 2 && (pack.props.stepping_stones?.length ?? 0) >= 2);
     assert.equal(pack.props.stall?.length, 6);
     assert.ok((pack.props.headframe?.[0]?.albedo.h ?? 0) >= 56, "a headframe stands tall");

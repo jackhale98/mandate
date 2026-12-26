@@ -837,19 +837,31 @@ pub fn place_all(
     }
 }
 
+/// Whether a works of this kind takes what the ground holds (its place kind
+/// drives `extraction`).
+fn digs(content: &ContentBundle, kind: PlaceKind) -> bool {
+    content.place_kind(kind.key()).is_some_and(|d| {
+        d.drivers
+            .contains(&mandate_content::SectorDriver::Extraction)
+    })
+}
+
 /// Several works a town (DEC-110 §4–5, I2). After [`place_all`] has named
-/// the works a new world's town began with, each town gets more named
-/// plants, up to a keyed number by settlement class
-/// (`industries.plants_per_town`), each at a new place of its industry's
-/// kind in a district of the kind that hosts it (`area`; none: no new
-/// works of that kind). Each industry of the town without a named works
-/// may get one; the one with the largest plant its unnamed firms can give
-/// (at least the class's smallest plant, at most `max_town_share` of the
-/// town's jobs) goes first, so a city's works are its few largest
-/// industries, each named for what it makes. Only worldgen calls
-/// this, before history: the new places are appended to the world (after
-/// every place the towns began with, so no id moves) and stand as play
-/// begins. Every draw is keyed by town and industry.
+/// the works a new world's town began with, a town on rich ground
+/// (`industries.ground_works`, DEC-119) gets the works of its largest
+/// industry that digs or drills: a mine, a quarry or an oil field, as its
+/// industries are; one at most, in the countryside or, in a town that has
+/// none, at its edge. Then each town gets more named plants, up to a keyed
+/// number by settlement class (`industries.plants_per_town`), each at a new
+/// place of its industry's kind in a district of the kind that hosts it
+/// (`area`; none: no new works of that kind). Each industry of the town
+/// without a named works may get one; the one with the largest plant its
+/// unnamed firms can give (at least the class's smallest plant, at most
+/// `max_town_share` of the town's jobs) goes first, so a city's works are
+/// its few largest industries, each named for what it makes. Only worldgen
+/// calls this, before history: the new places are appended to the world
+/// (after every place the towns began with, so no id moves) and stand as
+/// play begins. Every draw is keyed by town and industry.
 pub fn found_works(
     econ: &mut EconomyState,
     world: &mut World,
@@ -868,13 +880,17 @@ pub fn found_works(
         let target = r.range_i64(lo as i64, hi as i64).max(0) as usize;
         let town_jobs = econ.munis[m].total_jobs();
         let town = world.municipalities[m].id;
+        let geo = &world.municipalities[m].geo;
+        // The ground's works first, then the rest up to the target.
+        let mut ground = geo.minerals.pmax(geo.energy) > p.ground_works;
         loop {
             let open = econ
                 .plants
                 .iter()
                 .filter(|x| x.municipality == town && x.is_open())
                 .count();
-            if open >= target {
+            let digging = std::mem::take(&mut ground);
+            if open >= target && !digging {
                 break;
             }
             // The industry with the largest works it can still give here.
@@ -895,9 +911,26 @@ pub fn found_works(
                 let Some(kind) = def.plants.place_kind.as_deref().and_then(kind_of) else {
                     continue;
                 };
-                let Some(hk) = area(kind) else {
+                let Some(mut hk) = area(kind) else {
                     continue;
                 };
+                if digging {
+                    if !digs(content, kind) {
+                        continue;
+                    }
+                    // A city may have no countryside of its own: its pit or
+                    // quarry is among the works, or out in the suburbs.
+                    let has = |k: NeighborhoodKind| {
+                        world.municipalities[m].neighborhoods.iter().any(|h| {
+                            world
+                                .neighborhoods
+                                .get(h.index())
+                                .is_some_and(|x| x.kind == k)
+                        })
+                    };
+                    let edge = [hk, NeighborhoodKind::Industrial, NeighborhoodKind::Suburb];
+                    hk = edge.into_iter().find(|k| has(*k)).unwrap_or(hk);
+                }
                 // The district of that kind with the fewest places of it.
                 let hood = world.municipalities[m]
                     .neighborhoods
@@ -957,6 +990,9 @@ pub fn found_works(
                 }
             }
             let Some(pk) = pick else {
+                if digging {
+                    continue;
+                }
                 break;
             };
             let def = &content.industries[pk.k];
@@ -1305,13 +1341,18 @@ fn industry_here<'m>(
 // --- A works on a new plot (I3) ------------------------------------------------------------
 
 /// Where a works of a place kind stands in a town: a factory in the
-/// industrial district, a mine, mill or farm in the countryside. `None`
+/// industrial district; a mine, a quarry, an oil field, a mill or a farm in
+/// the countryside. `None`
 /// for every other kind, the port among them (a town has one harbour).
 /// Worldgen's extra works (I2) and a works on a new plot (I3) both read it.
 pub fn works_area(kind: PlaceKind) -> Option<NeighborhoodKind> {
     match kind {
         PlaceKind::Factory => Some(NeighborhoodKind::Industrial),
-        PlaceKind::Mine | PlaceKind::Mill | PlaceKind::Farm => Some(NeighborhoodKind::Rural),
+        PlaceKind::Mine
+        | PlaceKind::Quarry
+        | PlaceKind::OilField
+        | PlaceKind::Mill
+        | PlaceKind::Farm => Some(NeighborhoodKind::Rural),
         _ => None,
     }
 }

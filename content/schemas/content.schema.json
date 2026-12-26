@@ -10148,6 +10148,7 @@
             "boom_stock": 0.3,
             "factor_months": 6.0,
             "full_line": 0.94,
+            "ground_works": 0.45,
             "link_range": [
               0.3,
               1.5
@@ -15815,6 +15816,7 @@
             ],
             "gateways": {},
             "geo": {},
+            "geo_from": {},
             "likes": {},
             "near": {},
             "needs": [],
@@ -15914,6 +15916,12 @@
         },
         "full_line": {
           "description": "It is back on full time when demand is at or over this for\n`short_months` months (above the short line, so hours do not flap).",
+          "format": "double",
+          "type": "number"
+        },
+        "ground_works": {
+          "default": 0.45,
+          "description": "The ground a town works (DEC-119): where its minerals or its energy\n(0..1, the larger) are over this, it begins with a works that digs\nor drills (a place kind of the `extraction` driver) in the\ncountryside, that of its largest such industry. 1 founds none.",
           "format": "double",
           "type": "number"
         },
@@ -23867,7 +23875,7 @@
     },
     "SitingDef": {
       "additionalProperties": false,
-      "description": "Where an industry settles (DEC-110): a town's score is\n`(base + Σ geo weights × the town's geography) × likes × by_class × near\n× the region's tradition × a town draw`, and zero when a `needs` flag\nfails.",
+      "description": "Where an industry settles (DEC-110): a town's score is\n`(base + Σ geo weights × the town's geography over geo_from) × likes ×\nby_class × near × the region's tradition × a town draw`, and zero when a\n`needs` flag fails.",
       "properties": {
         "base": {
           "default": 0.0,
@@ -23914,6 +23922,38 @@
           "additionalProperties": false,
           "default": {},
           "description": "Weights on the town's geography.",
+          "properties": {
+            "energy": {
+              "format": "double",
+              "type": "number"
+            },
+            "fertility": {
+              "format": "double",
+              "type": "number"
+            },
+            "fishing": {
+              "format": "double",
+              "type": "number"
+            },
+            "minerals": {
+              "format": "double",
+              "type": "number"
+            },
+            "scenic": {
+              "format": "double",
+              "type": "number"
+            },
+            "timber": {
+              "format": "double",
+              "type": "number"
+            }
+          },
+          "type": "object"
+        },
+        "geo_from": {
+          "additionalProperties": false,
+          "default": {},
+          "description": "Where the ground starts to count (DEC-119): a term's weight falls on\nwhat the town has over this, so an industry that needs rich ground\nscores nothing on middling ground. A term not named counts from 0.",
           "properties": {
             "energy": {
               "format": "double",

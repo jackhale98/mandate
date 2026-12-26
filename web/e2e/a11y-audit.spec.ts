@@ -225,13 +225,8 @@ test("the proposal sheet", async ({ page }, info) => {
 
 test("a debate (an exchange scene)", async ({ page }, info) => {
   test.setTimeout(300_000);
-  // 4242 until the law-impact and elections tuning (2026-12-15): a favor debt
-  // leads its campaign chapter and holds its one scene; 4243 debates on turn 22.
-  // 4245 from 2026-12-16 (need added to a police law's approval moved the
-  // worlds: 4243 holds no debate); it debates on turn 22.
-  // 4247 from 2026-12-23 (a law's labour-supply effect counts once), as in
-  // exchange.spec.ts; turn 22.
-  await startRun(page, "4247", false);
+  // The debate is the first scene, on turn 22, as in exchange.spec.ts.
+  await startRun(page, seedFor("campaign_debate_on_turn_22"), false);
   await playTo(page, 22);
   const pocket = await openPocket(page, "today");
   const row = pocket.locator("[data-need='scene']").first();

@@ -84,8 +84,10 @@ fn months(e: &mut Engine, n: u32) {
 
 const SINKHOLE: &str = "arc.sinkhole";
 /// A small world whose home town has a closed works dug into the ground
-/// (its workings) as play begins (the grader's seed 4).
-const SINKHOLE_SEED: u64 = 4;
+/// (its workings) as play begins (tests/seeds.json).
+fn sinkhole_seed() -> u64 {
+    mandate_seeds::seed("home_over_old_workings")
+}
 
 /// The ground gives way over the player's town's workings at the next
 /// monthly hazard step (as the lab plants one: a held hazard past its
@@ -108,7 +110,7 @@ fn plant_sinkhole(e: &mut Engine) {
 #[test]
 fn a_street_drops_over_the_old_workings_with_its_own_people() {
     let c = only(&[SINKHOLE]);
-    let mut e = world(&c, SINKHOLE_SEED);
+    let mut e = world(&c, sinkhole_seed());
     let home = kit::home(&e);
     let w = {
         let st = e.state();
@@ -153,7 +155,7 @@ fn a_passive_player_sees_the_street_condemned_and_an_engaged_one_rebuilt() {
     let c = only(&[SINKHOLE]);
     let played = kit::exits(
         &c,
-        SINKHOLE_SEED,
+        sinkhole_seed(),
         SINKHOLE,
         &plant_sinkhole,
         &[Policy::PASSIVE, Policy::BEST],
@@ -163,14 +165,14 @@ fn a_passive_player_sees_the_street_condemned_and_an_engaged_one_rebuilt() {
         played[0].exit.clone().unwrap(),
         played[1].exit.clone().unwrap(),
     );
-    println!("seed {SINKHOLE_SEED}: passive {p}, engaged {g}");
+    println!("seed {}: passive {p}, engaged {g}", sinkhole_seed());
     assert_eq!(p, "condemned");
     assert!(["settled", "moved"].contains(&g.as_str()), "{g}");
     // The difference is in the world: the engaged player's district is
     // repaired faster (the environment applied the boost), and the
     // passive player's displaced left for good.
     let play = |policy: Policy| {
-        let mut e = world(&c, SINKHOLE_SEED);
+        let mut e = world(&c, sinkhole_seed());
         plant_sinkhole(&mut e);
         kit::raised(&mut e, SINKHOLE);
         kit::play(&mut e, SINKHOLE, policy, TURNS);
@@ -193,7 +195,7 @@ fn a_passive_player_sees_the_street_condemned_and_an_engaged_one_rebuilt() {
 
 #[test]
 fn the_sinkhole_is_one_hash_twice_and_through_save_and_load() {
-    one_hash(SINKHOLE, SINKHOLE_SEED, &plant_sinkhole);
+    one_hash(SINKHOLE, sinkhole_seed(), &plant_sinkhole);
 }
 
 #[test]
@@ -204,7 +206,7 @@ fn subsidence_falls_only_over_workings_and_by_a_keyed_draw() {
     let mut b = (*no_arcs()).clone();
     b.economy.hazards.subsidence.chance = 0.5;
     let c = std::sync::Arc::new(b);
-    let mut e = world(&c, SINKHOLE_SEED);
+    let mut e = world(&c, sinkhole_seed());
     let start = e.state().environment.disasters_total;
     let towns: Vec<_> = e
         .state()

@@ -98,7 +98,11 @@ fn towns_hold_several_works_each_at_a_place_of_its_kind() {
                 let hood = st.world.neighborhoods[pl.neighborhood.index()].kind;
                 let want = match pl.kind {
                     PlaceKind::Factory => NeighborhoodKind::Industrial,
-                    PlaceKind::Mine | PlaceKind::Mill | PlaceKind::Farm => NeighborhoodKind::Rural,
+                    PlaceKind::Mine
+                    | PlaceKind::Quarry
+                    | PlaceKind::OilField
+                    | PlaceKind::Mill
+                    | PlaceKind::Farm => NeighborhoodKind::Rural,
                     k => panic!("seed {seed}: a second {} in town {}", k.key(), mu.id.0),
                 };
                 assert_eq!(
@@ -172,6 +176,91 @@ fn worldgen_works_stay_within_the_class() {
             );
         }
     }
+}
+
+/// What the ground gives (DEC-119): a town on rich ground begins with one
+/// works that digs or drills, that of its own largest such industry, so a
+/// mine stands only where the ground is really rich in ore and a quarry or
+/// an oil field does its part elsewhere.
+#[test]
+fn rich_ground_is_worked_and_mines_are_the_rarer_works() {
+    let digs =
+        |k: PlaceKind| matches!(k, PlaceKind::Mine | PlaceKind::Quarry | PlaceKind::OilField);
+    let mut b = kit::pack();
+    b.arcs.clear();
+    b.tuning.burn_in_years = 0;
+    let c = Arc::new(b);
+    let line = c.economy.industries.ground_works;
+    let mining = c.industry("industry.mining").unwrap();
+    let ore_from = mining.siting.geo_from[&mandate_content::GeoTerm::Minerals];
+    let (mut towns, mut mines, mut rich, mut worked) = (0usize, 0usize, 0usize, 0usize);
+    let mut kinds = std::collections::BTreeSet::new();
+    // Eight countries: some are far richer in ore than others.
+    for seed in 1..=8u64 {
+        let e = kit::world(&c, seed);
+        let st = e.state();
+        for mu in &st.world.municipalities {
+            towns += 1;
+            let works: Vec<_> = mu
+                .places
+                .iter()
+                .map(|p| &st.world.places[p.index()])
+                .filter(|p| digs(p.kind))
+                .collect();
+            let hoods: Vec<_> = mu
+                .neighborhoods
+                .iter()
+                .map(|h| st.world.neighborhoods[h.index()].kind)
+                .collect();
+            for p in &works {
+                kinds.insert(p.kind);
+                let plant = plants::of_town(&st.economy, mu.id).find(|x| x.place == p.id);
+                let industry = plant.map(|x| x.industry.as_str()).unwrap();
+                assert_eq!(
+                    c.industry(industry).unwrap().plants.place_kind.as_deref(),
+                    Some(p.kind.key()),
+                    "seed {seed}, town {}: a works of another industry",
+                    mu.id.0
+                );
+                let hood = st.world.neighborhoods[p.neighborhood.index()].kind;
+                if hoods.contains(&NeighborhoodKind::Rural) {
+                    assert_eq!(hood, NeighborhoodKind::Rural);
+                } else {
+                    assert!(
+                        matches!(
+                            hood,
+                            NeighborhoodKind::Industrial | NeighborhoodKind::Suburb
+                        ),
+                        "seed {seed}, town {}: a {} in a {hood:?} district",
+                        mu.id.0,
+                        p.kind.key()
+                    );
+                }
+            }
+            if works.iter().any(|p| p.kind == PlaceKind::Mine) {
+                mines += 1;
+                assert!(
+                    mu.geo.minerals > ore_from,
+                    "seed {seed}, town {}: a mine on poor ground",
+                    mu.id.0
+                );
+            }
+            if mu.geo.minerals.pmax(mu.geo.energy) > line {
+                rich += 1;
+                worked += usize::from(!works.is_empty());
+            }
+        }
+    }
+    assert_eq!(kinds.len(), 3, "{kinds:?}");
+    assert!(
+        worked * 10 >= rich * 8,
+        "{worked} of {rich} towns on rich ground work it"
+    );
+    let share = mines as f64 / towns as f64;
+    assert!(
+        (0.15..0.50).contains(&share),
+        "{mines} of {towns} towns begin with a mine"
+    );
 }
 
 // --- I8: stocks by industry; the closure's district ---------------------------------------

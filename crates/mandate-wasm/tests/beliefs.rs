@@ -121,10 +121,18 @@ struct World {
 }
 
 fn world(c: &Arc<mandate_content::ContentBundle>) -> World {
+    world_where(c, |_| true)
+}
+
+/// [`world`], in the first town that also shows what the test is about.
+fn world_where(c: &Arc<mandate_content::ContentBundle>, shows: fn(&Engine) -> bool) -> World {
     (1..60u64)
         .find_map(|seed| {
             let mut e = game(c, seed);
             forget(&mut e);
+            if !shows(&e) {
+                return None;
+            }
             let st = e.state();
             let home = town(&e);
             let t = st.politics.characters.towns.get(home.index())?;
@@ -170,6 +178,14 @@ fn world(c: &Arc<mandate_content::ContentBundle>) -> World {
             })
         })
         .expect("a world with a broker, two wrong answers and three independent speakers")
+}
+
+/// The seat on the council the town's rival really means to run for.
+fn rival_seat(e: &Engine) -> Option<mandate_sim::politics::Post> {
+    match k::truth(&e.state().politics, &Subject::RivalPlans { town: town(e) }) {
+        Some(ClaimValue::Stands { post }) => Some(post),
+        _ => None,
+    }
 }
 
 fn character(e: &Engine) -> TownCharacterView {
@@ -664,7 +680,7 @@ fn fixtures_are_belief_views_the_engine_made() {
         wrong,
         other_wrong,
         speakers: [a, b, d],
-    } = world(&c);
+    } = world_where(&c, |e| rival_seat(e).is_some());
     let home = town(&e);
     let s = Subject::Broker { town: home };
     for (who, v) in [
@@ -689,21 +705,15 @@ fn fixtures_are_belief_views_the_engine_made() {
         "broker.lobby",
     );
     let r = Subject::RivalPlans { town: home };
-    if e.state().politics.characters.towns[home.index()]
-        .rival
-        .is_some()
-    {
-        claim(&mut e, &r, Level::Known, ClaimValue::NotStanding, talk(a));
-        if let Some(k::ClaimValue::Stands { post }) = k::truth(&e.state().politics, &r) {
-            claim(
-                &mut e,
-                &r,
-                Level::Known,
-                ClaimValue::Stands { post },
-                talk(b),
-            );
-        }
-    }
+    let post = rival_seat(&e).unwrap();
+    claim(&mut e, &r, Level::Known, ClaimValue::NotStanding, talk(a));
+    claim(
+        &mut e,
+        &r,
+        Level::Known,
+        ClaimValue::Stands { post },
+        talk(b),
+    );
     let p = Subject::Person { person: wrong };
     claim(
         &mut e,

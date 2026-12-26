@@ -27,7 +27,7 @@ const seeds = JSON.parse(readFileSync(path.resolve(here, "../../tests/seeds.json
 const TURNS = Number(/within (\d+) turns/.exec(seeds[REQ]?.needs ?? "")?.[1] ?? 0) + 4;
 /** Text a player must never be shown: a missing key or an unfilled argument. */
 const RAW = /⟦|\{\s*\$/;
-const WORKS = ["factory", "mill", "mine"];
+const WORKS = ["factory", "mill", "mine", "quarry", "oil_field"];
 
 interface Probes {
   __townStreet?: {

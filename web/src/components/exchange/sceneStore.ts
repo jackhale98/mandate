@@ -16,7 +16,7 @@ import type { ArcSceneView } from "../../engine/protocol/ArcSceneView";
 import type { CommandDto } from "../../engine/protocol/CommandDto";
 import type { SceneOptionView } from "../../engine/protocol/SceneOptionView";
 import type { TextView } from "../../engine/protocol/TextView";
-import { useGame } from "../../state/gameStore";
+import { idle, useGame } from "../../state/gameStore";
 import { type MotionPref, systemReducedMotion, useSettings } from "../../state/settings";
 
 /** What was on screen when a round was answered. */
@@ -64,6 +64,8 @@ export async function sceneView(arc: number, beat: string): Promise<ArcSceneView
 }
 
 export const useScene = create<SceneState>((set, get) => {
+  /** "Take your place" was pressed and is on its way: a second press adds nothing. */
+  let beginning = false;
   /** Send a command for the open scene, then read the scene again. The scene says what happened: no toast over it. */
   const send = async (cmd: CommandDto) => {
     const game = useGame.getState();
@@ -97,11 +99,20 @@ export const useScene = create<SceneState>((set, get) => {
 
     async begin() {
       const o = get().open;
-      const v = get().view;
-      if (!o || !v) return;
-      const to = v.route?.to ?? v.place;
-      const begin = act(o, { type: "begin" });
-      await send(to && !v.route?.here ? { type: "go", location: to.location, then: begin } : begin);
+      if (!o || beginning) return;
+      beginning = true;
+      try {
+        // Pressed while the game files what the pocket has just shown (the notebook beside Today, on a wide screen): the
+        // press is kept, not dropped.
+        await idle();
+        const v = get().view;
+        if (get().open !== o || !v) return;
+        const to = v.route?.to ?? v.place;
+        const begin = act(o, { type: "begin" });
+        await send(to && !v.route?.here ? { type: "go", location: to.location, then: begin } : begin);
+      } finally {
+        beginning = false;
+      }
     },
 
     async say(option) {

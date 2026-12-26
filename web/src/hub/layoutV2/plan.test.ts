@@ -135,6 +135,15 @@ describe("layout v2: real towns from the engine", () => {
         expect(map.props.some((p) => p.kind === "headframe")).toBe(true);
         expect(map.props.some((p) => p.kind === "spoil_heap")).toBe(true);
       }
+      // A quarry and an oil field keep their own pieces, wherever the fixture has one or its mine were one (DEC-119).
+      for (const [kind, tall, wide] of [["quarry", "stone_crane", "quarry_face"], ["oil_field", "oil_derrick", "oil_tank"]] as const) {
+        if (!f.input.places.some((p) => p.kind === kind || p.kind === "mine")) continue;
+        const swap = <T extends { kind: string }>(ps: readonly T[]) => ps.map((p) => (p.kind === "mine" ? { ...p, kind } : p));
+        const other = layoutTownV2({ ...f.input, places: swap(f.input.places) }, { ...f.geo, places: swap(f.geo.places) }, seedOf(f)).map;
+        expect(other.props.filter((p) => p.kind === tall).length, `${f.seed} ${tall}`).toBeGreaterThan(0);
+        expect(other.props.filter((p) => p.kind === wide).length, `${f.seed} ${wide}`).toBeGreaterThan(0);
+        expect(other.props.some((p) => p.kind === "headframe")).toBe(false);
+      }
       if (f.input.places.some((p) => p.kind === "market")) expect(map.props.filter((p) => p.kind === "stall").length).toBeGreaterThan(2);
       const th = map.buildings.find((b) => b.kind === "town_hall");
       if (th) expect(th.y + th.h).toBe(plan.square.y);

@@ -20,7 +20,7 @@
       // under notice, its industry, whoever runs it (else the power
       // broker), and the union, if the town has one.
       "slots": [
-        { "id": "plant", "bind": { "type": "place", "kinds": ["factory", "mill", "mine", "port"], "plant": ["short_time", "threatened"], "pick": "most_at_risk" } },
+        { "id": "plant", "bind": { "type": "place", "kinds": ["factory", "mill", "mine", "quarry", "oil_field", "port"], "plant": ["short_time", "threatened"], "pick": "most_at_risk" } },
         { "id": "industry", "bind": { "type": "industry", "of_slot": "plant" } },
         { "id": "owner", "bind": { "type": "person", "occupations": ["occupation.plant_manager", "occupation.harbourmaster"], "at_slot": "plant", "fallback": "broker" } },
         { "id": "union", "bind": { "type": "person", "occupations": ["occupation.union_steward", "occupation.shop_steward"] }, "optional": true },
@@ -126,7 +126,7 @@
       // A works that stands empty, if the town has one, and the business
       // association's chair (else the power broker).
       "slots": [
-        { "id": "works", "bind": { "type": "place", "kinds": ["factory", "mill", "mine"], "open_only": false, "plant": ["closed"] }, "optional": true },
+        { "id": "works", "bind": { "type": "place", "kinds": ["factory", "mill", "mine", "quarry", "oil_field"], "open_only": false, "plant": ["closed"] }, "optional": true },
         { "id": "business", "bind": { "type": "person", "occupations": ["occupation.business_leader"], "fallback": "broker" }, "optional": true },
       ],
       // A works waits for a firm, one closed lately, or work is short (an

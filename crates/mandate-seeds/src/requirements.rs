@@ -191,6 +191,11 @@ pub const ALL: &[Requirement] = &[
         holds: sinkhole_at_home_early,
     },
     Requirement {
+        name: "home_over_old_workings",
+        needs: OLD_WORKINGS_NEEDS,
+        holds: home_over_old_workings,
+    },
+    Requirement {
         name: "flood_damage_at_home_early",
         needs: FLOOD_NEEDS,
         holds: flood_damage_at_home_early,
@@ -236,6 +241,11 @@ pub const ALL: &[Requirement] = &[
         holds: decision_waits_early,
     },
     Requirement {
+        name: "layoffs_decision_on_turn_two",
+        needs: LAYOFFS_NEEDS,
+        holds: layoffs_decision_on_turn_two,
+    },
+    Requirement {
         name: "fiscal_arc_early",
         needs: "a small world with local knowledge where, within four turns, the town's debts (arc.fiscal_hole, DEC-115) are a live arc in the player's home town",
         holds: fiscal_arc_early,
@@ -264,6 +274,11 @@ pub const ALL: &[Requirement] = &[
         name: "draft_challenger_outright",
         needs: "a small world whose opening draft (no recent openings) prints three front pages, none of them the challenger's start, and finds the race to choose outright under them",
         holds: draft_challenger_outright,
+    },
+    Requirement {
+        name: "campaign_debate_on_turn_22",
+        needs: DEBATE_NEEDS,
+        holds: campaign_debate_on_turn_22,
     },
     Requirement {
         name: "challenger_outright_wins_after_the_debate",
@@ -783,6 +798,99 @@ fn draft_challenger_outright(seed: u64) -> bool {
     })
 }
 
+/// The turn the exchange specs (`web/e2e/exchange.spec.ts`,
+/// `a11y-audit.spec.ts`) play to.
+pub const DEBATE_TURN: u32 = 22;
+const DEBATE_NEEDS: &str = "a small idle world where the first scene Needs you lists is the campaign's debate (`showdown.debate`), on turn 22, with a law in force in the player's town; its three rounds, passed on, each offer four or five lines, and one is about a worry a law's results can answer (`exchange.worries`)";
+
+/// The campaign's debate as the exchange tests and specs meet it: no other
+/// scene before it, on the turn they play to, a full list of lines each
+/// round, and a worry the player's record can speak to.
+fn campaign_debate_on_turn_22(seed: u64) -> bool {
+    use mandate_protocol::{NeedKind, NeedTargetDto, exchange::scene_view};
+    use mandate_sim::arcs::exchange::ExchangeAct;
+    let mut e = small(seed);
+    let (arc, beat) = loop {
+        let scene = mandate_protocol::needs_you(&e)
+            .into_iter()
+            .find(|n| n.kind == NeedKind::Scene);
+        let turn = e.state().calendar.turn;
+        if let Some(n) = scene {
+            match n.target {
+                NeedTargetDto::Scene { arc, beat, .. }
+                    if turn == DEBATE_TURN && beat == "showdown.debate" =>
+                {
+                    break (arc, beat);
+                }
+                _ => return false,
+            }
+        }
+        if turn >= DEBATE_TURN || !end_turn(&mut e) {
+            return false;
+        }
+    };
+    let home = town(&e).0;
+    if e.state().policy.in_municipality(home).next().is_none() || !begin_scene(&mut e, arc, &beat) {
+        return false;
+    }
+    let c = content();
+    let answerable = |key: &str| {
+        c.concerns
+            .iter()
+            .filter(|w| c.exchange.worries.iter().any(|x| x.concern == w.id))
+            .any(|w| w.talk_key.as_deref() == Some(key) || w.name_key == key)
+    };
+    let mut answered = false;
+    for _ in 0..3 {
+        let Some(v) = scene_view(&e, arc, &beat) else {
+            return false;
+        };
+        if v.phase != "under_way" || !(4..=5).contains(&v.options.len()) {
+            return false;
+        }
+        let worry = v.prompt.and_then(|p| p.text.args.get("worry_key").cloned());
+        answered |= worry.is_some_and(|k| answerable(&k));
+        let pass = PlayerCommand::Exchange {
+            run: arc,
+            beat: beat.clone(),
+            act: ExchangeAct::Say {
+                option: "pass".into(),
+            },
+        };
+        if e.apply(Command::Player(pass)).is_err() {
+            return false;
+        }
+    }
+    answered
+}
+
+/// Begin a scene as its sheet does: at its place, gone to in the same
+/// request.
+fn begin_scene(e: &mut Engine, arc: u32, beat: &str) -> bool {
+    let Some(v) = mandate_protocol::exchange::scene_view(e, arc, beat) else {
+        return false;
+    };
+    let to = v
+        .route
+        .as_ref()
+        .and_then(|r| r.to.clone())
+        .or(v.place.clone());
+    let here = v.route.as_ref().is_some_and(|r| r.here);
+    let begin = PlayerCommand::Exchange {
+        run: arc,
+        beat: beat.into(),
+        act: mandate_sim::arcs::exchange::ExchangeAct::Begin,
+    };
+    let cmd = match to {
+        Some(to) if !here => PlayerCommand::Go {
+            location: to.location.to_sim(),
+            then: Some(Box::new(begin)),
+        },
+        _ => begin,
+    };
+    e.apply(Command::Player(cmd)).is_ok()
+}
+
 const CHALLENGER_WINS_NEEDS: &str = "a small world whose opening draft (no recent openings) finds the challenger's race outright under three papers, where the challenger chosen meets a scene in Needs you within 10 turns, plays it through on the first line each round, and, ending turns, has the seat they ran for within 12 turns more (election night, and the act goes on)";
 
 /// The clarity spec's campaign (`web/e2e/clarity.spec.ts`): the race chosen
@@ -841,25 +949,7 @@ fn challenger_outright_wins_after_the_debate(seed: u64) -> bool {
         beat: beat.clone(),
         act,
     };
-    // Begun as the sheet begins it: at its place, gone to in the same request.
-    let Some(v) = scene_view(&e, arc, &beat) else {
-        return false;
-    };
-    let to = v
-        .route
-        .as_ref()
-        .and_then(|r| r.to.clone())
-        .or(v.place.clone());
-    let here = v.route.as_ref().is_some_and(|r| r.here);
-    let begin = exchange(ExchangeAct::Begin);
-    let cmd = match to {
-        Some(to) if !here => PlayerCommand::Go {
-            location: to.location.to_sim(),
-            then: Some(Box::new(begin)),
-        },
-        _ => begin,
-    };
-    if e.apply(Command::Player(cmd)).is_err() {
+    if !begin_scene(&mut e, arc, &beat) {
         return false;
     }
     for _ in 0..3 {
@@ -955,14 +1045,21 @@ pub fn flooded(h: &mandate_protocol::TownHoodStateView) -> bool {
         .is_some_and(|d| d.hazard == "flood" && d.damaged_pm >= 10)
 }
 
+const OLD_WORKINGS_NEEDS: &str = "a small world whose home town stands over old workings (a works dug into the ground there closed before play began), so a sinkhole planted there falls";
+
+/// The sinkhole arc's own tests plant one: only a town with old workings
+/// can sink.
+fn home_over_old_workings(seed: u64) -> bool {
+    let e = small(seed);
+    let st = e.state();
+    let began = mandate_sim::environment::play_began(&st.meta, e.content());
+    mandate_sim::environment::workings(&st.world, &st.economy, e.content(), town(&e), began)
+        .is_some_and(|w| w.weight > 0.0)
+}
+
 fn sinkhole_at_home_early(seed: u64) -> bool {
     // Only a town with old workings can sink: the rest are not played out.
-    let e = small(seed);
-    let began = mandate_sim::environment::play_began(&e.state().meta, e.content());
-    let st = e.state();
-    if mandate_sim::environment::workings(&st.world, &st.economy, e.content(), town(&e), began)
-        .is_none()
-    {
+    if !home_over_old_workings(seed) {
         return false;
     }
     first_turn_with(seed, DISASTER_TURNS, sunk).is_some()
@@ -1030,7 +1127,7 @@ fn grants_law_mark_at_home_early(seed: u64) -> bool {
 /// a flood wall approved in the player's town, and then its building begun.
 pub const WORKS_SITE_TURNS: usize = 12;
 pub const WORKS_BUILT_TURNS: usize = 40;
-const WORKS_SITE_NEEDS: &str = "a small idle world where, within 12 turns, a flood wall approved since play began is reported with its site on the bank (a `works` mark the works kit draws) in the player's town, and its building has begun within 40 turns, before the player's act is over";
+const WORKS_SITE_NEEDS: &str = "a small idle world where, within 12 turns, a flood wall approved since play began is reported with its site on the bank (a `works` mark the works kit draws) in a waterfront neighborhood of the player's town (elsewhere there may be no bank to draw it on), and its building has begun within 40 turns, before the player's act is over";
 
 /// The stage of a flood wall's site in a neighbourhood's view, if any.
 pub fn bank_works_stage(h: &mandate_protocol::TownHoodStateView) -> Option<String> {
@@ -1042,11 +1139,23 @@ pub fn bank_works_stage(h: &mandate_protocol::TownHoodStateView) -> Option<Strin
         .map(|w| w.stage.clone())
 }
 
-/// The turn (1-based) a flood wall's site is first reported in the player's
-/// town, and the turn its building begins, within `turns` of an idle game.
+/// The turn (1-based) a flood wall's site is first reported in a waterfront
+/// neighborhood of the player's town, and the turn its building begins,
+/// within `turns` of an idle game. Away from the water the street may have no
+/// bank for the wall and marks it on the green (`worksSites.ts`).
 pub fn bank_works_turns(seed: u64, turns: usize) -> (Option<usize>, Option<usize>) {
     let mut e = small(seed);
     let id = town(&e).0;
+    let by_water: Vec<u32> = mandate_protocol::town::town_geography_view(&e, id)
+        .map(|g| g.neighborhoods)
+        .unwrap_or_default()
+        .iter()
+        .filter(|h| h.kind == "waterfront")
+        .map(|h| h.id)
+        .collect();
+    if by_water.is_empty() {
+        return (None, None);
+    }
     let (mut seen, mut built) = (None, None);
     for t in 1..=turns {
         // The player's act over (an election lost, say), the game shows its
@@ -1060,6 +1169,7 @@ pub fn bank_works_turns(seed: u64, turns: usize) -> (Option<usize>, Option<usize
         let stages: Vec<String> = v
             .neighborhoods
             .iter()
+            .filter(|h| by_water.contains(&h.id))
             .filter_map(bank_works_stage)
             .collect();
         if seen.is_none() && !stages.is_empty() {
@@ -1220,6 +1330,22 @@ fn decision_waits_early(seed: u64) -> bool {
         }
     }
     false
+}
+
+const LAYOFFS_NEEDS: &str = "a small world with local knowledge where, on turn 2, the first decision waiting on the player is the plant layoffs arc's, and backing the workers (and nothing else it offers) carries a bill's estimate";
+
+fn layoffs_decision_on_turn_two(seed: u64) -> bool {
+    let mut e = small(seed);
+    if e.set_knowledge_start(None, true).is_err() || !end_turn(&mut e) {
+        return false;
+    }
+    mandate_protocol::pending_decisions(&e)
+        .first()
+        .filter(|d| d.template == "dilemma.plant_layoffs")
+        .is_some_and(|d| {
+            let mut with = d.options.iter().filter(|o| o.impact.is_some());
+            with.next().is_some_and(|o| o.id == "back_workers") && with.next().is_none()
+        })
 }
 
 /// Turns the plant opening spec (`web/e2e/plant-opening.spec.ts`) ends at
@@ -1566,6 +1692,8 @@ fn town_with_the_round_ten_rooms(seed: u64) -> bool {
         PlaceKind::Factory,
         PlaceKind::Mill,
         PlaceKind::Mine,
+        PlaceKind::Quarry,
+        PlaceKind::OilField,
         PlaceKind::Port,
     ]
     .into_iter()

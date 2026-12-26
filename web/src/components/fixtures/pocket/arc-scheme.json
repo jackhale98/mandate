@@ -21,7 +21,7 @@
           "ally": "Nils Teagueer",
           "ally_cast": "yes",
           "ally_role_key": "role-councillor",
-          "broker": "Goran Brackenwood",
+          "broker": "Piet Teagueer",
           "broker_role_key": "occupation-business_leader",
           "chamber_key": "talk-body-council",
           "day": "1",
@@ -34,7 +34,7 @@
           "region": "Loreshire",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
-          "reporter": "Imre Rasku",
+          "reporter": "Rafe Raskuley",
           "reporter_cast": "yes",
           "reporter_role_key": "occupation-journalist",
           "town": "Halobridge",
@@ -85,90 +85,8 @@
           "neighborhood_name": "Orchardfield"
         }
       },
-      "stage": "favours",
-      "topic": "choice.arc.5.favours.ask",
-      "verb": null
-    },
-    {
-      "ask": null,
-      "available": true,
-      "beat": "keep",
-      "blocked_key": null,
-      "days_left": null,
-      "decision": null,
-      "due": null,
-      "kind": "talk",
-      "label": {
-        "args": {
-          "ally": "Nils Teagueer",
-          "ally_cast": "yes",
-          "ally_role_key": "role-councillor",
-          "broker": "Goran Brackenwood",
-          "broker_role_key": "occupation-business_leader",
-          "chamber_key": "talk-body-council",
-          "day": "1",
-          "month_key": "month-11",
-          "nation_chamber_key": "talk-body-house",
-          "nation_office_key": "talk-office-president",
-          "office_key": "talk-office-mayor",
-          "place": "Halobridge",
-          "player": "Oona Harrow",
-          "region": "Loreshire",
-          "region_chamber_key": "talk-body-regional-assembly",
-          "region_office_key": "talk-office-governor",
-          "reporter": "Imre Rasku",
-          "reporter_cast": "yes",
-          "reporter_role_key": "occupation-journalist",
-          "town": "Halobridge",
-          "weeks": "0",
-          "year": "2020"
-        },
-        "key": "talk-arc-broker-scheme-keep"
-      },
-      "needs": {
-        "halves": 1,
-        "person": {
-          "ambient_slot": null,
-          "can_talk": false,
-          "elder": true,
-          "has_news": true,
-          "id": 1028,
-          "level": "known",
-          "name": "Nils Teagueer",
-          "role_key": "role-councillor",
-          "rumoured": false,
-          "tier": "principal"
-        },
-        "place": {
-          "kind_key": "streets",
-          "location": {
-            "neighborhood": 101,
-            "type": "street"
-          },
-          "name": "",
-          "neighborhood": 101,
-          "neighborhood_name": "Orchardfield"
-        },
-        "power": null
-      },
-      "route": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 101,
-        "to": {
-          "kind_key": "streets",
-          "location": {
-            "neighborhood": 101,
-            "type": "street"
-          },
-          "name": "",
-          "neighborhood": 101,
-          "neighborhood_name": "Orchardfield"
-        }
-      },
-      "stage": "favours",
-      "topic": "choice.arc.5.favours.keep",
+      "stage": "dealing",
+      "topic": "choice.arc.6.dealing.ask",
       "verb": null
     }
   ],
@@ -182,15 +100,15 @@
     {
       "at": null,
       "kind": "person",
-      "name": "Goran Brackenwood",
+      "name": "Piet Teagueer",
       "person": {
         "ambient_slot": null,
         "can_talk": false,
-        "elder": true,
+        "elder": false,
         "has_news": true,
-        "id": 1413,
-        "level": "unknown",
-        "name": "Goran Brackenwood",
+        "id": 1393,
+        "level": "heard",
+        "name": "Piet Teagueer",
         "role_key": "occupation-business_leader",
         "rumoured": false,
         "tier": "principal"
@@ -218,15 +136,15 @@
     {
       "at": null,
       "kind": "person",
-      "name": "Imre Rasku",
+      "name": "Rafe Raskuley",
       "person": {
         "ambient_slot": null,
         "can_talk": false,
         "elder": false,
         "has_news": true,
-        "id": 1412,
-        "level": "unknown",
-        "name": "Imre Rasku",
+        "id": 1392,
+        "level": "heard",
+        "name": "Rafe Raskuley",
         "role_key": "occupation-journalist",
         "rumoured": false,
         "tier": "named"
@@ -239,25 +157,25 @@
   "ended": null,
   "headline": null,
   "history": [],
-  "id": 5,
+  "id": 6,
   "lead": null,
   "level": "known",
   "next": {
-    "deed": "statement",
+    "deed": "talk_to",
     "from": {
-      "day": 8,
-      "day_number": 737611,
+      "day": 5,
+      "day_number": 737608,
       "month": 11,
       "year": 2020
     },
-    "stage": "pressure",
+    "stage": "favours",
     "target": null,
     "text": {
       "args": {
         "ally": "Nils Teagueer",
         "ally_cast": "yes",
         "ally_role_key": "role-councillor",
-        "broker": "Goran Brackenwood",
+        "broker": "Piet Teagueer",
         "broker_role_key": "occupation-business_leader",
         "chamber_key": "talk-body-council",
         "day": "1",
@@ -270,25 +188,25 @@
         "region": "Loreshire",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
-        "reporter": "Imre Rasku",
+        "reporter": "Rafe Raskuley",
         "reporter_cast": "yes",
         "reporter_role_key": "occupation-journalist",
         "town": "Halobridge",
         "weeks": "0",
         "year": "2020"
       },
-      "key": "arc-broker-scheme-move-pressure"
+      "key": "arc-broker-scheme-move-favours"
     },
     "until": {
-      "day": 30,
-      "day_number": 737784,
-      "month": 4,
+      "day": 29,
+      "day_number": 737844,
+      "month": 6,
       "year": 2021
     }
   },
   "stage": {
-    "event": 3782,
-    "id": "favours",
+    "event": 3705,
+    "id": "dealing",
     "since": {
       "day": 1,
       "day_number": 737604,
@@ -300,7 +218,7 @@
         "ally": "Nils Teagueer",
         "ally_cast": "yes",
         "ally_role_key": "role-councillor",
-        "broker": "Goran Brackenwood",
+        "broker": "Piet Teagueer",
         "broker_role_key": "occupation-business_leader",
         "chamber_key": "talk-body-council",
         "day": "1",
@@ -313,14 +231,14 @@
         "region": "Loreshire",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
-        "reporter": "Imre Rasku",
+        "reporter": "Rafe Raskuley",
         "reporter_cast": "yes",
         "reporter_role_key": "occupation-journalist",
         "town": "Halobridge",
         "weeks": "0",
         "year": "2020"
       },
-      "key": "arc-broker-scheme-favours"
+      "key": "arc-broker-scheme-dealing"
     }
   },
   "title": {
@@ -328,7 +246,7 @@
       "ally": "Nils Teagueer",
       "ally_cast": "yes",
       "ally_role_key": "role-councillor",
-      "broker": "Goran Brackenwood",
+      "broker": "Piet Teagueer",
       "broker_role_key": "occupation-business_leader",
       "chamber_key": "talk-body-council",
       "day": "1",
@@ -341,7 +259,7 @@
       "region": "Loreshire",
       "region_chamber_key": "talk-body-regional-assembly",
       "region_office_key": "talk-office-governor",
-      "reporter": "Imre Rasku",
+      "reporter": "Rafe Raskuley",
       "reporter_cast": "yes",
       "reporter_role_key": "occupation-journalist",
       "town": "Halobridge",

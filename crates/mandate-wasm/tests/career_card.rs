@@ -348,15 +348,10 @@ fn a_world_code_starts_the_same_opening() {
     );
 }
 
-/// The seed whose campaign debate the scene tests play (`scene_views.rs`):
-/// 4242 until the law-impact and elections tuning (2026-12-15) moved the
-/// worlds, where a favour debt now leads the campaign chapter and holds its
-/// one scene (DEC-112); 4243 is the next. 4245 from 2026-12-16: need adding
-/// to a police law's approval (owner decision 2) moved the worlds, and 4243
-/// holds no debate in eighty turns (4244 none in the scene tests).
-/// 4246 from 2026-12-22 (the housing fix and the street repairs law).
-/// 4247 from 2026-12-23 (a law's labour-supply effect counts once).
-const SCENE_SEED: u64 = 4247;
+/// The world whose campaign debate the scene tests play (`scene_views.rs`).
+fn scene_seed() -> u64 {
+    mandate_seeds::seed("campaign_debate_on_turn_22")
+}
 
 /// Mid-race and mid-scene: in the campaign, a round into the debate, the
 /// player steps away. The race was rated as it opened; the card names it
@@ -364,7 +359,7 @@ const SCENE_SEED: u64 = 4247;
 /// expected wins.
 #[test]
 fn stepping_away_mid_race_and_mid_scene() {
-    let mut s = new_game(SCENE_SEED);
+    let mut s = new_game(scene_seed());
     let mut found = None;
     for _ in 0..80 {
         let p = pocket(&mut s);
@@ -509,7 +504,7 @@ fn the_start_s_race_is_rated_off_the_start_path_and_the_card_is_unchanged() {
     }
 
     // Into the campaign: the race is rated as it opens (after the command).
-    let mut a = new_game(SCENE_SEED);
+    let mut a = new_game(scene_seed());
     let mut turns = 0;
     while mandate_sim::career::races_open(a.engine().unwrap().state()).is_empty() {
         turns += 1;

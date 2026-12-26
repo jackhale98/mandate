@@ -509,7 +509,8 @@ export function stagePlaces(w: Work) {
     placedAt.set(p.kind, { x: plot.x + (plot.w >> 1), y: plot.y + plot.h - 1 });
     if (isLandmark) w.landmarks.push({ kind: l?.layout.signature ?? p.kind, x: plot.x + (plot.w >> 1), y: plot.y, name: p.name, plot: i });
     if (p.kind === "park") parkAround(w, plot);
-    if (p.kind === "mine") mineYard(w, plot);
+    const yard = l && YARDS[l.layout.signature ?? ""];
+    if (yard) worksYard(w, plot, yard);
     if (p.kind === "port") pier(w, plot);
   }
 
@@ -750,8 +751,23 @@ function parkAround(w: Work, plot: PlanPlot) {
   }
 }
 
-/** The mine: a yard with the headframe beside the winding house and the spoil heap behind (§6.3 `with`). */
-function mineYard(w: Work, plot: PlanPlot) {
+/** What a works that digs or drills keeps on its own ground: a tall piece beside the building (its landmark) and a wide one (three by two tiles) behind. */
+interface Yard {
+  tall: PropKind;
+  wide: PropKind;
+}
+
+/** By the place registry's `signature`: a mine's headframe and spoil heap, a quarry's crane and cut face, an oil field's derrick and tank (§6.3 `with`). */
+const YARDS: Readonly<Record<string, Yard>> = {
+  headframe: { tall: "headframe", wide: "spoil_heap" },
+  stone_crane: { tall: "stone_crane", wide: "quarry_face" },
+  oil_derrick: { tall: "oil_derrick", wide: "oil_tank" },
+};
+
+/** Whether this landmark stands in a works' yard. */
+export const isYardLandmark = (kind: string): boolean => kind in YARDS;
+
+function worksYard(w: Work, plot: PlanPlot, yard: Yard) {
   const { W } = w;
   const free = (x: number, y: number) => {
     if (x < 1 || y < 1 || x >= W - 1 || y >= w.H - 1) return false;
@@ -760,7 +776,7 @@ function mineYard(w: Work, plot: PlanPlot) {
     return (d === plot.district || d < 0) && !(w.use[c] as number) && !w.blocked[c] && buildable(w.terrain[c] as number);
   };
   const by = plot.y + plot.h - 1;
-  // The headframe stands beside the building (on its bottom row, else nearby).
+  // The tall piece stands beside the building (on its bottom row, else nearby).
   const spots: [number, number][] = [];
   for (const hx of [plot.x + plot.w + 1, plot.x - 2, plot.x + plot.w, plot.x - 1]) spots.push([hx, by]);
   for (let r = 1; r <= 6; r++) for (let dx = -r; dx <= plot.w + r; dx++) spots.push([plot.x + dx, plot.y - 1 - r]);
@@ -772,11 +788,11 @@ function mineYard(w: Work, plot: PlanPlot) {
       w.use[c] = (w.use[c] as number) | Use.Keep;
     }
     w.blocked[by2 * W + hx] = 1;
-    w.props.push({ kind: "headframe", x: hx, y: by2, blocks: true, variant: mix(w.seed, hx, by2) & 0xff });
-    w.landmarks.push({ kind: "headframe", x: hx, y: by2 - 2, name: "", plot: w.plots.indexOf(plot) });
+    w.props.push({ kind: yard.tall, x: hx, y: by2, blocks: true, variant: mix(w.seed, hx, by2) & 0xff });
+    w.landmarks.push({ kind: yard.tall, x: hx, y: by2 - 2, name: "", plot: w.plots.indexOf(plot) });
     break;
   }
-  // The spoil heap: three by two tiles behind or beside the pit.
+  // The wide piece: three by two tiles behind or beside it.
   const tries: [number, number][] = [];
   for (let dy = -2; dy >= -8; dy--) for (const dx of [0, plot.w - 3, -4, plot.w + 1]) tries.push([plot.x + dx, plot.y + dy]);
   for (const dx of [plot.w + 3, -6, plot.w + 4, -7]) tries.push([plot.x + dx, by - 1]);
@@ -793,7 +809,7 @@ function mineYard(w: Work, plot: PlanPlot) {
         w.blocked[c] = 1;
       }
     }
-    w.props.push({ kind: "spoil_heap", x: sx, y: sy + 1, blocks: true, variant: mix(w.seed, sx, sy) & 0xff });
+    w.props.push({ kind: yard.wide, x: sx, y: sy + 1, blocks: true, variant: mix(w.seed, sx, sy) & 0xff });
     break;
   }
 }

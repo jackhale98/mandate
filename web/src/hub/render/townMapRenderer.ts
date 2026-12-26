@@ -473,6 +473,8 @@ const PLACE_LOOKS: Record<string, Look> = {
   port: { roof: MAP.slate, roofDark: MAP.slateDark, wall: MAP.wood, wallDark: MAP.woodDark, window: MAP.iron, lit: 0.3 },
   farm: { roof: MAP.brickDark, roofDark: MAP.woodDark, wall: MAP.brick, wallDark: MAP.brickDark, window: MAP.woodDark, lit: 0.2 },
   mine: { roof: MAP.iron, roofDark: MAP.line, wall: MAP.earth, wallDark: MAP.woodDark, window: MAP.iron, lit: 0.2 },
+  quarry: { roof: MAP.slate, roofDark: MAP.slateDark, wall: MAP.stone, wallDark: MAP.stoneDark, window: MAP.iron, lit: 0.2 },
+  oil_field: { roof: MAP.ironLight, roofDark: MAP.iron, wall: MAP.chalk, wallDark: MAP.chalkDark, window: MAP.iron, lit: 0.4 },
   mill: { roof: MAP.slate, roofDark: MAP.slateDark, wall: MAP.stone, wallDark: MAP.stoneDark, window: MAP.glass, lit: 0.3 },
   park: { roof: MAP.foliage, roofDark: MAP.foliageDark, wall: MAP.foliage, wallDark: MAP.foliageDark, window: MAP.foliage, lit: 0 },
 };
@@ -783,6 +785,40 @@ function drawPlace(p: Pen, b: TownBuilding, seed: number) {
       poly(ctx, MAP.earthLight, [[box.x + box.w * 0.6, box.y + box.roofH], [box.x + box.w * 0.8, box.y + 1], [box.x + box.w, box.y + box.roofH]]);
       break;
     }
+    case "quarry": {
+      const box = block(p, b, look, seed, { wallRatio: 0.3 });
+      // The cut face behind, in two benches, and the crane's mast and jib.
+      rect(ctx, MAP.stone, box.x + box.w * 0.5, box.y - px * 0.5, box.w * 0.5, px * 0.6);
+      rect(ctx, MAP.stoneDark, box.x + box.w * 0.6, box.y - px * 0.9, box.w * 0.4, px * 0.45);
+      const cx = box.x + box.w * 0.25;
+      ctx.strokeStyle = MAP.woodDark;
+      ctx.lineWidth = Math.max(1, u * 1.5);
+      ctx.beginPath();
+      ctx.moveTo(cx, box.y + box.roofH);
+      ctx.lineTo(cx, box.y - px * 1.3);
+      ctx.lineTo(cx + px * 1.1, box.y - px * 0.8);
+      ctx.lineTo(cx, box.y + box.roofH * 0.5);
+      ctx.stroke();
+      break;
+    }
+    case "oil_field": {
+      const box = block(p, b, look, seed, { wallRatio: 0.3 });
+      // The derrick, braced, and a round tank.
+      const cx = box.x + box.w * 0.3;
+      ctx.strokeStyle = MAP.iron;
+      ctx.lineWidth = Math.max(1, u * 1.5);
+      ctx.beginPath();
+      ctx.moveTo(cx - px * 0.7, box.y + box.roofH);
+      ctx.lineTo(cx - px * 0.15, box.y - px * 1.5);
+      ctx.lineTo(cx + px * 0.15, box.y - px * 1.5);
+      ctx.lineTo(cx + px * 0.7, box.y + box.roofH);
+      ctx.moveTo(cx - px * 0.5, box.y);
+      ctx.lineTo(cx + px * 0.5, box.y);
+      ctx.stroke();
+      disc(ctx, MAP.chalkDark, box.x + box.w * 0.78, box.y + box.roofH * 0.5, Math.max(2, px * 0.6));
+      disc(ctx, MAP.chalk, box.x + box.w * 0.78, box.y + box.roofH * 0.5 - 1, Math.max(1.5, px * 0.5));
+      break;
+    }
     case "mill": {
       const box = block(p, b, look, seed);
       // A water wheel on the side.
@@ -874,6 +910,28 @@ function prop(p: Pen, pr: TownProp, seed: number) {
     case "spoil_heap":
       poly(ctx, MAP.slateDark, [[pr.x * px, (pr.y + 1) * px], [(pr.x + 1.5) * px, (pr.y - 0.8) * px], [(pr.x + 3) * px, (pr.y + 1) * px]]);
       break;
+    // A quarry's crane and cut face; an oil field's derrick and tank.
+    case "stone_crane":
+      rect(ctx, MAP.woodDark, cx - 1, cy - px * 2.4, 2, px * 2.6);
+      ctx.strokeStyle = MAP.wood;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - px * 0.4);
+      ctx.lineTo(cx + px, cy - px * 1.8);
+      ctx.lineTo(cx, cy - px * 2.4);
+      ctx.stroke();
+      break;
+    case "quarry_face":
+      rect(ctx, MAP.stoneDark, (pr.x + 0.5) * px, (pr.y - 0.6) * px, px * 2, px * 0.8);
+      rect(ctx, MAP.stone, pr.x * px, (pr.y + 0.1) * px, px * 3, px * 0.9);
+      break;
+    case "oil_derrick":
+      poly(ctx, MAP.iron, [[cx - px * 0.5, cy + px * 0.3], [cx - 1, cy - px * 2.5], [cx + 1, cy - px * 2.5], [cx + px * 0.5, cy + px * 0.3]]);
+      break;
+    case "oil_tank":
+      disc(ctx, MAP.chalkDark, (pr.x + 1) * px, (pr.y + 0.3) * px, px * 0.9);
+      disc(ctx, MAP.chalk, (pr.x + 1) * px, (pr.y + 0.2) * px, px * 0.8);
+      break;
     case "reeds":
       rect(ctx, MAP.fieldDark, cx - 1, cy - px * 0.3, 1, px * 0.5);
       rect(ctx, MAP.fieldDark, cx + 1, cy - px * 0.2, 1, px * 0.4);
@@ -937,6 +995,8 @@ export const GLYPH_RISE: Readonly<Record<string, number>> = {
   factory: 2.3,
   port: 1.6,
   mine: 1.5,
+  quarry: 1.4,
+  oil_field: 1.6,
   school: 1.1,
   university: 1.6,
   diner: 1.0,

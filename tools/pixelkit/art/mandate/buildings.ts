@@ -172,6 +172,8 @@ export function familyOf(kind: string, landmark: boolean): Family {
     case "factory":
     case "mill":
     case "mine":
+    case "quarry":
+    case "oil_field":
     case "port":
     case "barn":
     case "farm":

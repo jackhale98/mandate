@@ -1,8 +1,8 @@
 [
   {
     "args": {
-      "business": "Teo Quint",
-      "union": "Sana Rasku"
+      "business": "Cora Farrow",
+      "union": "Bianca Loweley"
     },
     "at": {
       "id": 8,
@@ -12,22 +12,22 @@
       "tier": "local"
     },
     "bills": [
-      621
+      607
     ],
     "bindings": [
       {
         "kind": "person",
         "location": null,
-        "name": "Sana Rasku",
+        "name": "Bianca Loweley",
         "name_key": null,
         "person": {
           "ambient_slot": null,
           "can_talk": false,
           "elder": false,
           "has_news": true,
-          "id": 1301,
+          "id": 1310,
           "level": "unknown",
-          "name": "Sana Rasku",
+          "name": "Bianca Loweley",
           "role_key": "occupation-union_steward",
           "rumoured": false,
           "tier": "principal"
@@ -37,16 +37,16 @@
       {
         "kind": "person",
         "location": null,
-        "name": "Teo Quint",
+        "name": "Cora Farrow",
         "name_key": null,
         "person": {
           "ambient_slot": null,
           "can_talk": false,
           "elder": false,
-          "has_news": false,
-          "id": 1300,
+          "has_news": true,
+          "id": 1309,
           "level": "heard",
-          "name": "Teo Quint",
+          "name": "Cora Farrow",
           "role_key": "occupation-business_leader",
           "rumoured": false,
           "tier": "principal"
@@ -58,7 +58,7 @@
     "can_draft": true,
     "category": "administration",
     "desc_key": "family-living-wage-desc",
-    "est_annual_cost": 412702.94810112444,
+    "est_annual_cost": 422200.08546119125,
     "family": "family.living_wage_deal",
     "id": 0,
     "knowledge": {
@@ -118,9 +118,9 @@
           "can_talk": false,
           "elder": false,
           "has_news": true,
-          "id": 1301,
+          "id": 1310,
           "level": "unknown",
-          "name": "Sana Rasku",
+          "name": "Bianca Loweley",
           "role_key": "occupation-union_steward",
           "rumoured": false,
           "tier": "principal"
@@ -133,10 +133,10 @@
           "ambient_slot": null,
           "can_talk": false,
           "elder": false,
-          "has_news": false,
-          "id": 1300,
+          "has_news": true,
+          "id": 1309,
           "level": "heard",
-          "name": "Teo Quint",
+          "name": "Cora Farrow",
           "role_key": "occupation-business_leader",
           "rumoured": false,
           "tier": "principal"
@@ -149,10 +149,10 @@
     "args": {
       "industry_key": "industry-mining",
       "manager": "",
-      "mine_key": "plant-name-word",
+      "mine_key": "plant-name-place",
       "product_key": "product-ore",
       "sector_key": "sector-resources",
-      "stem": "Pioneer",
+      "stem": "Belenmouth",
       "union": "",
       "works_key": "works-ore_mine"
     },
@@ -178,12 +178,12 @@
         "args": {
           "industry_key": "industry-mining",
           "manager": "",
-          "mine_key": "plant-name-word",
+          "mine_key": "plant-name-place",
           "policy_key": "family-mine-safety",
           "product_key": "product-ore",
           "proposal": "1",
           "sector_key": "sector-resources",
-          "stem": "Pioneer",
+          "stem": "Belenmouth",
           "to_person": "",
           "to_role_key": "occupation-union_steward",
           "union": "",
@@ -199,7 +199,7 @@
           "to": {
             "kind_key": "union_hall",
             "location": {
-              "place": 147,
+              "place": 140,
               "type": "place"
             },
             "name": "",
@@ -220,7 +220,7 @@
         "to": {
           "kind_key": "union_hall",
           "location": {
-            "place": 147,
+            "place": 140,
             "type": "place"
           },
           "name": "",
@@ -282,7 +282,7 @@
           "can_talk": false,
           "elder": false,
           "has_news": true,
-          "id": 1301,
+          "id": 1310,
           "level": "unknown",
           "name": "",
           "role_key": "occupation-union_steward",
@@ -298,7 +298,7 @@
           "can_talk": false,
           "elder": false,
           "has_news": false,
-          "id": 1303,
+          "id": 1531,
           "level": "unknown",
           "name": "",
           "role_key": "occupation-plant_manager",

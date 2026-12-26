@@ -454,12 +454,12 @@ dilemma-clinic-evenings-one-after = You sat down with { $doctor } and got one la
 dilemma-clinic-evenings-leave = Leave it to the clinic
 dilemma-clinic-evenings-leave-after = You left it to the clinic. It still shuts at five.
 
-dilemma-mine-inspectors = the mine inspectors
-dilemma-mine-inspectors-situation = There is a proposal to send inspectors down at { $proposal_mine }. { $steward } ({ $steward_role }) wants it drafted before somebody is hurt. { $manager } ({ $manager_role }) says the firm's own checks are enough, and every inspection stops the lifts.
+dilemma-mine-inspectors = the safety inspectors
+dilemma-mine-inspectors-situation = There is a proposal to send inspectors to { $proposal_mine }. { $steward } ({ $steward_role }) wants it drafted before somebody is hurt. { $manager } ({ $manager_role }) says the firm's own checks are enough, and every inspection stops the work.
 dilemma-mine-inspectors-draft = Draft the inspections
 dilemma-mine-inspectors-draft-after = You drafted the inspections. { $steward } told the shift; { $manager } told head office.
-dilemma-mine-inspectors-visit = Go down yourself and see
-dilemma-mine-inspectors-visit-after = You went down with the morning shift. You came up filthy and better informed, and people talked about it.
+dilemma-mine-inspectors-visit = Go and see for yourself
+dilemma-mine-inspectors-visit-after = You went in with the morning shift. You came out filthy and better informed, and people talked about it.
 dilemma-mine-inspectors-trust = Trust the firm's checks
 dilemma-mine-inspectors-trust-after = You left it to the firm. { $manager } was relieved. { $steward } was not.
 

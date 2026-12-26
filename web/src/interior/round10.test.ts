@@ -41,7 +41,7 @@ describe("round 10's rooms come with their place views", () => {
       expect(enterable(v.interior), kind).toBe(`interior.${kind}`);
       expect(roomOf(v).room.hotspots.length, kind).toBeGreaterThan(0);
     }
-    expect(["factory", "mill", "mine", "port"]).toContain(views.works.location.kind_key);
+    expect(["factory", "mill", "mine", "quarry", "oil_field", "port"]).toContain(views.works.location.kind_key);
   });
 
   it("seats whoever heads the place at the head's spot: the manager's desk, the consulting room door, the top table, the chair's desk", () => {

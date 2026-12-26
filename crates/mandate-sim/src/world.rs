@@ -423,6 +423,10 @@ pub enum PlaceKind {
     Port,
     Farm,
     Mine,
+    /// A stone quarry or a brickworks (DEC-119).
+    Quarry,
+    /// An oil or a gas field (DEC-119).
+    OilField,
     Mill,
     Hotel,
     University,
@@ -446,7 +450,7 @@ pub enum PlaceKind {
 }
 
 impl PlaceKind {
-    pub const ALL: [PlaceKind; 28] = [
+    pub const ALL: [PlaceKind; 30] = [
         PlaceKind::TownHall,
         PlaceKind::CouncilChamber,
         PlaceKind::Diner,
@@ -463,6 +467,8 @@ impl PlaceKind {
         PlaceKind::Port,
         PlaceKind::Farm,
         PlaceKind::Mine,
+        PlaceKind::Quarry,
+        PlaceKind::OilField,
         PlaceKind::Mill,
         PlaceKind::Hotel,
         PlaceKind::University,
@@ -496,6 +502,8 @@ impl PlaceKind {
             PlaceKind::Port => "port",
             PlaceKind::Farm => "farm",
             PlaceKind::Mine => "mine",
+            PlaceKind::Quarry => "quarry",
+            PlaceKind::OilField => "oil_field",
             PlaceKind::Mill => "mill",
             PlaceKind::Hotel => "hotel",
             PlaceKind::University => "university",

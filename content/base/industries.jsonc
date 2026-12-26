@@ -22,7 +22,8 @@
 // links: local supply. `from` is an industry or a sector; `local` is the share
 //   read from the town, the rest from the rest of its region.
 // siting: where it settles. geo: weights on the town's geography (fertility,
-//   timber, minerals, fishing, energy, scenic). needs and likes: coastal,
+//   timber, minerals, fishing, energy, scenic); geo_from: only what the town
+//   has over this counts (mining needs rich ground: DEC-119). needs and likes: coastal,
 //   river, rail, industrial. needs_gateway and gateways: port, border_crossing,
 //   rail_head. by_class: rural, town, city, metro. near: another
 //   industry strong in the town. regional_sd: each region's tradition.
@@ -182,10 +183,10 @@
     {
       "id": "industry.mining", "sector": "sector.resources", "export_share": 1.0, "ships_through": "port",
       "name_key": "industry-mining", "talk_key": "talk-industry-mining",
-      "weight": 0.35, "base_wage": 58000, "cyclicality": 0.7, "productivity_growth": 0.012, "trend": 0.0,
+      "weight": 0.25, "base_wage": 58000, "cyclicality": 0.7, "productivity_growth": 0.012, "trend": 0.0,
       "world": { "volatility": 0.022, "reversion": 0.03, "shock_chance": 0.004, "shock_size": [0.08, 0.18], "shock_down": 0.5 },
       "exposure": { "prices": { "good.minerals": 0.6 }, "stock": { "of": "mineral", "power": 0.5 }, "labour_cost": 0.3 },
-      "siting": { "base": 0.0, "geo": { "minerals": 1.0 }, "regional_sd": 0.3 },
+      "siting": { "base": 0.0, "geo": { "minerals": 2.9 }, "geo_from": { "minerals": 0.45 }, "regional_sd": 0.5 },
       "plants": { "place_kind": "mine", "named_share": [0.280, 0.455], "opens": "boom", "founded": [20, 120], "margin_sd": 0.06 },
       "products": [
         { "id": "product.coal", "good": "good.minerals", "works_key": "works-colliery", "product_key": "product-coal" },
@@ -195,13 +196,13 @@
     {
       "id": "industry.quarrying", "sector": "sector.resources", "export_share": 1.0,
       "name_key": "industry-quarrying", "talk_key": "talk-industry-quarrying",
-      "weight": 0.15, "base_wage": 44000, "cyclicality": 0.6, "productivity_growth": 0.010, "trend": 0.0,
+      "weight": 0.25, "base_wage": 44000, "cyclicality": 0.6, "productivity_growth": 0.010, "trend": 0.0,
       "world": { "volatility": 0.012, "reversion": 0.03, "shock_chance": 0.004, "shock_size": [0.08, 0.18], "shock_down": 0.5 },
       "exposure": { "prices": { "good.minerals": 0.2 }, "labour_cost": 0.3 },
       "links": [ { "from": "sector.construction", "weight": 1.0, "local": 0.3 } ],
       "link_power": 0.5,
-      "siting": { "base": 0.12, "geo": { "minerals": 0.5 }, "regional_sd": 0.3 },
-      "plants": { "place_kind": "mine", "named_share": [0.245, 0.420], "opens": "boom", "founded": [20, 120], "margin_sd": 0.06 },
+      "siting": { "base": 0.3, "geo": { "minerals": 0.3 }, "regional_sd": 0.3 },
+      "plants": { "place_kind": "quarry", "named_share": [0.245, 0.420], "opens": "boom", "founded": [20, 120], "margin_sd": 0.06 },
       "products": [
         { "id": "product.stone", "good": "good.stone", "works_key": "works-quarry", "product_key": "product-stone" },
         { "id": "product.bricks", "good": "good.stone", "works_key": "works-brickworks", "product_key": "product-bricks" },
@@ -213,8 +214,8 @@
       "weight": 0.15, "base_wage": 72000, "cyclicality": 0.6, "productivity_growth": 0.015, "trend": 0.0,
       "world": { "volatility": 0.026, "reversion": 0.03, "shock_chance": 0.004, "shock_size": [0.08, 0.18], "shock_down": 0.5 },
       "exposure": { "prices": { "good.fuels": 0.8 }, "stock": { "of": "mineral", "power": 0.4 }, "labour_cost": 0.2 },
-      "siting": { "base": 0.0, "geo": { "energy": 1.0 }, "regional_sd": 0.3 },
-      "plants": { "place_kind": "mine", "named_share": [0.280, 0.455], "opens": "boom", "founded": [10, 60], "margin_sd": 0.06 },
+      "siting": { "base": 0.0, "geo": { "energy": 1.5 }, "regional_sd": 0.3 },
+      "plants": { "place_kind": "oil_field", "named_share": [0.280, 0.455], "opens": "boom", "founded": [10, 60], "margin_sd": 0.06 },
       "products": [
         { "id": "product.oil", "good": "good.fuels", "works_key": "works-oil_field", "product_key": "product-oil" },
         { "id": "product.gas", "good": "good.fuels", "works_key": "works-gas_terminal", "product_key": "product-gas" },

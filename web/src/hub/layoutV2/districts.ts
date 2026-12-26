@@ -141,14 +141,16 @@ export function stageDistricts(w: Work) {
   const woods = vec(geo.woods.bearing);
   const free = (c: number) => reach[c] === 1 && !isWaterBody(w, c) && !((w.use[c] as number) & (Use.Square | Use.Rail | Use.Bridge)) && w.terrain[c] !== Terrain.Rock;
   const seeds: { x: number; y: number }[] = [];
-  const hostsMine = (d: WorkDistrict) => geo.places.some((p) => p.neighborhood === d.id && p.kind === "mine");
+  // A works whose place asks for the ore (a mine, a quarry) takes its district that way too.
+  const digs = new Set(w.recipe.places.filter((p) => p.layout?.place?.includes("toward:minerals")).map((p) => p.key));
+  const hostsDigging = (d: WorkDistrict) => geo.places.some((p) => p.neighborhood === d.id && digs.has(p.kind));
   const hostsPort = (d: WorkDistrict) => geo.places.some((p) => p.neighborhood === d.id && p.kind === "port");
   const sites = new Map<number, { prefers: Set<string>; avoids: Set<string> }>();
   const siteOf = (d: WorkDistrict) => {
     let s = sites.get(d.index);
     if (!s) {
       s = { prefers: new Set(d.type.site.prefers), avoids: new Set(d.type.site.avoids ?? []) };
-      if (hostsMine(d)) s.prefers.add("toward_minerals");
+      if (hostsDigging(d)) s.prefers.add("toward_minerals");
       if (hostsPort(d)) s.prefers.add("shore");
       sites.set(d.index, s);
     }

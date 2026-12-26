@@ -381,7 +381,10 @@ fn the_player_s_own_bill_is_named_the_turn_it_passes_and_on_the_card() {
 fn sinkhole_world() -> Engine {
     let mut b = (*kit::only(&[mandate_protocol::SINKHOLE_ARC])).clone();
     b.economy.hazards.subsidence.chance = 0.0;
-    let mut e = world(&std::sync::Arc::new(b), 4);
+    let mut e = world(
+        &std::sync::Arc::new(b),
+        mandate_seeds::seed("home_over_old_workings"),
+    );
     let town = kit::home(&e).0;
     let max = e.content().director.chance.hazard_max_defer_days;
     e.setup(|st| {

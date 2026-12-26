@@ -25,7 +25,7 @@ test.use({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const read = (p: string) => readFileSync(path.join(here, "../src", p), "utf8");
-const WORKS = ["factory", "mill", "mine", "port"];
+const WORKS = ["factory", "mill", "mine", "quarry", "oil_field", "port"];
 
 /** Answer the place panel's paper, and the works' talk beats, with the fixtures. */
 async function swapAnswers(page: Page) {

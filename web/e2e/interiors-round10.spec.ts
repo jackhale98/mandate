@@ -14,7 +14,7 @@ import { streetDrawn } from "./street";
 const SCREENS = process.env.INTERIOR_SCREENS ?? "";
 // The seed's town has all four (tests/seeds.json, `town_with_the_round_ten_rooms`).
 const SEED = seedFor("town_with_the_round_ten_rooms");
-const WORKS = ["factory", "mill", "mine", "port"];
+const WORKS = ["factory", "mill", "mine", "quarry", "oil_field", "port"];
 
 interface RoomPerson {
   key: string;

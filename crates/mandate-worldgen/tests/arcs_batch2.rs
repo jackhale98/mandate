@@ -98,7 +98,9 @@ const BUYER: &str = "arc.buyer";
 /// 139 until a law's labour-supply effect counts once and a law
 /// passed again replaces the one in force (2026-12-23):
 /// of 140 to 188, 3 raise the buyer, and 174 is the first that holds.
-const BUYER_SEED: u64 = 174;
+/// 174 until mines became rarer (DEC-119, 2026-12-26): of 1 to 104, 8
+/// raise the buyer, and 38 is the first that holds.
+const BUYER_SEED: u64 = 38;
 
 #[test]
 fn a_firm_looks_at_a_closed_works_with_its_own_people() {
@@ -157,7 +159,9 @@ fn a_firm_looks_at_a_closed_works_with_its_own_people() {
 /// moved the worlds; of seeds 3 to 24, 24 is the first that holds.
 /// 24 until a law's labour-supply effect counts once (2026-12-23); of seeds 1
 /// to 4, 4 is the first that holds (town 0).
-const BUYER_FRAMED: (u64, u32) = (4, 0);
+/// Seed 4, town 0 until mines became rarer (DEC-119, 2026-12-26); of the
+/// pairs in seeds 1 to 4, seed 2 and its town 7 is the first that holds.
+const BUYER_FRAMED: (u64, u32) = (2, 7);
 
 /// The place a role of the last run of the buyer was cast to.
 fn cast_place(e: &Engine, role: &str) -> mandate_sim::world::PlaceId {

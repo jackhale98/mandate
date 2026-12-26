@@ -27,8 +27,8 @@ describe("interior recipes", () => {
   });
   it("cover the eighteen rooms (the three of M6, round 9's four, round 10's four, round 11's seven), each once per version, and are plain data (JSON round-trip)", () => {
     assert.deepEqual(RECIPES.map((r) => r.place).sort(), ["back_room", "business_association", "clinic", "community_centre", "council_chamber", "diner", "executive_residence", "factory", "hotel", "market", "news_office", "party_office", "regional_assembly", "school", "tech_campus", "town_hall", "union_hall", "university"]);
-    // One room for the works: the factory's, also the mill's, the mine's and the port's.
-    assert.deepEqual(furnishes(recipeFor(RECIPES, "factory") as InteriorRecipe), ["factory", "mill", "mine", "port"]);
+    // One room for the works: the factory's, also the mill's, the mine's, the quarry's, the oil field's and the port's.
+    assert.deepEqual(furnishes(recipeFor(RECIPES, "factory") as InteriorRecipe), ["factory", "mill", "mine", "quarry", "oil_field", "port"]);
     // One public gallery for the seats of the tiers above.
     assert.deepEqual(furnishes(recipeFor(RECIPES, "parliament") as InteriorRecipe), ["regional_assembly", "parliament"]);
     for (const r of RECIPES) assert.deepEqual(JSON.parse(JSON.stringify(r)), r, r.id);
@@ -37,7 +37,7 @@ describe("interior recipes", () => {
     assert.equal(recipeFor(RECIPES, "town_hall")?.version, 2);
     assert.equal(recipeFor(RECIPES, "interior.diner")?.place, "diner");
     assert.equal(recipeFor(RECIPES, "park"), undefined);
-    for (const k of ["factory", "mill", "mine", "port"]) assert.equal(recipeFor(RECIPES, k)?.id, "interior.works", k);
+    for (const k of ["factory", "mill", "mine", "quarry", "oil_field", "port"]) assert.equal(recipeFor(RECIPES, k)?.id, "interior.works", k);
   });
   it("keep the content check's part catalogue equal to the pack (regenerate: interiorsCatalog.ts --write)", () => {
     assert.equal(readFileSync(CATALOG_FILE, "utf8"), catalogText());
@@ -315,7 +315,7 @@ describe("interior goldens", () => {
     "interior.back_room@1 90": "23a32ca3",
   };
   it("match the pinned rooms", () => {
-    assert.equal(PACK_VERSION, "mandate-p0.11");
+    assert.equal(PACK_VERSION, "mandate-p0.12");
     const now: Record<string, string> = {};
     for (const r of RECIPES) for (const s of INTERIOR_SEEDS) now[`${r.id}@${r.version} ${s}`] = h(flattenInterior(compose(r, s)));
     if (process.env.UPDATE_GOLDENS) {

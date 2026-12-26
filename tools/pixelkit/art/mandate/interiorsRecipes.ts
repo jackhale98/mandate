@@ -147,7 +147,7 @@ export interface InteriorRecipe {
   version: number;
   /** The place kind (places.jsonc `key`) this recipe furnishes. */
   place: string;
-  /** Other place kinds it furnishes too (round 10: the works for the factory, the mill, the mine and the port). */
+  /** Other place kinds it furnishes too (round 10: the works for the factory, the mill, the mine, the quarry, the oil field and the port). */
   also?: readonly string[];
   cols: number;
   rows: number;

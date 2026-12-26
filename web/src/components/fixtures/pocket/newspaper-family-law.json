@@ -31,7 +31,7 @@
   ],
   "articles": [
     {
-      "id": 4294967278,
+      "id": 4294967279,
       "outlet": {
         "id": 8,
         "name_key": "outlet-local_paper",
@@ -49,22 +49,22 @@
       "args": {
         "framing": "straight",
         "hood": "Green Hill",
-        "industry_key": "industry-metals",
-        "name": "Petra Bakr",
+        "industry_key": "industry-vehicles",
+        "name": "Wilma Fair",
         "no": "2",
-        "owner": "Enzo Marsh",
-        "plant_key": "plant-name-word",
+        "owner": "Wilma Fair",
+        "plant_key": "plant-name-place",
         "policy_key": "family-clean-air",
-        "product_key": "product-metal",
-        "stem": "Anchor",
+        "product_key": "product-rail_wagons",
+        "stem": "Talholm",
         "town": "Talholm",
-        "works_key": "works-smelter",
+        "works_key": "works-wagon_works",
         "yes": "5"
       },
       "framing": "straight",
       "about_you": true,
       "text_key": "story-work-law-voted",
-      "event": 3668
+      "event": 3639
     }
   ]
 }

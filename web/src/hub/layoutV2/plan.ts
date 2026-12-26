@@ -17,7 +17,7 @@ import { BASE_RECIPE, snapshotRecipe, type DistrictType, type Recipe } from "./r
 import { stageDistricts } from "./districts";
 import { stageStreetAxes, stageStreets } from "./streets";
 import { streetEndOf } from "./net";
-import { reserveStation, stageConnect, stageMinimumFill, stageSlivers, stageShortcuts, stageFillers, stageGround, stageLanes, stagePlaces, stageProps, stageRanks } from "./plots";
+import { isYardLandmark, reserveStation, stageConnect, stageMinimumFill, stageSlivers, stageShortcuts, stageFillers, stageGround, stageLanes, stagePlaces, stageProps, stageRanks } from "./plots";
 import { nameBridges, openKerbs, stageArterials, stageLevelEdges, stageRail, stageTerraces } from "./roads";
 import { stageCentre, stageTerrain, stageWater, townSize } from "./terrain";
 import { LayoutOverflow, RoadClass, Use, WaterKind, isWaterBody, type PlanConnector, type PlanPlot, type Rect, type Segment, type Work, type WorkDistrict } from "./work";
@@ -393,8 +393,8 @@ function finish(w: Work, baseline: number[]): TownPlan {
   const sea = w.geo.coast?.sea;
   const waterSide: WaterSide | null = sea === undefined || sea === NO_BEARING ? null : sea >= 14 || sea <= 1 ? "north" : sea <= 5 ? "east" : sea <= 9 ? "south" : "west";
   const roadLen = (cells: number[]) => new Set(cells).size;
-  // Landmarks (§8: 3–12 unique silhouettes): the square's fountain, civic buildings, the spire, the station, the headframe, then the rest.
-  const rank = (k: string) => (k === "square" ? 0 : ["town_hall", "council_chamber", "parliament", "regional_assembly", "executive_residence"].includes(k) ? 1 : k === "spire" ? 2 : k === "station" ? 3 : k === "headframe" ? 4 : 5);
+  // Landmarks (§8: 3–12 unique silhouettes): the square's fountain, civic buildings, the spire, the station, a yard's headframe (or crane, or derrick), then the rest.
+  const rank = (k: string) => (k === "square" ? 0 : ["town_hall", "council_chamber", "parliament", "regional_assembly", "executive_residence"].includes(k) ? 1 : k === "spire" ? 2 : k === "station" ? 3 : isYardLandmark(k) ? 4 : 5);
   const marks = [{ kind: "square", x: w.plaza.x + (w.plaza.w >> 1), y: w.plaza.y + (w.plaza.h >> 1), name: "", plot: -1 }, ...w.landmarks];
   w.landmarks = marks.map((l, i) => ({ l, i })).sort((a, b) => rank(a.l.kind) - rank(b.l.kind) || a.i - b.i).slice(0, 12).map((x) => x.l);
   w.timings.finish = now() - t0;

@@ -20,10 +20,10 @@
       "args": {
         "industry_key": "industry-mining",
         "manager": "",
-        "mine_key": "plant-name-word",
+        "mine_key": "plant-name-place",
         "product_key": "product-ore",
         "sector_key": "sector-resources",
-        "stem": "Pioneer",
+        "stem": "Belenmouth",
         "union": "",
         "works_key": "works-ore_mine"
       },
@@ -49,12 +49,12 @@
           "args": {
             "industry_key": "industry-mining",
             "manager": "",
-            "mine_key": "plant-name-word",
+            "mine_key": "plant-name-place",
             "policy_key": "family-mine-safety",
             "product_key": "product-ore",
             "proposal": "1",
             "sector_key": "sector-resources",
-            "stem": "Pioneer",
+            "stem": "Belenmouth",
             "to_person": "",
             "to_role_key": "occupation-union_steward",
             "union": "",
@@ -70,7 +70,7 @@
             "to": {
               "kind_key": "union_hall",
               "location": {
-                "place": 147,
+                "place": 140,
                 "type": "place"
               },
               "name": "",
@@ -91,7 +91,7 @@
           "to": {
             "kind_key": "union_hall",
             "location": {
-              "place": 147,
+              "place": 140,
               "type": "place"
             },
             "name": "",
@@ -153,7 +153,7 @@
             "can_talk": false,
             "elder": false,
             "has_news": true,
-            "id": 1301,
+            "id": 1310,
             "level": "unknown",
             "name": "",
             "role_key": "occupation-union_steward",
@@ -169,7 +169,7 @@
             "can_talk": false,
             "elder": false,
             "has_news": false,
-            "id": 1303,
+            "id": 1531,
             "level": "unknown",
             "name": "",
             "role_key": "occupation-plant_manager",

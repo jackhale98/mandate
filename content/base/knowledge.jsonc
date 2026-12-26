@@ -75,6 +75,8 @@
       "factory": [ { "subject": "broker", "which": "here", "level": "heard" } ],
       "mill": [ { "subject": "broker", "which": "here", "level": "heard" } ],
       "mine": [ { "subject": "broker", "which": "here", "level": "heard" } ],
+      "quarry": [ { "subject": "broker", "which": "here", "level": "heard" } ],
+      "oil_field": [ { "subject": "broker", "which": "here", "level": "heard" } ],
       "port": [ { "subject": "broker", "which": "here", "level": "heard" } ],
       "market": [ { "subject": "hood_concerns", "which": "here", "level": "heard" } ],
       // A nod at the door behind the counter: there is a back room somewhere

@@ -15,40 +15,40 @@
         "action": "talk",
         "here": false,
         "late_night": false,
-        "neighborhood": 98,
+        "neighborhood": 81,
         "to": {
           "kind_key": "party_office",
           "location": {
-            "place": 138,
+            "place": 98,
             "type": "place"
           },
           "name": "",
-          "neighborhood": 98,
+          "neighborhood": 81,
           "neighborhood_args": {
-            "centre_town": "Mireenwick"
+            "centre_town": "Vellenbridge"
           },
           "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Mireenwick"
+          "neighborhood_name": "Vellenbridge"
         }
       },
       "group": "rest",
       "here": false,
-      "id": 1273,
+      "id": 1288,
       "is_rival": false,
       "last_seen": null,
       "level": "heard",
-      "name": "Anouk Carr",
+      "name": "Hector Tallis",
       "new_this_turn": true,
       "note": null,
       "now": [],
-      "opinion_band": "warm",
+      "opinion_band": "cool",
       "owes_you": 0,
       "party": null,
       "rank": 0,
       "role_key": "occupation-party_chair",
       "stance": {
-        "band": "warm",
-        "shape": "up"
+        "band": "cool",
+        "shape": "down"
       },
       "trust_band": "some",
       "usually": null,
@@ -63,29 +63,29 @@
         "action": "talk",
         "here": false,
         "late_night": false,
-        "neighborhood": 98,
+        "neighborhood": 81,
         "to": {
           "kind_key": "diner",
           "location": {
-            "place": 139,
+            "place": 99,
             "type": "place"
           },
-          "name": "Fen's",
-          "neighborhood": 98,
+          "name": "Dov's",
+          "neighborhood": 81,
           "neighborhood_args": {
-            "centre_town": "Mireenwick"
+            "centre_town": "Vellenbridge"
           },
           "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Mireenwick"
+          "neighborhood_name": "Vellenbridge"
         }
       },
       "group": "rest",
       "here": false,
-      "id": 1274,
+      "id": 1289,
       "is_rival": false,
       "last_seen": null,
       "level": "heard",
-      "name": "Hana Kaderson",
+      "name": "Keir Goldley",
       "new_this_turn": true,
       "note": null,
       "now": [],
@@ -105,35 +105,35 @@
     },
     {
       "can_talk": false,
-      "elder": true,
+      "elder": false,
       "familiar_key": null,
       "go": {
         "action": "talk",
         "here": false,
         "late_night": false,
-        "neighborhood": 98,
+        "neighborhood": 81,
         "to": {
           "kind_key": "market",
           "location": {
-            "place": 140,
+            "place": 100,
             "type": "place"
           },
           "name": "",
-          "neighborhood": 98,
+          "neighborhood": 81,
           "neighborhood_args": {
-            "centre_town": "Mireenwick"
+            "centre_town": "Vellenbridge"
           },
           "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Mireenwick"
+          "neighborhood_name": "Vellenbridge"
         }
       },
       "group": "rest",
       "here": false,
-      "id": 1275,
+      "id": 1290,
       "is_rival": false,
       "last_seen": null,
       "level": "heard",
-      "name": "Jonah Ash",
+      "name": "Zeno Birchley",
       "new_this_turn": true,
       "note": null,
       "now": [],
@@ -153,31 +153,31 @@
     },
     {
       "can_talk": false,
-      "elder": false,
+      "elder": true,
       "familiar_key": null,
       "go": {
         "action": "talk",
         "here": false,
         "late_night": false,
-        "neighborhood": 100,
+        "neighborhood": 83,
         "to": {
           "kind_key": "school",
           "location": {
-            "place": 141,
+            "place": 101,
             "type": "place"
           },
           "name": "",
-          "neighborhood": 100,
-          "neighborhood_name": "Harbourgate"
+          "neighborhood": 83,
+          "neighborhood_name": "Orchard Green"
         }
       },
       "group": "rest",
       "here": false,
-      "id": 1276,
+      "id": 1291,
       "is_rival": false,
       "last_seen": null,
       "level": "known",
-      "name": "Ivo Tamsin",
+      "name": "Marek Fenn",
       "new_this_turn": true,
       "note": null,
       "now": [],

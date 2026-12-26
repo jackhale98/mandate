@@ -233,7 +233,7 @@ fn filing_against_the_party_s_own_holder_leaves_the_player_their_seat() {
 
 #[test]
 fn standing_below_the_gate_leaves_the_player_their_seat_with_both_numbers() {
-    let mut e = world(3);
+    let mut e = world(4);
     set_holder(&mut e, false);
     let (exec, _) = executive(&e);
     let seat = post_of(seat_filing(e.state(), e.content()));

@@ -167,9 +167,14 @@ export type PropKind =
   | "planter"
   | "flag"
   | "stall"
-  // DEC-090: a mine's winding tower and spoil heap; bank reeds; creek stepping stones.
+  // DEC-090: a mine's winding tower and spoil heap; bank reeds; creek stepping stones. DEC-119: a quarry's crane and
+  // its cut face, an oil field's derrick and its tank.
   | "headframe"
   | "spoil_heap"
+  | "stone_crane"
+  | "quarry_face"
+  | "oil_derrick"
+  | "oil_tank"
   | "reeds"
   | "stepping_stones"
   // Street ends (DEC-090 D5 amended): a row of bollards closing a road to traffic (a footpath carries on);
@@ -414,6 +419,8 @@ const PLACE_SIZE: Record<string, readonly [number, number]> = {
   factory: [9, 5],
   port: [8, 4],
   mine: [6, 4],
+  quarry: [5, 4],
+  oil_field: [5, 4],
   mill: [6, 5],
   farm: [6, 4],
   hotel: [5, 5],

@@ -1103,6 +1103,14 @@ Owner (2026-12-26): "generate indoors for the places that are missing them like 
 - **A full room never closes the player's way** (`web/src/interior/round11.test.ts`, every recipe). In a busy town hall one visitor stood where they shut off window 2 and the forms counter; they moved.
 - **Reach today:** a career starts in a small town, so the player's own town always has the market and a back room (once found), and some have the hotel (5 of 25) or the regional assembly (4 of 25). The university, the tech campus, the parliament and the executive residence stand in cities, and their rooms wait for the tiers above.
 
+### Round 12: a quarry and an oil field (2026-12-26, agent-drawn props)
+
+DEC-119 makes mines rarer and gives their place to quarries and oil fields. Pack version `mandate-p0.12`. No prop or building that existed changed by a pixel.
+
+- **Four props** (`props2.ts`): a stone crane with a block on its hook and a stepped quarry face; an oil derrick, and a storage tank beside a nodding pump.
+- **One yard for all three** (`web/src/hub/layoutV2/plots.ts`, `worksYard`): the place registry's `signature` prop says which landmark stands in the yard and what lies by it, so a new kind of diggings needs a registry entry and two props, no layout rule.
+- **Sheds and signs:** both kinds are of the industrial family, with a sign of their own.
+
 ### P1 — MVP for M6 (about 16 tasks)
 
 | Task | Output | Tasks |

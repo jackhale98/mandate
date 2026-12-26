@@ -157,7 +157,9 @@ fn game(seed: u64, c: &Arc<ContentBundle>) -> Engine {
     .unwrap()
 }
 
-/// The state without the player's ledger.
+/// The state without the player's ledger, and without the storylines their
+/// turn recaps list: a recap tells the player of an ending only as they know
+/// of it (`mandate_sim::skip`), so it is their record, not the world's.
 fn world(e: &Engine) -> serde_json::Value {
     let mut v = serde_json::to_value(e.state()).unwrap();
     v.pointer_mut("/player")
@@ -165,12 +167,26 @@ fn world(e: &Engine) -> serde_json::Value {
         .as_object_mut()
         .unwrap()
         .remove("knowledge");
+    for recap in v
+        .pointer_mut("/act/recaps")
+        .unwrap()
+        .as_array_mut()
+        .unwrap()
+    {
+        let recap = recap.as_object_mut().unwrap();
+        // The log events of its items, in step with them.
+        recap.remove("events");
+        if let Some(items) = recap.get_mut("items").and_then(|i| i.as_array_mut()) {
+            items.retain(|i| i["type"] != "arc");
+        }
+    }
     v
 }
 
 /// The lab guard: with the same commands (the idle bot's: none but ending
 /// turns, so every decision takes its default), an omniscient player and a
-/// default one produce identical states except `/player/knowledge`. Crises,
+/// default one produce identical states except `/player/knowledge` and what
+/// their own recaps tell of a storyline. Crises,
 /// NPC goals and bills, decisions, storylines, stories and elections
 /// happen whatever the player has learned.
 #[test]

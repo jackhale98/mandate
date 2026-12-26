@@ -1229,7 +1229,9 @@
         "factory",
         "union_hall",
         "mill",
-        "business_association"
+        "business_association",
+        "quarry",
+        "oil_field"
       ],
       "id": "district.works",
       "name_key": "district-works",
@@ -1605,7 +1607,9 @@
       "hosts": [
         "farm",
         "mill",
-        "mine"
+        "mine",
+        "quarry",
+        "oil_field"
       ],
       "id": "district.farmland",
       "name_key": "district-farmland",
@@ -2161,6 +2165,7 @@
         "place": [
           "near_place:factory",
           "near_place:mine",
+          "near_place:quarry",
           "central"
         ],
         "slot": "community"
@@ -2402,6 +2407,69 @@
         ]
       },
       "name_key": "place-mine"
+    },
+    {
+      "id": "place.quarry",
+      "key": "quarry",
+      "layout": {
+        "art": {
+          "family": "industrial",
+          "kit": "kit.quarry"
+        },
+        "footprint": [
+          [
+            5,
+            4
+          ],
+          [
+            7,
+            4
+          ]
+        ],
+        "landmark": true,
+        "place": [
+          "edge",
+          "toward:minerals",
+          "high_ground"
+        ],
+        "signature": "stone_crane",
+        "slot": "works",
+        "with": [
+          "quarry_face"
+        ]
+      },
+      "name_key": "place-quarry"
+    },
+    {
+      "id": "place.oil_field",
+      "key": "oil_field",
+      "layout": {
+        "art": {
+          "family": "industrial",
+          "kit": "kit.oil_field"
+        },
+        "footprint": [
+          [
+            5,
+            4
+          ],
+          [
+            7,
+            4
+          ]
+        ],
+        "landmark": true,
+        "place": [
+          "edge",
+          "near_rail"
+        ],
+        "signature": "oil_derrick",
+        "slot": "works",
+        "with": [
+          "oil_tank"
+        ]
+      },
+      "name_key": "place-oil_field"
     },
     {
       "id": "place.mill",

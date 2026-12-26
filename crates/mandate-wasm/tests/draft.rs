@@ -74,7 +74,9 @@ const SEED: u64 = 3;
 /// as play begins; 1951 is the first after it to look ahead. Since a law's
 /// labour-supply effect counts once (2026-12-23) 1951 drafts as play begins;
 /// 2045 is the first after it to look ahead (two months on).
-const AHEAD: u64 = 2045;
+/// Since mines became rarer (DEC-119, 2026-12-26) 2045 drafts as play begins;
+/// 2050 is the first after it to look ahead (a month on).
+const AHEAD: u64 = 2050;
 
 /// Step a world's audition a message at a time: the draft, the furthest
 /// month the scan reached, and the messages taken.

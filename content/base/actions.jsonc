@@ -150,7 +150,7 @@
       // letting go below `shedding`, shedding in full at `shed_full`.
       "outlook": { "growing": 1.02, "shedding": 0.95, "shed_full": 0.85 },
       "verbs": [
-        // --- Works: factory, mill, mine, port -----------------------------------
+        // --- Works: factory, mill, mine, quarry, oil field, port -----------------------------------
         {
           // Meet the manager and the shop floor; see the order book, the
           // safety record and what comes out of the chimney.

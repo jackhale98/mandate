@@ -515,6 +515,19 @@ function clearRunSheets() {
   clearAnnouncer();
 }
 
+/** Until no command is running: an arrival, or a press on a scene's "Take your place", is never dropped as a command sent
+ *  while the engine answers another. */
+export function idle(): Promise<void> {
+  if (!useGame.getState().busy) return Promise.resolve();
+  return new Promise((resolve) => {
+    const off = useGame.subscribe((st) => {
+      if (st.busy) return;
+      off();
+      resolve();
+    });
+  });
+}
+
 export const useGame = create<GameState>((set, get) => {
   /**
    * Work the engine keeps off the start of a game (the rating of a race open as play begins, for the career
@@ -612,18 +625,6 @@ export const useGame = create<GameState>((set, get) => {
   function viewOf(loc: LocationDto): LocationView | null {
     for (const h of get().town?.neighborhoods ?? []) for (const x of h.spots) if (sameLocation(x.location.location, loc)) return x.location;
     return null;
-  }
-
-  /** Until no command is running: an arrival is never dropped as a command sent while the engine answers another. */
-  function idle(): Promise<void> {
-    if (!get().busy) return Promise.resolve();
-    return new Promise((resolve) => {
-      const off = useGame.subscribe((st) => {
-        if (st.busy) return;
-        off();
-        resolve();
-      });
-    });
   }
 
   /**

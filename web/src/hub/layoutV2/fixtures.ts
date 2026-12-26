@@ -95,6 +95,8 @@ export const PLACE_KINDS = [
   "port",
   "farm",
   "mine",
+  "quarry",
+  "oil_field",
   "mill",
   "hotel",
   "university",

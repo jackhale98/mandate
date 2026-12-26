@@ -4,13 +4,13 @@
   "clauses": [],
   "counts": "cast",
   "end_reason": null,
-  "est_annual_cost": 1650811.7924044977,
-  "expected_yes": 3.0,
+  "est_annual_cost": 1688800.341844765,
+  "expected_yes": 5.0,
   "family": {
     "area": [],
     "args": {
-      "business": "Teo Quint",
-      "union": "Sana Rasku"
+      "business": "Cora Farrow",
+      "union": "Bianca Loweley"
     },
     "choices": [
       {
@@ -26,7 +26,7 @@
     "sponsor": null
   },
   "funded_pct": 0.0,
-  "id": 621,
+  "id": 607,
   "impact": {
     "at": {
       "id": 8,
@@ -51,12 +51,12 @@
         "gap_key": "impact-room-gap",
         "key": "impact-room-none",
         "later_pct": 100,
-        "needs": 1650811.7924044977,
+        "needs": 1688800.341844765,
         "paid_by": "rates",
         "room": 0.0,
-        "unfunded": 1650811.7924044977
+        "unfunded": 1688800.341844765
       },
-      "yearly": 1650811.7924044977
+      "yearly": 1688800.341844765
     },
     "groups": [],
     "horizon_key": "impact-horizon-y1",
@@ -452,16 +452,16 @@
         "args": {
           "group": "all"
         },
-        "direction": "down",
-        "form": "words",
+        "direction": "flat",
+        "form": "lean-down",
         "hi": null,
         "horizon_months": 60,
         "in_time": false,
-        "key": "impact-jobs-down",
+        "key": "impact-jobs-flat",
         "lead": false,
         "lo": null,
         "outcome": "jobs",
-        "tradeoff": true,
+        "tradeoff": false,
         "unit": "count"
       },
       {
@@ -625,8 +625,8 @@
   "ledger": [],
   "my_vote": null,
   "name_args": {
-    "business": "Teo Quint",
-    "union": "Sana Rasku"
+    "business": "Cora Farrow",
+    "union": "Bianca Loweley"
   },
   "name_key": "family-living-wage",
   "needed": 4,
@@ -660,7 +660,7 @@
     }
   ],
   "signer": {
-    "lean": "veto",
+    "lean": "lean_sign",
     "office": {
       "at": {
         "id": 8,
@@ -677,7 +677,7 @@
     }
   },
   "sponsor_is_player": true,
-  "sponsor_name": "Gabe Varga",
+  "sponsor_name": "Gabe Kader",
   "status": "draft",
   "support": {
     "band": "divisive",
@@ -695,7 +695,7 @@
   "ward_certainty": "rough",
   "ward_for_pct": 50,
   "ward_lean": "split",
-  "ward_support": -0.0,
+  "ward_support": 0.0,
   "whip": [],
   "whip_exact": false
 }

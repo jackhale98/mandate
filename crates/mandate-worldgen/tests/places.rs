@@ -240,6 +240,56 @@ fn go_moves_and_acts_in_one_command_and_keeps_the_move_on_failure() {
     assert_eq!(e.command_log().len(), logged + 2);
 }
 
+/// A refused command that left something is logged, so the log rebuilds the
+/// game (DEC-041): any command ends the canvass under way, and going where
+/// the player already is still arrives.
+#[test]
+fn a_refused_command_that_left_something_replays() {
+    let mut e = world(54);
+    let mut twin = Engine::from_state(e.state().clone(), e.content_arc()).unwrap();
+    let hood = {
+        let st = e.state();
+        mandate_sim::policy::ward_hoods(&st.world, st.player.as_ref().unwrap().district())[0] as u32
+    };
+    let street = Location::Street {
+        neighborhood: mandate_sim::world::NeighborhoodId(hood),
+    };
+    let refused = PlayerCommand::IntroducePolicy { policy: 9_999 };
+    let logged = |e: &Engine| e.command_log().len();
+    e.apply(Command::Player(PlayerCommand::Go {
+        location: street,
+        then: Some(Box::new(PlayerCommand::Act {
+            action: Action::Doorstep {
+                neighborhood: hood,
+                door: 0,
+                choice: mandate_sim::actions::DoorChoice::Listen,
+            },
+            late_night: false,
+        })),
+    }))
+    .unwrap();
+    // The canvass ends, whatever becomes of the command.
+    let n = logged(&e);
+    e.apply(Command::Player(refused.clone())).unwrap_err();
+    assert_eq!(logged(&e), n + 1, "it ended the canvass");
+    // Nothing left to end: nothing is logged.
+    e.apply(Command::Player(refused.clone())).unwrap_err();
+    assert_eq!(logged(&e), n + 1);
+    // Already on that street: the player looks round again.
+    let hash = e.state_hash();
+    e.apply(Command::Player(PlayerCommand::Go {
+        location: street,
+        then: Some(Box::new(refused)),
+    }))
+    .unwrap_err();
+    assert_ne!(e.state_hash(), hash, "who is on the street now is seen");
+    assert_eq!(logged(&e), n + 2);
+    for c in e.command_log().to_vec() {
+        let _ = twin.apply(c.command);
+    }
+    assert_eq!(twin.state_hash(), e.state_hash());
+}
+
 #[test]
 fn every_town_offers_every_action_somewhere() {
     // Fallbacks (DEC-079): a neighbourhood without a community centre meets on

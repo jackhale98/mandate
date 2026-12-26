@@ -1260,9 +1260,9 @@ pub struct IndustryLink {
 }
 
 /// Where an industry settles (DEC-110): a town's score is
-/// `(base + Σ geo weights × the town's geography) × likes × by_class × near
-/// × the region's tradition × a town draw`, and zero when a `needs` flag
-/// fails.
+/// `(base + Σ geo weights × the town's geography over geo_from) × likes ×
+/// by_class × near × the region's tradition × a town draw`, and zero when a
+/// `needs` flag fails.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct SitingDef {
@@ -1271,6 +1271,11 @@ pub struct SitingDef {
     /// Weights on the town's geography.
     #[serde(default)]
     pub geo: BTreeMap<GeoTerm, f64>,
+    /// Where the ground starts to count (DEC-119): a term's weight falls on
+    /// what the town has over this, so an industry that needs rich ground
+    /// scores nothing on middling ground. A term not named counts from 0.
+    #[serde(default)]
+    pub geo_from: BTreeMap<GeoTerm, f64>,
     /// Flags a town must have.
     #[serde(default)]
     pub needs: Vec<SiteFlag>,
@@ -1304,6 +1309,7 @@ impl Default for SitingDef {
         SitingDef {
             base: 1.0,
             geo: BTreeMap::new(),
+            geo_from: BTreeMap::new(),
             needs: Vec::new(),
             needs_gateway: Vec::new(),
             gateways: BTreeMap::new(),
@@ -1549,6 +1555,16 @@ pub struct IndustryParams {
     pub plots_per_town: [u8; 4],
     #[serde(default = "default_plot_share")]
     pub plot_share: f64,
+    /// The ground a town works (DEC-119): where its minerals or its energy
+    /// (0..1, the larger) are over this, it begins with a works that digs
+    /// or drills (a place kind of the `extraction` driver) in the
+    /// countryside, that of its largest such industry. 1 founds none.
+    #[serde(default = "default_ground_works")]
+    pub ground_works: f64,
+}
+
+fn default_ground_works() -> f64 {
+    0.45
 }
 
 fn default_plants_per_town() -> [[u8; 2]; 4] {
@@ -1605,6 +1621,7 @@ impl Default for IndustryParams {
             plants_per_town: default_plants_per_town(),
             plots_per_town: default_plots_per_town(),
             plot_share: default_plot_share(),
+            ground_works: default_ground_works(),
         }
     }
 }

@@ -24,6 +24,8 @@ const ICONS: Record<string, string> = {
   port: "⚓",
   farm: "🌾",
   mine: "⛏️",
+  quarry: "🪨",
+  oil_field: "🛢️",
   mill: "🪵",
   hotel: "🏨",
   university: "🎓",

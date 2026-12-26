@@ -13,7 +13,7 @@ import { v2Scene, type SceneBuilding } from "../../art/mandate/v2scene";
 import { renderScene, type Moment } from "./scene";
 import { gridSheet, type Cell } from "./sheets";
 
-const V2_PROPS = ["headframe", "spoil_heap", "reeds", "stepping_stones", "stall"] as const;
+const V2_PROPS = ["headframe", "spoil_heap", "stone_crane", "quarry_face", "oil_derrick", "oil_tank", "reeds", "stepping_stones", "stall"] as const;
 
 /** Every family in every plot state on one street block per row. */
 function plotScene() {

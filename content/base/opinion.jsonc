@@ -79,7 +79,7 @@
       "pollution_floodplain": 0.8,     // × flood exposure (0..1)
       // Which places employ which sector's workers (polluting: industrial, extraction).
       "workplaces": {
-        "factory": "industrial", "mill": "industrial", "port": "industrial", "mine": "extraction",
+        "factory": "industrial", "mill": "industrial", "port": "industrial", "mine": "extraction", "quarry": "extraction", "oil_field": "extraction",
         "farm": "land_based", "hotel": "visitor", "university": "knowledge", "tech_campus": "knowledge",
       },
       "workplace_affinity": 1.5,       // extra share of a sector's workers per workplace in the district (half next door)

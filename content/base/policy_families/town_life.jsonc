@@ -350,7 +350,7 @@
       // A works, the neighbourhood around it, its manager (else the power
       // broker), and the neighbours' organiser.
       "slots": [
-        { "id": "plant", "bind": { "type": "place", "kinds": ["factory", "mill", "mine", "port"], "pick": "largest" } },
+        { "id": "plant", "bind": { "type": "place", "kinds": ["factory", "mill", "mine", "quarry", "oil_field", "port"], "pick": "largest" } },
         { "id": "hood", "bind": { "type": "neighborhood", "of_slot": "plant" } },
         { "id": "owner", "bind": { "type": "person", "occupations": ["occupation.plant_manager", "occupation.harbourmaster"], "at_slot": "plant", "fallback": "broker" } },
         { "id": "residents", "bind": { "type": "person", "occupations": ["occupation.organiser", "occupation.clergy", "occupation.resident"], "in_slot": "hood" }, "optional": true },

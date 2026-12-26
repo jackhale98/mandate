@@ -3,7 +3,7 @@
     "location": {
       "location": {
         "type": "place",
-        "place": 146
+        "place": 139
       },
       "kind_key": "business_association",
       "name": "",
@@ -25,9 +25,9 @@
         "risk": null,
         "shady": null,
         "with": {
-          "id": 1279,
+          "id": 1271,
           "ambient_slot": null,
-          "name": "Wilma Hale",
+          "name": "Farah Daceson",
           "role_key": "occupation-business_leader",
           "elder": false,
           "tier": "principal",
@@ -64,9 +64,9 @@
     "newspaper": null,
     "people": [
       {
-        "id": 1279,
+        "id": 1271,
         "ambient_slot": null,
-        "name": "Wilma Hale",
+        "name": "Farah Daceson",
         "role_key": "occupation-business_leader",
         "elder": false,
         "tier": "principal",
@@ -76,7 +76,7 @@
         "has_news": false
       },
       {
-        "id": 1273,
+        "id": 1263,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-party_chair",
@@ -88,19 +88,7 @@
         "has_news": false
       },
       {
-        "id": 1281,
-        "ambient_slot": null,
-        "name": "",
-        "role_key": "occupation-plant_manager",
-        "elder": true,
-        "tier": "principal",
-        "level": "unknown",
-        "rumoured": false,
-        "can_talk": true,
-        "has_news": false
-      },
-      {
-        "id": 1282,
+        "id": 1273,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-plant_manager",
@@ -112,7 +100,7 @@
         "has_news": false
       },
       {
-        "id": 1283,
+        "id": 1495,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-plant_manager",
@@ -124,7 +112,7 @@
         "has_news": false
       },
       {
-        "id": 1517,
+        "id": 1514,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-plant_manager",
@@ -138,7 +126,6 @@
     ],
     "here_as": [
       "presiding",
-      "visitor",
       "visitor",
       "visitor",
       "visitor",
@@ -805,7 +792,7 @@
     "location": {
       "location": {
         "type": "place",
-        "place": 142
+        "place": 135
       },
       "kind_key": "clinic",
       "name": "",
@@ -849,9 +836,21 @@
     "newspaper": null,
     "people": [
       {
-        "id": 1591,
+        "id": 1266,
         "ambient_slot": null,
-        "name": "Nell Yates",
+        "name": "Celia Haleson",
+        "role_key": "occupation-nurse",
+        "elder": false,
+        "tier": "named",
+        "level": "heard",
+        "rumoured": false,
+        "can_talk": true,
+        "has_news": false
+      },
+      {
+        "id": 1588,
+        "ambient_slot": null,
+        "name": "Stellan Abbot",
         "role_key": "occupation-gp",
         "elder": false,
         "tier": "named",
@@ -874,6 +873,7 @@
       }
     ],
     "here_as": [
+      "works",
       "presiding",
       "visitor"
     ],
@@ -1453,7 +1453,7 @@
     "location": {
       "location": {
         "type": "place",
-        "place": 141
+        "place": 134
       },
       "kind_key": "school",
       "name": "",
@@ -1493,21 +1493,9 @@
     "newspaper": null,
     "people": [
       {
-        "id": 1276,
+        "id": 1587,
         "ambient_slot": null,
-        "name": "Ivo Tamsin",
-        "role_key": "occupation-teacher",
-        "elder": false,
-        "tier": "named",
-        "level": "heard",
-        "rumoured": false,
-        "can_talk": true,
-        "has_news": false
-      },
-      {
-        "id": 1590,
-        "ambient_slot": null,
-        "name": "Benno Nash",
+        "name": "Veda Petrov",
         "role_key": "occupation-head_teacher",
         "elder": false,
         "tier": "named",
@@ -1527,11 +1515,23 @@
         "rumoured": false,
         "can_talk": true,
         "has_news": false
+      },
+      {
+        "id": null,
+        "ambient_slot": 1,
+        "name": "",
+        "role_key": "occupation-teacher",
+        "elder": false,
+        "tier": "ambient",
+        "level": "unknown",
+        "rumoured": false,
+        "can_talk": true,
+        "has_news": false
       }
     ],
     "here_as": [
-      "works",
       "presiding",
+      "visitor",
       "visitor"
     ],
     "interior": {
@@ -2306,36 +2306,15 @@
     "location": {
       "location": {
         "type": "place",
-        "place": 148
+        "place": 141
       },
       "kind_key": "factory",
       "name": "",
-      "name_key": "place-plant-place",
-      "name_args": {
-        "stem": "Mireenwick",
-        "works_key": "works-steelworks"
-      },
       "neighborhood": 99,
       "neighborhood_name": "Quarryrow"
     },
     "here": true,
-    "plant": {
-      "id": 18,
-      "place": 148,
-      "name_key": "plant-name-place",
-      "stem": "Mireenwick",
-      "works_key": "works-steelworks",
-      "product_key": "product-steel",
-      "industry_key": "industry-metals",
-      "town": "Mireenwick",
-      "status": "short_time",
-      "status_key": "plant-status-short_time",
-      "month": 11,
-      "year": 2019,
-      "why_key": "plant-why-competitiveness",
-      "upstream_key": null,
-      "jobs_about": 400
-    },
+    "plant": null,
     "actions": [],
     "services": [],
     "verbs": [
@@ -2367,7 +2346,7 @@
         "late_night": false,
         "available": true,
         "blocked_key": null,
-        "risk": 0.09664808579092518
+        "risk": 0.06884869383455403
       }
     ],
     "town_data": null,
@@ -2377,11 +2356,11 @@
     "newspaper": null,
     "people": [
       {
-        "id": 1281,
+        "id": 1273,
         "ambient_slot": null,
-        "name": "Jasper Garrow",
+        "name": "Odile Hollisley",
         "role_key": "occupation-plant_manager",
-        "elder": true,
+        "elder": false,
         "tier": "principal",
         "level": "heard",
         "rumoured": false,
@@ -2389,9 +2368,9 @@
         "has_news": false
       },
       {
-        "id": 1593,
+        "id": 1590,
         "ambient_slot": null,
-        "name": "Goran Kader",
+        "name": "Flora Dace",
         "role_key": "occupation-shop_steward",
         "elder": false,
         "tier": "named",
@@ -2409,6 +2388,8 @@
       "also": [
         "mill",
         "mine",
+        "quarry",
+        "oil_field",
         "port"
       ],
       "cast": {

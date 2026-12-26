@@ -62,7 +62,7 @@
           "to": {
             "kind_key": "diner",
             "location": {
-              "place": 135,
+              "place": 130,
               "type": "place"
             },
             "name": "Rolf's",
@@ -87,7 +87,7 @@
         "to": {
           "kind_key": "diner",
           "location": {
-            "place": 135,
+            "place": 130,
             "type": "place"
           },
           "name": "Rolf's",
@@ -413,7 +413,7 @@
           "to": {
             "kind_key": "diner",
             "location": {
-              "place": 135,
+              "place": 130,
               "type": "place"
             },
             "name": "Rolf's",
@@ -438,7 +438,7 @@
         "to": {
           "kind_key": "diner",
           "location": {
-            "place": 135,
+            "place": 130,
             "type": "place"
           },
           "name": "Rolf's",
@@ -479,7 +479,7 @@
           "to": {
             "kind_key": "party_office",
             "location": {
-              "place": 134,
+              "place": 129,
               "type": "place"
             },
             "name": "",
@@ -504,7 +504,7 @@
         "to": {
           "kind_key": "party_office",
           "location": {
-            "place": 134,
+            "place": 129,
             "type": "place"
           },
           "name": "",
@@ -545,7 +545,7 @@
           "to": {
             "kind_key": "party_office",
             "location": {
-              "place": 134,
+              "place": 129,
               "type": "place"
             },
             "name": "",
@@ -574,7 +574,7 @@
         "to": {
           "kind_key": "party_office",
           "location": {
-            "place": 134,
+            "place": 129,
             "type": "place"
           },
           "name": "",
@@ -619,7 +619,7 @@
           "to": {
             "kind_key": "party_office",
             "location": {
-              "place": 134,
+              "place": 129,
               "type": "place"
             },
             "name": "",
@@ -648,7 +648,7 @@
         "to": {
           "kind_key": "party_office",
           "location": {
-            "place": 134,
+            "place": 129,
             "type": "place"
           },
           "name": "",
@@ -693,7 +693,7 @@
           "to": {
             "kind_key": "party_office",
             "location": {
-              "place": 134,
+              "place": 129,
               "type": "place"
             },
             "name": "",
@@ -722,7 +722,7 @@
         "to": {
           "kind_key": "party_office",
           "location": {
-            "place": 134,
+            "place": 129,
             "type": "place"
           },
           "name": "",
@@ -767,7 +767,7 @@
           "to": {
             "kind_key": "party_office",
             "location": {
-              "place": 134,
+              "place": 129,
               "type": "place"
             },
             "name": "",
@@ -796,7 +796,7 @@
         "to": {
           "kind_key": "party_office",
           "location": {
-            "place": 134,
+            "place": 129,
             "type": "place"
           },
           "name": "",
@@ -841,7 +841,7 @@
           "to": {
             "kind_key": "party_office",
             "location": {
-              "place": 134,
+              "place": 129,
               "type": "place"
             },
             "name": "",
@@ -870,7 +870,7 @@
         "to": {
           "kind_key": "party_office",
           "location": {
-            "place": 134,
+            "place": 129,
             "type": "place"
           },
           "name": "",
@@ -915,7 +915,7 @@
           "to": {
             "kind_key": "party_office",
             "location": {
-              "place": 134,
+              "place": 129,
               "type": "place"
             },
             "name": "",
@@ -944,7 +944,7 @@
         "to": {
           "kind_key": "party_office",
           "location": {
-            "place": 134,
+            "place": 129,
             "type": "place"
           },
           "name": "",
@@ -969,12 +969,12 @@
     },
     {
       "args": {
-        "band_key": "support-band-divisive",
+        "band_key": "support-band-popular",
         "policy_key": "policy-street-repairs"
       },
       "lead": {
         "args": {
-          "band_key": "support-band-divisive",
+          "band_key": "support-band-popular",
           "policy_key": "policy-street-repairs",
           "to_kind_key": "place-party_office",
           "to_place_key": "talk-place-party_office"
@@ -989,7 +989,7 @@
           "to": {
             "kind_key": "party_office",
             "location": {
-              "place": 134,
+              "place": 129,
               "type": "place"
             },
             "name": "",
@@ -1018,7 +1018,7 @@
         "to": {
           "kind_key": "party_office",
           "location": {
-            "place": 134,
+            "place": 129,
             "type": "place"
           },
           "name": "",
@@ -1063,7 +1063,7 @@
           "to": {
             "kind_key": "party_office",
             "location": {
-              "place": 134,
+              "place": 129,
               "type": "place"
             },
             "name": "",
@@ -1092,7 +1092,7 @@
         "to": {
           "kind_key": "party_office",
           "location": {
-            "place": 134,
+            "place": 129,
             "type": "place"
           },
           "name": "",
@@ -1137,7 +1137,7 @@
           "to": {
             "kind_key": "party_office",
             "location": {
-              "place": 134,
+              "place": 129,
               "type": "place"
             },
             "name": "",
@@ -1166,7 +1166,7 @@
         "to": {
           "kind_key": "party_office",
           "location": {
-            "place": 134,
+            "place": 129,
             "type": "place"
           },
           "name": "",
@@ -1197,7 +1197,7 @@
       "entries": [
         {
           "args": {
-            "name": "Delphine Harrow",
+            "name": "Emeric Ormeer",
             "role_key": "occupation-organiser"
           },
           "as_of": null,
@@ -1221,9 +1221,102 @@
           "lead": null,
           "level": "heard",
           "new_this_turn": true,
+          "note": {
+            "args": {},
+            "key": "know-person-name-only"
+          },
+          "seen": {
+            "args": {
+              "kind_key": "place-community_centre",
+              "part_key": "day-part-morning",
+              "place_key": "talk-place-community_centre"
+            },
+            "at": {
+              "kind_key": "community_centre",
+              "location": {
+                "place": 134,
+                "type": "place"
+              },
+              "name": "",
+              "neighborhood": 104,
+              "neighborhood_name": "Bridgegate"
+            },
+            "key": "seen-last",
+            "on": {
+              "day": 12,
+              "day_number": 737342,
+              "month": 2,
+              "year": 2020
+            },
+            "part": "morning",
+            "part_key": "day-part-morning"
+          },
           "stale": false,
           "subject": {
-            "person": 1410,
+            "person": 1389,
+            "type": "person"
+          },
+          "title_key": "notebook-person"
+        },
+        {
+          "args": {
+            "name": "Thea Novakby",
+            "role_key": "occupation-clergy"
+          },
+          "as_of": null,
+          "history": [
+            {
+              "args": {
+                "kind_key": "place-community_centre",
+                "place": ""
+              },
+              "exchange": null,
+              "key": "learned-visit",
+              "level": "heard",
+              "on": {
+                "day": 12,
+                "day_number": 737342,
+                "month": 2,
+                "year": 2020
+              }
+            }
+          ],
+          "lead": null,
+          "level": "heard",
+          "new_this_turn": true,
+          "note": {
+            "args": {},
+            "key": "know-person-name-only"
+          },
+          "seen": {
+            "args": {
+              "kind_key": "place-community_centre",
+              "part_key": "day-part-morning",
+              "place_key": "talk-place-community_centre"
+            },
+            "at": {
+              "kind_key": "community_centre",
+              "location": {
+                "place": 134,
+                "type": "place"
+              },
+              "name": "",
+              "neighborhood": 104,
+              "neighborhood_name": "Bridgegate"
+            },
+            "key": "seen-last",
+            "on": {
+              "day": 12,
+              "day_number": 737342,
+              "month": 2,
+              "year": 2020
+            },
+            "part": "morning",
+            "part_key": "day-part-morning"
+          },
+          "stale": false,
+          "subject": {
+            "person": 1390,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -1235,7 +1328,7 @@
       "entries": [
         {
           "args": {
-            "concern_key": "concern-development",
+            "concern_key": "concern-young-leaving",
             "hood": "Bridgegate"
           },
           "as_of": null,
@@ -1258,7 +1351,7 @@
           ],
           "lead": {
             "args": {
-              "concern_key": "concern-development",
+              "concern_key": "concern-young-leaving",
               "hood": "Bridgegate",
               "to_hood": "Bridgegate"
             },
@@ -1312,92 +1405,6 @@
         }
       ],
       "key": "neighbourhoods"
-    },
-    {
-      "entries": [
-        {
-          "args": {
-            "hood": "Bridgegate",
-            "kind_key": "place-allotments",
-            "place": "",
-            "place_key": "place-allotments"
-          },
-          "as_of": null,
-          "history": [
-            {
-              "args": {
-                "kind_key": "place-community_centre",
-                "place": ""
-              },
-              "exchange": null,
-              "key": "learned-visit",
-              "level": "heard",
-              "on": {
-                "day": 12,
-                "day_number": 737342,
-                "month": 2,
-                "year": 2020
-              }
-            }
-          ],
-          "lead": {
-            "args": {
-              "hood": "Bridgegate",
-              "kind_key": "place-allotments",
-              "place": "",
-              "place_key": "place-allotments",
-              "to_hood": "Bridgegate"
-            },
-            "key": "lead-notebook-hidden-place",
-            "level": "known",
-            "route": {
-              "action": "go",
-              "here": false,
-              "late_night": false,
-              "neighborhood": 104,
-              "to": {
-                "kind_key": "streets",
-                "location": {
-                  "neighborhood": 104,
-                  "type": "street"
-                },
-                "name": "",
-                "neighborhood": 104,
-                "neighborhood_name": "Bridgegate"
-              }
-            },
-            "since": {
-              "day": 12,
-              "day_number": 737342,
-              "month": 2,
-              "year": 2020
-            },
-            "subject": {
-              "place": 476,
-              "type": "place"
-            },
-            "to": {
-              "kind_key": "streets",
-              "location": {
-                "neighborhood": 104,
-                "type": "street"
-              },
-              "name": "",
-              "neighborhood": 104,
-              "neighborhood_name": "Bridgegate"
-            }
-          },
-          "level": "heard",
-          "new_this_turn": true,
-          "stale": false,
-          "subject": {
-            "place": 476,
-            "type": "place"
-          },
-          "title_key": "notebook-place"
-        }
-      ],
-      "key": "places"
     }
   ],
   "zone": "Halobridge"

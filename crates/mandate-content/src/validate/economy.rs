@@ -159,6 +159,7 @@ pub(super) fn validate_industries(b: &ContentBundle, issues: &mut Vec<Issue>) {
         let s = &d.siting;
         if !(s.base.is_finite() && s.base >= 0.0)
             || s.geo.values().any(|x| !(x.is_finite() && *x >= 0.0))
+            || s.geo_from.values().any(|x| !(x.is_finite() && *x >= 0.0))
             || s.likes.values().any(|x| !(x.is_finite() && *x > 0.0))
             || s.gateways.values().any(|x| !(x.is_finite() && *x > 0.0))
             || s.by_class.iter().any(|x| !(x.is_finite() && *x >= 0.0))
@@ -172,6 +173,11 @@ pub(super) fn validate_industries(b: &ContentBundle, issues: &mut Vec<Issue>) {
                 issues,
                 "siting gives no town a score (base and geo are zero)",
             );
+        }
+        for k in s.geo_from.keys() {
+            if !s.geo.contains_key(k) {
+                err(issues, "siting.geo_from names a term geo does not weigh");
+            }
         }
         for k in s.near.keys() {
             if b.industry_index(k).is_none() {

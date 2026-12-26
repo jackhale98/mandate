@@ -167,14 +167,14 @@ fn round_nine_places_carry_their_rooms_and_heads_preside() {
 const KINDS_10: [&str; 4] = ["works", "clinic", "school", "business_association"];
 
 /// The player's town's first place of each of round 10's kinds (the works:
-/// the first factory, mill, mine or port).
+/// the first factory, mill, mine, quarry, oil field or port).
 fn places_10(e: &Engine) -> BTreeMap<&'static str, Location> {
     let st = e.state();
     let home = mandate_sim::player::home(st).unwrap().0;
     let mut out = BTreeMap::new();
     for p in &st.world.places {
         let key = match p.kind.key() {
-            "factory" | "mill" | "mine" | "port" => "works",
+            "factory" | "mill" | "mine" | "quarry" | "oil_field" | "port" => "works",
             k => k,
         };
         if p.municipality.0 == home && KINDS_10.contains(&key) && !out.contains_key(key) {

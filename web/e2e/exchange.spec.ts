@@ -1,6 +1,7 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { playTo, startRun } from "./midrun";
 import { openPocket, quickMode } from "./pocket";
+import { seedFor } from "./seeds";
 import { useWideFont } from "./wide-font";
 
 // The debate's screen (DEC-112; EXCHANGE_SCENES §7, task X2): a scene of an
@@ -21,14 +22,8 @@ import { useWideFont } from "./wide-font";
 //     without scrolling; at 320 nothing runs off the side; 1280 too.
 //   - No raw key or id is ever on screen; the structure a screen reader
 //     needs is there (the accessibility check below).
-// 4242 until the law-impact and elections tuning (2026-12-15) moved the
-// worlds: a favour debt leads its campaign chapter and holds its one scene.
-// 4243 until need added to a police law's approval (2026-12-16) moved the
-// worlds again: no debate in eighty turns; 4245 debates on turn 22. 4246 from
-// 2026-12-22 (the housing fix and the street repairs law): turn 22 as before.
-// 4247 from 2026-12-23 (a law's labour-supply effect counts once): 4246 opens
-// its zoning fight instead; 4247 debates on turn 22.
-const SEED = "4247";
+// The campaign's debate is the first scene, on turn 22 (tests/seeds.json).
+const SEED = seedFor("campaign_debate_on_turn_22");
 const TURN = 22;
 
 /** Nothing raw on screen: no unresolved Fluent key, no engine id. */

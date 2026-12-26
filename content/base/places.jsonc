@@ -107,7 +107,7 @@
       // The old union archive: a works' plans are dug into here (E9).
       "actions": ["lobby", "trade_favor", "investigate"],
       "services": ["overheard"],
-      "layout": { "slot": "community", "footprint": [[4, 3], [5, 4]], "place": ["near_place:factory", "near_place:mine", "central"], "landmark": false, "art": { "kit": "kit.hall", "family": "civic" } },
+      "layout": { "slot": "community", "footprint": [[4, 3], [5, 4]], "place": ["near_place:factory", "near_place:mine", "near_place:quarry", "central"], "landmark": false, "art": { "kit": "kit.hall", "family": "civic" } },
       "interior": "interior.union_hall",
     },
 
@@ -117,7 +117,7 @@
     // and `service` grants read). `drivers` are its sector drivers, which
     // policy-family selectors read (DEC-092). Round 10 gave the school, the
     // clinic, the business association and the works (one room for the
-    // factory, the mill, the mine and the port) their interiors; round 11 the
+    // factory, the mill, the mine, the quarry, the oil field and the port) their interiors; round 11 the
     // market, the hotel, the university, the tech campus, the assemblies, the
     // executive residence and the back room. What is out of doors has none.
     {
@@ -172,6 +172,22 @@
       "verbs": ["verb.tour_works", "verb.listen_at_gate", "verb.photo_op_gate"],
       "sector": "sector.resources", "drivers": ["extraction"],
       "layout": { "slot": "works", "footprint": [[5, 4], [8, 5]], "place": ["edge", "toward:minerals", "near_rail"], "signature": "headframe", "with": ["spoil_heap", "rail_spur", "winding_house"], "landmark": true, "art": { "kit": "kit.colliery", "family": "industrial" } },
+      "interior": "interior.works",
+    },
+    {
+      // Stone and brick (DEC-119): what a town on middling ground works.
+      "id": "place.quarry", "key": "quarry", "name_key": "place-quarry",
+      "verbs": ["verb.tour_works", "verb.listen_at_gate", "verb.photo_op_gate"],
+      "sector": "sector.resources", "drivers": ["extraction"],
+      "layout": { "slot": "works", "footprint": [[5, 4], [7, 4]], "place": ["edge", "toward:minerals", "high_ground"], "signature": "stone_crane", "with": ["quarry_face"], "landmark": true, "art": { "kit": "kit.quarry", "family": "industrial" } },
+      "interior": "interior.works",
+    },
+    {
+      // Oil and gas (DEC-119): where the ground holds fuel.
+      "id": "place.oil_field", "key": "oil_field", "name_key": "place-oil_field",
+      "verbs": ["verb.tour_works", "verb.listen_at_gate", "verb.photo_op_gate"],
+      "sector": "sector.resources", "drivers": ["extraction"],
+      "layout": { "slot": "works", "footprint": [[5, 4], [7, 4]], "place": ["edge", "near_rail"], "signature": "oil_derrick", "with": ["oil_tank"], "landmark": true, "art": { "kit": "kit.oil_field", "family": "industrial" } },
       "interior": "interior.works",
     },
     {

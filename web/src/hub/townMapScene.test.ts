@@ -28,7 +28,7 @@ function listKeys(view: TownPlacesView): string[] {
 /** A view like the engine's: some kinds offer nothing yet (the list's "Also here"). */
 function engineLikeView(input: TownInput): TownPlacesView {
   const v = viewForInput(input);
-  const quiet = new Set(["school", "clinic", "park", "hotel", "farm", "mine", "mill"]);
+  const quiet = new Set(["school", "clinic", "park", "hotel", "farm", "mine", "quarry", "oil_field", "mill"]);
   for (const h of v.neighborhoods) for (const s of h.spots) if (quiet.has(s.location.kind_key)) s.actions = [];
   return v;
 }

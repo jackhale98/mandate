@@ -3,7 +3,7 @@
     "location": {
       "location": {
         "type": "place",
-        "place": 150
+        "place": 142
       },
       "kind_key": "hotel",
       "name": "",
@@ -25,9 +25,9 @@
         "risk": null,
         "shady": null,
         "with": {
-          "id": 1691,
+          "id": 1662,
           "ambient_slot": null,
-          "name": "Ulric Marshfield",
+          "name": "Ulric Stone",
           "role_key": "occupation-hotel_manager",
           "elder": false,
           "tier": "named",
@@ -46,9 +46,9 @@
         "risk": null,
         "shady": null,
         "with": {
-          "id": 1691,
+          "id": 1662,
           "ambient_slot": null,
-          "name": "Ulric Marshfield",
+          "name": "Ulric Stone",
           "role_key": "occupation-hotel_manager",
           "elder": false,
           "tier": "named",
@@ -69,9 +69,9 @@
     "newspaper": null,
     "people": [
       {
-        "id": 1691,
+        "id": 1662,
         "ambient_slot": null,
-        "name": "Ulric Marshfield",
+        "name": "Ulric Stone",
         "role_key": "occupation-hotel_manager",
         "elder": false,
         "tier": "named",
@@ -81,7 +81,7 @@
         "has_news": false
       },
       {
-        "id": 1354,
+        "id": 1329,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-party_chair",
@@ -93,7 +93,7 @@
         "has_news": false
       },
       {
-        "id": 1362,
+        "id": 1337,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-business_leader",
@@ -105,7 +105,7 @@
         "has_news": false
       },
       {
-        "id": 1364,
+        "id": 1339,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-plant_manager",
@@ -117,7 +117,7 @@
         "has_news": false
       },
       {
-        "id": 1600,
+        "id": 1564,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-plant_manager",
@@ -129,7 +129,19 @@
         "has_news": false
       },
       {
-        "id": 1613,
+        "id": 1581,
+        "ambient_slot": null,
+        "name": "",
+        "role_key": "occupation-plant_manager",
+        "elder": true,
+        "tier": "principal",
+        "level": "unknown",
+        "rumoured": false,
+        "can_talk": true,
+        "has_news": false
+      },
+      {
+        "id": 1596,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-plant_manager",
@@ -143,6 +155,7 @@
     ],
     "here_as": [
       "works",
+      "visitor",
       "visitor",
       "visitor",
       "visitor",
@@ -900,7 +913,7 @@
     "location": {
       "location": {
         "type": "place",
-        "place": 140
+        "place": 133
       },
       "kind_key": "market",
       "name": "",
@@ -954,25 +967,25 @@
       "neighborhood_name": "Mireenwick",
       "lines": [
         {
-          "id": "overheard.environment.weir",
-          "key": "heard-environment-weir",
+          "id": "overheard.player.unknown",
+          "key": "heard-player-unknown",
+          "args": {
+            "hood": "Mireenwick",
+            "player": "Wilma Fair",
+            "town": "Mireenwick"
+          }
+        },
+        {
+          "id": "overheard.housing.rent",
+          "key": "heard-housing-rent",
           "args": {
             "hood": "Mireenwick",
             "town": "Mireenwick"
           }
         },
         {
-          "id": "overheard.broker.say_so",
-          "key": "heard-broker-say-so",
-          "args": {
-            "broker": "Wilma Hale",
-            "hood": "Mireenwick",
-            "town": "Mireenwick"
-          }
-        },
-        {
-          "id": "overheard.development.views",
-          "key": "heard-development-views",
+          "id": "overheard.environment.washing",
+          "key": "heard-environment-washing",
           "args": {
             "hood": "Mireenwick",
             "town": "Mireenwick"
@@ -983,13 +996,25 @@
     "newspaper": null,
     "people": [
       {
-        "id": 1275,
+        "id": 1265,
         "ambient_slot": null,
-        "name": "Jonah Ash",
+        "name": "Leda Elmby",
         "role_key": "occupation-shopkeeper",
-        "elder": true,
+        "elder": false,
         "tier": "named",
         "level": "heard",
+        "rumoured": false,
+        "can_talk": true,
+        "has_news": false
+      },
+      {
+        "id": 94,
+        "ambient_slot": null,
+        "name": "",
+        "role_key": "occupation-park_keeper",
+        "elder": false,
+        "tier": "named",
+        "level": "unknown",
         "rumoured": false,
         "can_talk": true,
         "has_news": false
@@ -1007,11 +1032,23 @@
         "has_news": false
       },
       {
+        "id": 576,
+        "ambient_slot": null,
+        "name": "",
+        "role_key": "occupation-park_keeper",
+        "elder": false,
+        "tier": "named",
+        "level": "unknown",
+        "rumoured": false,
+        "can_talk": true,
+        "has_news": false
+      },
+      {
         "id": 759,
         "ambient_slot": null,
         "name": "",
-        "role_key": "occupation-teacher",
-        "elder": false,
+        "role_key": "occupation-park_keeper",
+        "elder": true,
         "tier": "named",
         "level": "unknown",
         "rumoured": false,
@@ -1022,7 +1059,7 @@
         "id": 929,
         "ambient_slot": null,
         "name": "",
-        "role_key": "occupation-shopkeeper",
+        "role_key": "occupation-park_keeper",
         "elder": false,
         "tier": "named",
         "level": "unknown",
@@ -1034,8 +1071,8 @@
         "id": null,
         "ambient_slot": 0,
         "name": "",
-        "role_key": "occupation-shopkeeper",
-        "elder": false,
+        "role_key": "occupation-resident",
+        "elder": true,
         "tier": "ambient",
         "level": "unknown",
         "rumoured": false,
@@ -1058,7 +1095,7 @@
         "id": null,
         "ambient_slot": 2,
         "name": "",
-        "role_key": "occupation-resident",
+        "role_key": "occupation-shopkeeper",
         "elder": false,
         "tier": "ambient",
         "level": "unknown",
@@ -1081,6 +1118,8 @@
     ],
     "here_as": [
       "works",
+      "visitor",
+      "visitor",
       "visitor",
       "visitor",
       "visitor",

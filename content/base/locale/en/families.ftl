@@ -130,10 +130,10 @@ favour-incubator = the incubator
 lead-incubator = { $head } at { $campus } wants room for new firms.
 lead-incubator-campus = They talk about start-ups at { $campus }.
 
-## Safety at the mine
+## Safety at the mine or the quarry
 
 family-mine-safety = Safety at { $mine }
-family-mine-safety-desc = Inspections underground at { $mine }, and who carries them out.
+family-mine-safety-desc = Safety inspections at { $mine }, and who carries them out.
 reason-mine-safety = while { $mine } is working
 reason-mine-closed = since { $mine } closed
 param-inspections = Inspections
@@ -142,14 +142,14 @@ axis-mine-inspector = Who inspects
 opt-mine-council = Council inspectors
 opt-mine-council-desc = Inspectors the council pays. Thorough, and the owners resent them.
 opt-mine-company = The company, reporting to the council
-opt-mine-company-desc = The company checks itself and sends the figures in. Cheap, and the miners doubt it.
+opt-mine-company-desc = The company checks itself and sends the figures in. Cheap, and the crews doubt it.
 axis-mine-scope = What it covers
 opt-mine-inspections = Inspections only
-opt-mine-inspections-desc = Checks at the face and on the shafts.
+opt-mine-inspections-desc = Checks at the face and on the machines.
 opt-mine-training = Inspections and training
-opt-mine-training-desc = The council pays for safety training too. Costlier and slower to start; more miners stay in work.
-favour-mine-safety = the safety rules at the mine
-lead-mine-safety = { $union } has a list of what goes wrong underground at { $mine }.
+opt-mine-training-desc = The council pays for safety training too. Costlier and slower to start; more of the crew stay in work.
+favour-mine-safety = the safety rules for the diggings
+lead-mine-safety = { $union } has a list of what goes wrong on shift at { $mine }.
 lead-mine-safety-manager = { $manager } runs { $mine } and knows what an inspection would cost.
 
 ## Port expansion
@@ -395,7 +395,7 @@ heard-proposal-plant-rescue = "They say the council might pay part of the wages 
 heard-proposal-closure-response = "Since { $proposal_plant } shut, there's talk of money while people retrain. My brother would take it."
 heard-proposal-living-wage = "The union wants a real wage floor for the whole town. The bosses won't like that."
 heard-proposal-incubator = "Somebody wants the council to back new firms at { $proposal_campus }. Jobs for the young ones, maybe."
-heard-proposal-mine-safety = "There's talk of inspectors at { $proposal_mine } again. Somebody has to go down and look."
+heard-proposal-mine-safety = "There's talk of inspectors at { $proposal_mine } again. Somebody has to go and look."
 heard-proposal-port-expansion = "They want more berths at { $proposal_port }. More work, and more trucks through { $proposal_hood }."
 heard-proposal-bed-tax = "Somebody wants a charge on every room at { $proposal_hotel }. The visitors would pay, not us."
 heard-proposal-flood-wall = "They're talking about a wall along { $proposal_hood }. Before the water comes in, I hope."

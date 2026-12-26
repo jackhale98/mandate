@@ -718,6 +718,22 @@ export const PICTOGRAMS: Readonly<Record<string, string>> = {
     ...p...
     ...p...
     ...p...`,
+  quarry: `
+    ...ppp.
+    ...p.p.
+    .ppp.pp
+    .p.....
+    pppp.pp
+    p..p.pp
+    ppppppp`,
+  oil_field: `
+    ...p...
+    ..ppp..
+    .pp.pp.
+    .p...p.
+    pp.p.pp
+    pp...pp
+    .ppppp.`,
   mill: `
     p..p..p
     .p.p.p.

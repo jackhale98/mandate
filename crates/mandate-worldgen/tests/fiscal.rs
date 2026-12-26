@@ -259,8 +259,9 @@ fn an_insolvent_town_is_taken_over_and_its_executive_removed() {
     // held until a law's labour-supply effect counts once (2026-12-23); 10
     // was the next until the balance pass of the same day: its books balance
     // at 0.97. Of 7 to 22, 13 are taken over; 13 is the first after it that
-    // is while the post is still the player's.
-    let mut e = strict_world(13);
+    // is while the post is still the player's. 13 until mines became rarer
+    // (DEC-119, 2026-12-26): of 14 to 30, 15 is the first that is.
+    let mut e = strict_world(15);
     make_executive(&mut e);
     overspend(&mut e);
     // At the edge already, so the takeover comes before the post is next

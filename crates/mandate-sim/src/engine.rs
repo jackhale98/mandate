@@ -451,13 +451,19 @@ impl Engine {
                 }
             }
             Command::Player(cmd) => {
-                let before = self.state.player.as_ref().map(|p| p.location);
+                let on_a_street = |s: &State| s.politics.characters.households.street.is_some();
+                let street = on_a_street(&self.state);
                 let result = match self.on_the_day(|st, c| crate::actions::apply(st, c, cmd)) {
                     Ok(r) => r,
                     Err(e) => {
-                        // A failed `Go` keeps its move (DEC-079): log it so a
-                        // replay reproduces the new location.
-                        if self.state.player.as_ref().map(|p| p.location) != before {
+                        // A failed command is logged when it left something,
+                        // so a replay leaves it too: a `Go` keeps its move
+                        // (DEC-079), and going where the player already is
+                        // still arrives (who is there is seen); any command
+                        // ends the canvass under way (DEC-114 §3.3).
+                        let here = self.state.player.as_ref().map(|p| p.location);
+                        let arrived = matches!(cmd, crate::actions::PlayerCommand::Go { location, .. } if here == Some(*location));
+                        if arrived || (street && !on_a_street(&self.state)) {
                             self.command_log.push(LoggedCommand {
                                 index: self.next_command,
                                 command,

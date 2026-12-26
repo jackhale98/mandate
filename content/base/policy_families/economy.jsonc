@@ -20,7 +20,7 @@
       // industry (DEC-110 §7: the rehiring subsidy is that industry's, not
       // its whole sector's), the union, and the business association's chair.
       "slots": [
-        { "id": "plant", "bind": { "type": "place", "kinds": ["factory", "mill", "mine", "port"], "open_only": false, "pick": "most_at_risk" } },
+        { "id": "plant", "bind": { "type": "place", "kinds": ["factory", "mill", "mine", "quarry", "oil_field", "port"], "open_only": false, "pick": "most_at_risk" } },
         { "id": "industry", "bind": { "type": "industry", "of_slot": "plant" }, "optional": true },
         { "id": "union", "bind": { "type": "person", "occupations": ["occupation.union_steward", "occupation.shop_steward"] }, "optional": true },
         { "id": "business", "bind": { "type": "person", "occupations": ["occupation.business_leader"], "fallback": "broker" }, "optional": true },
@@ -230,7 +230,7 @@
       },
     },
 
-    // --- Safety at the mine --------------------------------------------------------------
+    // --- Safety at the mine or the quarry --------------------------------------------------------------
     {
       "id": "family.mine_safety",
       "name_key": "family-mine-safety",
@@ -238,12 +238,12 @@
       "tier": "local", "category": "safety", "requires": "propose_ordinance",
       "draw": { "rarity": "uncommon", "weight": 2 },
       "slots": [
-        { "id": "mine", "bind": { "type": "place", "kinds": ["mine"], "pick": "largest" } },
+        { "id": "mine", "bind": { "type": "place", "kinds": ["mine", "quarry"], "pick": "largest" } },
         { "id": "sector", "bind": { "type": "sector", "of_slot": "mine" } },
         { "id": "manager", "bind": { "type": "person", "occupations": ["occupation.plant_manager"], "at_slot": "mine", "fallback": "broker" } },
         { "id": "union", "bind": { "type": "person", "occupations": ["occupation.union_steward", "occupation.shop_steward"] }, "optional": true },
       ],
-      // While the mine works, and once the pits or safety are talked about.
+      // While it works, and once jobs or the air are talked about.
       "trigger": {
         "all": [ { "type": "place_open", "slot": "mine" } ],
         "any": [
@@ -280,7 +280,7 @@
         { "id": "scope", "name_key": "axis-mine-scope", "default": "inspections",
           "options": [
             { "id": "inspections", "name_key": "opt-mine-inspections", "desc_key": "opt-mine-inspections-desc" },
-            // Training paid by the council keeps more miners in work.
+            // Training paid by the council keeps more of them in work.
             { "id": "training", "name_key": "opt-mine-training", "desc_key": "opt-mine-training-desc",
               "cost": { "per_capita_per_unit": 3, "param": "inspections" }, "months": 3,
               "mechanisms": [ { "type": "sector_subsidy", "sector": "@sector", "param": "inspections", "elasticity": 0.6 } ] },

@@ -58,6 +58,8 @@ const GLYPHS: Record<string, readonly string[]> = {
   port: ["...#...", "..#.#..", "...#...", "#######", "...#...", "#..#..#", ".#####."],
   farm: ["#..#..#", ".#.#.#.", "#.###.#", ".#.#.#.", "..###..", "...#...", "...#..."],
   mine: ["#####..", ".....#.", "..#...#", ".#....#", "#......", "#......", "......."],
+  quarry: ["...###.", "...#.#.", ".###.##", ".#.....", "####.##", "#..#.##", "#######"],
+  oil_field: ["...#...", "..###..", ".##.##.", ".#...#.", "##.#.##", "##...##", ".#####."],
   mill: ["#..#..#", ".#.#.#.", "..###..", "#######", "..###..", ".#.#.#.", "#..#..#"],
   hotel: ["#.....#", "#.....#", "#######", "#.....#", "#.....#", ".......", "#######"],
   university: ["...#...", ".#####.", "#######", ".#####.", "..#.#.#", "..###.#", "......#"],
@@ -206,7 +208,9 @@ function lookFor(b: BuildingSpec): Look {
     case "factory":
     case "mill":
     case "mine":
-      return { ...base, roof: "saw", roofC: [PAL.grey, PAL.slate3], wall: "brick", wallC: [PAL.brick2, "#5e2d27"], wallH: wallFor(28), door: PAL.slate, chimney: false, stacks: b.kind === "mine" ? 0 : 2 };
+    case "quarry":
+    case "oil_field":
+      return { ...base, roof: "saw", roofC: [PAL.grey, PAL.slate3], wall: "brick", wallC: [PAL.brick2, "#5e2d27"], wallH: wallFor(28), door: PAL.slate, chimney: false, stacks: b.kind === "factory" || b.kind === "mill" ? 2 : 0 };
     case "tech_campus":
       return { ...base, roof: "flat", roofC: [PAL.slate3, PAL.slate2], wall: "render", wallC: ["#c8d6e2", PAL.grey], wallH: wallFor(30), door: PAL.slate, chimney: false };
     case "warehouse":
@@ -267,6 +271,8 @@ function lightUseOf(kind: string): LightUse {
     case "factory":
     case "mill":
     case "mine":
+    case "quarry":
+    case "oil_field":
     case "port":
     case "barn":
     case "farm":
@@ -988,6 +994,53 @@ export class PlaceholderArt implements ArtProvider {
           for (let k = 0; k < 12; k++) rect(ctx, 8 + ((k * 7) % 32), 12 + ((k * 5) % 16), 2, 1, PAL.ink);
         });
         return { albedo, shadow: { footprint: box(4, 18, 44, 32), height: 10 } };
+      }
+      // A quarry's crane and its cut face; an oil field's derrick and its tank.
+      case "stone_crane": {
+        const albedo = frame(24, 48, 32, (ctx) => {
+          rect(ctx, 5, 2, 4, 45, PAL.ink);
+          rect(ctx, 6, 3, 2, 43, PAL.wood2);
+          for (let k = 0; k < 14; k++) rect(ctx, 8 + k, 38 - k * 2, 2, 3, PAL.wood);
+          rect(ctx, 21, 12, 1, 12, PAL.ink);
+          rect(ctx, 18, 24, 6, 5, PAL.cream3);
+          rect(ctx, 2, 45, 12, 3, PAL.ink);
+        });
+        return { albedo, shadow: { footprint: box(2, 6, 14, 14), height: 40 } };
+      }
+      case "quarry_face": {
+        const albedo = frame(48, 32, 16, (ctx) => {
+          for (const [k, inset] of [8, 4, 0].entries()) {
+            rect(ctx, inset, k * 10, 48 - 2 * inset, 12, PAL.ink);
+            rect(ctx, inset + 1, k * 10 + 1, 46 - 2 * inset, 10, k === 0 ? PAL.cream3 : PAL.cream2);
+            for (let x = inset + 6; x < 47 - inset; x += 7) rect(ctx, x, k * 10 + 2, 1, 8, PAL.grey);
+          }
+        });
+        return { albedo, shadow: { footprint: box(4, 18, 44, 32), height: 12 } };
+      }
+      case "oil_derrick": {
+        const albedo = frame(16, 48, 32, (ctx) => {
+          for (let y = 2; y < 46; y++) {
+            const half = 2 + Math.floor((y * 5) / 46);
+            rect(ctx, 8 - half, y, 2, 1, PAL.slate);
+            rect(ctx, 6 + half, y, 2, 1, PAL.slate3);
+            if (y % 9 === 0) rect(ctx, 8 - half, y, half * 2, 1, PAL.slate2);
+          }
+          rect(ctx, 6, 0, 4, 2, PAL.red);
+          rect(ctx, 0, 45, 16, 3, PAL.ink);
+        });
+        return { albedo, shadow: { footprint: box(2, 6, 14, 14), height: 40 } };
+      }
+      case "oil_tank": {
+        const albedo = frame(48, 32, 16, (ctx) => {
+          rect(ctx, 2, 6, 26, 24, PAL.ink);
+          rect(ctx, 3, 7, 24, 22, PAL.cream);
+          rect(ctx, 18, 7, 9, 22, PAL.cream3);
+          rect(ctx, 3, 17, 24, 2, PAL.red);
+          rect(ctx, 32, 14, 14, 2, PAL.red);
+          rect(ctx, 38, 16, 2, 12, PAL.brick2);
+          rect(ctx, 30, 28, 17, 2, PAL.ink);
+        });
+        return { albedo, shadow: { footprint: box(4, 18, 44, 32), height: 14 } };
       }
       case "reeds":
         return {

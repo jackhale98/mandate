@@ -220,8 +220,9 @@ fn a_new_top_worry_is_news() {
     // (owner decision 2) moved the worlds, and at 43's party office the one
     // who names a worry is alone, so nobody else can have named it since.
     // 45 from 2026-12-17: the tuning pass (party loyalty capped) moved the
-    // worlds, and nobody at 44's party office names a worry.
-    let mut e = game(45);
+    // worlds, and nobody at 44's party office names a worry. 46 since mines
+    // became rarer (DEC-119, 2026-12-26).
+    let mut e = game(46);
     let at = party_office(&e);
     e.apply(Command::Player(PlayerCommand::MoveTo { location: at }))
         .unwrap();

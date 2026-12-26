@@ -1,103 +1,6 @@
 {
   "openings": [
     {
-      "town": 11,
-      "town_name": "Caladale",
-      "town_class": "town",
-      "template": "arc.strike",
-      "title_key": "arc-strike",
-      "args": {
-        "clock_day": "30",
-        "clock_month_key": "month-1",
-        "day": "1",
-        "founded": "1917",
-        "hall": "Queenswood",
-        "hood": "Green Quarter",
-        "industry_key": "industry-quarrying",
-        "jobs": "281",
-        "manager": "Vera Sotofield",
-        "month_key": "month-7",
-        "official": "Ines Yarrower",
-        "official_cast": "yes",
-        "place": "Caladale",
-        "plant_key": "plant-name-hood",
-        "product_key": "product-stone",
-        "stem": "Green Quarter",
-        "steward": "Senna Ibarra",
-        "town": "Caladale",
-        "union_share": "52",
-        "weeks": "26",
-        "works": "Green Quarter",
-        "works_key": "works-quarry",
-        "year": "2019"
-      },
-      "live": false,
-      "post": {
-        "kind": "seat",
-        "id": "council",
-        "at": {
-          "kind": "municipality",
-          "tier": "local",
-          "id": 11,
-          "name": "Caladale",
-          "name_key": "jurisdiction-municipality"
-        },
-        "constituency_number": 7,
-        "label_key": "body-council",
-        "role_key": "role-councillor"
-      },
-      "stands": false,
-      "opens": {
-        "day_number": 737301,
-        "year": 2020,
-        "month": 1,
-        "day": 2
-      },
-      "pitch_key": "pitch-strike",
-      "standfirst_key": "pitch-strike-standfirst",
-      "paper": {
-        "id": 11,
-        "name_key": "outlet-local_paper",
-        "place": "The Caladale Chronicle",
-        "kind": "town",
-        "credibility": "high"
-      },
-      "cast": [
-        {
-          "role": "steward",
-          "id": 1644,
-          "name": "Senna Ibarra",
-          "role_key": "occupation-shop_steward",
-          "elder": false
-        },
-        {
-          "role": "manager",
-          "id": 1338,
-          "name": "Vera Sotofield",
-          "role_key": "occupation-plant_manager",
-          "elder": true
-        },
-        {
-          "role": "official",
-          "id": 616,
-          "name": "Ines Yarrower",
-          "role_key": "role-mayor",
-          "elder": false
-        }
-      ],
-      "tag": {
-        "template": "arc.strike",
-        "matter": "sector.retail",
-        "post": "councillor",
-        "town_class": "town"
-      },
-      "picture": {
-        "kind": "place",
-        "id": 193
-      },
-      "picture_caption_key": "pitch-strike-picture"
-    },
-    {
       "town": 18,
       "town_name": "Gariwick",
       "town_class": "town",
@@ -105,19 +8,19 @@
       "title_key": "arc-team",
       "args": {
         "backers": "1",
-        "chair": "Odile Rookson",
+        "chair": "Cora Vargaer",
         "clock_day": "15",
         "clock_month_key": "month-2",
-        "crowd": "1830",
+        "crowd": "1810",
         "crowd_share": "3",
         "day": "2",
-        "fan": "Selma Ever",
+        "fan": "Frida Birchson",
         "hood": "Gariwick",
-        "member": "Neve Wareley",
+        "member": "Milo Leachson",
         "member_cast": "yes",
         "members": "4",
         "month_key": "month-1",
-        "other": "Wexfield",
+        "other": "Fenimoor",
         "pitch": "Gariwick",
         "place": "Gariwick",
         "town": "Gariwick",
@@ -158,22 +61,22 @@
       "cast": [
         {
           "role": "fan",
-          "id": 1406,
-          "name": "Selma Ever",
-          "role_key": "occupation-shopkeeper",
-          "elder": true
+          "id": 1674,
+          "name": "Frida Birchson",
+          "role_key": "occupation-shop_steward",
+          "elder": false
         },
         {
           "role": "chair",
-          "id": 1412,
-          "name": "Odile Rookson",
+          "id": 1410,
+          "name": "Cora Vargaer",
           "role_key": "occupation-business_leader",
-          "elder": true
+          "elder": false
         },
         {
           "role": "member",
-          "id": 1158,
-          "name": "Neve Wareley",
+          "id": 1169,
+          "name": "Milo Leachson",
           "role_key": "role-councillor",
           "elder": false
         }
@@ -186,13 +89,110 @@
       },
       "picture": {
         "kind": "place",
-        "id": 293
+        "id": 277
       },
       "picture_caption_key": "pitch-team-picture"
     },
     {
-      "town": 1,
-      "town_name": "Pellenwick",
+      "town": 13,
+      "town_name": "Yarenport",
+      "town_class": "town",
+      "template": "arc.institution",
+      "title_key": "arc-institution",
+      "args": {
+        "backers": "5",
+        "clock_day": "13",
+        "clock_month_key": "month-2",
+        "cut": "3",
+        "day": "1",
+        "debt": "0",
+        "hood": "Orchardrow",
+        "laws": "3",
+        "member": "Noor Kemp",
+        "member_cast": "yes",
+        "members": "5",
+        "month_key": "month-1",
+        "place": "Yarenport",
+        "proposer": "Rolf Leach",
+        "proposer_cast": "yes",
+        "rate": "3",
+        "regular": "Zia Quillwell",
+        "site": "Orchardrow",
+        "spread": "0",
+        "step": "services_cut",
+        "town": "Yarenport",
+        "weeks": "0",
+        "year": "2020"
+      },
+      "live": false,
+      "post": {
+        "kind": "seat",
+        "id": "council",
+        "at": {
+          "kind": "municipality",
+          "tier": "local",
+          "id": 13,
+          "name": "Yarenport",
+          "name_key": "jurisdiction-municipality"
+        },
+        "constituency_number": 1,
+        "label_key": "body-council",
+        "role_key": "role-councillor"
+      },
+      "stands": false,
+      "opens": {
+        "day_number": 737301,
+        "year": 2020,
+        "month": 1,
+        "day": 2
+      },
+      "pitch_key": "pitch-institution",
+      "standfirst_key": "pitch-institution-standfirst",
+      "paper": {
+        "id": 13,
+        "name_key": "outlet-local_paper",
+        "place": "The Yarenport Gazette",
+        "kind": "town",
+        "credibility": "medium"
+      },
+      "cast": [
+        {
+          "role": "regular",
+          "id": 1362,
+          "name": "Zia Quillwell",
+          "role_key": "occupation-organiser",
+          "elder": false
+        },
+        {
+          "role": "member",
+          "id": 1139,
+          "name": "Noor Kemp",
+          "role_key": "role-councillor",
+          "elder": false
+        },
+        {
+          "role": "proposer",
+          "id": 965,
+          "name": "Rolf Leach",
+          "role_key": "role-mayor",
+          "elder": true
+        }
+      ],
+      "tag": {
+        "template": "arc.institution",
+        "matter": "sector.retail",
+        "post": "councillor",
+        "town_class": "town"
+      },
+      "picture": {
+        "kind": "place",
+        "id": 204
+      },
+      "picture_caption_key": "pitch-institution-picture"
+    },
+    {
+      "town": 6,
+      "town_name": "Elderford",
       "town_class": "city",
       "template": "arc.water",
       "title_key": "arc-water",
@@ -202,23 +202,23 @@
         "concern_key": "concern-environment",
         "concern_talk_key": "talk-concern-environment",
         "day": "1",
-        "doctor": "Abel Wexler",
-        "founded": "1978",
-        "hood": "Lowerrow",
+        "doctor": "Tess Lowewell",
+        "founded": "1927",
+        "hood": "Orchard Hill",
         "industry_key": "industry-food_processing",
-        "jobs": "17441",
-        "manager": "Una Rasku",
-        "month_key": "month-12",
-        "place": "Pellenwick",
+        "jobs": "4225",
+        "manager": "Jonah Iron",
+        "month_key": "month-6",
+        "place": "Elderford",
         "plant_key": "plant-name-word",
-        "product_key": "product-flour",
-        "site": "Lowerrow",
-        "stem": "Albion",
-        "steward": "Edda Wareson",
+        "product_key": "product-canned_fish",
+        "site": "Orchard Hill",
+        "stem": "Hope",
+        "steward": "Ulla Castellwell",
         "steward_cast": "yes",
-        "town": "Pellenwick",
-        "weeks": "56",
-        "works_key": "works-flour_mill",
+        "town": "Elderford",
+        "weeks": "82",
+        "works_key": "works-cannery",
         "year": "2018"
       },
       "live": false,
@@ -228,11 +228,11 @@
         "at": {
           "kind": "municipality",
           "tier": "local",
-          "id": 1,
-          "name": "Pellenwick",
+          "id": 6,
+          "name": "Elderford",
           "name_key": "jurisdiction-municipality"
         },
-        "constituency_number": 11,
+        "constituency_number": 9,
         "label_key": "body-council",
         "role_key": "role-councillor"
       },
@@ -246,74 +246,74 @@
       "pitch_key": "pitch-water",
       "standfirst_key": "pitch-water-standfirst",
       "paper": {
-        "id": 1,
+        "id": 6,
         "name_key": "outlet-local_paper",
-        "place": "The Pellenwick Courier",
+        "place": "The Elderford Ledger",
         "kind": "town",
-        "credibility": "high"
+        "credibility": "medium"
       },
       "cast": [
         {
           "role": "doctor",
-          "id": 1569,
-          "name": "Abel Wexler",
+          "id": 1610,
+          "name": "Tess Lowewell",
           "role_key": "occupation-gp",
           "elder": false
         },
         {
           "role": "manager",
-          "id": 1224,
-          "name": "Una Rasku",
+          "id": 1288,
+          "name": "Jonah Iron",
           "role_key": "occupation-plant_manager",
           "elder": false
         },
         {
           "role": "steward",
-          "id": 1571,
-          "name": "Edda Wareson",
+          "id": 1612,
+          "name": "Ulla Castellwell",
           "role_key": "occupation-shop_steward",
           "elder": false
         }
       ],
       "tag": {
         "template": "arc.water",
-        "matter": "sector.manufacturing",
+        "matter": "sector.retail",
         "post": "councillor",
         "town_class": "city"
       },
       "picture": {
         "kind": "place",
-        "id": 33
+        "id": 110
       },
       "picture_caption_key": "pitch-water-picture"
     }
   ],
   "challenger": {
-    "town": 10,
-    "town_name": "Calermoor",
-    "town_class": "town",
+    "town": 3,
+    "town_name": "Oakaridge",
+    "town_class": "city",
     "template": "arc.rival",
     "title_key": "arc-rival",
     "args": {
-      "ally": "Nell Ardenwell",
+      "ally": "Wim Wade",
       "ally_cast": "yes",
-      "backer": "Nils Larkby",
+      "backer": "Aurel West",
       "backer_cast": "yes",
-      "chair": "Aurel Rowefield",
+      "chair": "Ada Sallow",
       "chair_cast": "yes",
       "day": "9",
-      "hall": "Queens Cross",
-      "holder_stands": "no",
+      "hall": "Harbourrow",
+      "holder_stands": "yes",
       "margin": "0",
       "month_key": "month-9",
-      "paper": "The Calermoor Herald",
+      "paper": "The Oakaridge Ledger",
       "paper_cast": "yes",
-      "place": "Calermoor",
+      "place": "Oakaridge",
       "race_day": "3",
       "race_month_key": "month-11",
-      "rival": "Perrin Reedwood",
-      "town": "Calermoor",
-      "ward": "Calermoor",
+      "rival": "Bianca Brackenfield",
+      "town": "Oakaridge",
+      "ward": "Oakaridge",
       "ward_cast": "yes",
       "weeks": "0",
       "year": "2020"
@@ -325,11 +325,11 @@
       "at": {
         "kind": "municipality",
         "tier": "local",
-        "id": 10,
-        "name": "Calermoor",
+        "id": 3,
+        "name": "Oakaridge",
         "name_key": "jurisdiction-municipality"
       },
-      "constituency_number": 4,
+      "constituency_number": 5,
       "label_key": "body-council",
       "role_key": "role-councillor"
     },
@@ -343,44 +343,51 @@
     "pitch_key": "pitch-rival",
     "standfirst_key": "pitch-rival-standfirst",
     "paper": {
-      "id": 10,
+      "id": 3,
       "name_key": "outlet-local_paper",
-      "place": "The Calermoor Herald",
+      "place": "The Oakaridge Ledger",
       "kind": "town",
-      "credibility": "high"
+      "credibility": "medium"
     },
     "cast": [
       {
+        "role": "rival",
+        "id": 1076,
+        "name": "Bianca Brackenfield",
+        "role_key": "role-councillor",
+        "elder": false
+      },
+      {
         "role": "chair",
-        "id": 1324,
-        "name": "Aurel Rowefield",
-        "role_key": "occupation-journalist",
+        "id": 1254,
+        "name": "Ada Sallow",
+        "role_key": "occupation-editor",
         "elder": false
       },
       {
         "role": "backer",
-        "id": 1325,
-        "name": "Nils Larkby",
-        "role_key": "occupation-business_leader",
+        "id": 1253,
+        "name": "Aurel West",
+        "role_key": "occupation-clergy",
         "elder": false
       },
       {
         "role": "ally",
-        "id": 1320,
-        "name": "Nell Ardenwell",
+        "id": 1251,
+        "name": "Wim Wade",
         "role_key": "occupation-teacher",
         "elder": false
       }
     ],
     "tag": {
       "template": "arc.rival",
-      "matter": "sector.retail",
+      "matter": "sector.knowledge",
       "post": "councillor",
-      "town_class": "town"
+      "town_class": "city"
     },
     "picture": {
       "kind": "place",
-      "id": 173
+      "id": 57
     },
     "picture_caption_key": "pitch-rival-picture"
   },

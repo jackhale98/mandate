@@ -5,7 +5,7 @@
 // simulation result. Types: `mandate-content/src/interiors.rs`. A place kind
 // names its recipe in places.jsonc (`"interior": "interior.diner"`); a kind
 // without one keeps the place panel. A recipe furnishes its `place` and the
-// kinds in `also` (the works: the factory, the mill, the mine, the port; the
+// kinds in `also` (the works: the factory, the mill, the mine, the quarry, the oil field, the port; the
 // assembly: the parliament). The composer and the parts it draws
 // with (part ids, surfaces, ramps) are the art pack's, in tools/pixelkit
 // (`art/mandate/interiors*.ts`), which reads this file.
@@ -1009,8 +1009,8 @@
       "cast": { "presiding": ["head", "worker", "public"], "member": ["public"], "works": ["worker", "public"], "visitor": ["public"] },
       "extras": ["worker"],
     },
-    // The works (round 10): one room for the factory, the mill, the mine and
-    // the port (`also`). The manager's office on its platform in the corner,
+    // The works (round 10): one room for the factory, the mill, the mine, the
+    // quarry, the oil field and the port (`also`). The manager's office on its platform in the corner,
     // behind a rail: the head's desk, where the plant manager presides; the
     // shop floor with its lathes (or a fitters' bench) and the people at
     // them; the clocking-in board, where short time and a closure notice are
@@ -1019,7 +1019,7 @@
     // steward's corner with the tea urn. Visits are had where they happen:
     // the tour on the floor, the gate at the gate (an arc's beats too).
     {
-      "id": "interior.works", "version": 1, "place": "factory", "also": ["mill", "mine", "port"],
+      "id": "interior.works", "version": 1, "place": "factory", "also": ["mill", "mine", "quarry", "oil_field", "port"],
       "cols": 13, "rows": 11, "wall_h": 48, "door": 9,
       "light": { "lamp": "white", "night": 0.75, "ceiling": [{ "x": 2, "y": 1 }, { "x": 6, "y": 5 }, { "x": 10, "y": 5 }, { "x": 6, "y": 9 }, { "x": 11, "y": 2 }] },
       "floors": [

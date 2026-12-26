@@ -95,8 +95,8 @@ fn base_recipes_load_and_places_name_them() {
             Some(format!("interior.{key}").as_str())
         );
     }
-    // One room for the works (round 10): the factory's, also the mill's, the mine's and the port's.
-    for key in ["factory", "mill", "mine", "port"] {
+    // One room for the works (round 10): the factory's, also the mill's, the mine's, the quarry's, the oil field's and the port's.
+    for key in ["factory", "mill", "mine", "quarry", "oil_field", "port"] {
         assert_eq!(
             b.place_kind(key).unwrap().interior.as_deref(),
             Some("interior.works"),
@@ -109,7 +109,7 @@ fn base_recipes_load_and_places_name_them() {
         .find(|r| r.id == "interior.works")
         .unwrap();
     assert_eq!(works.place, "factory");
-    assert_eq!(works.also, ["mill", "mine", "port"]);
+    assert_eq!(works.also, ["mill", "mine", "quarry", "oil_field", "port"]);
     // One public gallery for the seats of the tiers above (round 11).
     for key in ["regional_assembly", "parliament"] {
         assert_eq!(
@@ -272,8 +272,8 @@ fn a_hotspot_verb_is_the_kind_s_or_an_arc_visit_beat() {
 fn a_recipe_furnishes_its_place_and_also() {
     // A kind not in `place` or `also` cannot name the recipe; one named twice is refused.
     let e = errors(&with_change(
-        r#""place": "factory", "also": ["mill", "mine", "port"],"#,
-        r#""place": "factory", "also": ["mill", "mine", "factory"],"#,
+        r#""place": "factory", "also": ["mill", "mine", "quarry", "oil_field", "port"],"#,
+        r#""place": "factory", "also": ["mill", "mine", "quarry", "oil_field", "factory"],"#,
     ));
     assert!(e.contains("place `factory` is named twice"), "{e}");
     assert!(
@@ -281,10 +281,10 @@ fn a_recipe_furnishes_its_place_and_also() {
         "{e}"
     );
     let e = errors(&with_change(
-        r#""also": ["mill", "mine", "port"],"#,
-        r#""also": ["mill", "mine", "port", "quarry"],"#,
+        r#""also": ["mill", "mine", "quarry", "oil_field", "port"],"#,
+        r#""also": ["mill", "mine", "quarry", "oil_field", "port", "smithy"],"#,
     ));
-    assert!(e.contains("place `quarry` is not a place kind"), "{e}");
+    assert!(e.contains("place `smithy` is not a place kind"), "{e}");
 }
 
 #[test]
