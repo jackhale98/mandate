@@ -109,7 +109,7 @@ pub enum CauseView {
     Exogenous { shock: String },
     /// An earlier event the log no longer keeps.
     Forgotten,
-    /// Recorded before the engine kept causes (an older save).
+    /// Not known.
     Unknown,
 }
 mandate_core::internally_tagged!(CauseView, "type");

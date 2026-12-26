@@ -678,27 +678,6 @@ pub fn add_politician(
     id
 }
 
-/// Characters for politicians that lack one (saves from before characters):
-/// generated as at creation, without traits' ambition and integrity offsets
-/// (those axes live on the politician).
-pub fn ensure_politicians(pol: &mut PoliticsState, content: &ContentBundle, seed: u64) {
-    for i in 0..pol.politicians.len() {
-        let p = &pol.politicians[i];
-        if p.character.index() < pol.characters.people.len() {
-            continue;
-        }
-        let id = p.character;
-        if id.index() != pol.characters.people.len() {
-            continue;
-        }
-        let c = politician_character(content, seed, id, p, 0.0);
-        pol.characters.people.push(c);
-        if pol.characters.ids.peek_next() <= id.0 {
-            pol.characters.ids = IdAllocator::starting_at(id.0 + 1);
-        }
-    }
-}
-
 // --- Relationships -------------------------------------------------------------------
 
 /// How `holder` sees `other`: the edge, or their first impression.
@@ -1657,22 +1636,8 @@ pub fn touch(
 
 // --- Loading -------------------------------------------------------------------------
 
-/// Bring characters in line with a loaded state and its content: characters
-/// for politicians that lack them, Named characters for a game in play that
-/// has none, and town characters for a changed crisis registry.
+/// Bring town characters in line with the loaded content's crisis registry.
 pub fn on_load(state: &mut crate::State, content: &ContentBundle) {
-    let seed = state.meta.seed;
-    ensure_politicians(&mut state.politics, content, seed);
-    if state.player.is_some() && !state.politics.characters.named_seeded {
-        seed_named(
-            &mut state.politics,
-            &state.world,
-            &state.population,
-            content,
-            seed,
-            state.calendar.date,
-        );
-    }
     let keys: Vec<ContentKey> = content.crisis_keys().cloned().collect();
     if state.politics.characters.crisis_keys != keys
         || state.politics.characters.towns.len() != state.world.municipalities.len()

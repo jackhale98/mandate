@@ -733,9 +733,8 @@ fn name_for(
 /// each works place takes the town's largest industry that names its kind,
 /// if that industry is big enough here. The plant takes a share of the
 /// industry's capacity out of its unnamed firms, so nothing about the
-/// town's jobs changes. Used for a new world (before history) and for a
-/// save from before industries (at its current capacity); all draws are
-/// keyed by town and industry.
+/// town's jobs changes. Used for a new world (before history); all draws
+/// are keyed by town and industry.
 pub fn place_all(
     econ: &mut EconomyState,
     world: &World,

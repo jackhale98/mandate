@@ -1,7 +1,5 @@
-//! Staged arcs (A1, DEC-109): the v26 → v27 step on a real save from the
-//! build before arcs (`v26_town.mndt`: seed 2026, a small world, sixty idle
-//! turns, written by the branch head ee9aa67), and a run in progress
-//! surviving a save (save, load, continue: the same state as playing on).
+//! Staged arcs (A1, DEC-109) and the save file: a run in progress survives a
+//! save and plays on as the game that was not saved.
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 use mandate_content::{bundle::read_dir_sources, load};
 use mandate_save::*;
@@ -11,7 +9,6 @@ use mandate_sim::environment::{DeferredHazard, HazardKind};
 use mandate_sim::talk::TalkTarget;
 use mandate_sim::{Command, Engine};
 use mandate_worldgen::{WorldConfig, WorldSize, generate};
-use serde_json::Value;
 use std::path::Path;
 use std::sync::Arc;
 
@@ -23,23 +20,6 @@ fn content() -> Arc<mandate_content::ContentBundle> {
     let mut b = load(&src).unwrap().0;
     b.arcs.retain(|a| a.id == "arc.flood");
     Arc::new(b)
-}
-
-fn fixture(name: &str) -> Vec<u8> {
-    std::fs::read(
-        Path::new(env!("CARGO_MANIFEST_DIR"))
-            .join("tests/fixtures")
-            .join(name),
-    )
-    .unwrap()
-}
-
-/// A save file's format version and its payload as JSON, before migration.
-fn raw(bytes: &[u8]) -> (u16, Value) {
-    let version = u16::from_le_bytes([bytes[4], bytes[5]]);
-    let meta_len = u32::from_le_bytes([bytes[6], bytes[7], bytes[8], bytes[9]]) as usize;
-    let payload = miniz_oxide::inflate::decompress_to_vec(&bytes[10 + meta_len..]).unwrap();
-    (version, serde_json::from_slice(&payload).unwrap())
 }
 
 fn req() -> SaveRequest {
@@ -175,70 +155,4 @@ fn a_run_in_progress_survives_a_save() {
         e.state().arcs
     );
     assert_eq!(e.state().arcs, b.state().arcs);
-}
-
-/// The old save as today's build loads it, marked as made with this
-/// content (so that loading records no rules change).
-fn old_state(c: &mandate_content::ContentBundle) -> mandate_sim::State {
-    let (mut st, meta) = decode(&fixture("v26_town.mndt")).unwrap();
-    assert_eq!(meta.format_version, 26);
-    st.meta.content_hash = c.content_hash.clone();
-    st
-}
-
-#[test]
-fn a_v26_save_loads_and_continues() {
-    let c = content();
-    let bytes = fixture("v26_town.mndt");
-    let (version, old) = raw(&bytes);
-    assert_eq!(version, 26);
-    // The steps make no run up: an older save holds no arc, and no
-    // storyline was running in this one (the fold, v27 → v28, has its own
-    // fixture: `tests/storylines.rs`).
-    let migrated = migrate(26, old.clone()).unwrap();
-    assert!(
-        migrated["state"]
-            .pointer("/arcs/runs")
-            .and_then(|r| r.as_array())
-            .is_none_or(|r| r.is_empty())
-    );
-    // (Industries adds to the economy alone; the last step renames a
-    // ledger entry, `homes_built` to `homes_started`.)
-    assert_eq!(migrated["state"]["events"], old["state"]["events"]);
-    let st = old_state(&c);
-    assert!(st.arcs.runs.is_empty() && st.arcs.past.is_empty());
-    assert!(st.narrative.decisions.iter().all(|d| d.arc.is_none()));
-    assert!(st.asks.asks.iter().all(|a| a.arc.is_none()));
-    assert!(st.environment.repairs.is_empty());
-    // It plays on, and the same way twice.
-    let play = |turns: u32, flood: bool| {
-        let mut e = Engine::from_state(old_state(&c), c.clone()).unwrap();
-        if flood {
-            plant_flood(&mut e);
-        }
-        for _ in 0..turns {
-            e.apply(Command::EndTurn).unwrap();
-        }
-        e
-    };
-    let a = play(10, false);
-    assert_eq!(a.state_hash(), play(10, false).state_hash());
-    assert!(a.state().calendar.turn >= st.calendar.turn + 10);
-    // A flood after loading raises its arc in the old world too, and the
-    // game it is now is written in today's format and read back whole.
-    let f = play(6, true);
-    let run = f.state().arcs.runs.first().expect("the flood's arc");
-    assert_eq!(run.template, "arc.flood");
-    let (bytes, meta) = encode(f.state(), &req()).unwrap();
-    assert_eq!(meta.format_version, SAVE_FORMAT_VERSION);
-    let (back, _) = decode(&bytes).unwrap();
-    assert_eq!(back.arcs, f.state().arcs);
-    assert_eq!(back.hash(), f.state().hash());
-}
-
-#[test]
-fn an_older_payload_cannot_carry_arcs() {
-    let (_, mut old) = raw(&fixture("v26_town.mndt"));
-    old["state"]["arcs"] = serde_json::json!({ "runs": [] });
-    assert!(migrate(26, old).is_err());
 }

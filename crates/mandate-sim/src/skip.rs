@@ -142,7 +142,7 @@ pub struct Snapshot {
     pub worry: Option<String>,
     /// The day played then (DEC-114): the date the bar showed, which the
     /// summary's and the recap's span name (`date` is the turn's first day,
-    /// which the night's events are counted from). Absent before v63: the
+    /// which the night's events are counted from). Where it is absent the
     /// turn's first day stands in ([`Snapshot::shown`]).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub day: Option<SimDate>,

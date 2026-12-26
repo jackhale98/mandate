@@ -161,23 +161,16 @@ fn deeply_nested_json_is_refused_without_overflowing_the_stack() {
     let (_, meta, _) = parts(&real_save(&c));
     let depth = 200_000;
     let mut text = String::with_capacity(depth * 2 + 32);
-    // Under a key nobody reads: the current format skips it (serde_json
-    // skips without recursing, then misses the state), an older one parses
-    // it into a `Value` before the migrations (serde_json stops at a depth of
-    // 128).
+    // Under a key nobody reads: it is skipped without recursing, and then
+    // the state is missing.
     text.push_str(r#"{"unread":"#);
     text.extend(std::iter::repeat_n('[', depth));
     text.extend(std::iter::repeat_n(']', depth));
     text.push('}');
-    for (version, says) in [
-        (SAVE_FORMAT_VERSION, "missing field `state`"),
-        (27, "recursion"),
-    ] {
-        let f = forge(version, &meta, text.as_bytes(), None);
-        match decode_caught(&f) {
-            Ok(Err(SaveError::Data(m))) => assert!(m.contains(says), "v{version}: {m}"),
-            other => panic!("v{version}: {other:?}"),
-        }
+    let f = forge(SAVE_FORMAT_VERSION, &meta, text.as_bytes(), None);
+    match decode_caught(&f) {
+        Ok(Err(SaveError::Data(m))) => assert!(m.contains("missing field `state`"), "{m}"),
+        other => panic!("{other:?}"),
     }
     // And where the state itself is read: the nesting meets a type first.
     let mut text = String::from(r#"{"state":{"meta":"#);
@@ -308,44 +301,32 @@ fn mutate(v: &mut Value, rng: &mut Rng) {
     }
 }
 
-/// Mutated payloads with a correct hash, in the current format and in an
-/// old one (which runs the migrations): decoding refuses or accepts each,
+/// Mutated payloads with a correct hash: decoding refuses or accepts each,
 /// and never panics. A payload that decodes is then started as a game, as
 /// the web import does; the engine may refuse it but must not panic.
 #[test]
 fn mutated_payloads_with_a_valid_hash_never_panic() {
     let c = content();
-    let old =
-        std::fs::read(Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/v27_town.mndt"))
-            .unwrap();
     let mut rng = Rng(0x00c0_ffee);
     let mut outcomes = [0usize; 3]; // refused by decode, refused by the engine, loaded
-    for (file, cases) in [(real_save(&c), 120), (old, 24)] {
-        let (version, meta, payload) = parts(&file);
-        let base: Value = serde_json::from_slice(&payload).unwrap();
-        for case in 0..cases {
-            let mut v = base.clone();
-            for _ in 0..=rng.below(3) {
-                mutate(&mut v, &mut rng);
-            }
-            let text = v.to_string();
-            let f = forge(version, &meta, text.as_bytes(), None);
-            let decoded = catch_unwind(AssertUnwindSafe(|| decode(&f))).unwrap_or_else(|p| {
-                panic!("v{version} case {case}: decode panicked: {}", panic_text(p))
-            });
-            let Ok((state, _)) = decoded else {
-                outcomes[0] += 1;
-                continue;
-            };
-            let started = catch_unwind(AssertUnwindSafe(|| Engine::from_state(state, c.clone())))
-                .unwrap_or_else(|p| {
-                    panic!(
-                        "v{version} case {case}: the engine panicked: {}",
-                        panic_text(p)
-                    )
-                });
-            outcomes[if started.is_ok() { 2 } else { 1 }] += 1;
+    let (version, meta, payload) = parts(&real_save(&c));
+    let base: Value = serde_json::from_slice(&payload).unwrap();
+    for case in 0..144 {
+        let mut v = base.clone();
+        for _ in 0..=rng.below(3) {
+            mutate(&mut v, &mut rng);
         }
+        let text = v.to_string();
+        let f = forge(version, &meta, text.as_bytes(), None);
+        let decoded = catch_unwind(AssertUnwindSafe(|| decode(&f)))
+            .unwrap_or_else(|p| panic!("case {case}: decode panicked: {}", panic_text(p)));
+        let Ok((state, _)) = decoded else {
+            outcomes[0] += 1;
+            continue;
+        };
+        let started = catch_unwind(AssertUnwindSafe(|| Engine::from_state(state, c.clone())))
+            .unwrap_or_else(|p| panic!("case {case}: the engine panicked: {}", panic_text(p)));
+        outcomes[if started.is_ok() { 2 } else { 1 }] += 1;
     }
     eprintln!("refused by decode, refused by the engine, loaded: {outcomes:?}");
     assert!(outcomes[0] > 0 && outcomes[2] > 0, "{outcomes:?}");

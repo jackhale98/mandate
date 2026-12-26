@@ -49,10 +49,6 @@
 // party, one of another) think better of a debt paid and worse of one
 // burned; lobbying and asks for support read their opinion of the player,
 // so how this debt is treated changes what the next favour costs.
-//
-// Stage ids are the storyline's (`debt`, `reminder`, `called_in`, and the
-// endings `repaid` and `burned`), so a save from before the fold loads at
-// the same stage.
 {
   "kind": "arcs",
   "items": [

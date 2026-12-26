@@ -463,8 +463,8 @@ pub(super) enum SplitWage {
 }
 
 /// Give a town the industries of every split sector it holds jobs in but
-/// has no industry state for (a new world; a save from before industries;
-/// content that splits another sector), by the siting shares. Capacity and
+/// has no industry state for (a new world; content that splits another
+/// sector), by the siting shares. Capacity and
 /// jobs are shared exactly: the last industry takes the remainder. Returns
 /// whether anything was added.
 pub(super) fn split_town(
@@ -601,22 +601,18 @@ pub fn split_flags(content: &ContentBundle) -> Vec<bool> {
 }
 
 /// Re-key industry state to the content's registry and give every town the
-/// industries of split sectors it has none for (a save from before
-/// industries; content that adds industries to a sector). A town keeps what
-/// it has; an industry the content adds elsewhere starts absent (it can
-/// arrive by an opening). Plants are placed, at the works a town already
-/// has, only when the state had no industries at all. Returns whether
-/// anything changed.
+/// industries of split sectors it has none for (content that adds
+/// industries to a sector). A town keeps what it has; an industry the
+/// content adds elsewhere starts absent (it can arrive by an opening).
+/// Returns whether anything changed.
 pub fn remap(
     econ: &mut EconomyState,
     world: &World,
     meta: &crate::state::WorldMeta,
-    date: SimDate,
     content: &ContentBundle,
 ) -> bool {
     let keys: Vec<mandate_content::ContentKey> = content.industry_keys().cloned().collect();
     let mut changed = false;
-    let fresh = econ.industry_keys.is_empty() && econ.plants.is_empty();
     if econ.industry_keys != keys {
         // Old index -> new index (content that removed one was refused).
         let map: Vec<Option<u16>> = econ
@@ -655,19 +651,10 @@ pub fn remap(
     let n = world.municipalities.len().min(econ.munis.len());
     for m in 0..n {
         let mu = &mut econ.munis[m];
-        // A sector's long average starts at its jobs (a save from before).
-        for s in &mut mu.sectors {
-            if s.trend_jobs == 0.0 && s.jobs > 0.0 {
-                s.trend_jobs = s.jobs;
-            }
-        }
         if split_town(mu, world, content, meta.seed, m, SplitWage::KeepMean) {
             write_totals(mu, content, &split);
             changed = true;
         }
-    }
-    if fresh && changed {
-        plants::place_all(econ, world, content, meta.seed, date, meta.start_date);
     }
     changed
 }

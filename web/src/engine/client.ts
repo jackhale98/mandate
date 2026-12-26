@@ -35,6 +35,8 @@ export class EngineClient {
   private nextId = 1;
   private pending = new Map<number, Pending>();
   readonly ready: Promise<void>;
+  /** The one save format this build reads; null until `ready`. */
+  saveFormat: number | null = null;
   private fatal: Error | null = null;
   private progressListeners = new Set<(stage: string, fraction: number) => void>();
   /** Requests other than idle work still open, and when one was last sent or answered (`performance.now()`). */
@@ -65,6 +67,7 @@ export class EngineClient {
       const m = ev.data;
       switch (m.type) {
         case "ready":
+          this.saveFormat = m.saveFormat;
           markReady();
           break;
         case "progress":

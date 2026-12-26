@@ -340,7 +340,7 @@ pub enum Cause {
     Lab,
     /// An earlier event that is no longer kept (the log's hard cap).
     Forgotten,
-    /// Recorded before the spine (an older save): not known, not invented.
+    /// Not known, and not invented.
     Unknown,
 }
 
@@ -501,8 +501,6 @@ pub enum Thread {
     /// A case with prosecutors.
     Case(u32),
     Rumour(u32),
-    /// A storyline run.
-    Storyline(u32),
     /// The world recession, from its (possibly held) onset to recovery.
     Recession,
     /// An election, by its day: campaign, races, the count.
@@ -577,7 +575,6 @@ pub fn thread(kind: &EventKind, date: SimDate) -> Option<(Thread, Role)> {
         ),
         K::RumourSpread { rumour, .. } => (Thread::Rumour(*rumour), Role::Opens),
         K::RumourCorrected { rumour, .. } => (Thread::Rumour(*rumour), Role::Closes),
-        K::StorylineStage { run, .. } => (Thread::Storyline(*run), Role::Advances),
         K::GlobalRecessionBegan { .. } => (Thread::Recession, Role::Advances),
         K::GlobalRecoveryBegan => (Thread::Recession, Role::Closes),
         K::CampaignOpened { election_day } => (Thread::Election(election_day.0), Role::Opens),
@@ -678,7 +675,6 @@ pub fn salience(kind: &EventKind) -> Salience {
         | K::ElectionHeld { .. }
         | K::DecisionOpened { .. }
         | K::DecisionLapsed { .. }
-        | K::StorylineStage { .. }
         | K::RumourSpread { .. }
         | K::RumourCorrected { .. }
         | K::BrokerDealt { .. }
@@ -787,7 +783,6 @@ pub fn kind_key(kind: &EventKind) -> &'static str {
         K::DecisionResolved { .. } => "decision_resolved",
         K::DecisionLapsed { .. } => "decision_lapsed",
         K::ChapterBegan { .. } => "chapter_began",
-        K::StorylineStage { .. } => "storyline_stage",
         K::StoryDevelopment { .. } => "story_development",
         K::TrackWarning { .. } => "track_warning",
         K::DirectorIntervention { .. } => "director_intervention",

@@ -63,7 +63,7 @@ export interface RunFile {
 }
 
 /** Why an import was refused; each maps to a Fluent key `ui-import-error-<code>`. */
-export type ImportErrorCode = "not-mandate" | "too-new" | "corrupted" | "incompatible" | "rewind";
+export type ImportErrorCode = "not-mandate" | "too-new" | "too-old" | "corrupted" | "incompatible" | "rewind";
 
 export class RunImportError extends Error {
   constructor(
@@ -272,7 +272,8 @@ export function classifyEngineError(e: unknown): RunImportError {
   if (e instanceof RunImportError) return e;
   const msg = e instanceof Error ? e.message : String(e);
   if (/newer than this build/i.test(msg)) return new RunImportError("too-new", msg);
-  if (/no longer exist|cannot be migrated|older development build/i.test(msg)) return new RunImportError("incompatible", msg);
+  if (/older than this build/i.test(msg)) return new RunImportError("too-old", msg);
+  if (/no longer exist/i.test(msg)) return new RunImportError("incompatible", msg);
   if (/malformed|truncated|integrity|not a mandate save|save data error/i.test(msg)) return new RunImportError("corrupted", msg);
   // Anything else the engine refuses (for example a world it cannot rebuild)
   // cannot be played under the current rules.

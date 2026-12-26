@@ -191,7 +191,7 @@ pub enum EventKind {
         incumbent_defeated: bool,
         player_won: bool,
         player_ran: bool,
-        /// The post decided (DEC-098); absent in events from older saves.
+        /// The post decided (DEC-098).
         #[serde(default, skip_serializing_if = "Option::is_none")]
         post: Option<crate::politics::Post>,
     },
@@ -263,12 +263,6 @@ pub enum EventKind {
     ChapterBegan {
         index: u32,
         kind: String,
-    },
-    /// A storyline reached a stage (DEC-032).
-    StorylineStage {
-        run: u32,
-        storyline: String,
-        stage: String,
     },
     /// A development the director spotlighted (an entry in the facts log).
     StoryDevelopment {
@@ -757,8 +751,8 @@ impl EventLog {
         &self.heads
     }
 
-    /// The threads as replaying the kept events gives them (what a save
-    /// from before the spine is given).
+    /// The threads as replaying the kept events gives them (what the tests
+    /// check `heads` against).
     pub fn replayed_heads(&self) -> Vec<(Thread, EventId, bool)> {
         let mut heads: Vec<(Thread, EventId, bool)> = Vec::new();
         for e in &self.events {

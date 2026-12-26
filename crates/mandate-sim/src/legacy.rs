@@ -208,8 +208,7 @@ fn current_act(state: &crate::State, content: &ContentBundle) -> String {
         .unwrap_or_default()
 }
 
-/// Open the current act's record (at play start, or for a run from before
-/// the record: from now on).
+/// Open the current act's record (at play start).
 pub fn begin(state: &mut crate::State, content: &ContentBundle) {
     if state.player.is_none() {
         return;

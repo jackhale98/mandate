@@ -25,8 +25,7 @@
 #   2. the state-shape fingerprint           crates/mandate-save/tests/saves.rs
 #   3. the town geography pin                crates/mandate-wasm/tests/town.rs and
 #                                            web/src/hub/fixtures/engineViews.test.ts
-#   4. recorded fixtures (MANDATE_RECORD_FIXTURES / MANDATE_UPDATE_FIXTURES)
-#        crates/mandate-save/tests/fixtures/v18_campaign_continued.mndt (git add -f)
+#   4. recorded fixtures (MANDATE_UPDATE_FIXTURES)
 #        web/src/components/asks/asks.fixture.json
 #        web/src/hub/layoutV2/registry/base.json
 #   5. the spine proof                       PINS and BEFORE_ARCS in
@@ -59,7 +58,6 @@ VIEWS=web/src/hub/fixtures/engineViews.test.ts
 SEEDS=tests/seeds.json
 IMPACT=content/base/impact.jsonc
 FIXTURES=(
-  crates/mandate-save/tests/fixtures/v18_campaign_continued.mndt
   web/src/components/asks/asks.fixture.json
   web/src/hub/layoutV2/registry/base.json
 )
@@ -89,7 +87,6 @@ TOWN = "crates/mandate-wasm/tests/town.rs"
 VIEWS = "web/src/hub/fixtures/engineViews.test.ts"
 SEEDS = "tests/seeds.json"
 FIXTURES = [
-    "crates/mandate-save/tests/fixtures/v18_campaign_continued.mndt",
     "web/src/components/asks/asks.fixture.json",
     "web/src/hub/layoutV2/registry/base.json",
 ]
@@ -222,7 +219,6 @@ MANDATE_RECORD_PINS=1 run geography cargo test -q -p mandate-wasm --test town ge
 py geography "$(py value "$TMP/geography.log" geography)" || exit 2
 
 # 4. Recorded fixtures.
-MANDATE_RECORD_FIXTURES=1 run fixture-v18 cargo test -q -p mandate-save --test constitution_posts v18_save_continues
 MANDATE_UPDATE_FIXTURES=1 run fixture-asks cargo test -q -p mandate-wasm --test asks the_web_fixture
 MANDATE_UPDATE_FIXTURES=1 run fixture-layout cargo test -q -p mandate-protocol layout
 
@@ -247,15 +243,12 @@ if ((check)); then
   exit 1
 fi
 
-git add -f "${FIXTURES[0]}" >/dev/null 2>&1
-
 # Confirm: the tests that read these pins, run as they are.
 echo
 echo "confirming:"
 run confirm-seeds cargo run -q -p mandate-cli -- seeds check
 run confirm-seeds-unit cargo test -q -p mandate-seeds
 run confirm-shape cargo test -q -p mandate-save --test saves state_shape_matches_format_version
-run confirm-fixture cargo test -q -p mandate-save --test constitution_posts v18_save_continues
 run confirm-geography cargo test -q -p mandate-wasm --test town
 run confirm-asks cargo test -q -p mandate-wasm --test asks
 run confirm-layout cargo test -q -p mandate-protocol layout

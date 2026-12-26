@@ -148,7 +148,7 @@ pub fn land_of(p: &HousingParams, kind: crate::world::NeighborhoodKind) -> f64 {
 }
 
 /// Share a town's housing out to its neighbourhoods by the adults living
-/// in each (as play begins, and for a save from before the split): each at
+/// in each (as play begins): each at
 /// the town's vacancy, with its share of the pipeline and of the starts.
 /// The town's figures become the sums.
 pub fn split(h: &mut Housing, hoods: &[NeighborhoodId], adults: &[f64]) {

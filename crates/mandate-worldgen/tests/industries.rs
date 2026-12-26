@@ -556,8 +556,8 @@ fn a_second_market_is_data_and_a_cause_names_the_market_that_closed() {
         assert!(ext < *was);
         assert_eq!(weakest, neighbour);
     }
-    // A save from before the neighbour existed gains the market as it loads,
-    // after the ones it had (ids never move).
+    // A save made before the content had the neighbour gains the market as it
+    // loads, after the ones it had (ids never move).
     let base = world(4);
     let loaded = Engine::from_state(base.state().clone(), c.clone()).unwrap();
     assert_eq!(

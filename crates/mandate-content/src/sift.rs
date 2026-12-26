@@ -295,7 +295,6 @@ pub const EVENT_KINDS: &[(&str, Detail)] = &[
     ("decision_resolved", Detail::Open),
     ("decision_lapsed", Detail::Open),
     ("chapter_began", Detail::Open),
-    ("storyline_stage", Detail::Open),
     ("story_development", Detail::None),
     ("track_warning", Detail::Open),
     ("director_intervention", Detail::Open),

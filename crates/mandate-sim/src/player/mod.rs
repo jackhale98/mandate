@@ -79,8 +79,7 @@ pub struct PlayerState {
     /// In play, in prison, or over (DEC-006).
     #[serde(default)]
     pub status: RunStatus,
-    /// What the player knows (DEC-091). Older saves load it unseeded and
-    /// are seeded on load (`knowledge::on_load`).
+    /// What the player knows (DEC-091).
     #[serde(default)]
     pub knowledge: knowledge::KnowledgeLedger,
     /// Conversations (DEC-093): the repetition guard, the exchange log,
@@ -88,7 +87,7 @@ pub struct PlayerState {
     #[serde(default)]
     pub talk: crate::talk::TalkState,
     /// The ground game's memory (DEC-097 §1): when each neighbourhood was
-    /// last canvassed, and how often lately. Older saves start empty.
+    /// last canvassed, and how often lately.
     #[serde(default)]
     pub ground: ground::GroundState,
 }

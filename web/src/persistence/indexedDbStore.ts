@@ -17,16 +17,12 @@ class MandateDb extends Dexie {
   settings!: Table<SettingRow, string>;
   constructor(name: string) {
     super(name);
-    this.version(1).stores({
+    // The number only counts up: a browser that has opened version 3 cannot open a lower one.
+    this.version(3).stores({
       runs: "runId, updatedAt",
       checkpoints: "[runId+revision], runId",
       settings: "key",
     });
-    // v2 added a command journal; v3 drops it (full saves after every action).
-    this.version(2).stores({
-      journal: "++id, runId, [runId+revision]",
-    });
-    this.version(3).stores({ journal: null });
   }
 }
 

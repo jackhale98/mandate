@@ -1044,7 +1044,7 @@ pub struct NotebookSectionView {
 pub struct NotebookView {
     /// The zone's name (the player's town).
     pub zone: Option<String>,
-    /// `profile` | `local_option` | `migrated` | `unseeded`.
+    /// `profile` | `local_option` | `unseeded`.
     pub origin: String,
     /// Non-empty sections, in a fixed order.
     pub sections: Vec<NotebookSectionView>,
@@ -1470,7 +1470,7 @@ pub(crate) fn source_args(gate: &Gate<'_>, src: &Source) -> BTreeMap<String, Str
     }
     match src {
         Source::Start { profile } => put!("profile", profile.clone()),
-        Source::LocalOption | Source::Migrated | Source::Lab => {}
+        Source::LocalOption | Source::Lab => {}
         Source::Frame { template } => {
             if let Some(a) = engine.content().arc(template) {
                 put!("title_key", a.title_key.clone());
@@ -1564,8 +1564,8 @@ fn this_turn(engine: &Engine, on: mandate_core::SimDate) -> bool {
 
 /// How many subjects the player learned something of this turn (the
 /// pocket's notebook badge). What the player starts with (the start
-/// profile, the local-knowledge option, the party primer) and what a save
-/// migration seeded is not news: only what was learned in play counts.
+/// profile, the local-knowledge option, the party primer) is not news: only
+/// what was learned in play counts.
 /// Seeing the notebook (`NotebookSeen`) clears it (K5).
 pub fn notebook_new(engine: &Engine) -> u32 {
     let Some(pl) = engine.state().player.as_ref() else {
@@ -1583,7 +1583,7 @@ pub(crate) fn is_new(engine: &Engine, e: &k::Entry) -> bool {
     let starting = |s: &Source| {
         matches!(
             s,
-            Source::Start { .. } | Source::LocalOption | Source::Primer { .. } | Source::Migrated
+            Source::Start { .. } | Source::LocalOption | Source::Primer { .. }
         )
     };
     e.learned

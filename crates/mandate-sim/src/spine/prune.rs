@@ -376,7 +376,7 @@ pub fn prune(log: &mut EventLog, today: SimDate, holds: &Holds) -> Pruned {
 }
 
 /// Links to events that are no longer kept become `Forgotten` (after the
-/// hard cap, and once for a save from before the spine).
+/// hard cap).
 pub fn mend(log: &mut EventLog) {
     let ids: Vec<EventId> = log.events.iter().map(|e| e.id).collect();
     for e in &mut log.events {

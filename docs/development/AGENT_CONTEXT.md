@@ -11,7 +11,7 @@ One page. It replaces opening large documents. `AGENTS.md` is binding; this summ
 6. Content is JSONC, validated against schemas generated from Rust types (DEC-053).
 7. A system writes only its own domain; cross-domain changes go through effect requests (OVERVIEW §4.3).
 8. Never silently change an accepted decision, add an unjustified dependency, weaken a test, or edit outside your brief's `OWNS` list.
-9. Saves: a format change bumps the version; state hashes change only on purpose. Before release (owner, 2026-11-24) a migration is written only when it is cheap (defaults, a rename, state regenerated from the seed). When carrying an old save faithfully would cost real work or leave debt, drop the in-flight detail or add no step, so the save is refused with the clear message in `mandate-save::migrate`, and say so in the report.
+9. Saves: a build reads one format (DEC-118). A change of the serialised shape bumps `SAVE_FORMAT_VERSION` and re-records the fingerprint; no upgrade step is written until launch, and an older save is refused by its number. State hashes change only on purpose.
 10. Shown = rolled: any odds the UI shows are the odds the engine uses.
 11. Mechanisms first; numbers are tuned once, at the end of M6 (owner, 2026-11-25). Build the mechanism and prove what it does. Do not tune numbers to make a balance gate pass. If your mechanism makes a balance gate fail (a bot gate, a sweep band, the pacing bar, `audit gate`), make that gate report-only with a dated comment giving the figures before and after, and list it in your report; the lead adds it to `docs/development/TUNING_QUEUE.md`. Correctness is never relaxed: determinism, parity, saves, the spine's proof, validation, clippy, and any test of what a mechanism does. The game must stay playable: a town emptying or a runaway is a fault to fix now. Anything fitted to the numbers (coefficients, ratings, scorers) is produced by a command that can be run again.
 12. Run `scripts/check.sh affected` and the tests you wrote, not `full`: the lead runs the full check once at integration and CI runs it again. Build with `CARGO_INCREMENTAL=0 CARGO_PROFILE_DEV_DEBUG=0 CARGO_PROFILE_TEST_DEBUG=0` (the disk is small).
@@ -22,7 +22,7 @@ One page. It replaces opening large documents. `AGENTS.md` is binding; this summ
 - `crates/mandate-sim`: the simulation (state, systems, scheduler, commands, player actions, the causal spine).
 - `crates/mandate-worldgen`: generates a country (geography, towns, people) from a seed.
 - `crates/mandate-protocol`: worker DTOs and views; the source of the TypeScript types (`web/src/engine/protocol`) and knowledge redaction.
-- `crates/mandate-save`: versioned saves (the current version is `SAVE_FORMAT_VERSION` in `src/lib.rs`), migrations, run logs, golden fixtures.
+- `crates/mandate-save`: versioned saves (the current version is `SAVE_FORMAT_VERSION` in `src/lib.rs`) and run logs.
 - `crates/mandate-cli`: the lab (`mandate-cli`): validate, doctor, run, determinism, sweeps, bots, story, routines, seeds, audit, lab, arcs grade, policies, replay. Its folders: `bots/`, `doctor/`, `lab/` (runner, spine proof, impact report, audition), `audit/`.
 - `crates/mandate-wasm`: the only browser adapter; wasm-bindgen, `dev-tools` feature; the base pack stored deflated (`build.rs`, `src/embedded.rs`).
 - `crates/mandate-seeds` (dev-only): the cached test seeds (`tests/seeds.json`, `src/requirements.rs`).

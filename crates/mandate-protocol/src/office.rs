@@ -355,7 +355,7 @@ pub struct ParamValue {
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
 #[ts(export)]
 pub struct LedgerEntry {
-    /// Fluent key suffix, e.g. `homes_built` → `ledger-homes_built`.
+    /// Fluent key suffix, e.g. `homes_started` → `ledger-homes_started`.
     pub key: String,
     pub value: f64,
 }

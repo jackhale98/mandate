@@ -75,7 +75,6 @@ notebook-secret-gossip = Gossip about someone
 learned-start = What you knew from the start
 learned-local-option = Local knowledge
 learned-primer = A party contact's briefing
-learned-migrated = What you already knew
 learned-visit = A visit: { $kind }
 learned-overheard = Overheard: { $kind }
 learned-action = { $action }

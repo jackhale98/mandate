@@ -8,7 +8,7 @@ import { formatDate } from "../i18n/format";
 import { buildId } from "../components/report/buildReport";
 import { Loader, LogoMark } from "../components/Brand";
 import type { Translator } from "../i18n/fluent";
-import type { RunPlayer } from "../persistence/saveStore";
+import type { RunPlayer, RunSummary } from "../persistence/saveStore";
 import { ExportRunButton, ImportRun, TransferStatus, type TransferNotice } from "../components/RunTransfer";
 import { CodeStart } from "../components/card/CodeStart";
 import "./front.css";
@@ -34,6 +34,10 @@ export function Title() {
   const draftGame = useGame((s) => s.draftGame);
   const continueRun = useGame((s) => s.continueRun);
   const deleteRun = useGame((s) => s.deleteRun);
+  const saveFormat = useGame((s) => s.saveFormat);
+  /** Saved in an older format than this build reads: listed, so it can be exported or deleted, but it cannot be opened. */
+  const tooOld = (r: RunSummary) => saveFormat !== null && r.meta.format_version < saveFormat;
+  const newest = runs.find((r) => !tooOld(r));
   const [size, setSize] = useState<WorldSizeDto>("medium");
   const [mode, setMode] = useState<RunModeDto>("ironman");
   const [seed, setSeed] = useState("");
@@ -163,7 +167,7 @@ export function Title() {
         <p className="muted">{tr.t("ui-no-runs")}</p>
       ) : (
         <ul className="run-list">
-          {runs.map((r, i) => (
+          {runs.map((r) => (
             <li key={r.runId} className="run" data-testid="run-row">
               <div className="run-info">
                 {r.player ? (
@@ -179,11 +183,14 @@ export function Title() {
                 )}
                 {r.storyteller && <span className="muted small">{tr.t("ui-storyteller-label", { name: tr.t(r.storyteller) })}</span>}
                 <span className="muted">{tr.t("ui-run-turn", { turn: r.meta.turn, date: formatDate(tr, r.meta.date) })}</span>
+                {tooOld(r) && <span className="small" data-testid="run-too-old">{tr.t("ui-run-too-old")}</span>}
               </div>
               <div className="run-actions">
-                <button type="button" className={i === 0 ? "btn btn-primary" : "btn"} disabled={busy} onClick={() => void continueRun(r.runId)}>
-                  {tr.t("ui-continue")}
-                </button>
+                {!tooOld(r) && (
+                  <button type="button" className={r === newest ? "btn btn-primary" : "btn"} disabled={busy} onClick={() => void continueRun(r.runId)}>
+                    {tr.t("ui-continue")}
+                  </button>
+                )}
                 <ExportRunButton run={r} onNotice={setNotice} />
                 <button
                   type="button"

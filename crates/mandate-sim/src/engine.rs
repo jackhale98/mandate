@@ -195,16 +195,8 @@ impl Engine {
         // New content may add or reorder sectors: re-key sector data. (Content
         // that removed one of the save's sectors was refused above.)
         crate::economy::remap_sectors(&mut state.economy, &state.world, &state.meta, &content);
-        // Likewise industries (DEC-110); a save from before them gets each
-        // split sector shared among its industries, and named plants at the
-        // works its towns already have.
-        crate::economy::industries::remap(
-            &mut state.economy,
-            &state.world,
-            &state.meta,
-            state.calendar.date,
-            &content,
-        );
+        // Likewise industries (DEC-110).
+        crate::economy::industries::remap(&mut state.economy, &state.world, &state.meta, &content);
         // Likewise attitudes: re-key every attitude vector by attitude key.
         crate::population::remap_attitudes(
             &mut state.population,
@@ -238,37 +230,19 @@ impl Engine {
             state.population.town_concerns = towns;
             state.population.hood_concerns = hoods;
             state.population.concern_keys = keys;
-        } else if !crate::concerns::hoods_current(&state.population, &state.world) {
-            // A run from before neighbourhood concerns (save format v17):
-            // derive them, and the felt town levels that aggregate them. The
-            // measured levels and salience (the town's politics) are kept.
-            let (towns, hoods) = crate::concerns::compute_all(
-                &crate::scheduler::Reads::of_state(&state, &content),
-                &state.population,
-            );
-            for (t, n) in state.population.town_concerns.iter_mut().zip(towns) {
-                t.levels = n.levels;
-            }
-            state.population.hood_concerns = hoods;
         }
-        // Characters (DEC-031): records for politicians from older saves,
-        // Named characters for a game in play, and town characters for a
-        // changed crisis registry (derived state, recomputed).
+        // Town characters (DEC-077) for a changed crisis registry (derived
+        // state, recomputed).
         crate::characters::on_load(&mut state, &content);
         // Narrative (DEC-074): pending decisions and storylines whose
         // template was removed lapse; nothing is refused.
         crate::narrative::on_load(&mut state, &content);
-        // Media (DEC-034): a save from before the press gets its outlets.
-        crate::media::on_load(&mut state, &content);
-        // Knowledge (DEC-091): a run from before the ledger is seeded
-        // generously (`Migrated`); a seeded ledger is kept as it is.
-        crate::player::knowledge::on_load(&mut state, &content);
         // Policy families (DEC-092): decks for the focus jurisdictions
         // (keyed: the deck a fresh start would draw), and new families
         // drawn in; open proposals of a removed family lapse.
         crate::policy::families::on_load(&mut state, &content);
-        // The day played (DEC-114): a new game, or a save from before it,
-        // has none inside the turn; choose it now (a save keeps its own).
+        // The day played (DEC-114): a new game has none inside the turn;
+        // choose it now (a save keeps its own).
         if !crate::characters::calendar::Span::now(&state, &content).contains(state.calendar.day) {
             state.calendar.day = crate::characters::calendar::choose_day(&state, &content);
         }

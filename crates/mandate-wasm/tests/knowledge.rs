@@ -863,7 +863,6 @@ fn knowledge_keys_are_in_the_locale() {
         "start",
         "local-option",
         "primer",
-        "migrated",
         "visit",
         "overheard",
         "action",

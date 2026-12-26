@@ -432,7 +432,7 @@ pub struct Decision {
     /// built from the town's live details): the arguments each trigger that
     /// held gave (`$plant`, `$hazard`, `$proposal_hood`, …), kept so the
     /// text reads the same while it waits and after it is answered. Absent
-    /// in older saves and where no trigger gives one.
+    /// where no trigger gives one.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub facts: Vec<(String, String)>,
 }

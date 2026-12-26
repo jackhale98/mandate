@@ -1,6 +1,6 @@
 // Owns the single authoritative simulation instance (OVERVIEW §1). Requests
 // are handled strictly in arrival order (DEC-043).
-import init, { WasmSession, readSaveMeta } from "./pkg/mandate_wasm.js";
+import init, { WasmSession, readSaveMeta, saveFormatVersion } from "./pkg/mandate_wasm.js";
 import wasmUrl from "./pkg/mandate_wasm_bg.wasm?url";
 import type { FromWorker, ToWorker } from "./messages";
 
@@ -53,7 +53,7 @@ init({ module_or_path: wasmUrl })
   .then(() => {
     session = new WasmSession();
     session.setProgress((stage: string, fraction: number) => post({ type: "progress", stage, fraction }));
-    post({ type: "ready" });
+    post({ type: "ready", saveFormat: saveFormatVersion() });
     for (const m of queue.splice(0)) handle(m);
   })
   .catch((e: unknown) => post({ type: "fatal", message: e instanceof Error ? e.message : String(e) }));

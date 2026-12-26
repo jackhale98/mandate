@@ -103,6 +103,7 @@ ui-population = Population
 ui-regions = Regions
 ui-recent = Recent developments
 ui-run-turn = Turn { $turn } · { $date }
+ui-run-too-old = Made in an earlier version of Mandate. This version can't open it.
 ui-mode-label = { $mode ->
     [ironman] Ironman
    *[story] Story
@@ -740,7 +741,6 @@ signer-absent = absent until you sign or veto it
 ## A law's ledger (audit fix 5): counts the law made itself are exact
 ## ("started", "supported", "created", "paid"); what it added to the town,
 ## net of what it displaced, is an estimate and says so.
-ledger-homes_built = Homes started
 ledger-homes_started = Homes started
 ledger-homes_building = Homes still being built
 ledger-homes_added = Homes added, net (estimate)
@@ -1385,6 +1385,7 @@ ui-import-replaced = Run updated to the newer save from the file.
 ui-import-copied = This older Story save was added as a separate run. Your current run is unchanged.
 ui-import-error-not-mandate = This is not a Mandate run file.
 ui-import-error-too-new = This run was saved by a newer version of Mandate. Update the app, then import it again.
+ui-import-error-too-old = This run was made in an earlier version of Mandate, and this version can't open it.
 ui-import-error-corrupted = This file is damaged or incomplete. Try exporting the run again.
 ui-import-error-incompatible = This run can't be loaded under the current rules of the game.
 ui-import-error-rewind = This is an older save of an Ironman run you already have here. Ironman runs can't go back in time, so it was not imported. Your current run is unchanged.

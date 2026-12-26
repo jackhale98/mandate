@@ -1,6 +1,5 @@
-//! Asks and promises (E6, DEC-097 §2): the v23 → v24 step, older files
-//! through the whole chain, and asks, promises and the deed log surviving a
-//! save (save, load, continue: the same state as playing on).
+//! Asks and promises (E6, DEC-097 §2) and the save file: open and settled
+//! asks survive it.
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 use mandate_content::{bundle::read_dir_sources, load};
 use mandate_save::*;
@@ -85,41 +84,4 @@ fn asks_survive_a_save() {
         turn(&mut loaded);
     }
     assert_eq!(loaded.state_hash(), e.state_hash());
-}
-
-/// A v23 save has no asks: the step leaves the default (nothing asked, an
-/// empty deed log), offers begin at the sliding rate, and the file is the
-/// current format.
-#[test]
-fn v23_saves_migrate_to_asks() {
-    let e = played(9, 10);
-    let mut v = serde_json::json!({ "state": serde_json::to_value(e.state()).unwrap() });
-    v["state"].as_object_mut().unwrap().remove("asks");
-    // (An older save holds no arc run: the budget round is in every played
-    // game since A2, and the step to v27 refuses a payload that carries one.)
-    v["state"].as_object_mut().unwrap().remove("arcs");
-    let migrated = mandate_save::migrate(23, v.clone()).unwrap();
-    assert_eq!(migrated, mandate_save::migrate(23, v).unwrap());
-    let state: mandate_sim::State = serde_json::from_value(migrated["state"].clone()).unwrap();
-    assert_eq!(state.asks, mandate_sim::asks::AskState::default());
-    let mut e2 = mandate_sim::Engine::from_state(state, e.content_arc()).unwrap();
-    for _ in 0..30 {
-        turn(&mut e2);
-    }
-    assert!(e2.state().asks.tally.offered > 0, "offers began");
-    let (bytes, meta) = encode(e2.state(), &req()).unwrap();
-    assert_eq!(meta.format_version, SAVE_FORMAT_VERSION);
-    let (back, _) = decode(&bytes).unwrap();
-    assert_eq!(back.hash(), e2.state_hash());
-}
-
-/// Older files (the v18 fixture) decode through the whole chain with no asks.
-#[test]
-fn older_files_decode_with_no_asks() {
-    let bytes = std::fs::read(
-        Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/v18_campaign.mndt"),
-    )
-    .unwrap();
-    let (state, _) = decode(&bytes).unwrap();
-    assert_eq!(state.asks, mandate_sim::asks::AskState::default());
 }

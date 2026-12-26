@@ -50,7 +50,7 @@ Accepted decisions are not changed silently. Revisions get a new entry that supe
 | [DEC-041](decisions/DEC-040-to-046.md) | Determinism rules | Accepted |
 | [DEC-042](decisions/DEC-040-to-046.md) | Engine: calendar, turn order, effect requests, event log | Accepted |
 | [DEC-043](decisions/DEC-040-to-046.md) | Worker protocol | Accepted |
-| [DEC-044](decisions/DEC-040-to-046.md) | Persistence (rev. 2: versioned JSON snapshot plus migrations) | Accepted (save timing revised by DEC-074) |
+| [DEC-044](decisions/DEC-040-to-046.md) | Persistence (rev. 2: versioned JSON snapshot) | Accepted (save timing revised by DEC-074; no upgrade steps until launch, DEC-118) |
 | [DEC-045](decisions/DEC-040-to-046.md) | Frontend stack: React + TypeScript | Accepted |
 | [DEC-046](decisions/DEC-040-to-046.md) | Initial performance budgets | Accepted (assumptions to validate) |
 | [DEC-047](decisions/DEC-047.md) | Screen architecture: hub-centred | Accepted |
@@ -80,7 +80,7 @@ Accepted decisions are not changed silently. Revisions get a new entry that supe
 | [DEC-071](decisions/DEC-071.md) | Research-informed model refinements | Accepted |
 | [DEC-072](decisions/DEC-072.md) | Elections, parties, NPC AI implementation (M4) | Accepted |
 | [DEC-073](decisions/DEC-073.md) | Every decision is a trade-off | Accepted |
-| [DEC-074](decisions/DEC-074.md) | Saves across app updates | Accepted |
+| [DEC-074](decisions/DEC-074.md) | Saves across app updates | Accepted (its last bullet, format changes, revised by DEC-118) |
 | [DEC-075](decisions/DEC-075.md) | Extensibility: registries over hard-coded dimensions | Accepted |
 | [DEC-076](decisions/DEC-076.md) | Difficulty target: rare wins, rich stories | Accepted |
 | [DEC-077](decisions/DEC-077.md) | Run-to-run variety: town character, varied openings, situational policies, variety check | Accepted |
@@ -124,6 +124,7 @@ Accepted decisions are not changed silently. Revisions get a new entry that supe
 | [DEC-115](decisions/DEC-115.md) | The town can break: caused, warned, recoverable until the end; luck tips a fragile town, never a healthy one | Accepted |
 | [DEC-116](decisions/DEC-116.md) | Housing by neighbourhood: stock, pipeline and vacancy kept per neighbourhood (the town's their sums), rent the town's; a law's `area` builds there; movers settle where homes stand empty | Accepted |
 | [DEC-117](decisions/DEC-117.md) | Power shapes: how power is held in a town varies by run (a patron, in the open, two camps, a family, the paper's owner, nobody), as data from the town's character; built with fallible answers | Accepted |
+| [DEC-118](decisions/DEC-118.md) | One save format until launch: no upgrade steps; an older save is refused by its number, and the title screen says so | Accepted |
 
 ---
 

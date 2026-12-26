@@ -152,7 +152,6 @@ pub enum Source {
     Primer {
         party: Option<PartyId>,
     },
-    Migrated,
     Visit {
         place: PlaceId,
     },
@@ -211,7 +210,6 @@ impl Source {
             Source::Start { .. } => "start",
             Source::LocalOption => "local_option",
             Source::Primer { .. } => "primer",
-            Source::Migrated => "migrated",
             Source::Visit { .. } => "visit",
             Source::Overheard { .. } => "overheard",
             Source::Action { .. } => "action",
@@ -378,11 +376,7 @@ impl ClaimSource {
     pub fn background(&self) -> bool {
         matches!(
             self.source,
-            Source::Start { .. }
-                | Source::LocalOption
-                | Source::Primer { .. }
-                | Source::Migrated
-                | Source::Lab
+            Source::Start { .. } | Source::LocalOption | Source::Primer { .. } | Source::Lab
         )
     }
 }
@@ -527,7 +521,7 @@ mandate_core::internally_tagged!(Zone, "type");
 #[serde(remote = "Self")]
 #[serde(rename_all = "snake_case")]
 pub enum LedgerOrigin {
-    /// Not seeded yet (the serde default: older saves are seeded on load).
+    /// Not seeded yet (a world before play begins).
     #[default]
     Unseeded,
     Profile {
@@ -537,7 +531,6 @@ pub enum LedgerOrigin {
     LocalOption {
         profile: ContentKey,
     },
-    Migrated,
 }
 mandate_core::internally_tagged!(LedgerOrigin, "type");
 
@@ -547,7 +540,6 @@ impl LedgerOrigin {
             LedgerOrigin::Unseeded => "unseeded",
             LedgerOrigin::Profile { .. } => "profile",
             LedgerOrigin::LocalOption { .. } => "local_option",
-            LedgerOrigin::Migrated => "migrated",
         }
     }
 }
@@ -1087,83 +1079,6 @@ pub fn seed(
     Ok(())
 }
 
-/// On load (`Engine::from_state`): a run from before the ledger (its origin
-/// `Unseeded`) is seeded generously as `Migrated`: the default profile plus
-/// the local option, plus `person known` for everyone with a relationship
-/// edge to the player or a memory of them, and `person heard` for everyone
-/// its decisions named (as opening one teaches). A run in progress never loses
-/// what its player plainly knew. A seeded ledger is left as it is.
-pub fn on_load(state: &mut State, content: &ContentBundle) {
-    migrate_claims(state);
-    let Some(pl) = state.player.as_ref() else {
-        return;
-    };
-    if pl.knowledge.origin != LedgerOrigin::Unseeded {
-        return;
-    }
-    let Some(scope) = Scope::of_player(state) else {
-        return;
-    };
-    let k = &content.knowledge;
-    let mut grants = k
-        .start(&k.default_start)
-        .map(|s| resolve(state, content, &s.grants, &scope))
-        .unwrap_or_default();
-    grants.extend(resolve(state, content, &k.local_option, &scope));
-    if let Some(me) = crate::characters::player_character(state) {
-        let ch = &state.politics.characters;
-        let mut people: BTreeSet<CharacterId> = BTreeSet::new();
-        for (holder, other) in ch.edges.keys() {
-            if *other == me.0 {
-                people.insert(CharacterId(*holder));
-            } else if *holder == me.0 {
-                people.insert(CharacterId(*other));
-            }
-        }
-        for c in &ch.people {
-            if c.id != me && c.memories.iter().any(|m| m.actor == me) {
-                people.insert(c.id);
-            }
-        }
-        people.remove(&me);
-        // A decision names its cast (DEC-091 §1.3): the player has heard
-        // of everyone the run's decisions named.
-        let mut heard: BTreeSet<CharacterId> = BTreeSet::new();
-        for d in &state.narrative.decisions {
-            for e in &d.cast {
-                if let crate::narrative::Actor::Person { id } = e.actor
-                    && id != me
-                    && !people.contains(&id)
-                {
-                    heard.insert(id);
-                }
-            }
-        }
-        grants.extend(people.into_iter().map(|person| Grant {
-            subject: Subject::Person { person },
-            level: Level::Known,
-        }));
-        grants.extend(heard.into_iter().map(|person| Grant {
-            subject: Subject::Person { person },
-            level: Level::Heard,
-        }));
-    }
-    let on = state.calendar.date;
-    let Some(pl) = state.player.as_mut() else {
-        return;
-    };
-    let lab = pl.knowledge.lab_omniscient;
-    let mut ledger = KnowledgeLedger {
-        origin: LedgerOrigin::Migrated,
-        zone: Some(Zone::Town { town: scope.town }),
-        lab_omniscient: lab,
-        ..Default::default()
-    };
-    ledger.apply(&grants, on, &Source::Migrated);
-    claim_truths(&mut ledger, &state.politics, &grants, on, &Source::Migrated);
-    pl.knowledge = ledger;
-}
-
 /// The party contact's primer for a zone, resolved against its town.
 pub fn primer(state: &State, content: &ContentBundle, z: Zone) -> Vec<Grant> {
     let Zone::Town { town } = z;
@@ -1424,41 +1339,7 @@ pub fn believed(state: &State, s: &Subject) -> Option<(ClaimValue, Confidence)> 
 }
 
 /// Every truth claim the grants of a background source carry (the start,
-/// the local option, a primer, a migrated ledger).
-/// A save from before claims (§6.7): every entry on who runs things or the
-/// rival's plans at `known` or better that holds no claim gets one claim
-/// of the live truth, `Migrated` ("people agree"); one at `heard` gets none
-/// (a rumour without a name). Since claims, every such entry holds one (a
-/// source that is not talk claims the truth, a line its speaker's belief),
-/// so this changes nothing in a save made since.
-fn migrate_claims(state: &mut State) {
-    let on = state.calendar.date;
-    let Some(pl) = state.player.as_mut() else {
-        return;
-    };
-    let grants: Vec<Grant> = pl
-        .knowledge
-        .entries
-        .iter()
-        .filter(|(s, e)| {
-            matches!(s, Subject::Broker { .. } | Subject::RivalPlans { .. })
-                && e.level >= Level::Known
-                && e.claims.is_empty()
-        })
-        .map(|(s, e)| Grant {
-            subject: s.clone(),
-            level: e.level,
-        })
-        .collect();
-    claim_truths(
-        &mut pl.knowledge,
-        &state.politics,
-        &grants,
-        on,
-        &Source::Migrated,
-    );
-}
-
+/// the local option, a primer).
 fn claim_truths(
     ledger: &mut KnowledgeLedger,
     pol: &crate::politics::PoliticsState,
@@ -2178,19 +2059,19 @@ mod tests {
         let mut k = KnowledgeLedger::default();
         assert_eq!(k.level(&person(1)), Level::Unknown);
         assert!(k.learn(person(1), Level::Known, d(5), Source::Lab));
-        assert!(!k.learn(person(1), Level::Heard, d(6), Source::Migrated));
-        assert!(!k.learn(person(1), Level::Known, d(6), Source::Migrated));
+        assert!(!k.learn(person(1), Level::Heard, d(6), Source::LocalOption));
+        assert!(!k.learn(person(1), Level::Known, d(6), Source::LocalOption));
         assert_eq!(k.level(&person(1)), Level::Known);
         let e = k.entry(&person(1)).unwrap();
         assert_eq!(
             e.learned.iter().map(|l| l.level).collect::<Vec<_>>(),
             vec![Level::Heard, Level::Known]
         );
-        assert!(k.learn(person(1), Level::Detailed, d(9), Source::Migrated));
+        assert!(k.learn(person(1), Level::Detailed, d(9), Source::LocalOption));
         let e = k.entry(&person(1)).unwrap();
         assert_eq!(e.learned.len(), 3);
         assert_eq!(e.learned[2].on, d(9));
-        assert_eq!(e.learned[2].source, Source::Migrated);
+        assert_eq!(e.learned[2].source, Source::LocalOption);
         assert!(!k.learn(person(2), Level::Unknown, d(9), Source::Lab));
         assert!(k.entry(&person(2)).is_none());
     }
@@ -2327,7 +2208,7 @@ mod tests {
         let j = serde_json::to_string(&k).unwrap();
         let back: KnowledgeLedger = serde_json::from_str(&j).unwrap();
         assert_eq!(back, k);
-        // The serde default is an unseeded, empty ledger (older saves).
+        // The serde default is an unseeded, empty ledger.
         let empty: KnowledgeLedger = serde_json::from_str(
             r#"{"origin":{"type":"unseeded"},"zone":null,"entries":[],"leads":[],"visited":[]}"#,
         )
@@ -2384,7 +2265,7 @@ mod tests {
         // A background source counts as people agreeing.
         let bg = ClaimSource {
             on: d(1),
-            source: Source::Migrated,
+            source: Source::LocalOption,
             circle: Circle::default(),
             first_hand: false,
         };

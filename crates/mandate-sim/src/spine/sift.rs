@@ -214,7 +214,6 @@ pub fn detail(kind: &EventKind) -> Option<Cow<'_, str>> {
         | K::ArcEnded { template, .. }
         | K::ArcExchange { template, .. } => s(template),
         K::ChapterBegan { kind, .. } | K::ScandalBroke { kind, .. } => s(kind),
-        K::StorylineStage { storyline, .. } => s(storyline),
         K::TrackWarning { track, .. } => s(track),
         K::DirectorIntervention { lever, .. } => s(lever),
         K::CaseDeveloped { stage, .. } => s(stage),

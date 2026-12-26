@@ -4,7 +4,7 @@
 //! - proposals open in the focus town, bound inside it, with decks keyed by
 //!   jurisdiction; nothing opens elsewhere;
 //! - a run with families is deterministic, twice and through save/load, and
-//!   its family state survives save/load; a v23 save migrates;
+//!   its family state survives save/load;
 //! - drafting needs the proposal `known`; a draft composes its choices (the
 //!   area, slot references), a sponsor's version pays its price and pleases
 //!   them, and amending away from it costs goodwill;
@@ -286,60 +286,6 @@ fn families_are_deterministic_and_survive_save_load() {
     months(&mut loaded, 5);
     months(&mut a, 5);
     assert_eq!(loaded.state_hash(), a.state_hash());
-}
-
-#[test]
-fn v23_and_v24_saves_migrate() {
-    // The base pack (no families): the migrated state is the same state.
-    // A v23 or v24 save holds no arc (arcs came with v27): no arc content,
-    // so none is raised in the first months (a plant on short time raises
-    // one).
-    let base = {
-        let mut b = load(&base_sources()).unwrap().0;
-        b.arcs.clear();
-        // The base pack's own families (F4) out: no family state to migrate.
-        b.policy_families.clear();
-        Arc::new(b)
-    };
-    let mut e = game(&base, 5);
-    months(&mut e, 2);
-    let mut v =
-        serde_json::json!({ "state": serde_json::to_value(e.state()).unwrap(), "log": null });
-    let p = v["state"]["policy"].as_object_mut().unwrap();
-    p.remove("families");
-    p.remove("works");
-    let migrated = migrate(24, v.clone()).unwrap();
-    let st: State = serde_json::from_value(migrated["state"].clone()).unwrap();
-    assert_eq!(st.hash(), e.state_hash());
-    // From v23, the asks' step (E6) runs first: only `asks` and the family
-    // state come back at their defaults.
-    let migrated = migrate(23, v).unwrap();
-    let mut st: State = serde_json::from_value(migrated["state"].clone()).unwrap();
-    st.asks = e.state().asks.clone();
-    assert_eq!(st.hash(), e.state_hash());
-    // With families: a v23 run has none; the decks are drawn on load
-    // (keyed: as a fresh start would) and proposals open at the next pass.
-    // No arc content either, as above.
-    let c = {
-        let mut b = (*content()).clone();
-        b.arcs.clear();
-        Arc::new(b)
-    };
-    let mut e = game(&c, 5);
-    months(&mut e, 2);
-    let deck = e.state().policy.families.decks.clone();
-    let mut v =
-        serde_json::json!({ "state": serde_json::to_value(e.state()).unwrap(), "log": null });
-    let p = v["state"]["policy"].as_object_mut().unwrap();
-    p.remove("families");
-    p.remove("works");
-    let migrated = migrate(23, v).unwrap();
-    let st: State = serde_json::from_value(migrated["state"].clone()).unwrap();
-    assert!(st.policy.families.instances.is_empty());
-    let mut m = Engine::from_state(st, c.clone()).unwrap();
-    assert_eq!(m.state().policy.families.decks, deck);
-    months(&mut m, 1);
-    assert!(!m.state().policy.families.instances.is_empty());
 }
 
 #[test]

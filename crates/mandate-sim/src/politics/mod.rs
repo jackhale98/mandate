@@ -274,7 +274,7 @@ pub struct OfficeHolder {
     pub works_at: Option<PlaceKind>,
     /// Consecutive terms the holder's party has won this office (audit
     /// fix 4: time for a change); a change of party starts again at 1.
-    /// 0: unknown (a save from before v41), read as a first term.
+    /// 0: none yet, read as a first term.
     #[serde(default)]
     pub party_terms: u8,
 }

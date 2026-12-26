@@ -19,7 +19,7 @@ describe("EngineClient", () => {
   it("a worker that stops fails what is waiting and what comes after, instead of hanging", async () => {
     const w = new FakeWorker();
     const c = new EngineClient(w);
-    w.emit({ type: "ready" });
+    w.emit({ type: "ready", saveFormat: 1 });
     const p = c.request({ kind: "query", payload: { type: "overview" } });
     w.onerror?.({ message: "out of memory" } as ErrorEvent);
     await expect(p).rejects.toThrow("out of memory");
@@ -30,7 +30,7 @@ describe("EngineClient", () => {
   it("correlates responses by request id", async () => {
     const w = new FakeWorker();
     const c = new EngineClient(w);
-    w.emit({ type: "ready" });
+    w.emit({ type: "ready", saveFormat: 1 });
     await c.ready;
     const p1 = c.request({ kind: "query", payload: { type: "overview" } });
     const p2 = c.request({ kind: "query", payload: { type: "diagnostics" } });

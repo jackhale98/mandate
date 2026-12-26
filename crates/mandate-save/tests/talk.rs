@@ -841,28 +841,3 @@ fn conversations_are_deterministic_and_survive_saves() {
     };
     assert_ne!(lines(&d), lines(&a));
 }
-
-#[test]
-fn older_saves_migrate_to_empty_talk() {
-    let c = content();
-    let mut e = game(42, &c);
-    script(&mut e, &c, 0, 2);
-    assert!(!e.state().player.as_ref().unwrap().talk.log.is_empty());
-    // A v16 save held no arcs (they came in v27).
-    e.setup(|st| st.arcs = Default::default());
-    let mut v16 = serde_json::json!({ "state": serde_json::to_value(e.state()).unwrap() });
-    v16.pointer_mut("/state/player")
-        .unwrap()
-        .as_object_mut()
-        .unwrap()
-        .remove("talk");
-    let migrated = mandate_save::migrate(16, v16).unwrap();
-    let state: mandate_sim::State = serde_json::from_value(migrated["state"].clone()).unwrap();
-    assert_eq!(
-        state.player.as_ref().unwrap().talk,
-        talk::TalkState::default()
-    );
-    let mut e2 = Engine::from_state(state, c.clone()).unwrap();
-    script(&mut e2, &c, 2, 3);
-    assert!(!e2.state().player.as_ref().unwrap().talk.log.is_empty());
-}

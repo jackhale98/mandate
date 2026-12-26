@@ -2,6 +2,6 @@
 
 export type LedgerEntry = { 
 /**
- * Fluent key suffix, e.g. `homes_built` → `ledger-homes_built`.
+ * Fluent key suffix, e.g. `homes_started` → `ledger-homes_started`.
  */
 key: string, value: number, };

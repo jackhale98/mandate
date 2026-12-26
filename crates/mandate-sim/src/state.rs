@@ -60,8 +60,8 @@ pub struct Calendar {
     /// The day played this turn (DEC-114, one date per turn): chosen by the
     /// engine as the turn begins (`characters::calendar::choose_day`) and
     /// read by everything that names a day (the bar, people's routines, the
-    /// calendar's events). One outside the turn's span (a save from before
-    /// it, a lab advance) is chosen again when read.
+    /// calendar's events). One outside the turn's span (a lab
+    /// advance) is chosen again when read.
     #[serde(default)]
     pub day: SimDate,
 }
@@ -149,9 +149,8 @@ impl State {
 
     /// Record the town baselines (population per neighbourhood, jobs per
     /// sector, housing stock) from the current state. Worldgen calls this
-    /// once, as play begins after the history burn-in; saves from before
-    /// baselines existed get them from their values when migrated. No system
-    /// calls it, so the baselines never change during a run.
+    /// once, as play begins after the history burn-in. No system calls it,
+    /// so the baselines never change during a run.
     pub fn record_baselines(&mut self) {
         crate::population::record_baselines(&mut self.population);
         crate::economy::record_baselines(&mut self.economy);

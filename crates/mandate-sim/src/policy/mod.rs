@@ -2016,10 +2016,6 @@ pub fn implementation(st: &mut PolicyState, r: &Reads<'_>, out: &mut Outs<'_>) {
                 // effect factor included.
                 let k = impact::scale(p, funded, t.effect_factor);
                 let e = econ.munis.get(m);
-                // Saves from before the split named homes started `homes_built`.
-                if let Some(v) = p.ledger.remove("homes_built") {
-                    *p.ledger.entry("homes_started".into()).or_default() += v;
-                }
                 // A sector's capacity, or one industry's (DEC-110 §7).
                 let capacity = |key: &str| match r.content.industry_index(key) {
                     Some(k) => e

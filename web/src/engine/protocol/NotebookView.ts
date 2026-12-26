@@ -14,7 +14,7 @@ export type NotebookView = {
  */
 zone: string | null, 
 /**
- * `profile` | `local_option` | `migrated` | `unseeded`.
+ * `profile` | `local_option` | `unseeded`.
  */
 origin: string, 
 /**

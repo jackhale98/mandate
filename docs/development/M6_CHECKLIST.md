@@ -93,7 +93,7 @@ Also waiting on the owner in the docs (not on the lead's list of 2026-12-03):
 - **The tutorial**, large (web): the first chapter as a guided chapter from a web step list.
 - **Text pass 2** with BEING_THERE's B6 lines, large, through the content pipeline (the owner's blind sample at the end).
 - **PWA polish**, small. **Performance**, medium: the budget re-baseline, the React Compiler evaluation, the large world's first message (2.5 s) and world generation in one worker message.
-- **Old saves**, small: recent versions in the corpus (the fixtures in `crates/mandate-save/tests/fixtures` stop at v27).
+- **Old saves**: dropped (owner, 2026-12-26, DEC-118): one save format until launch.
 - **The landing page rewrite**, medium (IMPLEMENTATION_PLAN W6: the pitch, screenshots of the street as it is now; needs (a) 10).
 - **Tooling extras** (on hold since 2026-11-20), small to medium each: the constitution sandbox, performance tracking in CI beside the size budget, the town atlas, an offline playtest summary for testers (the last before the checkpoint).
 - **A quality-diversity strategy map**, medium, a lab report (IMPLEMENTATION_PLAN W2; not on this list before).
@@ -275,7 +275,7 @@ Merged without an item of their own here: the debate's screen, X2 (7c94f0d; `web
 - **The accessibility layer, plus a real screen-reader playtest** (VoiceOver/TalkBack) at the tester checkpoint. **Layer done 2026-12-02** (`progress/2026-12-02-a11y.md`): axe-core over the key screens on phone and desktop in both themes with no serious or critical violation, a keyboard-only turn, a screen-reader smoke test, contrast, 44 px targets, focus into and back from sheets and dialogs, one live region for results and the turn's passage. The playtest itself waits for the checkpoint: its checklist is `A11Y_PLAYTEST.md`.
 - **PWA polish.** **Open.** The update prompt and its browser test are done (note 18, `web/e2e/update-prompt.spec.ts`).
 - **Performance:** a budget re-baseline and the React Compiler evaluation. **Open.** Startup is faster (`progress/2026-12-01-startup-speed-the-audition-a-slice.md`: the longest message while papers are made from 0.6–1.5 s to about 0.2 s).
-- **Saves:** migrations for every format change (DEC-074), and a corpus of old saves loaded in CI. **Partly done:** the chain runs from v9 to v44 in `crates/mandate-save/src/lib.rs`, a migration written only where cheap (owner, 2026-11-24; AGENT_CONTEXT rule 9); recorded saves v17–v27 in `crates/mandate-save/tests/fixtures`. Left: recent versions in the corpus.
+- **Saves:** one format until launch (DEC-118); an older save is refused by its number and the title screen says so. Whether released versions must open each other's saves is decided at launch.
 - **Tooling:** **open, on hold since 2026-11-20** (none built):
   - the constitution sandbox;
   - performance and size tracking in CI (the engine's size budget is a CI guard: `.github/workflows/ci.yml`, "Engine size budget");

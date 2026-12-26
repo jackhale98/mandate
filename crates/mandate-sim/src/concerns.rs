@@ -1131,16 +1131,6 @@ pub fn compute_all(r: &Reads<'_>, pop: &PopulationState) -> (Vec<TownConcerns>, 
     (towns, hoods)
 }
 
-/// Whether the stored concerns fit the world and the registry (else the
-/// engine recomputes them on load).
-pub fn hoods_current(pop: &PopulationState, world: &World) -> bool {
-    pop.hood_concerns.len() == world.neighborhoods.len()
-        && pop
-            .hood_concerns
-            .iter()
-            .all(|h| h.levels.len() == pop.concern_keys.len())
-}
-
 /// Population domain, Opinion phase, monthly: recompute every town's and
 /// neighbourhood's concern levels and the towns' issue salience.
 pub fn refresh(pop: &mut PopulationState, r: &Reads<'_>, _out: &mut Outs<'_>) {

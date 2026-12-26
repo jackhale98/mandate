@@ -5,7 +5,7 @@
 
 **Since approval (2026-11-19).** The plan below is kept as approved. These later decisions change parts of it; read them first:
 - Renderer: the map and the walkable town use Canvas 2D, not PixiJS (DEC-080; §9, §11).
-- Saves: a versioned JSON snapshot with JSON migrations, saved in full after every action, with no command log; saves load under updated rules (DEC-044 rev. 2, DEC-074; §14).
+- Saves: a versioned JSON snapshot, one format until launch (DEC-118), saved in full after every action, with no command log; saves load under updated rules (DEC-044 rev. 2, DEC-074; §14).
 - Places as the interface: actions happen at places, with auto-routing and the pocket, from M5 (DEC-079); a town map overview comes before M6 (DEC-086).
 - Storyteller profiles were built in M5c, earlier than "after the MVP" (DEC-033; §8).
 - Site: a landing page at the site root and the game at `play/` (DEC-083); `.mandate` export and import (DEC-082).
@@ -237,7 +237,7 @@ There are 8 crates: `mandate-core`, `-content`, `-sim`, `-worldgen`, `-save`, `-
   - a fork-on-divergence rule for Ironman;
   - a grow-only meta save.
 - **Cloud providers come later:** Dropbox, OneDrive, or Google Drive via browser OAuth, with no backend.
-- **Migrations:** an explicit migration chain, plus a fixture corpus in CI.
+- **Format changes:** a build reads one save format until launch; older saves are refused with a clear message (DEC-118).
 
 ## 15. Testing and simulation lab
 See `docs/development/TEST_STRATEGY.md` (DEC-056 to DEC-060).
@@ -319,7 +319,7 @@ See `docs/development/ROADMAP.md` §3: M0-01 to M0-13, with dependencies and acc
 | Can systems be tested independently? | Yes. Systems are pure functions over state plus effect queues; there are scenario fixtures per system |
 | Are update ordering and RNG ownership defined? | Yes. 13 phases; named streams per subsystem plus keyed access |
 | Can the engine run natively and in WASM? | Yes. Engine crates have no browser dependencies, and CI checks parity |
-| Can saves survive version changes? | Yes. DTOs are decoupled from internal structs; there is a migration chain and a fixture corpus |
+| Can saves survive version changes? | Changes of rules and content, yes (DEC-074). Changes of the save format, not before launch (DEC-118) |
 | Can content be validated independently? | Yes. `mandate-cli content validate` against generated schemas, in CI |
 | Is the UI decoupled from simulation logic? | Yes. The UI sends commands and queries and renders view models |
 | Is the MVP achievable? | Yes, if scoped to Act 1 with placeholder art. The largest unknowns are hub rendering performance (M1s) and burn-in time (M2), and both are measured early |

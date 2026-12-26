@@ -12,7 +12,8 @@ export type ToWorker =
   | { type: "report_core"; id: number };
 
 export type FromWorker =
-  | { type: "ready" }
+  /** `saveFormat`: the one save format this build reads (`SAVE_FORMAT_VERSION`). */
+  | { type: "ready"; saveFormat: number }
   | { type: "progress"; stage: string; fraction: number }
   | { type: "fatal"; message: string }
   | { type: "response"; json: string }

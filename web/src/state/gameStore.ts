@@ -153,6 +153,8 @@ interface GameState {
   busy: boolean;
   error: string | null;
   saveTrouble: SaveTrouble | null;
+  /** The one save format this build reads (null until the engine is ready): a run saved in an older one cannot be opened. */
+  saveFormat: number | null;
   tr: Translator;
   overview: OverviewView | null;
   map: MapView | null;
@@ -668,6 +670,7 @@ export const useGame = create<GameState>((set, get) => {
     busy: false,
     error: null,
     saveTrouble: null,
+    saveFormat: null,
     tr: EMPTY_TRANSLATOR,
     overview: null,
     map: null,
@@ -737,6 +740,7 @@ export const useGame = create<GameState>((set, get) => {
     async boot() {
       try {
         await engine().ready;
+        set({ saveFormat: engine().saveFormat });
         const locale = expectKind(await engine().request({ kind: "query", payload: { type: "locale", lang: "en" } }), "locale");
         set({ tr: new Translator(locale.lang, locale.ftl) });
         const list = expectKind(await engine().request({ kind: "query", payload: { type: "scenarios" } }), "scenarios");
@@ -752,7 +756,7 @@ export const useGame = create<GameState>((set, get) => {
     },
 
     async fillRunNames() {
-      const missing = get().runs.filter((r) => !r.player);
+      const missing = get().runs.filter((r) => !r.player && r.meta.format_version === get().saveFormat);
       if (missing.length === 0) return;
       const store = saveStore();
       let changed = false;
@@ -767,7 +771,7 @@ export const useGame = create<GameState>((set, get) => {
           await store.putRun({ ...now, player: { name: s.player_name, roleKey: s.role_key, home: s.home } }, now.revision);
           changed = true;
         } catch {
-          // A corrupt or too-new save: its row stays as it is.
+          // A corrupt save: its row stays as it is.
         }
       }
       if (changed) await get().refreshRuns();

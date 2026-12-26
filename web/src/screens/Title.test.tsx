@@ -22,7 +22,7 @@ function setup(runs: RunSummary[]) {
     { id: "teller.a", name_key: "ui-mode-ironman", desc_key: "ui-mode-ironman-help", default: false },
     { id: "teller.b", name_key: "ui-mode-story", desc_key: "ui-mode-story-help", default: true },
   ] as ReturnType<typeof useGame.getState>["storytellers"];
-  useGame.setState({ tr: englishTranslator(), runs, busy: false, scenarios: [], storytellers, progress: null, fillRunNames, draftGame, newGame });
+  useGame.setState({ tr: englishTranslator(), runs, busy: false, scenarios: [], storytellers, progress: null, saveFormat: 10, fillRunNames, draftGame, newGame });
   // Quick mode's first-run offer (DEC-088) was answered on this device; its own test asks for it.
   localStorage.setItem(OFFERED_KEY, "1");
   useSettings.setState({ localKnowledge: false, offer: null, open: false });
@@ -32,6 +32,17 @@ function setup(runs: RunSummary[]) {
 const tr = englishTranslator();
 
 describe("the title screen", () => {
+  it("a run from an earlier version says so and offers no Continue; the newest one that opens is the main button", () => {
+    setup([run("old", 5, { meta: { ...meta(5), format_version: 9 } }), run("new", 3)]);
+    render(<Title />);
+    const [old, current] = screen.getAllByTestId("run-row") as [HTMLElement, HTMLElement];
+    expect(within(old).getByTestId("run-too-old").textContent).toBe(tr.t("ui-run-too-old"));
+    expect(within(old).queryByRole("button", { name: tr.t("ui-continue") })).toBeNull();
+    expect(within(old).getByRole("button", { name: tr.t("ui-delete") })).toBeTruthy();
+    expect(within(current).queryByTestId("run-too-old")).toBeNull();
+    expect(within(current).getByRole("button", { name: tr.t("ui-continue") }).className).toContain("btn-primary");
+  });
+
   it("opens with the landing page's masthead and one button, Begin a career; the setup is folded, with sensible defaults", () => {
     const { draftGame } = setup([]);
     render(<Title />);

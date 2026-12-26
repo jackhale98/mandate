@@ -15,8 +15,7 @@
 //!   with its risk shown; the unprepared can still carry a room; the
 //!   locked line names a route, one a round;
 //! - a skip stops when the debate opens and the stand-in never plays it;
-//! - the paper's story, the promise made on stage, and the causes of each;
-//! - the v29 step withdraws a challenge that was waiting as a decision.
+//! - the paper's story, the promise made on stage, and the causes of each.
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 use mandate_content::ContentBundle;
 use mandate_content::exchange::{MoveKind, Outcome};
@@ -1350,7 +1349,7 @@ fn with_no_exchange_in_the_content_nothing_of_it_is_saved() {
     )));
 }
 
-// --- Tier-generic, and the migration --------------------------------------------------------
+// --- Tier-generic ---------------------------------------------------------------------------
 
 /// DEC-098: nothing in the exchange reads the player's municipality or
 /// ward, or names an office, a body, a market or an industry.
@@ -1388,46 +1387,6 @@ fn the_exchange_reads_no_ward_and_names_no_office() {
         }
     }
     assert!(files >= 7);
-}
-
-/// The step before this format (`exchange_scenes`): a challenge that was
-/// waiting as a decision is withdrawn.
-#[test]
-fn an_older_save_with_the_challenge_waiting_loads_without_it() {
-    let st = game(1).state().clone();
-    let mut payload = serde_json::json!({ "state": serde_json::to_value(&st).unwrap() });
-    let decisions = payload
-        .pointer_mut("/state/narrative/decisions")
-        .unwrap()
-        .as_array_mut()
-        .unwrap();
-    let waiting = |template: &str| {
-        serde_json::json!({
-            "id": 900, "template": template, "weight": "Significant", "cast": [], "reasons": [],
-            "opened": 1, "deadline": 2, "chapter": 0, "relevance": 0.0, "goal": null,
-            "place": null, "status": "Pending", "resolution": null
-        })
-    };
-    decisions.push(waiting("dilemma.debate_challenge"));
-    decisions.push(waiting("dilemma.rival_offer"));
-    // v30 is the format before `exchange_scenes` (a later bump adds steps after it).
-    let out = migrate(30, payload).unwrap();
-    let after = out
-        .pointer("/state/narrative/decisions")
-        .unwrap()
-        .as_array()
-        .unwrap();
-    let status = |t: &str| {
-        after
-            .iter()
-            .find(|d| d["template"] == t)
-            .map(|d| d["status"].as_str().unwrap().to_string())
-    };
-    assert_eq!(
-        status("dilemma.debate_challenge").as_deref(),
-        Some("Lapsed")
-    );
-    assert_eq!(status("dilemma.rival_offer").as_deref(), Some("Pending"));
 }
 
 // --- Secrets, stories and truces -------------------------------------------------------------

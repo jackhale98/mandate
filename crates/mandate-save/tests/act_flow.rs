@@ -8,7 +8,7 @@
 //! - each ending condition fires;
 //! - endings and interrupts under a renamed constitution, and a regional act
 //!   by data alone;
-//! - the Legacy record survives save/load and migration from v22.
+//! - the Legacy record survives save/load.
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 use mandate_content::act::SkipTargetKind;
 use mandate_content::{Source, bundle::read_dir_sources, load};
@@ -964,10 +964,9 @@ fn a_regional_act_and_reordered_acts_by_data() {
     assert_eq!(ending_now(&h).as_deref(), Some("ending.higher_office"));
 }
 
-/// The Legacy record survives save/load, and a v22 save migrates to an
-/// empty act flow whose record opens at the next turn.
+/// The Legacy record survives save/load, and a skip goes on after it.
 #[test]
-fn the_legacy_record_survives_save_load_and_migration() {
+fn the_legacy_record_survives_save_and_load() {
     let c = content();
     let mut e = game(&c, 29);
     e.apply(directives()).unwrap();
@@ -1000,23 +999,4 @@ fn the_legacy_record_survives_save_load_and_migration() {
     loaded.apply(next.clone()).unwrap();
     e.apply(next).unwrap();
     assert_eq!(loaded.state_hash(), e.state_hash());
-    // v22: no act flow in the payload.
-    let mut v =
-        serde_json::json!({ "state": serde_json::to_value(e.state()).unwrap(), "log": null });
-    v["state"].as_object_mut().unwrap().remove("act");
-    // (An older save holds no arc run: the budget round is in every played
-    // game since A2, and the step to v27 refuses a payload that carries one.)
-    v["state"].as_object_mut().unwrap().remove("arcs");
-    let migrated = migrate(22, v).unwrap();
-    let st: mandate_sim::State = serde_json::from_value(migrated["state"].clone()).unwrap();
-    assert!(st.act.records.is_empty());
-    let mut m = Engine::from_state(st, c.clone()).unwrap();
-    m.apply(Command::EndTurn).unwrap();
-    let rec = m
-        .state()
-        .act
-        .current()
-        .expect("the record opens at the next turn");
-    assert_eq!(rec.act, "act.local");
-    assert!(!rec.start_posts.is_empty());
 }

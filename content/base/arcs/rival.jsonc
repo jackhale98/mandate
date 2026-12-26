@@ -32,9 +32,6 @@
 // `aired`, `owned`, `tabled`); and what preparing for it gave (`rehearsed`,
 // `endorsed`). The voters still end it: the debate moves approval and
 // recognition a week or two before the vote, and the vote reads them.
-//
-// Stage ids are the storyline's (`shadow`, `offer`, `pact`, `showdown`), so
-// a save from before the fold loads at the same stage; `lead_up` is new.
 {
   "kind": "arcs",
   "items": [

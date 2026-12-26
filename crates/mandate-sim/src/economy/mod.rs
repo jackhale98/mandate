@@ -932,8 +932,7 @@ pub fn markets(econ: &mut EconomyState, r: &Reads<'_>, out: &mut Outs<'_>) {
             fin.funded_share(id)
         });
         let local = local_rules(world, content, &mods, m);
-        // A town not yet split by neighbourhood (a save from before the
-        // split), or whose neighbourhoods changed: split it now.
+        // A town whose neighbourhoods changed: split its housing again.
         if !housing::split_matches(
             &econ.munis[m].housing,
             &world.municipalities[m].neighborhoods,

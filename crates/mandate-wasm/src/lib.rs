@@ -96,3 +96,9 @@ pub fn read_save_meta(bytes: &[u8]) -> Result<String, JsError> {
     let m = session::read_save_meta(bytes).map_err(|e| JsError::new(&e))?;
     serde_json::to_string(&m).map_err(|e| JsError::new(&e.to_string()))
 }
+
+/// The one save format this build reads (`SAVE_FORMAT_VERSION`).
+#[wasm_bindgen(js_name = saveFormatVersion)]
+pub fn save_format_version() -> u16 {
+    mandate_save::SAVE_FORMAT_VERSION
+}

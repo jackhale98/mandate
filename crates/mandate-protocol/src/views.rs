@@ -920,9 +920,6 @@ pub fn event_view(e: &DomainEvent, engine: &Engine) -> EventView {
             put("kind_key", format!("chapter-kind-{kind}"));
             "event-chapter-began"
         }
-        // A storyline's stage, in a log from before storylines were arcs
-        // (save v27 and older): its run is gone, the plain line remains.
-        EventKind::StorylineStage { .. } => "event-storyline-advanced",
         EventKind::StoryDevelopment { fact, .. } => {
             let st = engine.state();
             if let Some(f) = st.narrative.facts.iter().find(|f| f.id == *fact)

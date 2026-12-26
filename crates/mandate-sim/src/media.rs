@@ -476,8 +476,7 @@ fn keyed(seed: u64, parts: &[u64]) -> mandate_core::SimRng {
 /// argument, and the neighbourhoods of its audience.
 type OutletSite = (Scope, Option<PlaceId>, String, String, Vec<usize>);
 
-/// Generate the outlets (when play begins, and on loading a save from before
-/// media): a town outlet per town with its home place, one per region, one
+/// Generate the outlets, when play begins: a town outlet per town with its home place, one per region, one
 /// for the nation. Keyed by template id and scope, so the result does not
 /// depend on order or on any sequential stream.
 pub fn generate(state: &mut State, content: &ContentBundle) {
@@ -606,13 +605,6 @@ pub fn generate(state: &mut State, content: &ContentBundle) {
     m.outlets = outlets;
     m.active = true;
     m.last_event = state.events.iter().last().map(|e| e.id.0).unwrap_or(0);
-}
-
-/// Load: a save from before media gets its outlets (the rest starts empty).
-pub fn on_load(state: &mut State, content: &ContentBundle) {
-    if !state.media.active && state.player.is_some() && state.politics.characters.named_seeded {
-        generate(state, content);
-    }
 }
 
 // --- Hidden facts: exposure ------------------------------------------------------------

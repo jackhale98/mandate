@@ -7,5 +7,5 @@
   - **A shape-fingerprint test** (`mandate-save/tests/saves.rs`) fails whenever the serialized state shape changes without a `SAVE_FORMAT_VERSION` bump. Refactors can never silently break saves.
   - **Pre-release policy:** development builds may bump the version without a migration. Such saves are rejected with a clear message. From the first public release, every bump requires a migration and a fixture.
 - **Protocol DTOs remain separate** from internal types (DEC-043). Only the save payload uses this mechanism.
-- **Later:** DEC-074 replaced the command log with a full save after every action, and lets saves load under updated rules.
+- **Later:** DEC-074 replaced the command log with a full save after every action, and lets saves load under updated rules. DEC-118 removed the migrations until launch: a build reads one format.
 

@@ -141,8 +141,8 @@ describe("import errors", () => {
     const good = fileOf(rec(RUN, 1));
     await expectCode(importRun(newStore(), good, engineFails("this save needs rules that no longer exist: policy.rent_cap")), "incompatible");
     await expectCode(
-      importRun(newStore(), good, engineFails("save data error: this save is from an older development build (format v3) and cannot be migrated")),
-      "incompatible",
+      importRun(newStore(), good, engineFails("save format v3 is older than this build supports (v69): it was made by an earlier version of the game")),
+      "too-old",
     );
     const e = classifyEngineError(new Error("this save needs rules that no longer exist: policy.rent_cap"));
     expect(e.detail).toContain("policy.rent_cap");

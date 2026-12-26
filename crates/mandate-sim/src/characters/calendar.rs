@@ -501,7 +501,7 @@ pub fn choose_day(state: &State, content: &ContentBundle) -> SimDate {
 }
 
 /// The day played this turn: the stored day while it is inside the turn,
-/// else chosen now (a save from before it, a lab advance).
+/// else chosen now (a lab advance).
 pub fn play_day(state: &State, content: &ContentBundle) -> SimDate {
     let span = Span::now(state, content);
     if span.contains(state.calendar.day) {
