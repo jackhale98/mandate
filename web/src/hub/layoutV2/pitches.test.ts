@@ -73,8 +73,11 @@ describe.each(SEEDS)("pitches: seed %s", (seed) => {
           [pitch.x, mid, 0, false],
           [pitch.x + pitch.w - 1, mid, 1, false],
         ]);
-        // Only the pitch changed: the rest of the town as without it.
-        for (let c = 0; c < W * plan.height; c++) if (!cells.includes(c)) expect(map.solid[c]).toBe(plain.solid[c]);
+        // Only the pitch changed: the rest of the town as without it, but for a car or a bench of the dressing that stood half on it.
+        for (let c = 0; c < W * plan.height; c++) {
+          if (cells.includes(c) || map.solid[c] === plain.solid[c]) continue;
+          expect([plain.dressed?.[c], map.solid[c]], `(${c % W}, ${Math.floor(c / W)})`).toEqual([1, 0]);
+        }
         expect(checkTownV2(map, plan, f.input)).toEqual([]);
         // The same place every time; a mark standing on it now moves it to the next candidate clear of it.
         expect(dressTown(plan, { ...base, pitches: [p.id] }).pitches).toEqual(map.pitches);

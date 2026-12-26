@@ -498,7 +498,7 @@ export function worksLook(kind: WorksKind, phase: WorksPhase, progress: number, 
   return { version: WORKS_RULES_VERSION, kind, phase, build, decay, activity, parts: finish(parts) };
 }
 
-/** A site worker's look: hi-vis over work clothes, a cap in safety yellow or orange (characters are composed on the device, D10). */
+/** A site worker's look: hi-vis over work clothes, a hard hat in safety yellow or orange (characters are composed on the device, D10). */
 export function workerLook(seed: number, n: number): Look {
   const h = hash32(seed, "worker", n);
   const skins = [0, 1, 2, 3, 4, 5];
@@ -508,13 +508,19 @@ export function workerLook(seed: number, n: number): Look {
     skin: skins[(h >>> 5) % 6] as number,
     hair: "crop",
     hairColour: (["black", "dark_brown", "brown", "auburn", "blonde"] as const)[(h >>> 8) % 5] as Look["hairColour"],
-    beard: (h >>> 11) % 4 === 0,
+    head: (["round", "square", "narrow", "wide"] as const)[(h >>> 20) % 4] as Look["head"],
+    brows: "soft",
+    mouth: (h >>> 22) % 2 ? "small" : "smile",
+    cheeks: (h >>> 23) % 2 === 0,
+    beard: (h >>> 11) % 4 === 0 ? "full" : "none",
     old: false,
-    hat: "cap",
+    hat: "hardhat",
     hatRamp: (h >>> 13) % 2 ? "cloth_mustard" : "flag",
     glasses: false,
     carry: "none",
     bagRamp: "cloth_charcoal",
+    neck: "none",
+    neckRamp: "cloth_red",
     top: "hivis",
     topRamp: (["cloth_charcoal", "cloth_navy", "cloth_denim"] as const)[(h >>> 15) % 3] as string,
     bottom: "trousers",

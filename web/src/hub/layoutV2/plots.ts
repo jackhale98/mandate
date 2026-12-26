@@ -713,14 +713,27 @@ function carveSpot(w: Work, d: number, sizes: [number, number][]): Fit | null {
   return null;
 }
 
-/** A park place: the lodge, and its block laid out as a park. */
+/** A park place: the bandstand, and its block laid out as a park (from every free cell beside it: behind it first, then its sides, then before it). */
 function parkAround(w: Work, plot: PlanPlot) {
   const { W, H } = w;
   const N = W * H;
-  const start = (plot.y - 1) * W + plot.x;
-  if (start < 0 || !buildable(w.terrain[start] as number) || (w.use[start] as number) & (Use.Road | Use.Plot) || w.district[start] !== plot.district) return;
-  const q = [start];
-  const seen = new Set([start]);
+  const open = (x: number, y: number) => {
+    if (x < 0 || y < 0 || x >= W || y >= H) return false;
+    const c = y * W + x;
+    return buildable(w.terrain[c] as number) && !((w.use[c] as number) & (Use.Road | Use.Plot)) && w.district[c] === plot.district;
+  };
+  const q: number[] = [];
+  const seen = new Set<number>();
+  const beside: [number, number][] = [];
+  for (let x = plot.x; x < plot.x + plot.w; x++) beside.push([x, plot.y - 1]);
+  for (let y = plot.y; y < plot.y + plot.h; y++) beside.push([plot.x - 1, y], [plot.x + plot.w, y]);
+  for (let x = plot.x; x < plot.x + plot.w; x++) beside.push([x, plot.y + plot.h]);
+  for (const [x, y] of beside) {
+    const c = y * W + x;
+    if (!open(x, y) || seen.has(c)) continue;
+    seen.add(c);
+    q.push(c);
+  }
   for (let qi = 0; qi < q.length && q.length < 260; qi++) {
     const c = q[qi] as number;
     if (!((w.use[c] as number) & Use.Plot)) {
@@ -1050,22 +1063,51 @@ export function stageProps(w: Work) {
     [1, 1],
   ] as const)
     w.blocked[(fy + dy) * W + fx + dx] = 1;
-  w.props.push({ kind: "fountain", x: fx, y: fy, blocks: true, variant: 0 });
-  for (const bx of [sq.x + 1, sq.x + sq.w - 2]) {
-    add("planter", bx, sq.y + 1, false);
-    add("bench", bx, fy, false);
-    add("planter", bx, sq.y + sq.h - 2, false);
+  // What stands in the middle, and how the square is laid out about it, are the town's own.
+  const middle = (["fountain", "statue", "square_tree", "square_clock"] as const)[mix(w.seed, 0x59a) & 3] ?? "fountain";
+  w.props.push({ kind: middle, x: fx, y: fy, blocks: true, variant: 0 });
+  const set = (kind: PropKind, x: number, y: number) => {
+    const c = y * W + x;
+    if (x < sq.x || y < sq.y || x >= sq.x + sq.w || y >= sq.y + sq.h) return;
+    if (w.terrain[c] !== Terrain.Plaza || w.blocked[c] || m.fronts[c] || (y > 0 && m.fronts[c - W]) || w.props.some((p) => p.x === x && p.y === y)) return;
+    add(kind, x, y, kind === "tree");
+  };
+  const right = sq.x + sq.w - 2;
+  const foot = sq.y + sq.h - 2;
+  const plan = mix(w.seed, 0x59b) % 4;
+  if (plan === 0) {
+    // Planters at the corners, a bench either side.
+    for (const bx of [sq.x + 1, right]) {
+      set("planter", bx, sq.y + 1);
+      set("bench", bx, fy);
+      set("planter", bx, foot);
+    }
+  } else if (plan === 1) {
+    // An avenue: a tree and a bench by turns down each side.
+    for (const bx of [sq.x + 1, right]) for (let y = sq.y + 2, i = 0; y <= foot; y += 2, i++) set(i % 2 === 0 ? "tree" : "bench", bx, y);
+  } else if (plan === 2) {
+    // A garden: beds round the middle, benches facing them.
+    for (const dx of [-3, 4]) for (const dy of [-1, 2]) set("flower_bed", fx + dx, fy + dy);
+    for (const dx of [-3, 4]) set("bench", fx + dx, fy + 3);
+    for (const bx of [sq.x + 1, right]) set("planter", bx, foot);
+  } else {
+    // A promenade: trees along the foot of the square, benches before them, café tables at one side.
+    for (let x = sq.x + 1, i = 0; x <= right; x += 3, i++) if (Math.abs(x - fx) > 2) set(i % 2 === 0 ? "tree" : "planter", x, foot);
+    for (let x = sq.x + 3; x < right; x += 6) set("bench", x, foot - 2);
+    for (let y = sq.y + 3; y < foot - 2; y += 2) set("cafe", (mix(w.seed, 0x59c) & 1) === 0 ? sq.x + 1 : right, y);
   }
   const market = w.plots.some((p) => p.kind === "market");
   if (market) {
     for (let y = sq.y + 2; y < sq.y + sq.h - 1; y += 3) {
       for (let x = sq.x + 3; x < sq.x + sq.w - 3; x += 2) {
         if (Math.abs(x - fx) <= 2 && Math.abs(y - fy) <= 2) continue;
-        if (m.fronts[y * W + x] || m.fronts[(y - 1) * W + x]) continue;
+        if (m.fronts[y * W + x] || m.fronts[(y - 1) * W + x] || w.props.some((p) => Math.abs(p.x - x) <= 1 && Math.abs(p.y - y) <= 1)) continue;
         add("stall", x, y, false);
       }
     }
   }
+  // Pigeons about the middle.
+  for (const [dx, dy] of [[-2, 2], [3, -1], [2, 3]] as const) if (mix(w.seed, dx, dy, 0x59d) % 3 !== 0) set("pigeons", fx + dx, fy + dy);
   for (const p of w.plots) if (p.landmark && p.y + p.h === sq.y && p.place !== null) add("flag", p.x + p.w - 1, p.y + p.h, false);
   // ---- lamps along asphalt pavements in town
   for (let y = 0; y < H; y++) {

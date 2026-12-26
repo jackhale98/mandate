@@ -1043,4 +1043,78 @@ export function stageTerraces(w: Work) {
       else if (k >= 0 && steps < 6) w.level[c] = w.level[c - W] as number;
     }
   }
+  // A stretch of street keeps one level: a patch of another level too short to be a slope joins the street it lies in.
+  joinShortLevels(w);
+}
+
+/** Street cells a level must run over to count as the street's own (about fifteen tiles of a four-tile street). */
+const LEVEL_RUN = 60;
+
+/** Give each small patch of one level on the streets the level of the street cells it borders most, the smallest patches first. */
+function joinShortLevels(w: Work) {
+  const { W, H } = w;
+  const N = W * H;
+  const street = (c: number) => ((w.use[c] as number) & Use.Road) !== 0 && ((w.use[c] as number) & (Use.Bridge | Use.Square)) === 0;
+  const around = (c: number): number[] => {
+    const x = c % W;
+    return [x > 0 ? c - 1 : -1, x < W - 1 ? c + 1 : -1, c - W, c + W].filter((n) => n >= 0 && n < N && street(n));
+  };
+  for (let pass = 0; pass < 6; pass++) {
+    const seen = new Uint8Array(N);
+    const patches: number[][] = [];
+    for (let s = 0; s < N; s++) {
+      if (seen[s] || !street(s)) continue;
+      const q = [s];
+      seen[s] = 1;
+      for (let i = 0; i < q.length; i++) {
+        for (const n of around(q[i] as number)) {
+          if (seen[n] || w.level[n] !== w.level[s]) continue;
+          seen[n] = 1;
+          q.push(n);
+        }
+      }
+      if (q.length < LEVEL_RUN) patches.push(q);
+    }
+    let changed = false;
+    patches.sort((a, b) => a.length - b.length || (a[0] as number) - (b[0] as number));
+    for (const patch of patches) {
+      const own = w.level[patch[0] as number] as number;
+      const borders = [0, 0, 0, 0];
+      for (const c of patch) for (const n of around(c)) if (w.level[n] !== own) borders[w.level[n] as number] = (borders[w.level[n] as number] as number) + 1;
+      let to = -1;
+      for (let k = 0; k < 4; k++) if ((borders[k] as number) > (to < 0 ? 0 : (borders[to] as number))) to = k;
+      if (to < 0) continue;
+      for (const c of patch) w.level[c] = to;
+      changed = true;
+    }
+    if (!changed) return;
+  }
+}
+
+/**
+ * Where a street meets the side of another, its roadway runs through the kerb: a break of pavement no wider than a
+ * roadway (two tiles; three at most) between road and road is opened. Run once the streets are laid.
+ */
+export function openKerbs(w: Work) {
+  const { W, H } = w;
+  const road = (c: number) => w.terrain[c] === Terrain.Road || w.terrain[c] === Terrain.Dirt;
+  const paved = (c: number) => w.terrain[c] === Terrain.Pavement && ((w.use[c] as number) & Use.Road) !== 0 && !((w.use[c] as number) & (Use.Square | Use.End | Use.Bridge));
+  const open: number[] = [];
+  // `along` steps down the kerb, `across` steps over it.
+  const scan = (along: number, across: number, c: number, inMap: (n: number) => boolean) => {
+    const gap = (n: number) => inMap(n) && inMap(n - across) && inMap(n + across) && paved(n) && road(n - across) && road(n + across);
+    if (!gap(c) || gap(c - along)) return;
+    const run = [c];
+    while (run.length < 5 && gap((run[run.length - 1] as number) + along)) run.push((run[run.length - 1] as number) + along);
+    if (run.length >= 2 && run.length <= 3) open.push(...run);
+  };
+  for (let y = 1; y < H - 1; y++) {
+    for (let x = 1; x < W - 1; x++) {
+      const c = y * W + x;
+      if (!paved(c)) continue;
+      scan(1, W, c, (n) => n >= 0 && n < W * H);
+      scan(W, 1, c, (n) => n >= 0 && n < W * H);
+    }
+  }
+  for (const c of open) w.terrain[c] = Terrain.Road;
 }

@@ -10,7 +10,7 @@ import { WorryPicker } from "./WorryPicker";
 import { streetPeople } from "./streetPeople";
 import { costText, PAGE_CHARS, replyPages, splitLong, topicRow } from "./dialogueModel";
 import { setTalkStage, useTalkStage, type TalkStage } from "./stage";
-import { keepLook, lookVariant, resetLooks } from "../portrait/look";
+import { keepLook, lookOf, resetLooks } from "../portrait/look";
 
 const person = (over: Partial<PersonRefView> = {}): PersonRefView => ({
   id: 7,
@@ -21,7 +21,7 @@ const person = (over: Partial<PersonRefView> = {}): PersonRefView => ({
   level: "known",
   rumoured: false,
   can_talk: true,
-  has_news: false,
+  has_news: false, elder: false,
   ...over,
 });
 
@@ -523,9 +523,12 @@ describe("the street's people", () => {
 
   it("a passer-by met keeps their look under their new key (the street and the portrait agree)", () => {
     resetLooks();
-    const was = lookVariant("a1");
+    const slot = person({ id: null, ambient_slot: 1, name: "", role_key: "occupation-retiree", tier: "ambient", level: "unknown", elder: true });
+    const was = lookOf(slot);
+    const met = { ...slot, id: 40, ambient_slot: null, name: "Ada Quill" };
+    expect(lookOf(met)).not.toBe(was);
     keepLook("c40", was);
-    expect(lookVariant("c40")).toBe(was);
-    expect(streetPeople(tr, [person({ id: 40 })])[0]?.variant).toBe(was);
+    expect(lookOf(met)).toBe(was);
+    expect(streetPeople(tr, [met])[0]?.variant).toBe(was);
   });
 });

@@ -373,9 +373,9 @@ export class InteriorView {
   // The room is a talk stage (../components/talk/stage, registered by ./Interior): a conversation with
   // someone beside the player is framed here, above the dialogue box, with the speech bubbles on them.
 
-  /** Whether `key` is someone present as the room shows them now (in a conversation, as it began). */
-  shows(key: string): boolean {
-    return this.people.some((x) => x.key === key && !x.extra);
+  /** How someone here looks (null: not here). */
+  lookOf(key: string): number | null {
+    return this.people.find((x) => x.key === key && !x.extra)?.variant ?? null;
   }
 
   /** Whether a conversation with `key` can be framed in the room now: they are here, beside the player, in sight. */
@@ -944,7 +944,7 @@ export class InteriorView {
     const lift = (x: number, y: number) => this.room.lift[Math.round(y) * this.room.cols + Math.round(x)] ?? 0;
     // The people present.
     for (const p of this.shown()) {
-      const look = p.extra || p.role !== "public" && p.role !== "patron" ? placeholderLook(p.role, p.variant) : lookFromSeed(p.variant >>> 0);
+      const look = p.extra ? placeholderLook(p.role, p.variant) : lookFromSeed(p.variant);
       const frames = this.sheet(look, `${p.role}:${p.variant}:${p.extra ? 1 : 0}`);
       const t = this.scene.player;
       const talking = this.talk?.key === p.key;

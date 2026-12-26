@@ -31,6 +31,9 @@
 // by the registry (./dressing `placePitches`); the park's trees and benches
 // on it are cleared, and it is walked on as grass.
 //
+// Dressing (pixel art round 10): cars at the kerb, post boxes, washing, sheep,
+// beach huts, on what the rest leaves free (./scatter); it stands for nothing.
+//
 // Stage A state comes from what the game sends today (see `stateFromViews`):
 // current neighbourhood populations, the town's vacancy and unemployment.
 // Gaps (TownStateView, §4.2, task E3): baselines (the plan's populations
@@ -43,7 +46,8 @@ import { HOOD_KINDS, type HoodKind } from "../townInput";
 import { mix } from "../rng";
 import { lawNotes, placeCues, placeDisasters, placeLawMarks, placePitches, type DressFault, type DressHoodDisaster, type DressLawMark } from "./dressing";
 import type { TownPlan } from "./plan";
-import { WaterKind, type PlanPlot } from "./work";
+import { groundSolid, placeScatter } from "./scatter";
+import type { PlanPlot } from "./work";
 
 export interface TownState {
   /** The player's home neighbourhood (their house stands there), if any. */
@@ -101,7 +105,6 @@ function mapConnectors(plan: TownPlan): TownConnector[] {
 export function dressTown(plan: TownPlan, state: TownState): TownMap {
   const W = plan.width;
   const H = plan.height;
-  const N = W * H;
   const terrain = new Uint8Array(plan.terrain);
   const states: PlotState[] = plan.plots.map(() => "built");
   const closed = new Set(state.closedPlaces ?? []);
@@ -195,27 +198,7 @@ export function dressTown(plan: TownPlan, state: TownState): TownMap {
       state: st,
     };
   });
-  const solid = new Uint8Array(N);
-  for (let c = 0; c < N; c++) {
-    const t = terrain[c] as number;
-    const wk = plan.water[c] as number;
-    const wet = (wk === WaterKind.River || wk === WaterKind.Sea || wk === WaterKind.Lake) && t !== Terrain.Bridge && t !== Terrain.Pier;
-    solid[c] =
-      t === Terrain.Building ||
-      t === Terrain.Door ||
-      t === Terrain.Water ||
-      t === Terrain.Creek ||
-      t === Terrain.Rock ||
-      t === Terrain.Embankment ||
-      t === Terrain.Rail ||
-      t === Terrain.Pit ||
-      wet ||
-      plan.blocked[c]
-        ? 1
-        : 0;
-  }
-  // Viaducts carry the railway, not walkers.
-  for (const k of plan.connectors) if (k.kind === "viaduct") for (let y = k.y; y < k.y + k.h; y++) for (let x = k.x; x < k.x + k.w; x++) if (terrain[y * W + x] === Terrain.Rail) solid[y * W + x] = 1;
+  const solid = groundSolid(plan, terrain);
   // A pitch's ground is clear (the trees and benches it cleared blocked it in the plan).
   for (const c of pitches?.cells ?? []) solid[c] = 0;
   // An open sinkhole's cordon blocks walking (walkers go round it), where the ground about it leaves a way round.
@@ -230,6 +213,7 @@ export function dressTown(plan: TownPlan, state: TownState): TownMap {
     street: d.street,
     cells: d.cells,
     bounds: { ...d.bounds },
+    style: d.style,
   }));
   // Faults: each cue on its spot; a street light's cue stands in for its lamp. Then the disasters' marks.
   let props = plan.props;
@@ -240,6 +224,11 @@ export function dressTown(plan: TownPlan, state: TownState): TownMap {
   if (disasters?.props.length) props = [...props, ...disasters.props];
   if (laws?.props.length) props = [...props, ...laws.props];
   if (pitches?.props.length) props = [...props, ...pitches.props];
+  // The town's dressing (parked cars, post boxes, sheep…) on what is left (./scatter).
+  const pitched = new Set(pitches?.cells ?? []);
+  const marked = laws?.used ?? lawTaken;
+  const dressing = placeScatter(plan, solid, (c) => marked.has(c) || pitched.has(c));
+  if (dressing.props.length) props = [...props, ...dressing.props];
   const places = buildings
     .filter((b) => b.place !== null)
     .map((b) => ({ place: b.place as number, building: b.index }))
@@ -256,6 +245,7 @@ export function dressTown(plan: TownPlan, state: TownState): TownMap {
     streetAxis: plan.streetAxis,
     streetEnds: plan.streetEnds.map((e) => ({ ...e })),
     solid,
+    dressed: dressing.blocked,
     district: plan.district,
     buildings,
     districts,

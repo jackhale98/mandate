@@ -24,7 +24,7 @@ export const SHOCKS = ["world_economy", "commodities", "hazard", "race"] as cons
 
 const date = (year: number, month: number, day: number): DateView => ({ day_number: (year - 2000) * 360 + (month - 1) * 30 + day, year, month, day });
 
-export const person = (name: string): PersonRefView => ({ id: name ? 7 : null, ambient_slot: null, name, role_key: "role-councillor", tier: "named", level: name ? "heard" : "unknown", rumoured: false, can_talk: false, has_news: false });
+export const person = (name: string): PersonRefView => ({ id: name ? 7 : null, ambient_slot: null, name, role_key: "role-councillor", tier: "named", level: name ? "heard" : "unknown", rumoured: false, can_talk: false, has_news: false, elder: false });
 
 function step(id: number, depth: number, kind: string, on: DateView, text_key: string, args: Record<string, string>, led_to: [number, LinkDto] | null, causes: CauseView[]): WhyStepView {
   return { id, kind, date: on, text_key, args, depth, led_to: led_to ? { event: led_to[0], link: led_to[1] } : null, causes };

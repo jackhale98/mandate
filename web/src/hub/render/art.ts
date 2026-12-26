@@ -14,7 +14,7 @@
 //   5. grading comes from `grade(minuteOfDay)`;
 //   6. everything is drawn at art resolution, scaled by whole numbers.
 import { mix } from "../rng";
-import { ROOF_ROWS, Terrain, type TownBuilding, type TownMap } from "../townLayout";
+import { type DistrictStyle, ROOF_ROWS, Terrain, type TownBuilding, type TownMap } from "../townLayout";
 
 /** A 2D context the renderer and the art draw with (a canvas's, or a test stub). */
 export type Ctx = CanvasRenderingContext2D;
@@ -127,6 +127,8 @@ export interface BuildingSpec {
   headroom?: number;
   /** What touches the lot's left and right ends: a building, a street (a corner), or open ground. */
   ends?: { left: "joined" | "street" | "gap"; right: "joined" | "street" | "gap" };
+  /** How its district builds (an ordinary building's walls, roof and storeys). */
+  style?: DistrictStyle;
   /** The building touching this one on the left in the same row (the art avoids copying it). */
   left?: BuildingSpec | null;
 }
@@ -354,7 +356,10 @@ function endOf(map: TownMap, b: TownBuilding, dx: -1 | 1): "joined" | "street" |
   return "gap";
 }
 
-/** Art px (0..32) a building may rise above its roof row: rows behind it free of buildings, doors and doorsteps. */
+/**
+ * Art px (0..32) a building may rise above its roof row: rows behind it free of buildings, doors and doorsteps, and of
+ * the street (a roof never hides the road, a crossing or a bridge behind it; a landmark's slim tower or dome may).
+ */
 function headroomOf(map: TownMap, b: TownBuilding, fronts: Uint8Array): number {
   let rows = 0;
   for (let k = ROOF_ROWS + 1; k <= ROOF_ROWS + 2; k++) {
@@ -365,6 +370,7 @@ function headroomOf(map: TownMap, b: TownBuilding, fronts: Uint8Array): number {
       const i = y * map.width + x;
       const t = map.terrain[i] as number;
       if (t === Terrain.Building || t === Terrain.Door || fronts[i]) free = false;
+      if (!b.landmark && (isStreet(t) || t === Terrain.Bridge)) free = false;
     }
     if (!free) break;
     rows++;
@@ -396,6 +402,8 @@ export function buildingSpec(map: TownMap, b: TownBuilding): BuildingSpec {
     ends: { left: endOf(map, b, -1), right: endOf(map, b, 1) },
     left: leftB ? buildingSpec(map, leftB) : null,
   };
+  const style = map.districts[b.district]?.style;
+  if (style && b.place === null && !b.landmark && !b.home) spec.style = style;
   ix.specs.set(b.index, spec);
   return spec;
 }

@@ -9,16 +9,16 @@
 // stage (../rng), so changing one stage never shifts another's draws. A stage
 // that cannot fit what it must throws `LayoutOverflow`; the plan retries with
 // more room (a new attempt number keys every stream).
-import type { TownProp, TownStreetEnd, WaterSide } from "../townLayout";
+import type { DistrictStyle, TownProp, TownStreetEnd, WaterSide } from "../townLayout";
 import { LAYOUT_VERSION, Terrain } from "../townLayout";
 import { BAND_CAPS, bandOf, type Band, type TownGeo } from "./geo";
 import { NO_BEARING, isqrt } from "./imath";
-import { BASE_RECIPE, snapshotRecipe, type Recipe } from "./registry";
+import { BASE_RECIPE, snapshotRecipe, type DistrictType, type Recipe } from "./registry";
 import { stageDistricts } from "./districts";
 import { stageStreetAxes, stageStreets } from "./streets";
 import { streetEndOf } from "./net";
 import { reserveStation, stageConnect, stageMinimumFill, stageSlivers, stageShortcuts, stageFillers, stageGround, stageLanes, stagePlaces, stageProps, stageRanks } from "./plots";
-import { nameBridges, stageArterials, stageLevelEdges, stageRail, stageTerraces } from "./roads";
+import { nameBridges, openKerbs, stageArterials, stageLevelEdges, stageRail, stageTerraces } from "./roads";
 import { stageCentre, stageTerrain, stageWater, townSize } from "./terrain";
 import { LayoutOverflow, RoadClass, Use, WaterKind, isWaterBody, type PlanConnector, type PlanPlot, type Rect, type Segment, type Work, type WorkDistrict } from "./work";
 
@@ -32,6 +32,8 @@ export interface PlanDistrict {
   /** Registry district type id and its Fluent name key. */
   type: string;
   nameKey: string;
+  /** How it builds (`art.walls`, `art.roof`, `buildings.storeys`). */
+  style: DistrictStyle;
   pattern: string;
   tags: string[];
   baselinePopulation: number;
@@ -190,6 +192,7 @@ function plan(geoIn: TownGeo, seed: number, attempt: number, recipe: Recipe): To
   stage("streets", () => {
     reserveStation(w);
     stageStreets(w);
+    openKerbs(w);
     stageTerraces(w);
     stageLevelEdges(w);
   });
@@ -216,6 +219,13 @@ function plan(geoIn: TownGeo, seed: number, attempt: number, recipe: Recipe): To
     stageStreetAxes(w);
   });
   return finish(w, baseline);
+}
+
+/** How a district type builds, for the art: its walls, roof and storeys. */
+function styleOf(t: DistrictType): DistrictStyle {
+  const walls = t.art.walls ?? [];
+  const roof = t.art.roof ?? "";
+  return { walls: typeof walls === "string" ? [walls] : [...walls], roof: typeof roof === "string" ? roof : (roof[0] ?? ""), storeys: [t.buildings.storeys[0], t.buildings.storeys[1]] };
 }
 
 function finish(w: Work, baseline: number[]): TownPlan {
@@ -262,6 +272,7 @@ function finish(w: Work, baseline: number[]): TownPlan {
       kind: d.kind,
       type: d.type.id,
       nameKey: d.type.name_key,
+      style: styleOf(d.type),
       pattern: d.type.streets.pattern,
       tags: [...d.type.tags],
       baselinePopulation: d.population,

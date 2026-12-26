@@ -119,7 +119,7 @@ function Cast({ c }: { c: ArcCastView }) {
     const name = personName(tr, p.name) || tr.t(p.role_key);
     return (
       <Row
-        mark={<Face id={id} />}
+        mark={<Face p={p} />}
         title={name}
         sub={tr.t(p.role_key)}
         onActivate={() => void goToPerson({ type: "person", person: id })}

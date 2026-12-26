@@ -10,7 +10,7 @@ import type { PersonMarker } from "../../hub/hubView";
 import type { Translator } from "../../i18n/fluent";
 import { personName } from "../Knowing";
 import { roleText } from "../CharacterSheet";
-import { lookVariant, personKey } from "../portrait/look";
+import { lookOf, personKey } from "../portrait/look";
 
 export interface StreetPersonEntry {
   /** `c<id>` for someone stored, `a<slot>` for a passer-by. */
@@ -19,7 +19,7 @@ export interface StreetPersonEntry {
   label: string;
   /** How hints and announcements name them. */
   name: string;
-  /** Their look (a stable pick from the key). */
+  /** Their look. */
   variant: number;
   /** The tag's marker: `talk` (💬) or `news` ("!": the engine says they have something new). */
   marker: PersonMarker;
@@ -42,7 +42,7 @@ export function streetPeople(tr: Translator, people: readonly PersonRefView[]): 
     if (key === null) continue;
     const name = displayName(tr, p);
     const marker: PersonMarker = p.has_news ? "news" : "talk";
-    out.push({ key, label: name, name, variant: lookVariant(key), marker, tagLabel: tr.t(marker === "news" ? "ui-tag-has-news" : "ui-tag-can-talk", { name }) });
+    out.push({ key, label: name, name, variant: lookOf(p), marker, tagLabel: tr.t(marker === "news" ? "ui-tag-has-news" : "ui-tag-can-talk", { name }) });
   }
   return out;
 }

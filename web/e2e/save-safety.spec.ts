@@ -13,8 +13,14 @@ const begin = async (page: Page, seed: string) => {
   await expect(page.getByTestId("town")).toBeVisible({ timeout: 30_000 });
 };
 const open = async (page: Page) => {
-  await page.goto("./");
-  await page.getByRole("button", { name: "Continue" }).first().click();
+  // A new game shows its town a moment before its first save is stored, and the menu lists the runs once, as it
+  // opens: on a slow machine a second tab can be ahead of the save, so open the menu until the run is there.
+  const go = page.getByRole("button", { name: "Continue" }).first();
+  await expect(async () => {
+    await page.goto("./");
+    await expect(go).toBeVisible({ timeout: 5_000 });
+  }).toPass({ timeout: 60_000 });
+  await go.click();
   await expect(page.getByTestId("town")).toBeVisible({ timeout: 30_000 });
 };
 const endTurn = async (page: Page, turn: number) => {

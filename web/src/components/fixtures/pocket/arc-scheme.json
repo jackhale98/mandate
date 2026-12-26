@@ -48,6 +48,7 @@
         "person": {
           "ambient_slot": null,
           "can_talk": false,
+          "elder": true,
           "has_news": true,
           "id": 1028,
           "level": "known",
@@ -129,6 +130,7 @@
         "person": {
           "ambient_slot": null,
           "can_talk": false,
+          "elder": true,
           "has_news": true,
           "id": 1028,
           "level": "known",
@@ -184,6 +186,7 @@
       "person": {
         "ambient_slot": null,
         "can_talk": false,
+        "elder": true,
         "has_news": true,
         "id": 1413,
         "level": "unknown",
@@ -201,6 +204,7 @@
       "person": {
         "ambient_slot": null,
         "can_talk": false,
+        "elder": true,
         "has_news": true,
         "id": 1028,
         "level": "known",
@@ -218,6 +222,7 @@
       "person": {
         "ambient_slot": null,
         "can_talk": false,
+        "elder": false,
         "has_news": true,
         "id": 1412,
         "level": "unknown",

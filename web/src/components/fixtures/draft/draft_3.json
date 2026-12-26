@@ -67,19 +67,22 @@
           "role": "steward",
           "id": 1644,
           "name": "Senna Ibarra",
-          "role_key": "occupation-shop_steward"
+          "role_key": "occupation-shop_steward",
+          "elder": false
         },
         {
           "role": "manager",
           "id": 1338,
           "name": "Vera Sotofield",
-          "role_key": "occupation-plant_manager"
+          "role_key": "occupation-plant_manager",
+          "elder": true
         },
         {
           "role": "official",
           "id": 616,
           "name": "Ines Yarrower",
-          "role_key": "role-mayor"
+          "role_key": "role-mayor",
+          "elder": false
         }
       ],
       "tag": {
@@ -157,19 +160,22 @@
           "role": "fan",
           "id": 1406,
           "name": "Selma Ever",
-          "role_key": "occupation-shopkeeper"
+          "role_key": "occupation-shopkeeper",
+          "elder": true
         },
         {
           "role": "chair",
           "id": 1412,
           "name": "Odile Rookson",
-          "role_key": "occupation-business_leader"
+          "role_key": "occupation-business_leader",
+          "elder": true
         },
         {
           "role": "member",
           "id": 1158,
           "name": "Neve Wareley",
-          "role_key": "role-councillor"
+          "role_key": "role-councillor",
+          "elder": false
         }
       ],
       "tag": {
@@ -251,19 +257,22 @@
           "role": "doctor",
           "id": 1569,
           "name": "Abel Wexler",
-          "role_key": "occupation-gp"
+          "role_key": "occupation-gp",
+          "elder": false
         },
         {
           "role": "manager",
           "id": 1224,
           "name": "Una Rasku",
-          "role_key": "occupation-plant_manager"
+          "role_key": "occupation-plant_manager",
+          "elder": false
         },
         {
           "role": "steward",
           "id": 1571,
           "name": "Edda Wareson",
-          "role_key": "occupation-shop_steward"
+          "role_key": "occupation-shop_steward",
+          "elder": false
         }
       ],
       "tag": {
@@ -345,19 +354,22 @@
         "role": "chair",
         "id": 1324,
         "name": "Aurel Rowefield",
-        "role_key": "occupation-journalist"
+        "role_key": "occupation-journalist",
+        "elder": false
       },
       {
         "role": "backer",
         "id": 1325,
         "name": "Nils Larkby",
-        "role_key": "occupation-business_leader"
+        "role_key": "occupation-business_leader",
+        "elder": false
       },
       {
         "role": "ally",
         "id": 1320,
         "name": "Nell Ardenwell",
-        "role_key": "occupation-teacher"
+        "role_key": "occupation-teacher",
+        "elder": false
       }
     ],
     "tag": {

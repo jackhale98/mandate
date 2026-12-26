@@ -32,7 +32,7 @@ import { placeName } from "../../places/labels";
 import type { LocationView } from "../../engine/protocol/LocationView";
 import { roleText } from "../CharacterSheet";
 import { Portrait } from "../portrait/Portrait";
-import { keepLook, lookVariant } from "../portrait/look";
+import { keepLook, lookOf } from "../portrait/look";
 import { Bubble, placeBubble } from "./Bubble";
 import { costText, greetingPage, pageText, questionText, replyPages, SEARCH_FROM, subjectGroups, subjectSplit, topicRow, type Page } from "./dialogueModel";
 import { setTalkMode, useTalkStage, type TalkMode } from "./stage";
@@ -90,7 +90,7 @@ function Conversation() {
       setConv({ ...conv, key });
     } else {
       const stage = useTalkStage.getState().stage;
-      setConv({ n: (conv?.n ?? 0) + 1, key, mode: stage?.canFrame(key) ? "street" : "portrait", look: stage?.lookOf(key) ?? lookVariant(key) });
+      setConv({ n: (conv?.n ?? 0) + 1, key, mode: stage?.canFrame(key) ? "street" : "portrait", look: stage?.lookOf(key) ?? (v ? lookOf(v.person) : 0) });
     }
   }
   // The street pauses behind a portrait (nobody sees it).

@@ -9,6 +9,7 @@
   "rows": [
     {
       "can_talk": false,
+      "elder": false,
       "familiar_key": null,
       "go": {
         "action": "talk",
@@ -56,6 +57,7 @@
     },
     {
       "can_talk": false,
+      "elder": false,
       "familiar_key": null,
       "go": {
         "action": "talk",
@@ -103,6 +105,7 @@
     },
     {
       "can_talk": false,
+      "elder": true,
       "familiar_key": null,
       "go": {
         "action": "talk",
@@ -150,6 +153,7 @@
     },
     {
       "can_talk": false,
+      "elder": false,
       "familiar_key": null,
       "go": {
         "action": "talk",

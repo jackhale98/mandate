@@ -26,6 +26,7 @@ import { hash32, rendezvous } from "../../src/core/hash";
 import { blank, blit, crop, outline, type Indexed } from "../../src/core/image";
 import { ramp as rampByName, type Palette, type Ramp } from "../../src/core/palette";
 import { ANCHOR, composeCharacter, faceLeft, lookFromSeed, type Look } from "./characters";
+import { lookNumber, type Dress } from "./dress";
 import type { Lighting } from "./lighting";
 import { FAR_LIT_CHARS, FIXED_RAMPS, ICHARS, ILEGEND, OUTDOOR_CHARS, PART_BY_ID, partSlots, rugSlots, SCODES, SLEGEND, surfaceSlots, type PartDef, type VarRole } from "./interiorsParts";
 import type { Facing, HotspotDef, InteriorRecipe, OptionDef, PatchDef, PieceDef, RampRef, SpotDef, SurfaceRef, WallStyle, Weighted } from "./interiorsRecipes";
@@ -741,30 +742,13 @@ export interface Actor {
 /** The row where a seated figure is cut: the hips (legs are 4 + height rows and end on row 22; characterParts.ts). */
 export const sitCut = (look: Look) => 19 - look.height;
 
-/** A placeholder look for a role: a seeded townsperson, dressed for the job. */
+/** What someone on a spot with this role wears, when nobody the player can know stands there. */
+const SPOT_DRESS: Readonly<Record<string, Dress>> = { chair: "chain", member: "office", player: "office", clerk: "office", staff: "office", owner: "shop", waiter: "diner", cook: "diner" };
+
+/** A look for a role: a seeded townsperson, dressed for the job (./dress); clerks and staff wear a lanyard. */
 export function placeholderLook(role: string, seed: number): Look {
-  const l = lookFromSeed(seed);
-  const suit = (accent: string): Look => ({ ...l, top: "suit", topRamp: ["cloth_navy", "cloth_charcoal", "wood", "cloth_denim"][seed % 4] as string, bottom: "trousers", bottomRamp: "", accentRamp: accent, hat: "none", carry: "none" });
-  switch (role) {
-    case "chair":
-      return { ...suit("cloth_mustard"), bottomRamp: "cloth_charcoal" };
-    case "member":
-    case "player": {
-      const s = suit(["cloth_red", "cloth_sky", "cloth_green", "cloth_mustard"][seed % 4] as string);
-      return { ...s, bottomRamp: s.topRamp };
-    }
-    case "clerk":
-    case "staff": {
-      const s = suit("cloth_sky");
-      return { ...s, bottomRamp: s.topRamp, carry: "lanyard" };
-    }
-    case "owner":
-    case "cook":
-    case "waiter":
-      return { ...l, top: "apron", topRamp: role === "cook" ? "cloth_shirt" : (["cloth_shirt", "cloth_sky", "cloth_mustard"][seed % 3] as string), bottom: "trousers", bottomRamp: "cloth_charcoal", accentRamp: role === "owner" ? "cloth_red" : "cloth_navy", hat: role === "cook" ? "none" : l.hat === "scarf" ? "scarf" : "none", carry: "none" };
-    default:
-      return l;
-  }
+  const l = lookFromSeed(lookNumber(seed, SPOT_DRESS[role] ?? "any"));
+  return role === "clerk" || role === "staff" ? { ...l, carry: "lanyard" } : l;
 }
 
 /** People on every spot (or the first `n` of each role), for review sheets. */

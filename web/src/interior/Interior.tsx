@@ -24,7 +24,7 @@ import { InteriorView, type Near, type RoomPerson } from "./interiorView";
 import { recipeFromView } from "./recipes";
 import { roomFor } from "./roomCache";
 import { setTalkStage, useTalkStage, type TalkStage } from "../components/talk/stage";
-import { keepLook, lookVariant } from "../components/portrait/look";
+import { extraLook, keepLook } from "../components/portrait/look";
 import "./interior.css";
 import { useProposal } from "../components/proposal/proposalStore";
 import { powerProfile, reducedMotion, useSettings } from "../state/settings";
@@ -49,15 +49,6 @@ declare global {
 export const FADE_MS = 220;
 /** After this, the staff thins to one of each (the evening). */
 const EVENING = 19 * 60;
-
-function hash(s: string): number {
-  let h = 0x811c9dc5;
-  for (let i = 0; i < s.length; i++) {
-    h ^= s.charCodeAt(i);
-    h = Math.imul(h, 0x01000193) >>> 0;
-  }
-  return h;
-}
 
 export function Interior() {
   const tr = useGame((s) => s.tr);
@@ -122,7 +113,7 @@ export function Interior() {
     const news = new Set(entries.filter((e) => e.marker === "news").map((e) => e.key));
     return castRoom(room, recipe, rankCast(cast, talks, news), { fullStaff: minutes < EVENING }).map((pl) => {
       const e = byKey.get(pl.key);
-      return { ...pl, label: e?.label ?? null, ...(e ? { marker: e.marker, tagLabel: e.tagLabel } : {}), variant: e ? lookVariant(e.key) : 100 + (hash(`${room.seed}:${pl.key}`) % 997) };
+      return { ...pl, label: e?.label ?? null, ...(e ? { marker: e.marker, tagLabel: e.tagLabel } : {}), variant: e ? e.variant : extraLook(`${room.seed}:${pl.key}`) };
     });
   }, [room, recipe, v, tr, minutes]);
 
@@ -261,7 +252,7 @@ export function Interior() {
         };
       },
       onFrame: (fn) => v.addFrameListener(fn),
-      lookOf: (key) => (v.shows(key) ? lookVariant(key) : null),
+      lookOf: (key) => v.lookOf(key),
       focus: () => v.focus(),
     };
     setTalkStage(stage);

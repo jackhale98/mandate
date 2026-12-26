@@ -6,6 +6,7 @@
 // Townsfolk wander on a seeded stream, so a test (or a screenshot) sees the
 // same town every time.
 import { Walk, WALK_SPEED, cellCentre, facing4, planRoute, reachableFrom, resolveTap, walkable, type Footprint, type Grid, type Point, type TapTarget } from "./pathfinding";
+import { PERSONS } from "../../../tools/pixelkit/art/mandate/dress";
 import { stream, type Rng } from "./rng";
 import { Terrain, locationCell, townFootprints, townGrid, worksCells, type TownMap } from "./townLayout";
 import type { TownLocation } from "./townInput";
@@ -158,8 +159,9 @@ export class TownScene {
     }
     for (const b of map.buildings) if (b.place !== null) for (let k = 0; k < 8; k++) this.spots.push(b.front);
     const n = options.townsfolk ?? 12;
+    const faces = stream(options.seed ?? map.seed, "townsfolk-faces");
     for (let i = 0; i < n && this.spots.length; i++) {
-      const w = makeWalker(i + 1, cellCentre(this.grid, this.rng.pick(this.spots)), i, 1.2 + this.rng.next() * 1.2);
+      const w = makeWalker(i + 1, cellCentre(this.grid, this.rng.pick(this.spots)), faces.int(0, PERSONS - 1), 1.2 + this.rng.next() * 1.2);
       w.wait = this.rng.next() * 3;
       this.folk.push(w);
     }

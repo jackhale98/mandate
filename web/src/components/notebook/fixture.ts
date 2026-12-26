@@ -138,7 +138,7 @@ export function member(over: Partial<MemberView> = {}): MemberView {
 }
 
 export function personRef(over: Partial<PersonRefView> = {}): PersonRefView {
-  return { id: 30, ambient_slot: null, name: "Otto Brandt", role_key: "role-private", tier: "principal", level: "heard", rumoured: true, can_talk: false, has_news: false, ...over };
+  return { id: 30, ambient_slot: null, name: "Otto Brandt", role_key: "role-private", tier: "principal", level: "heard", rumoured: true, can_talk: false, has_news: false, elder: false, ...over };
 }
 
 /** A sitting member's office view: the executive post and the body, with the player in it (the base constitution's keys). */

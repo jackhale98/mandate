@@ -3,6 +3,7 @@
     "broker": {
       "ambient_slot": null,
       "can_talk": false,
+      "elder": false,
       "has_news": false,
       "id": 1279,
       "level": "unknown",
@@ -43,6 +44,7 @@
             "person": {
               "ambient_slot": null,
               "can_talk": false,
+              "elder": false,
               "has_news": false,
               "id": 1279,
               "level": "unknown",
@@ -72,6 +74,7 @@
                 "person": {
                   "ambient_slot": null,
                   "can_talk": false,
+                  "elder": true,
                   "has_news": false,
                   "id": 1275,
                   "level": "heard",
@@ -99,6 +102,7 @@
                 "person": {
                   "ambient_slot": null,
                   "can_talk": false,
+                  "elder": false,
                   "has_news": false,
                   "id": 1274,
                   "level": "heard",
@@ -126,6 +130,7 @@
             "person": {
               "ambient_slot": null,
               "can_talk": false,
+              "elder": false,
               "has_news": false,
               "id": 1276,
               "level": "known",
@@ -155,6 +160,7 @@
                 "person": {
                   "ambient_slot": null,
                   "can_talk": false,
+                  "elder": false,
                   "has_news": false,
                   "id": 1273,
                   "level": "heard",
@@ -182,6 +188,7 @@
             "person": {
               "ambient_slot": null,
               "can_talk": false,
+              "elder": true,
               "has_news": false,
               "id": 1277,
               "level": "unknown",
@@ -219,6 +226,7 @@
                 "person": {
                   "ambient_slot": null,
                   "can_talk": false,
+                  "elder": false,
                   "has_news": false,
                   "id": 1273,
                   "level": "heard",
@@ -240,6 +248,7 @@
         {
           "ambient_slot": null,
           "can_talk": false,
+          "elder": false,
           "has_news": false,
           "id": 1279,
           "level": "unknown",
@@ -278,6 +287,7 @@
     "rival": {
       "ambient_slot": null,
       "can_talk": false,
+      "elder": true,
       "has_news": false,
       "id": 761,
       "level": "unknown",
@@ -322,6 +332,7 @@
                 "person": {
                   "ambient_slot": null,
                   "can_talk": false,
+                  "elder": false,
                   "has_news": false,
                   "id": 1273,
                   "level": "heard",
@@ -382,6 +393,7 @@
                 "person": {
                   "ambient_slot": null,
                   "can_talk": false,
+                  "elder": false,
                   "has_news": false,
                   "id": 1274,
                   "level": "heard",

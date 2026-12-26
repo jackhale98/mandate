@@ -739,6 +739,7 @@
     {
       "ambient_slot": null,
       "can_talk": false,
+      "elder": true,
       "has_news": false,
       "id": 84,
       "level": "known",
@@ -750,6 +751,7 @@
     {
       "ambient_slot": null,
       "can_talk": false,
+      "elder": false,
       "has_news": false,
       "id": 324,
       "level": "heard",
@@ -761,6 +763,7 @@
     {
       "ambient_slot": 0,
       "can_talk": false,
+      "elder": false,
       "has_news": false,
       "id": null,
       "level": "unknown",
@@ -772,6 +775,7 @@
     {
       "ambient_slot": 1,
       "can_talk": false,
+      "elder": true,
       "has_news": false,
       "id": null,
       "level": "unknown",
@@ -836,6 +840,7 @@
           "person": {
             "ambient_slot": null,
             "can_talk": false,
+            "elder": false,
             "has_news": true,
             "id": 1450,
             "level": "detailed",
@@ -854,6 +859,7 @@
           "person": {
             "ambient_slot": null,
             "can_talk": false,
+            "elder": false,
             "has_news": false,
             "id": 1452,
             "level": "known",
@@ -927,6 +933,7 @@
           "person": {
             "ambient_slot": null,
             "can_talk": false,
+            "elder": false,
             "has_news": true,
             "id": 1450,
             "level": "detailed",
@@ -942,6 +949,7 @@
           "person": {
             "ambient_slot": null,
             "can_talk": false,
+            "elder": false,
             "has_news": false,
             "id": 1452,
             "level": "known",
@@ -1007,6 +1015,7 @@
           "person": {
             "ambient_slot": null,
             "can_talk": false,
+            "elder": false,
             "has_news": true,
             "id": 1450,
             "level": "detailed",
@@ -1025,6 +1034,7 @@
           "person": {
             "ambient_slot": null,
             "can_talk": false,
+            "elder": false,
             "has_news": false,
             "id": 1452,
             "level": "known",
@@ -1098,6 +1108,7 @@
           "person": {
             "ambient_slot": null,
             "can_talk": false,
+            "elder": false,
             "has_news": true,
             "id": 1450,
             "level": "detailed",
@@ -1113,6 +1124,7 @@
           "person": {
             "ambient_slot": null,
             "can_talk": false,
+            "elder": false,
             "has_news": false,
             "id": 1452,
             "level": "known",

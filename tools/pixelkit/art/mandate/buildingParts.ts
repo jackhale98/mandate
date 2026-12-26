@@ -605,14 +605,15 @@ export const PICTOGRAMS: Readonly<Record<string, string>> = {
     ..ppp..
     .pp.pp.
     pp...pp`,
+  // A raised fist, its fingers parted (round 10: it read as a blob).
   union_hall: `
-    .pppp..
+    .p.p.pp
+    .p.p.pp
+    .pppppp
+    ppppppp
     ppppp..
-    pppppp.
-    pppppp.
-    .ppppp.
-    ..ppp..
-    ..ppp..`,
+    .pppp..
+    .pppp..`,
   business_association: `
     ..ppp..
     ..p.p..
@@ -725,6 +726,46 @@ export const PICTOGRAMS: Readonly<Record<string, string>> = {
     ..ppp..
     .p.p.p.
     p..p..p`,
+  club: `
+    .ppppp.
+    .ppppp.
+    .ppppp.
+    ..ppp..
+    ...p...
+    ..ppp..
+    .ppppp.`,
+  allotments: `
+    .pp.pp.
+    ppp.ppp
+    .ppppp.
+    ...p...
+    ..ppp..
+    ..ppp..
+    ...p...`,
+  lookout: `
+    .p...p.
+    ppp.ppp
+    ppp.ppp
+    ppppppp
+    ppppppp
+    ppp.ppp
+    ppp.ppp`,
+  back_room: `
+    ppppppp
+    .ppppp.
+    ..ppp..
+    ...p...
+    ...p...
+    ...p...
+    ..ppp..`,
+  works_yard: `
+    ...p...
+    ...p...
+    ..ppp..
+    ..ppp..
+    .p...p.
+    .ppppp.
+    ppppppp`,
   farm: `
     p.p.p.p
     .ppppp.
@@ -989,6 +1030,29 @@ export const CLOCK = `
     SsssssssS
     .SsssssS.
     ..SSSSS..`;
+
+/** A church's tall pointed window, 8×20. */
+export const LANCET = `
+    ...kk...
+    ..kFFk..
+    .kFGGFk.
+    .kFGGFk.
+    kFGffGFk
+    kFGyfgFk
+    kFyyfgFk
+    kFyffgFk
+    kFfgfgFk
+    kFggfgFk
+    kFgyfgFk
+    kFyyfgFk
+    kFyffffk
+    kFfgfgFk
+    kFggfgFk
+    kFggfGFk
+    kFGgfGFk
+    kFFFFFFk
+    jkkkkkkK
+    .WWWWWW.`;
 
 /** A bell cupola for a school roof, 12×16 (cap slots for its little roof). */
 export const CUPOLA = `

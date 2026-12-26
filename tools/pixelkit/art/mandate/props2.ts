@@ -159,7 +159,7 @@ function headframe(): PropDef2 {
   c.rect(4, footY + 3, 3, 4, "T");
   c.rect(19, footY + 3, 4, 2, "O");
   c.set(19, footY + 3, "c");
-  return { grid: c.text(), base: baseY, shadow: { box: [2, 54, 26, 62], height: 56 } };
+  return { grid: c.text(), base: baseY, shadow: { box: [-4, 8, 20, 15], height: 56 } };
 }
 
 /** A spoil heap: a cone of dark shale, lit on its left, gullies down from the ridge, scrub at its foot. */
@@ -208,7 +208,8 @@ function spoilHeap(size: 0 | 1 | 2): PropDef2 {
       c.set(x, baseY - 1, "n");
     } else c.set(x, baseY, "Z");
   }
-  return { grid: c.text(), base: baseY, left: Math.max(0, R - 8), shadow: { box: [Math.max(0, cx - R + 2), baseY - 6, cx + R - 2, baseY], height: Math.round(Hh * 0.7) } };
+  const left = Math.max(0, R - 8);
+  return { grid: c.text(), base: baseY, left, shadow: { box: [cx - R + 2 - left, 9, cx + R - 2 - left, 15], height: Math.round(Hh * 0.7) } };
 }
 
 /** Reed clumps: a dense body of green stems lit with gold, a few seed heads standing out of the top. */

@@ -182,6 +182,8 @@ interface End {
   /** Half the carriageway's width and the pavement's width (px, square to the street). */
   hw: number;
   pw: number;
+  /** A dirt lane's end (a field gate only): no asphalt. */
+  dirt: boolean;
   /** The end's cells and its zone (cells, end exclusive). */
   rx0: number;
   ry0: number;
@@ -342,6 +344,8 @@ export class StreetEnds {
       const g = props.find((p) => p.kind === "field_gate" && p.x >= rx0 - 1 && p.x <= rx1 && p.y >= ry0 - 1 && p.y <= ry1);
       if (g) gv = (g.x * 16 + 8 - ox) * ax + (g.y * 16 + 8 - oy) * ay;
     }
+    // A dirt lane comes to its gate as dirt (no road is found across it: its own width is used).
+    const dirt = kind === "field_gate" && this.h.mat(Math.floor(cx - dx * 8), Math.floor(cy - dy * 8)) === this.r.dirt;
     // The zone: the end's cells and one cell round them (two on diagonals, and across a field gate's hedge).
     const m = diag ? 2 : 1;
     const side = kind === "field_gate" ? 2 : m;
@@ -359,6 +363,7 @@ export class StreetEnds {
       oy,
       hw,
       pw,
+      dirt,
       rx0,
       ry0,
       rx1,
@@ -512,7 +517,7 @@ export class StreetEnds {
           if (u < -24) return;
           if (e.kind === "field_gate") {
             const t = this.gateTrack(e, u, v, X);
-            if (t === 1) set(k, R.road);
+            if (t === 1) set(k, e.dirt ? R.dirt : R.road);
             else if (t === 2) set(k, R.dirt);
             else if (u > -18 && (b === R.road || b === R.pavement)) set(k, R.grass);
             return;
@@ -763,7 +768,7 @@ export class StreetEnds {
         if (M === R.dirt) {
           const tt = Math.max(0, Math.min(1, (u + 14) / 10));
           const c = e.gv * tt;
-          if (u < fade + 5 && hash32(X >> 1, Y >> 1, 0xa5f) % 4 === 0) ch = "A";
+          if (!e.dirt && u < fade + 5 && hash32(X >> 1, Y >> 1, 0xa5f) % 4 === 0) ch = "A";
           else if (u < 0 && Math.abs(v - c) >= 4.5) ch = "e";
         }
         // The hedge across the end, with a gap where the gate stands.

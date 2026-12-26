@@ -27,6 +27,9 @@ pub struct PersonRefView {
     /// Fluent key: `role-councillor`, `role-mayor`, `role-private`,
     /// `role-candidate`, or an occupation's name key.
     pub role_key: String,
+    /// They are old enough to have gone grey ([`ELDER_AGE`]), which anyone
+    /// can see: how the client draws them.
+    pub elder: bool,
     /// `principal` | `named` | `ambient`.
     pub tier: String,
     /// What the player knows of them (passers-by: `unknown`).
@@ -335,6 +338,15 @@ fn occupation_key(engine: &Engine, occ: Option<&str>) -> String {
         .unwrap_or_default()
 }
 
+/// The age from which the client draws someone grey.
+pub const ELDER_AGE: u32 = 62;
+
+/// Whether someone born in `birth_year` has reached [`ELDER_AGE`].
+pub(crate) fn is_elder(engine: &Engine, birth_year: u32) -> bool {
+    let year = engine.state().calendar.date.calendar().year;
+    year.saturating_sub(birth_year) >= ELDER_AGE
+}
+
 /// Someone named in full, whatever the player knows of them: for what is
 /// aimed at the player (decisions, stories), which is never gated. The
 /// level still travels.
@@ -347,6 +359,7 @@ pub fn person_ref(engine: &Engine, id: CharacterId) -> Option<PersonRefView> {
         ambient_slot: None,
         name: p.full_name(),
         role_key: role,
+        elder: is_elder(engine, p.birth_year),
         tier: tier_key(characters::tier_of(&st.politics, engine.content(), id)).into(),
         level: Gate::of(engine).person(id).into(),
         rumoured: false,
@@ -816,6 +829,7 @@ pub fn people_at(engine: &Engine, loc: Location) -> Vec<PersonRefView> {
                 String::new()
             },
             role_key: occupation_key(engine, Some(&n.occupation)),
+            elder: is_elder(engine, n.birth_year),
             tier: "ambient".into(),
             level: level.into(),
             rumoured: false,

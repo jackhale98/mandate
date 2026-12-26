@@ -4,7 +4,7 @@ import { bobTags, fillPersonTag } from "../../hub/hubView";
 import { streetPeople } from "./streetPeople";
 
 const tr = englishTranslator();
-const person = (over: Partial<PersonRefView> = {}): PersonRefView => ({ id: 7, ambient_slot: null, name: "Dana Price", role_key: "role-councillor", tier: "principal", level: "known", rumoured: false, can_talk: true, has_news: false, ...over });
+const person = (over: Partial<PersonRefView> = {}): PersonRefView => ({ id: 7, ambient_slot: null, name: "Dana Price", role_key: "role-councillor", tier: "principal", level: "known", rumoured: false, can_talk: true, has_news: false, elder: false, ...over });
 
 describe("name tags' markers", () => {
   it("marks everyone to talk to, and those the engine says have something new, in words", () => {

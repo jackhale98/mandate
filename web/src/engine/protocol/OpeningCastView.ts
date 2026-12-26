@@ -15,4 +15,8 @@ id: number, name: string,
 /**
  * Their own role word (`role-councillor`, an occupation's name key).
  */
-role_key: string, };
+role_key: string, 
+/**
+ * Whether to draw them grey (`PersonRefView::elder`).
+ */
+elder: boolean, };

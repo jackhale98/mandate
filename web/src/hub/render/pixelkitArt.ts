@@ -156,6 +156,7 @@ function facadeSpec(spec: BuildingSpec): FacadeSpec {
   if (spec.headroom !== undefined) f.headroom = spec.headroom;
   if (spec.ends) f.ends = spec.ends;
   if (spec.left) f.left = facadeSpec(spec.left);
+  if (spec.style) f.style = spec.style;
   return f;
 }
 

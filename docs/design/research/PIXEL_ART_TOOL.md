@@ -1062,6 +1062,37 @@ This round draws every kind in the flat three-quarter style of rounds 1–5, on 
   - a stone gutter line at plaza edges;
   - a quay coping with mooring rings where a railing meets water.
 
+### Round 10: people, buildings and the town between them (2026-12-26, agent-drawn parts)
+
+Owner (2026-12-26): people "more distinct and charming"; "audit the building and town art and generation code"; "improve the art around the town as well". Pack version `mandate-p0.10`, layout version 3. No new dependency; the palette is 114 of 128 colours.
+
+**People** (`characterParts.ts`, `characters.ts`, `dress.ts`, `web/src/components/portrait/look.ts`)
+
+- *What the audit found:* the lightest skin read as chalk and the deepest as a silhouette; every face was the same two eyes; bodies were one box; 997 looks in all, the same in every run; clothes did not follow the job or grey hair the age; the same twelve passers-by in every town; the player looked like anyone.
+- *Skins* still span the Monk scale from light to deep, each as it looks in the street's warm daylight, so eyes and hair read against all six. Shades are fixed, warm colours.
+- *Heads:* brows, mouths, cheeks, 21 hair styles (ginger and white added), beards, hats, glasses.
+- *Dress codes:* a job's `role_key` picks what someone may wear (`dress.ts`): chain, office, scrubs, overalls, apron and so on. Dress never depends on faith, and no code names an office (`officeNames.test.ts`).
+- *Look number:* low 20 bits the person, 2 bits age, the rest the dress code. The engine sends `elder` (62 and over) with every person; nothing else about looks is the engine's.
+- *Budget:* the busiest frame has 21 colours (round 6: 17; the lint warns above 14). The warning stays on.
+
+**Buildings** (`buildings.ts`, `buildingParts.ts`)
+
+- Top-storey windows are back (the sign removed them all; now only those under it go). Signs carry a white pictogram on a dark board; the club, allotments, lookout, back room and works yard have their own.
+- Church and chapel (spire, lancets), station (canopy, clock gable), university (gatehouse), executive residence, regional assembly and parliament, park bandstand, club, lookout, allotments and market hall no longer share the generic civic block.
+- A district builds in its own way: `art.walls`, `art.roof` and `buildings.storeys` in `town_districts.jsonc` were checked but never read. They now pick an ordinary building's walls, roof and height (one in seven is of another time), so pit rows are brick, harbours painted, suburbs tiled.
+- An ordinary roof never hides the road, a crossing or a bridge behind it. A landmark's slim tower or dome may.
+
+**The town** (`props4.ts`, `web/src/hub/layoutV2/scatter.ts`)
+
+- 31 new kinds of dressing: parked cars and vans, a shelter, post box, phone box, bins, bicycles, notice board, café tables, washing, a cat, pigeons; swings, a slide and beds in parks; sheep, cows, hay, a scarecrow; beach huts, parasols, rowing boats, buoys, ducks; new trees, boats and a tiered fountain.
+- `scatterOf(plan)` is a pure function of the plan. It keeps off plots, roofs, doorsteps, street ends, stairs and every spot a fault or a law's mark may take. `placeScatter` lets the town's state clear it, never move or add to it. Nothing solid in it closes a way, whatever stands on the plots (`scatter.test.ts`). Routes on the paper map ignore it (`TownMap.dressed`).
+- Squares have one of four arrangements and one of four centrepieces, by seed.
+- Streets that meet now join (`openKerbs`), and a stretch of street keeps one level (`joinShortLevels`). Over 115 generated towns, kerbs that cut a road off went from 110 to 3, and patches of road on a level of their own from 1,090 to 39.
+- A dirt lane reaches its gate as dirt; the headframe's and spoil heaps' shadows lie under them.
+- Where a district's homes are all still to be built, a flood's marks and a condemned street's boards fall on the other buildings standing there (before, on nothing).
+
+**Left open:** 100 of 115 towns have a mine, a worldgen matter for the owner; biome and snow are still unused by the art.
+
 ### P1 — MVP for M6 (about 16 tasks)
 
 | Task | Output | Tasks |

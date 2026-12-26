@@ -19,7 +19,7 @@ import type { Translator } from "../i18n/fluent";
 import type { DraftView } from "../engine/protocol/DraftView";
 import type { OpeningView } from "../engine/protocol/OpeningView";
 import { Portrait } from "../components/portrait/Portrait";
-import { lookVariant } from "../components/portrait/look";
+import { lookOf } from "../components/portrait/look";
 import "./front.css";
 
 /**
@@ -125,7 +125,7 @@ function FrontPage({ o, index, count, onChoose, busy }: { o: OpeningView; index:
         <ul className={o.cast.length > 4 ? "paper-cast many" : "paper-cast"} aria-label={tr.t("ui-paper-cast")} data-testid="paper-cast">
           {o.cast.map((c) => (
             <li key={`${c.role}-${c.id}`} className="paper-person">
-              <Portrait variant={lookVariant(`c${c.id}`)} className="paper-face" />
+              <Portrait variant={lookOf(c)} className="paper-face" />
               <span className="paper-person-name">{c.name}</span>
               <span className="paper-person-role">{tr.t(c.role_key)}</span>
             </li>

@@ -69,6 +69,8 @@ pub struct PersonRowView {
     /// Fluent key of their role (`role-<word>`, `role-candidate`, a
     /// trade's name key, `role-private`).
     pub role_key: String,
+    /// Whether to draw them grey (`PersonRefView::elder`).
+    pub elder: bool,
     pub ward_number: Option<u32>,
     pub party: Option<u32>,
     /// What the player knows of them (for tests; never drawn).
@@ -231,6 +233,7 @@ pub fn people_view(engine: &Engine) -> Option<PeopleView> {
                 id: id.0,
                 name: p.full_name(),
                 role_key: crate::characters::label_role_key(engine, id),
+                elder: crate::characters::is_elder(engine, p.birth_year),
                 ward_number: politician
                     .and_then(|x| x.role.constituency())
                     .and_then(|w| st.world.constituencies.get(w.index()))

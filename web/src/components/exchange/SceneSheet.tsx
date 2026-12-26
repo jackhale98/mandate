@@ -27,6 +27,7 @@
 // a round opens and to the result when the scene ends.
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import type { ArcSceneView } from "../../engine/protocol/ArcSceneView";
+import type { PersonRefView } from "../../engine/protocol/PersonRefView";
 import type { SceneLeanView } from "../../engine/protocol/SceneLeanView";
 import type { SceneOptionView } from "../../engine/protocol/SceneOptionView";
 import type { SceneRoundView } from "../../engine/protocol/SceneRoundView";
@@ -37,7 +38,7 @@ import type { Translator } from "../../i18n/fluent";
 import { placeName } from "../../places/labels";
 import { useGame } from "../../state/gameStore";
 import { Portrait } from "../portrait/Portrait";
-import { lookVariant } from "../portrait/look";
+import { lookOf } from "../portrait/look";
 import { WhyButton } from "../why/WhyButton";
 import { arrows, chipName, groupName, landsText, leanText, optionDetail, pointsText, resultChange, say, shortNote } from "./sceneText";
 import { usePlain, useScene, type Said } from "./sceneStore";
@@ -68,18 +69,21 @@ function otherName(tr: Translator, v: ArcSceneView): string {
  * Who puts the prompt on the table, as the engine names them (`prompt.by`, `prompt.speaker`): the chair in the
  * chair's round, the other side otherwise; nobody of the cast when someone in the crowd asks (their words name them).
  */
-function askerOf(tr: Translator, v: ArcSceneView): { name: string; id: number | null } | null {
+function askerOf(tr: Translator, v: ArcSceneView): { name: string; id: number | null; who: PersonRefView } | null {
   const p = v.prompt;
   if (p?.by === "crowd") return null;
   const who = p?.speaker ?? v.other;
   if (!who) return null;
-  return { name: who.name || tr.t(who.role_key), id: who.id ?? null };
+  return { name: who.name || tr.t(who.role_key), id: who.id ?? null, who };
 }
 
 /** The prompt as a line said: "Name: words", or the words alone when they name their speaker. */
 export function promptLine(tr: Translator, asker: { name: string } | null, prompt: string): string {
   return asker?.name ? tr.t("ui-dlg-says", { name: asker.name, line: prompt }) : prompt;
 }
+
+/** The face shown when no one in particular speaks. */
+const NOBODY = 100;
 
 const MARKS = ["◀◀", "◀", "◆", "▶", "▶▶"];
 
@@ -682,7 +686,7 @@ function Scene({ v }: { v: ArcSceneView }) {
   const shownText = !reacting && v.phase === "under_way" ? prompt.slice(0, typed) : bubble;
   // Who is shown speaking: the asker while a prompt is up, the other side when they answer back.
   const asking = !reacting && v.phase === "under_way" && v.prompt !== null;
-  const face = asking ? (asker?.id ?? null) : (v.other?.id ?? null);
+  const face = asking ? (asker?.who ?? null) : v.other;
   const plate = asking ? askerName || title : other || title;
   return (
     <div className="scn-layer dlg-layer dlg-portrait" {...common}>
@@ -697,12 +701,12 @@ function Scene({ v }: { v: ArcSceneView }) {
         {v.layout === "crowd" && v.room.length > 0 && (
           <div className="scn-room-faces" data-testid="scene-room-faces">
             {v.room.map((p) => (
-              <Portrait key={p.id ?? p.name} variant={p.id != null ? lookVariant(`c${p.id}`) : 100} className="scn-room-face" />
+              <Portrait key={p.id ?? p.name} variant={lookOf(p)} className="scn-room-face" />
             ))}
           </div>
         )}
         <div className="scn-stage-row">
-          <Portrait variant={face != null ? lookVariant(`c${face}`) : 100} className="dlg-face scn-face" />
+          <Portrait variant={face ? lookOf(face) : NOBODY} className="dlg-face scn-face" />
           <div className="scn-bubbles">
             {shownText && (
               <div className="dlg-bubble dlg-bubble-person dlg-bubble-side scn-bubble" data-testid="scene-bubble">

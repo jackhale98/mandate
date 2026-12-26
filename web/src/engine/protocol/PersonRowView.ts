@@ -15,7 +15,11 @@ export type PersonRowView = { id: number, name: string,
  * Fluent key of their role (`role-<word>`, `role-candidate`, a
  * trade's name key, `role-private`).
  */
-role_key: string, ward_number: number | null, party: number | null, 
+role_key: string, 
+/**
+ * Whether to draw them grey (`PersonRefView::elder`).
+ */
+elder: boolean, ward_number: number | null, party: number | null, 
 /**
  * What the player knows of them (for tests; never drawn).
  */

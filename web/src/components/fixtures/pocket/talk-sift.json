@@ -29,6 +29,7 @@
   "person": {
     "ambient_slot": null,
     "can_talk": true,
+    "elder": false,
     "has_news": true,
     "id": 94,
     "level": "detailed",

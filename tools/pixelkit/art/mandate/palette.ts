@@ -50,30 +50,36 @@ const WORLD: RampSpec[] = [
   { name: "party_green", anchor: "#1baf7a", darker: 1, lighter: 1, dL: 0.1, shift: 8, line: LINES.green },
 ];
 
-/** Monk Skin Tone anchors (MST 1, 4, 5, 6, 8, 10): the full range, light to dark. */
-export const SKIN_ANCHORS = ["#f6ede4", "#eadaba", "#d7bd96", "#a07e56", "#604134", "#292420"] as const;
+/**
+ * Skins, light to deep, spanning the Monk Skin Tone scale. Round 10 (owner,
+ * 2026-12-26: people "more distinct and charming"): each is the scale's tone
+ * as it looks lit by the street's warm daylight. Laid on flat, the scale's own
+ * swatches lost the face at both ends: MST 1 read as chalk, and MST 10 as a
+ * silhouette, the same near-black as its own eyes and hair.
+ */
+export const SKIN_ANCHORS = ["#f8dcc8", "#edc49b", "#d6a272", "#ab744b", "#7e4f37", "#5f3928"] as const;
 
+/** Each skin's one shade: warm, and never so saturated that it reads as a colour of its own. The four deeper ones are
+    colours the palette already has (blonde's shade, wood, wood's shade, the warm line). */
+const SKIN_SHADES = ["#e6b69c", "#d29a70", "#b48351", "#7d5537", "#5f3928", "#3e2722"] as const;
 const SKIN: RampSpec[] = SKIN_ANCHORS.map((anchor, i) => ({
   name: `skin${i + 1}`,
   anchor,
   // Flat people (round 2): one base and one shadow per skin, no highlight step.
+  fixed: [SKIN_SHADES[i] as string, anchor],
   darker: 1,
   lighter: 0,
-  // Light skin needs a deeper shade to keep a visible shadow.
-  dL: i < 2 ? 0.11 : i < 4 ? 0.09 : 0.06,
-  shift: 10,
-  coolHue: 25,
-  warmHue: 70,
-  chromaDark: i < 2 ? 1.9 : 1.15,
-  chromaLight: 0.9,
   line: i < 4 ? LINES.skin : LINES.warm,
 }));
 
-/** Hair: black, dark brown, brown, auburn, blonde, grey. */
-export const HAIR_NAMES = ["black", "dark_brown", "brown", "auburn", "blonde", "grey"] as const;
-const HAIR: RampSpec[] = (["#2a2322", "#4b3427", "#73502f", "#94472a", "#cfa65f", "#a9a7a6"] as const).map((anchor, i) => ({
+/** Hair: black, dark brown, brown, auburn, blonde, grey, ginger, white. */
+export const HAIR_NAMES = ["black", "dark_brown", "brown", "auburn", "blonde", "grey", "ginger", "white"] as const;
+/** Ginger adds one colour between brick and terracotta; white hair is a cool white, so it parts from the palest skins. */
+const HAIR_FIXED: Readonly<Record<number, readonly string[]>> = { 6: ["#94472a", "#cc6a35", "#c58359"], 7: ["#b4bcc6", "#e4e8ea", "#ece5d6"] };
+const HAIR: RampSpec[] = (["#2a2322", "#4b3427", "#73502f", "#94472a", "#cfa65f", "#a9a7a6", "#cc6a35", "#e4e8ea"] as const).map((anchor, i) => ({
   name: `hair_${HAIR_NAMES[i]}`,
   anchor,
+  ...(HAIR_FIXED[i] ? { fixed: HAIR_FIXED[i] } : {}),
   darker: 1,
   lighter: 1,
   dL: i === 0 ? [0.04, 0.12] : 0.1,
@@ -103,6 +109,9 @@ const CLOTH: RampSpec[] = CLOTH_NAMES.map((n) => ({ name: `cloth_${n}`, anchor: 
 /** The soft outline colours as one-colour ramps (so the outline lint knows them as lines). */
 const SOFT: RampSpec[] = Object.entries(SOFT_LINES).map(([k, hex]) => ({ name: `line_${k}`, anchor: hex, fixed: [hex], darker: 0, lighter: 0, line: false }));
 
+/** Warm cheeks on light skins (round 10); the deeper skins take the warm reds the palette has. */
+const FACE: RampSpec[] = [{ name: "blush", anchor: "#f0aa94", fixed: ["#f0aa94"], darker: 0, lighter: 0, line: LINES.skin }];
+
 /**
  * Round 4 (D11, palette headroom for town layout v2): ramps whose steps nearly
  * duplicate colours already in the palette reuse them instead of adding their
@@ -126,7 +135,8 @@ export const RAMP_MERGES: Readonly<Record<string, number>> = {
 };
 
 export const PALETTE_SPEC: PaletteSpec = {
-  ramps: [...WORLD, ...SKIN, ...HAIR, ...CLOTH, ...SOFT].map((r) => (RAMP_MERGES[r.name] !== undefined ? { ...r, merge: RAMP_MERGES[r.name] as number } : r)),
+  // Skins after hair and cloth: a colour they share keeps the hair's or the cloth's own outline.
+  ramps: [...WORLD, ...HAIR, ...CLOTH, ...SKIN, ...SOFT, ...FACE].map((r) => (RAMP_MERGES[r.name] !== undefined ? { ...r, merge: RAMP_MERGES[r.name] as number } : r)),
   merge: 0.012,
   lineMerge: 0.05,
 };

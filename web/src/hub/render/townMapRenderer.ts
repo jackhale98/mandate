@@ -842,6 +842,14 @@ function prop(p: Pen, pr: TownProp, seed: number) {
       disc(ctx, MAP.waterLight, cx, cy, px * 0.5);
       disc(ctx, MAP.chalk, cx, cy, px * 0.15);
       break;
+    case "statue":
+    case "square_clock":
+      disc(ctx, MAP.stoneDark, cx, cy, px * 0.6);
+      disc(ctx, MAP.chalk, cx, cy, px * 0.35);
+      break;
+    case "square_tree":
+      tree(p, cx, cy, px * 0.8, mix(seed, pr.x, pr.y));
+      break;
     case "boat":
       poly(ctx, MAP.wood, [[cx - px * 0.6, cy - px * 0.15], [cx + px * 0.6, cy - px * 0.15], [cx + px * 0.4, cy + px * 0.25], [cx - px * 0.4, cy + px * 0.25]]);
       rect(ctx, MAP.chalk, cx - 1, cy - px * 0.6, 1, px * 0.45);

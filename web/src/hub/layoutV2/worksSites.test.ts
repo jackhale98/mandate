@@ -14,7 +14,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { townSeed, Terrain } from "../townLayout";
+import { townSeed, Terrain, type TownMap } from "../townLayout";
 import { lookFor } from "../render/worksArt";
 import { checkTownV2 } from "./check";
 import { spotCells, type DressLawMark } from "./dressing";
@@ -45,6 +45,9 @@ const wet = (plan: { water: Uint8Array; terrain: Uint8Array }, c: number) => {
   const k = plan.water[c] as number;
   return k === WaterKind.River || k === WaterKind.Sea || k === WaterKind.Lake || plan.terrain[c] === Terrain.Water;
 };
+
+/** What the ground itself blocks: a town's walking without its dressing, which gives way to works (a car parked where a wall goes up). */
+const ground = (map: TownMap) => map.solid.map((s, i) => (map.dressed?.[i] ? 0 : s));
 
 let banks = 0;
 let fallbacks = 0;
@@ -90,7 +93,8 @@ describe.each(SEEDS)("works sites: seed %s", (seed) => {
           }
           // No cue for it: the kit draws it.
           expect(map.props.some((p) => p.law === d.id)).toBe(false);
-          expect(map.solid).toEqual(plain.solid);
+          expect(ground(map)).toEqual(ground(plain));
+          expect(map.solid.some((s, i) => s && !plain.solid[i]), `${d.name}: works block a way`).toBe(false);
           const key = JSON.stringify(w.site);
           if (site === null) site = key;
           else expect(key, `${d.name}: the site moved at ${stage}`).toBe(site);
@@ -133,7 +137,8 @@ describe.each(SEEDS)("works sites: seed %s", (seed) => {
             }
           for (const p of w.site.pieces ?? []) expect(p.x === b.x || p.y === b.y || p.x === b.x + b.w - 1 || p.y === b.y + b.h - 1).toBe(true);
           expect(map.props.some((p) => p.law === d.id)).toBe(false);
-          expect(map.solid).toEqual(plain.solid);
+          expect(ground(map)).toEqual(ground(plain));
+          expect(map.solid.some((s, i) => s && !plain.solid[i]), `${d.name}: works block a way`).toBe(false);
           const key = JSON.stringify(w.site);
           if (basinSite === null) basinSite = key;
           else expect(key).toBe(basinSite);

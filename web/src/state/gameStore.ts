@@ -63,6 +63,7 @@ import { useWhy } from "../components/why/whyStore";
 import { useImpactSheet } from "../components/impact/impactSheetStore";
 import { useProposal } from "../components/proposal/proposalStore";
 import { clearAnnouncer } from "../components/Announcer";
+import { setLookRun } from "../components/portrait/look";
 
 export type { MapScope, NotebookTab, PocketSide, PocketTab } from "./devicePrefs";
 
@@ -1774,4 +1775,10 @@ export const useGame = create<GameState>((set, get) => {
 // Every error the app shows is kept for "Report a problem" (the last few).
 useGame.subscribe((s, prev) => {
   if (s.error && s.error !== prev.error) recordError(s.error);
+});
+
+// People look like themselves for the whole run, from the draft's paper on, and like others in the next one.
+useGame.subscribe((s) => {
+  const seed = s.overview?.seed ?? s.draftSeed;
+  if (seed) setLookRun(seed);
 });

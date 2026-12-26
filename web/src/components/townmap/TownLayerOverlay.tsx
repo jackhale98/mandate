@@ -19,7 +19,7 @@ import type { Translator } from "../../i18n/fluent";
 import { personName } from "../Knowing";
 import { roleText } from "../CharacterSheet";
 import { Portrait } from "../portrait/Portrait";
-import { lookVariant, personKey } from "../portrait/look";
+import { lookOf } from "../portrait/look";
 import {
   UNKNOWN_RGB,
   areaAnchor,
@@ -80,10 +80,9 @@ export function markerName(tr: Translator, m: TownMarkerView): string {
 }
 
 function Face({ m, parties, small = false }: { m: TownMarkerView; parties: TownMapLayersView["parties"]; small?: boolean }) {
-  const key = personKey(m.person);
   return (
     <span className={small ? "tml-face tml-face-sm" : "tml-face"} style={{ "--ring": partyCss(parties, m.party) } as CSSProperties}>
-      <Portrait variant={key ? lookVariant(key) : 0} player={m.is_player} className="tml-portrait" />
+      <Portrait variant={lookOf(m.person)} player={m.is_player} className="tml-portrait" />
     </span>
   );
 }

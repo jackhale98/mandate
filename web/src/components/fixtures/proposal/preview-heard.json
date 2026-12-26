@@ -151,6 +151,7 @@
           "person": {
             "ambient_slot": null,
             "can_talk": false,
+            "elder": false,
             "has_news": true,
             "id": 1301,
             "level": "unknown",
@@ -166,6 +167,7 @@
           "person": {
             "ambient_slot": null,
             "can_talk": false,
+            "elder": false,
             "has_news": false,
             "id": 1303,
             "level": "unknown",

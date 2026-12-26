@@ -17,7 +17,7 @@ import { useGame } from "../../state/gameStore";
 import { personName } from "../Knowing";
 import { TalkButton } from "../talk/TalkButton";
 import { Portrait } from "../portrait/Portrait";
-import { lookVariant } from "../portrait/look";
+import { lookOf, type Seen } from "../portrait/look";
 import { districtLabel } from "../posts";
 import { capital } from "../DecisionSheet";
 import { Fold, Row, RowList, Section, ShowMore, stanceMark, useShowMore } from "./rows";
@@ -30,10 +30,10 @@ export function seenText(tr: Translator, s: SeenView): string {
 }
 
 /** A person's face, small (decorative: the row names them in words). */
-export function Face({ id }: { id: number }) {
+export function Face({ p }: { p: Seen }) {
   return (
     <span className="rw-face">
-      <Portrait variant={lookVariant(`c${id}`)} className="rw-portrait" />
+      <Portrait variant={lookOf(p)} className="rw-portrait" />
     </span>
   );
 }
@@ -196,7 +196,7 @@ export function PersonRow({ p, item, open, onToggle, isNew }: { p: PersonRowView
   );
   return (
     <Row
-      mark={<Face id={p.id} />}
+      mark={<Face p={p} />}
       title={
         <>
           {name}

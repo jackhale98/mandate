@@ -135,6 +135,9 @@ export const cellPoint = (map: TownMap, cell: number): Point => ({ x: (cell % ma
 // Routes: street-preferring shortest paths (4 directions, and 45° along
 // layout v2's diagonal streets; few turns), drawn as orthogonal and 45° legs
 
+/** Whether the ground itself blocks a cell: a parked car or a post box is no bend in the road. */
+const shut = (map: TownMap, c: number): boolean => map.solid[c] === 1 && map.dressed?.[c] !== 1;
+
 /** Cost of entering a cell, ×10 (0: impassable). Streets are cheapest, so routes follow them. */
 function stepCost(t: number): number {
   switch (t) {
@@ -198,7 +201,7 @@ export function routeTree(map: TownMap, source: number): RouteTree {
   const H = map.height;
   const n = W * H;
   const cost = new Uint16Array(n);
-  for (let i = 0; i < n; i++) cost[i] = map.solid[i] ? 0 : stepCost(map.terrain[i] as number);
+  for (let i = 0; i < n; i++) cost[i] = shut(map, i) ? 0 : stepCost(map.terrain[i] as number);
   // Doors are part of the building; their doorstep (the front) is walkable already.
   const dist = new Float64Array(n).fill(Infinity);
   const dirIn = new Int8Array(n).fill(-1);
@@ -290,7 +293,7 @@ function legCells(map: TownMap, a: Point, b: Point): number[] {
  * turns. The ends stay where they are.
  */
 function dejogRoute(map: TownMap, pts: Point[]): Point[] {
-  const cost = (c: number) => (map.solid[c] ? 0 : stepCost(map.terrain[c] as number));
+  const cost = (c: number) => (shut(map, c) ? 0 : stepCost(map.terrain[c] as number));
   const roughest = (cells: number[]) => cells.reduce((m, c) => Math.max(m, cost(c)), 0);
   const fits = (legs: [Point, Point][], limit: number) =>
     legs.every(([a, b]) => gridLeg(a, b) && legCells(map, a, b).every((c) => {
@@ -416,11 +419,11 @@ export function hubCell(map: TownMap): number {
   const sq = map.square;
   if (sq) {
     const c = (sq.y + Math.floor(sq.h / 2)) * map.width + sq.x + Math.floor(sq.w / 2);
-    if (!map.solid[c] && stepCost(map.terrain[c] as number) > 0) return c;
+    if (!shut(map, c) && stepCost(map.terrain[c] as number) > 0) return c;
     // A fountain in the middle: the nearest open plaza cell along the square's bottom row.
     for (let x = sq.x; x < sq.x + sq.w; x++) {
       const e = (sq.y + sq.h - 1) * map.width + x;
-      if (!map.solid[e] && stepCost(map.terrain[e] as number) > 0) return e;
+      if (!shut(map, e) && stepCost(map.terrain[e] as number) > 0) return e;
     }
   }
   const core = map.districts.find((d) => d.kind === "core") ?? map.districts[0];

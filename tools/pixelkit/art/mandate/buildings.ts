@@ -44,6 +44,7 @@ import {
   COLUMN,
   CORNER_DOOR,
   CUPOLA,
+  LANCET,
   DOME,
   DOORS,
   DORMER,
@@ -93,6 +94,14 @@ export interface FacadeSpec {
   ends?: { left: EndKind; right: EndKind };
   /** The building touching this one on the left in the same row (its design is avoided). */
   left?: FacadeSpec | null;
+  /** How its district builds (round 10; `town_districts.jsonc` `art.walls`, `art.roof`, `buildings.storeys`): an ordinary building's walls, roof and height. */
+  style?: FacadeStyle;
+}
+
+export interface FacadeStyle {
+  walls: readonly string[];
+  roof: string;
+  storeys: readonly [number, number];
 }
 
 export type LightUse = "home" | "office" | "shop" | "civic" | "industrial";
@@ -166,7 +175,15 @@ export function familyOf(kind: string, landmark: boolean): Family {
     case "port":
     case "barn":
     case "farm":
+    case "works_yard":
       return "industrial";
+    case "university":
+    case "station":
+    case "park":
+    case "club":
+    case "allotments":
+    case "lookout":
+      return "institution";
     default:
       return landmark ? "civic" : "institution";
   }
@@ -219,6 +236,18 @@ const HOOD_WALLS: Record<string, Weighted> = {
   rural: [["render", 3], ["stone", 2], ["brick", 1], ["timber", 1]],
 };
 
+/** What a district's wall names build with, the usual one first. */
+const STYLE_WALLS: Readonly<Record<string, readonly string[]>> = {
+  "wall.brick": ["brick", "brick", "brickDark", "brickPale"],
+  "wall.stone": ["stoneGrey", "stone", "stoneGrey"],
+  "wall.render": ["render", "render", "butter", "peach"],
+  "wall.painted_timber": ["sky", "mint", "butter", "peach"],
+  "wall.timber": ["timber", "timber", "render"],
+  "wall.sheet": ["cladding"],
+};
+/** A district's roofs: slate, or clay tiles (concrete tile and thatch are drawn as tiles, shingle as slate). A sheet or saw-tooth roof is the works' own (`chooseDesign`). */
+const STYLE_ROOFS: Readonly<Record<string, Design["roofMat"]>> = { "roof.slate": "slates", "roof.shingle": "slates", "roof.terracotta": "tiles", "roof.pantile": "tiles", "roof.concrete_tile": "tiles", "roof.thatch": "tiles" };
+
 /** Pitched-roof material: slate in the older centre and by the water, clay tiles in the newer suburbs. */
 const HOOD_ROOFS: Record<string, Weighted> = {
   core: [["slates", 4], ["tiles", 1]],
@@ -259,6 +288,14 @@ const SIGN_RAMP: Record<string, string> = {
   university: "party_blue",
   park: "party_green",
   port: "party_blue",
+  club: "party_green",
+  allotments: "party_green",
+  lookout: "cloth_navy",
+  back_room: "cloth_plum",
+  works_yard: "lamp",
+  hotel: "cloth_navy",
+  community_centre: "cloth_teal",
+  business_association: "cloth_navy",
 };
 const PARTIES = ["party_blue", "flag", "party_green"] as const;
 
@@ -275,7 +312,7 @@ function stepOf(p: Palette, name: string, k: number): number {
 // Designs
 
 type RoofKind = "gable" | "front" | "hip" | "mansard" | "flat" | "saw" | "lean" | "canopy";
-type GroundKind = "house" | "classic" | "glazed" | "board" | "civic" | "industrial" | "market" | "diner" | "office";
+type GroundKind = "house" | "classic" | "glazed" | "board" | "civic" | "industrial" | "market" | "diner" | "office" | "chapel" | "pavilion" | "platform";
 type Rhythm = "bay" | "pair" | "wide" | "tall" | "strip";
 type Fore = "none" | "steps" | "garden" | "railings" | "paved";
 type UpperWindow = "sash" | "arched" | "tall" | "wide";
@@ -298,7 +335,7 @@ export interface Design {
   family: Family;
   kind: string;
   wall: WallMat;
-  roofMat: "tiles" | "slates";
+  roofMat: "tiles" | "slates" | "copper";
   flatMat: "gravel" | "tar";
   masses: Mass[];
   ground: GroundKind;
@@ -364,7 +401,15 @@ function chooseDesign(s: FacadeSpec, salt: number): Design {
   let wallId = pickW(seed, "wall", HOOD_WALLS[hood] as Weighted);
   if (family === "civic") wallId = pick1(seed, "wall", ["stone", "stone", "stoneGrey"]);
   else if (family === "industrial") wallId = s.kind === "barn" || s.kind === "shed" ? pick1(seed, "wall", ["timber", "cladding", "cladding"]) : pickW(seed, "wall", HOOD_WALLS.industrial as Weighted);
-  const roofMat = pickW(seed, "roof", HOOD_ROOFS[hood] as Weighted) as Design["roofMat"];
+  let roofMat = pickW(seed, "roof", HOOD_ROOFS[hood] as Weighted) as Design["roofMat"];
+  const style = family === "civic" || family === "institution" ? undefined : s.style;
+  if (style) {
+    // The district's own materials, the first it lists twice as often; one building in seven is of another time.
+    const names = style.walls.length > 1 ? [style.walls[0] as string, ...style.walls] : style.walls;
+    const from = names.flatMap((n) => STYLE_WALLS[n] ?? []);
+    if (from.length && family !== "industrial" && !chance(seed, "odd", 0.14)) wallId = pick1(seed, "swall", from);
+    if (STYLE_ROOFS[style.roof] && !chance(seed, "oddroof", 0.14)) roofMat = STYLE_ROOFS[style.roof] as Design["roofMat"];
+  }
   const flatMat: Design["flatMat"] = family === "industrial" || chance(seed, "tar", 0.35) ? "tar" : "gravel";
 
   const roofTable = family === "house" ? ROOFS.house : family === "shop" ? ROOFS.shop : ROOFS.institution;
@@ -372,6 +417,7 @@ function chooseDesign(s: FacadeSpec, salt: number): Design {
   if (roof === "front" && W > 64) roof = "gable";
   const storeyTable = family === "house" ? STOREYS.house : family === "shop" ? STOREYS.shop : STOREYS.institution;
   let storeys = Number(pickW(seed, "storeys", (storeyTable as Record<string, Weighted>)[hood] ?? [["2", 1]]));
+  if (style) storeys = Math.max(style.storeys[0], Math.min(style.storeys[1], storeys));
   if (s.kind === "home") storeys = 2;
 
   let ground: GroundKind = "house";
@@ -496,6 +542,65 @@ function applyLandmark(d: Design, s: FacadeSpec, seed: number) {
       d.ground = "civic";
       break;
     }
+    case "church":
+    case "chapel":
+      // A stone nave with its gable to the street, and a tower with a spire at one side (`drawSpire`).
+      one({ storeys: 2, roof: "front", inset: 4 });
+      d.wall = WALLS[pick1(seed, "chwall", s.kind === "chapel" ? ["stoneGrey", "render", "brick"] : ["stoneGrey", "stoneGrey", "stone"])] as WallMat;
+      d.roofMat = "slates";
+      d.ground = "chapel";
+      d.fore = "steps";
+      d.string = false;
+      d.chimneys = false;
+      d.boxes = false;
+      d.drain = false;
+      break;
+    case "station":
+      // A long low house of brick under one hipped roof, with a glazed canopy along its front and the clock over the way in.
+      one({ storeys: 1, roof: "hip" });
+      d.wall = WALLS[pick1(seed, "stwall", ["brick", "brickPale", "render"])] as WallMat;
+      d.ground = "platform";
+      d.fore = "none";
+      d.chimneys = true;
+      break;
+    case "park":
+      // A bandstand: open under a copper roof.
+      one({ storeys: 1, roof: "hip", inset: 4 });
+      d.wall = WALLS.render as WallMat;
+      d.roofMat = "copper";
+      d.ground = "pavilion";
+      d.fore = "steps";
+      d.chimneys = false;
+      d.dormers = false;
+      break;
+    case "club":
+      // A clubhouse with a veranda.
+      one({ storeys: 1, roof: "hip", inset: 8 });
+      d.wall = WALLS[pick1(seed, "clwall", ["render", "mint", "butter"])] as WallMat;
+      d.roofMat = "tiles";
+      d.ground = "pavilion";
+      d.fore = "garden";
+      d.chimneys = false;
+      break;
+    case "lookout":
+      one({ storeys: 1, roof: "hip", inset: 4 });
+      d.wall = WALLS.timber as WallMat;
+      d.roofMat = "slates";
+      d.ground = "pavilion";
+      d.fore = "steps";
+      d.chimneys = false;
+      break;
+    case "allotments":
+      // A shed at one side and the beds beside it (`drawBeds`).
+      d.masses = [{ x0: 0, x1: Math.min(W, 32), storeys: 1, roof: "lean", inset: 6, corner: null, turret: false, wing: false }];
+      if (doorBay >= 2) d.masses = [{ x0: W - 32, x1: W, storeys: 1, roof: "lean", inset: 6, corner: null, turret: false, wing: false }];
+      d.wall = WALLS.timber as WallMat;
+      d.ground = "house";
+      d.fore = "garden";
+      d.bayWindow = false;
+      d.chimneys = false;
+      d.drain = false;
+      break;
     case "news_office":
       d.wall = WALLS[pick1(seed, "nwall", ["brick", "brickDark", "stoneGrey"])] as WallMat;
       d.ground = "glazed";
@@ -611,7 +716,7 @@ export const COPY_SIMILARITY = 0.75;
 const designCache = new Map<number, Design>();
 function specKey(s: FacadeSpec): number {
   const e = s.ends ? `${s.ends.left}/${s.ends.right}` : "-";
-  return hash32(s.kind, s.hood, s.w, s.h, s.doorX, s.storeys, s.visualSeed, s.named ? 1 : 0, s.home ? 1 : 0, s.landmark ? 1 : 0, s.headroom ?? 0, e, s.left ? specKey(s.left) : 0);
+  return hash32(s.kind, s.hood, s.w, s.h, s.doorX, s.storeys, s.visualSeed, s.named ? 1 : 0, s.home ? 1 : 0, s.landmark ? 1 : 0, s.headroom ?? 0, e, s.left ? specKey(s.left) : 0, s.style ? `${s.style.walls.join()}/${s.style.roof}/${s.style.storeys.join()}` : "");
 }
 
 /** The design for a spec: picked from its seed, re-rolled (deterministically) while it would copy its left neighbour. */
@@ -653,7 +758,7 @@ function materials(s: FacadeSpec, d: Design, p: Palette): Uint8Array {
   t[BSLOT.trim] = stepOf(p, trimRamp, trimRamp === "stone" ? 1 : 0);
   t[BSLOT.trimS] = stepOf(p, trimRamp, trimRamp === "stone" ? 0 : -1);
   t[BSLOT.trimL] = stepOf(p, trimRamp, trimRamp === "stone" ? 1 : 0);
-  const roofRamp = d.roofMat === "tiles" ? "terracotta" : "slate";
+  const roofRamp = d.roofMat === "tiles" ? "terracotta" : d.roofMat === "copper" ? "cloth_teal" : "slate";
   t[BSLOT.roof] = stepOf(p, roofRamp, 0);
   t[BSLOT.roofS] = stepOf(p, roofRamp, -1);
   t[BSLOT.roofD] = stepOf(p, roofRamp, -2);
@@ -697,7 +802,8 @@ function materials(s: FacadeSpec, d: Design, p: Palette): Uint8Array {
   const signRamp = s.home ? "lamp" : d.kind === "party_office" ? party : (SIGN_RAMP[s.kind] ?? (d.family === "civic" ? "lamp" : "chalk"));
   t[BSLOT.sign] = stepOf(p, signRamp, 0);
   t[BSLOT.signS] = stepOf(p, signRamp, -1);
-  t[BSLOT.picto] = stepOf(p, "ink", -2);
+  // The symbol: white on a dark or strong board, dark on a pale one.
+  t[BSLOT.picto] = signRamp === "lamp" || signRamp === "chalk" ? stepOf(p, "ink", -2) : stepOf(p, "chalk", 0);
   for (const [slots, r] of [
     [[BSLOT.cap, BSLOT.capS, BSLOT.capD, BSLOT.capL], "slate"],
     [[BSLOT.dome, BSLOT.domeS, BSLOT.domeD, BSLOT.domeL], "cloth_teal"],
@@ -774,6 +880,7 @@ function parse() {
     bin: B(BIN),
     shed: B(SHED),
     clock: B(CLOCK),
+    lancet: B(LANCET),
     cupola: B(CUPOLA),
     hanging: B(HANGING_SIGN),
     board: B(SIGN_BOARD),
@@ -790,6 +897,7 @@ export function kitPartList(): { name: string; img: Indexed }[] {
   for (const [n, v] of Object.entries(k.windows)) out.push({ name: `window ${n}`, img: v });
   for (const [n, v] of Object.entries(k.doors)) out.push({ name: `door ${n}`, img: v });
   out.push({ name: "door planks", img: k.plankDoor }, { name: "door corner", img: k.cornerDoor });
+  out.push({ name: "lancet", img: k.lancet });
   out.push({ name: "shopfront", img: k.shopfront }, { name: "fascia", img: k.fascia }, { name: "awning", img: k.awning }, { name: "planks", img: k.planks }, { name: "strip", img: k.strip }, { name: "bay window", img: k.bay }, { name: "dormer", img: k.dormer });
   out.push({ name: "column capital", img: k.column.capital }, { name: "column base", img: k.column.base }, { name: "pediment", img: k.pediment });
   out.push({ name: "turret", img: k.turret }, { name: "dome", img: k.dome }, { name: "cupola", img: k.cupola }, { name: "clock", img: k.clock });
@@ -953,6 +1061,8 @@ const STACK_MAP = (() => {
 })();
 
 /** Build one building: masses, roofs, facades, openings, shadows and the receiver map. */
+const hasDoorIn = (g: Geo, doorCx: number) => doorCx >= g.m.x0 && doorCx < g.m.x1;
+
 export function buildFacade(s: FacadeSpec, p: Palette): Facade {
   const d = designOf(s);
   const k = kitParts();
@@ -978,13 +1088,13 @@ export function buildFacade(s: FacadeSpec, p: Palette): Facade {
   const shadows: ShadowCaster[] = [];
   const geos = d.masses.map((m) => geometry(m, m.storeys, IH, FD));
   const upperUse: LightUse = d.family === "shop" ? (s.kind === "shop" || s.kind === "diner" ? "home" : "office") : use;
-  let signDone = false;
 
   // ---- ground inside the lot: yards behind low masses, forecourts in front
   geos.forEach((g, gi) => {
     const { m } = g;
     const w = m.x1 - m.x0;
-    if (g.roofTop > ay + 1) {
+    // A yard needs room for its wall: a strip less than that is left to the ground behind, and in the fields there is no yard to pave.
+    if (g.roofTop >= ay + 6 && s.hood !== "rural") {
       const yh = g.roofTop - ay;
       c.tex(k.tex.paving, m.x0, ay, w, yh, m.x0, 0);
       // The yard's back wall, and its shadow.
@@ -1035,11 +1145,11 @@ export function buildFacade(s: FacadeSpec, p: Palette): Facade {
     const doorB = hasDoor ? bays.findIndex((b) => doorCx >= b.x && doorCx < b.x + b.w) : -1;
     // Upper floors.
     g.floors.forEach((ft, fi) => {
-      if (ft < g.wallTop + g.parapet + 2) return;
+      if (ft < g.wallTop + g.parapet || d.ground === "chapel") return;
       const top = fi === g.floors.length - 1;
       const first = fi === 0;
       bays.forEach((b, bi) => {
-        const signHere = !signDone && (s.named || s.home) && first && bi === doorB && d.kind !== "diner" && d.kind !== "news_office";
+        const signHere = (s.named || s.home) && first && bi === doorB && d.kind !== "diner" && d.kind !== "news_office";
         if (signHere) return;
         const cx = b.x + Math.floor(b.w / 2);
         let kind: string = d.upper;
@@ -1066,10 +1176,20 @@ export function buildFacade(s: FacadeSpec, p: Palette): Facade {
 
   // ---- roof pieces: turrets, landmark towers, clutter, chimneys, dormers
   geos.forEach((g, gi) => drawRoofPieces(c, d, s, g, k, seed + gi * 31, windows, shadows));
-  if (d.family === "civic") drawCivic(c, d, s, geos, k, shadows);
+  const front = geos.find((g) => hasDoorIn(g, doorCx)) ?? (geos[0] as Geo);
+  if (s.kind === "church" || s.kind === "chapel") drawSpire(c, front, k, d.wall, doorCx, windows, shadows, s.kind === "chapel" || W < 56);
+  else if (s.kind === "university") drawGatehouse(c, front, k, d.wall, doorCx, windows, shadows);
+  else if (s.kind === "allotments") drawBeds(c, front, W, ay, IH, seed);
+  else if (d.family === "civic") drawCivic(c, d, s, geos, k, shadows);
 
-  // ---- signs
-  if (s.named || s.home) signDone = drawSign(c, d, s, geos, k, doorCx);
+  // ---- signs; nothing upstairs is glazed behind one
+  if (s.named || s.home) {
+    const at = drawSign(c, d, s, geos, k, doorCx);
+    if (at) for (let i = windows.length - 1; i >= 0; i--) {
+      const w = windows[i] as Placed;
+      if (!w.ground && w.x < at.x + at.w && w.x + w.part.w > at.x && w.y < at.y + at.h && w.y + w.part.h > at.y) windows.splice(i, 1);
+    }
+  }
 
   // ---- windows and doors (with boarding), then wear and ivy over the wall
   // Boarded: the ground floor and about half the windows above it; derelict: the ground floor and a third above (the rest are broken).
@@ -1083,6 +1203,7 @@ export function buildFacade(s: FacadeSpec, p: Palette): Facade {
     // A vacant building's doors are boarded too.
     if (vacant && dd.part.h >= 8) for (const oy of [3, 12]) if (oy + 6 <= dd.part.h) c.part(crop(k.planks, 0, 0, Math.min(k.planks.w, dd.part.w - 2), 6), dd.x + 1, dd.y + oy);
   }
+  if (s.kind === "station") drawPlatform(c, front, k, doorCx);
   geos.forEach((g, gi) => drawWear(c, d, g, seed + gi * 7, windows));
   if (derelict) decay(c, geos, windows.filter((w) => !boardedPlanks(w)), seed);
   // Party-office posters in the shop windows.
@@ -1365,6 +1486,135 @@ function stripWindows(k: ReturnType<typeof kitParts>, x0: number, x1: number, y:
   return out;
 }
 
+/** The canopy over a station's front (drawn over its windows): glass and iron, a valance, and posts to the ground. */
+function drawPlatform(c: Canvas, g: Geo, k: ReturnType<typeof kitParts>, doorCx: number) {
+  const { m } = g;
+  const y = g.groundTop - 1;
+  for (let x = m.x0; x < m.x1; x++) {
+    c.px(x, y, BSLOT.ironL);
+    for (let r = 1; r <= 4; r++) c.px(x, y + r, (x - m.x0) % 8 === 0 ? BSLOT.iron : r < 3 ? BSLOT.glassY : BSLOT.glass);
+    c.px(x, y + 5, BSLOT.trimL);
+    c.px(x, y + 6, BSLOT.trim);
+    if ((x - m.x0) % 4 < 2) c.px(x, y + 7, BSLOT.trimS);
+  }
+  for (let x = m.x0 + 1; x < m.x1; x += 16) {
+    if (Math.abs(x - doorCx) < 7) continue;
+    c.rect(x, y + 7, 1, g.groundY - y - 7, BSLOT.ironL);
+    c.rect(x + 1, y + 7, 1, g.groundY - y - 7, BSLOT.iron);
+  }
+  // A small gable over the way in, with the clock.
+  const gx = Math.max(m.x0 + 9, Math.min(m.x1 - 9, doorCx));
+  const top = Math.max(1, g.wallTop - 14);
+  for (let r = 0; r < 8; r++) {
+    c.rect(gx - r - 1, top + r, 2 * r + 2, 1, BSLOT.wall);
+    c.rect(gx - r - 2, top + r, 2, 1, BSLOT.trimL);
+    c.rect(gx + r, top + r, 2, 1, BSLOT.trimS);
+  }
+  c.rect(gx - 8, top + 8, 16, y - top - 8, BSLOT.wall);
+  c.rect(gx + 7, top + 8, 1, y - top - 8, BSLOT.wallS);
+  c.part(k.clock, gx - 4, top + 6);
+}
+
+/** Allotment beds over the open part of the lot: dug rows of greens and flowers, a path, a water butt. */
+function drawBeds(c: Canvas, g: Geo, W: number, ay: number, IH: number, seed: number) {
+  const left = g.m.x0 > 0;
+  const x0 = left ? 0 : g.m.x1;
+  const x1 = left ? g.m.x0 : W;
+  c.rect(x0, ay, x1 - x0, IH - ay, BSLOT.lawn);
+  const crop = [BSLOT.hedge, BSLOT.bloom, BSLOT.lawnS, BSLOT.bloomY, BSLOT.hedge];
+  for (let y = ay + 4, r = 0; y + 5 < IH - 2; y += 8, r++) {
+    for (let bx = x0 + 2, b = 0; bx + 13 <= x1 - 1; bx += 16, b++) {
+      c.rect(bx, y, 13, 5, BSLOT.earth);
+      c.rect(bx, y, 13, 1, BSLOT.earthL);
+      const kind = crop[(hash32(seed, "bed", r, b) >>> 3) % crop.length] as number;
+      for (let i = 1; i < 12; i += 3) {
+        c.rect(bx + i, y + 1, 2, 2, BSLOT.hedge);
+        c.px(bx + i, y + 1, kind);
+        c.px(bx + i + 1, y + 3, BSLOT.hedgeS);
+      }
+    }
+  }
+  const wx = left ? g.m.x0 - 5 : g.m.x1 + 1;
+  c.rect(wx, g.groundY - 7, 4, 6, BSLOT.wood);
+  c.rect(wx, g.groundY - 7, 4, 1, BSLOT.glassY);
+  c.rect(wx + 3, g.groundY - 6, 1, 5, BSLOT.woodD);
+  c.grounds.push([x0, ay, x1 - x0, IH - ay]);
+}
+
+/** A flag on a pole: `h` px of pole from `y` down. */
+function drawFlag(c: Canvas, x: number, y: number, h: number) {
+  c.rect(x, y, 1, h, BSLOT.ironL);
+  c.px(x, y - 1, BSLOT.bloomY);
+  c.rect(x + 1, y, 7, 5, BSLOT.dome);
+  c.rect(x + 1, y + 2, 7, 1, BSLOT.trimL);
+  c.rect(x + 6, y + 1, 2, 4, BSLOT.domeS);
+  c.rect(x + 6, y + 2, 2, 1, BSLOT.trimS);
+}
+
+/** A church's tower at the side of its nave: a stone shaft with a louvred belfry and a tall slate spire under a weathervane. */
+function drawSpire(c: Canvas, g: Geo, k: ReturnType<typeof kitParts>, wall: WallMat, doorCx: number, windows: Placed[], shadows: ShadowCaster[], small: boolean) {
+  const { m } = g;
+  const tw = small ? 12 : 16;
+  const onRight = doorCx < m.x0 + (m.x1 - m.x0) / 2 + 8;
+  const tx = onRight ? m.x1 - tw : m.x0;
+  const spire = small ? 14 : 24;
+  const top = Math.max(spire + 3, g.wallTop - (small ? 10 : 14));
+  c.tex(k.tex[wall.tex], tx, top, tw, g.groundY - top, 0, 0);
+  c.rect(tx, top, 1, g.groundY - top, BSLOT.wallL);
+  c.rect(tx + tw - 2, top, 1, g.groundY - top, BSLOT.wallS);
+  c.rect(tx + tw - 1, top, 1, g.groundY - top, BSLOT.wallD);
+  c.rect(tx, g.groundY - 1, tw, 1, BSLOT.wallD);
+  c.faces.push([tx, top, tw, g.groundY - top, g.groundY]);
+  c.rect(tx - 1, top, tw + 2, 1, BSLOT.trimL);
+  c.rect(tx, top + 1, tw, 1, BSLOT.trimS);
+  // The belfry's louvres, a string course, and a slit window below.
+  for (let i = windows.length - 1; i >= 0; i--) if ((windows[i] as Placed).x + (windows[i] as Placed).part.w > tx - 1 && (windows[i] as Placed).x < tx + tw + 1) windows.splice(i, 1);
+  const cx = tx + tw / 2;
+  for (let y = 0; y < 8; y++) c.rect(cx - 2, top + 4 + y, 4, 1, y === 0 ? BSLOT.deep : y % 2 ? BSLOT.capD : BSLOT.capL);
+  c.rect(tx, top + 15, tw, 1, BSLOT.trim);
+  c.rect(tx, top + 16, tw, 1, BSLOT.wallS);
+  if (g.groundY - top > 34) c.rect(cx - 1, top + 21, 2, 7, BSLOT.deep);
+  for (let r = 0; r < spire; r++) {
+    const half = Math.max(1, Math.round(((tw / 2 + 1) * (r + 1)) / spire));
+    c.part(rowOf(half * 2, BSLOT.cap, BSLOT.capS, BSLOT.capL), cx - half, top - spire + r);
+  }
+  // The weathervane.
+  c.rect(cx - 1, top - spire - 3, 1, 3, BSLOT.iron);
+  c.rect(cx - 1, top - spire - 3, 4, 1, BSLOT.ironL);
+  c.px(cx + 2, top - spire - 4 < 0 ? 0 : top - spire - 4, BSLOT.ironL);
+  shadows.push({ footprint: [[tx, 8], [tx + tw, 8], [tx + tw, 24], [tx, 24]], height: Math.round((g.groundY - top + spire) * 0.8) });
+}
+
+/** A college gatehouse: a pair of slim round towers with conical caps either side of the way in. */
+function drawGatehouse(c: Canvas, g: Geo, k: ReturnType<typeof kitParts>, wall: WallMat, doorCx: number, windows: Placed[], shadows: ShadowCaster[]) {
+  const tw = 10;
+  const cap = 12;
+  const top = Math.max(cap + 2, g.wallTop - 8);
+  const lo = Math.max(g.m.x0, Math.min(g.m.x1 - 40, doorCx - 20));
+  for (let i = windows.length - 1; i >= 0; i--) if ((windows[i] as Placed).x + (windows[i] as Placed).part.w > lo - 1 && (windows[i] as Placed).x < lo + 41) windows.splice(i, 1);
+  // The gate between them rises above the eaves.
+  c.tex(k.tex[wall.tex], lo + tw, g.wallTop - 6, 40 - 2 * tw, g.groundTop - g.wallTop + 6, 0, 0);
+  for (let x = lo + tw; x < lo + 40 - tw; x++) c.rect(x, g.wallTop - 8 + ((x - lo) % 4 < 2 ? 0 : 2), 1, 2, BSLOT.trim);
+  c.rect(lo + tw, g.wallTop - 6, 40 - 2 * tw, 1, BSLOT.trimS);
+  for (const tx of [lo, lo + 40 - tw]) {
+    c.tex(k.tex[wall.tex], tx, top, tw, g.groundY - top, 0, 0);
+    c.rect(tx, top, 2, g.groundY - top, BSLOT.wallL);
+    c.rect(tx + tw - 3, top, 2, g.groundY - top, BSLOT.wallS);
+    c.rect(tx + tw - 1, top, 1, g.groundY - top, BSLOT.wallD);
+    c.rect(tx, top, tw, 1, BSLOT.trimL);
+    c.rect(tx, g.groundTop, tw, 1, BSLOT.trim);
+    for (const y of [top + 6, g.groundTop + 6]) c.rect(tx + 4, y, 2, 6, BSLOT.deep);
+    c.faces.push([tx, top, tw, g.groundY - top, g.groundY]);
+    const cx = tx + tw / 2;
+    for (let r = 0; r < cap; r++) {
+      const half = Math.max(1, Math.round(((tw / 2 + 1) * (r + 1)) / cap));
+      c.part(rowOf(half * 2, BSLOT.cap, BSLOT.capS, BSLOT.capL), cx - half, top - cap + r, COPPER_CAP);
+    }
+    c.px(cx - 1, top - cap - 1, BSLOT.iron);
+    shadows.push({ footprint: [[tx, 8], [tx + tw, 8], [tx + tw, 18], [tx, 18]], height: Math.round((g.groundY - top + cap) * 0.8) });
+  }
+}
+
 function drawForecourt(c: Canvas, d: Design, g: Geo, k: ReturnType<typeof kitParts>, doorCx: number, seed: number) {
   const { m } = g;
   const w = m.x1 - m.x0;
@@ -1644,10 +1894,17 @@ function drawGround(
     }
     case "market": {
       // Open below the canopy: deep shade, posts, and stalls of produce.
-      c.rect(m.x0, gt - 6, fw, GROUND + 6, BSLOT.deep);
+      c.rect(m.x0, gt - 6, fw, GROUND + 6, BSLOT.woodD);
+      c.rect(m.x0, gt - 6, fw, 9, BSLOT.deep);
+      // Lamps along the hall, and the valance of the canopy.
+      for (let x = m.x0 + 8; x < m.x1 - 2; x += 16) {
+        c.rect(x, gt - 3, 1, 4, BSLOT.iron);
+        c.rect(x - 1, gt + 1, 3, 2, BSLOT.bloomY);
+      }
       c.faces.push([m.x0, gt - 6, fw, GROUND + 6, gy]);
       for (let x = m.x0; x < m.x1; x += 16) c.rect(x + (x === m.x0 ? 1 : 0), gt - 6, 2, GROUND + 6, BSLOT.iron);
       c.rect(m.x1 - 2, gt - 6, 2, GROUND + 6, BSLOT.iron);
+      for (let x = m.x0; x < m.x1; x++) c.rect(x, gt - 6, 1, (x - m.x0) % 4 === 3 ? 3 : 4, (x - m.x0) % 8 < 4 ? BSLOT.acc : BSLOT.trimL);
       const produce = [BSLOT.bloom, BSLOT.lawn, BSLOT.bloomY, BSLOT.hedge, BSLOT.acc];
       for (let x = m.x0 + 4, i = 0; x + 9 < m.x1; x += 12, i++) {
         c.rect(x, gy - 9, 9, 6, BSLOT.wood);
@@ -1669,6 +1926,72 @@ function drawGround(
         else windows.push({ part: k.strip, kind: "strip", x: b.x, y: gy - 15, use, ground: true });
       });
       c.rect(m.x0, gy - 7, m.x1 - m.x0, 1, BSLOT.stripe);
+      return;
+    }
+    case "chapel": {
+      // Tall lancets the height of the nave, and a pointed door.
+      const cx = bays[Math.max(0, doorB)] as { x: number; w: number };
+      bays.forEach((b, bi) => {
+        if (bi === doorB) door(k.doors.civic, "civic", cx.x + Math.floor(cx.w / 2));
+        else windows.push({ part: k.lancet, kind: "lancet", x: b.x + Math.floor((b.w - k.lancet.w) / 2), y: gy - 10 - k.lancet.h, use, ground: false });
+      });
+      // The door's hood.
+      const dx = cx.x + Math.floor(cx.w / 2);
+      for (let r = 0; r < 6; r++) {
+        c.rect(dx - 1 - r, gy - 26 + r, 2, 1, BSLOT.trimL);
+        c.rect(dx + r - 1, gy - 26 + r, 2, 1, BSLOT.trimS);
+      }
+      return;
+    }
+    case "pavilion": {
+      // Open behind white posts (a bandstand, a lookout), or a clubhouse's veranda in front of its wall.
+      const open = s.kind !== "club";
+      const dx = doorB >= 0 ? (bays[doorB] as { x: number; w: number }).x + Math.floor((bays[doorB] as { x: number; w: number }).w / 2) : -99;
+      const y0 = g.wallTop + 1;
+      if (open) {
+        // Through it: the park's green (the bandstand), or a plank wall (the lookout).
+        c.rect(m.x0 + 1, y0, fw - 2, gy - y0 - 2, s.kind === "park" ? BSLOT.hedge : BSLOT.wallS);
+        c.rect(m.x0 + 1, y0, fw - 2, 6, s.kind === "park" ? BSLOT.hedgeS : BSLOT.wallD);
+        if (s.kind === "park") c.rect(m.x0 + 1, gy - 8, fw - 2, 5, BSLOT.lawn);
+        c.rect(m.x0, gy - 3, fw, 3, BSLOT.pave);
+        c.rect(m.x0, gy - 3, fw, 1, BSLOT.paveL);
+        if (hasDoor) doors.push({ part: blank(10, 2), kind: "open", x: dx - 5, y: gy - 2 });
+      } else {
+        bays.forEach((b, bi) => {
+          if (bi === doorB) door(k.doors.panel, "panel", b.x + Math.floor(b.w / 2));
+          else ground(b, k.windows.wide as Indexed, "wide", 7);
+        });
+      }
+      // Posts, the scalloped frieze under the eaves, and a rail either side of the way in.
+      for (let i = 0, n = Math.max(2, Math.round(fw / 12)); i <= n; i++) {
+        const px = Math.min(m.x1 - 2, m.x0 + Math.round((i * (fw - 2)) / n));
+        if (Math.abs(px + 1 - dx) < 7) continue;
+        c.rect(px, y0, 1, gy - y0 - 2, BSLOT.trimL);
+        c.rect(px + 1, y0, 1, gy - y0 - 2, BSLOT.trimS);
+      }
+      for (let px = m.x0; px < m.x1; px++) {
+        c.px(px, y0, BSLOT.trimL);
+        c.px(px, y0 + 1, BSLOT.trim);
+        if ((px - m.x0) % 4 < 2) c.px(px, y0 + 2, BSLOT.trimS);
+        if (Math.abs(px - dx) >= 7) {
+          c.px(px, gy - 10, BSLOT.trimL);
+          if (px % 2 === 0) for (let yy = gy - 9; yy < gy - 3; yy++) c.px(px, yy, BSLOT.trim);
+        }
+      }
+      if (s.kind === "lookout" && hasDoor) {
+        // The telescope on its post.
+        const tx = dx < m.x0 + fw / 2 ? m.x1 - 9 : m.x0 + 4;
+        c.rect(tx + 2, gy - 9, 2, 6, BSLOT.iron);
+        c.rect(tx, gy - 13, 6, 3, BSLOT.iron);
+        c.rect(tx, gy - 13, 6, 1, BSLOT.ironL);
+      }
+      return;
+    }
+    case "platform": {
+      bays.forEach((b, bi) => {
+        if (bi === doorB) door(k.doors.shop, "shop", b.x + Math.floor(b.w / 2));
+        else ground(b, k.windows.arched as Indexed, "arched", 8);
+      });
       return;
     }
     case "civic":
@@ -1744,7 +2067,7 @@ function drawCorner(
   c.rect(x, top, 6, g.groundY - top, side === "left" ? BSLOT.wallL : BSLOT.wallS);
   c.rect(side === "left" ? x + 5 : x, top, 1, g.groundY - top, side === "left" ? BSLOT.wallS : BSLOT.wallD);
   c.rect(x, g.groundY - 1, 6, 1, BSLOT.wallD);
-  for (const ft of g.floors) if (ft >= top + 2) windows.push({ part: k.windows.narrow as Indexed, kind: "narrow", x: x + 1, y: ft + 3, use: upperUse, ground: false });
+  for (const ft of g.floors) if (ft >= top) windows.push({ part: k.windows.narrow as Indexed, kind: "narrow", x: x + 1, y: ft + 3, use: upperUse, ground: false });
   if (d.family === "shop") doors.push({ part: k.cornerDoor, kind: "shop", x, y: g.groundY - k.cornerDoor.h });
   else windows.push({ part: k.windows.narrow as Indexed, kind: "narrow", x: x + 1, y: g.groundTop + 6, use, ground: true });
 }
@@ -1867,7 +2190,20 @@ function drawCivic(c: Canvas, d: Design, s: FacadeSpec, geos: Geo[], k: ReturnTy
     c.part(mirrorX(k.pediment), px + 16, py, SHADE_TRIM);
   }
   const cx = m.x0 + Math.floor(w / 2);
-  if (s.kind === "council_chamber" || s.kind === "parliament" || s.kind === "regional_assembly") {
+  if (s.kind === "executive_residence") {
+    // No tower: a balustrade along the top and the flag that says who is in.
+    c.rect(m.x0, top - 7, w, 1, BSLOT.trimL);
+    for (let x = m.x0 + 1; x < m.x1 - 1; x += 3) c.rect(x, top - 6, 1, 4, BSLOT.trim);
+    c.rect(m.x0, top - 2, w, 1, BSLOT.trimS);
+    drawFlag(c, cx, Math.max(2, centre.roofTop - 16), 18);
+  } else if (s.kind === "regional_assembly") {
+    // A long attic over the colonnade, and three flags.
+    c.rect(m.x0 + 2, Math.max(2, centre.roofTop - 4), w - 4, 7, BSLOT.wall);
+    c.rect(m.x0 + 2, Math.max(2, centre.roofTop - 4), w - 4, 1, BSLOT.trimL);
+    c.rect(m.x0 + 2, Math.max(2, centre.roofTop - 4) + 6, w - 4, 1, BSLOT.wallD);
+    for (const fx of [m.x0 + 4, cx - 1, m.x1 - 12]) drawFlag(c, fx, Math.max(2, centre.roofTop - 18), 14);
+  } else if (s.kind === "council_chamber" || s.kind === "parliament") {
+    if (s.kind === "parliament") for (const fx of [m.x0 + 2, m.x1 - 10]) drawFlag(c, fx, Math.max(2, centre.roofTop - 14), 16);
     // A dome on a drum.
     const dx = cx - 12;
     const dy = Math.max(0, centre.roofTop + 4 - k.dome.h);
@@ -1901,8 +2237,8 @@ function drawCivic(c: Canvas, d: Design, s: FacadeSpec, geos: Geo[], k: ReturnTy
   void d;
 }
 
-/** The sign: a board with the place's pictogram (no text, R14), where the design puts it. Returns true when drawn. */
-function drawSign(c: Canvas, d: Design, s: FacadeSpec, geos: Geo[], k: ReturnType<typeof kitParts>, doorCx: number): boolean {
+/** The sign: a board with the place's pictogram (no text, R14), where the design puts it. Returns where it is. */
+function drawSign(c: Canvas, d: Design, s: FacadeSpec, geos: Geo[], k: ReturnType<typeof kitParts>, doorCx: number): { x: number; y: number; w: number; h: number } | null {
   const g = geos.find((x) => doorCx >= x.m.x0 && doorCx < x.m.x1) ?? (geos[0] as Geo);
   const key = s.home ? "home" : s.kind in k.pictos ? s.kind : d.family === "civic" ? (s.kind === "town_hall" ? "civic" : "dome") : d.family === "shop" ? "shop" : "home";
   const picto = k.pictos[key] as Indexed;
@@ -1915,7 +2251,7 @@ function drawSign(c: Canvas, d: Design, s: FacadeSpec, geos: Geo[], k: ReturnTyp
     c.rect(x + 8, y + 10, 1, 6, BSLOT.iron);
     c.part(k.board, x, y);
     c.part(picto, x + 2, y + 2);
-    return true;
+    return { x, y, w: 11, h: 11 };
   }
   if (d.kind === "news_office") {
     // A blade sign: a tall board on brackets, standing out from the facade.
@@ -1927,7 +2263,7 @@ function drawSign(c: Canvas, d: Design, s: FacadeSpec, geos: Geo[], k: ReturnTyp
     c.rect(x + 2, y + 1, 7, 26, BSLOT.sign);
     c.part(picto, x + 2, y + 2);
     for (let i = 0; i < 4; i++) c.rect(x + 3, y + 12 + i * 4, 5, 2, BSLOT.picto);
-    return true;
+    return { x: x - 1, y, w: 11, h: 28 };
   }
   const y = g.storeys > 1 ? g.groundTop - 13 : Math.max(0, g.wallTop - 6);
   const x = Math.max(1, Math.min(W - 12, doorCx - 5));
@@ -1950,7 +2286,7 @@ function drawSign(c: Canvas, d: Design, s: FacadeSpec, geos: Geo[], k: ReturnTyp
     c.px(bx, g.groundTop - 2, BSLOT.accS);
     c.px(bx + 5, g.groundTop - 2, BSLOT.accS);
   }
-  return true;
+  return { x, y, w: 11, h: 11 };
 }
 
 /** Wear and life on a facade, from its seed: streaks under sills, a drainpipe, flower boxes, ivy, a school's cupola. */

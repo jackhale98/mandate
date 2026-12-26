@@ -469,7 +469,9 @@ export function placeDisasters(plan: TownPlan, disasters: readonly DressHoodDisa
   for (const x of disasters) {
     const d = plan.districts.find((k) => k.id === x.hood);
     if (!d) continue;
-    const homes = homesOf(plan, d.index).filter(built);
+    let homes = homesOf(plan, d.index).filter(built);
+    // Its homes are all still to be built (a works district has few): the other buildings standing there show what happened.
+    if (homes.length === 0) homes = plan.plots.flatMap((p, i) => (p.district === d.index && p.place === null && !p.landmark && p.front >= 0 && p.front < W * plan.height && built(i) ? [i] : []));
     // The sinkhole: its cue on its spot.
     let hole: number | null = null;
     if (x.scar) {

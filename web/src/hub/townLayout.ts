@@ -19,7 +19,7 @@ import type { HoodKind, TownLocation } from "./townInput";
  * pre-release note) and the pinned plan hashes are refreshed as needed; at
  * release the shipped version is frozen and later changes ship as a new one.
  */
-export const LAYOUT_VERSION = 2;
+export const LAYOUT_VERSION = 3;
 
 /** Art pixels per tile. */
 export const TILE = 16;
@@ -145,6 +145,15 @@ export interface TownDistrict {
   street: number;
   cells: number;
   bounds: { x: number; y: number; w: number; h: number };
+  /** How it builds (layout v2). */
+  style?: DistrictStyle;
+}
+
+/** How a district builds: its walls and roof by the registry's names (`art.walls`, `art.roof`), and its storeys, fewest and most. */
+export interface DistrictStyle {
+  walls: string[];
+  roof: string;
+  storeys: [number, number];
 }
 
 export type PropKind =
@@ -170,6 +179,39 @@ export type PropKind =
   | "railing"
   // A pitch's goals (variant 0 the west end's, 1 the east's), on its goal lines (./layoutV2/dressing `placePitches`).
   | "pitch_goal"
+  // The square's other centrepieces (each on two cells by two, as the fountain is).
+  | "statue"
+  | "square_tree"
+  | "square_clock"
+  // The town's dressing (pixel art round 10, ./layoutV2/scatter): it stands for nothing in the game.
+  | "bush"
+  | "flowers"
+  | "rock"
+  | "hay"
+  | "scarecrow"
+  | "sheep"
+  | "cow"
+  | "post_box"
+  | "bin"
+  | "bicycles"
+  | "phone_box"
+  | "shelter"
+  | "cafe"
+  | "notice_board"
+  | "crates"
+  | "car"
+  | "car_end"
+  | "swings"
+  | "slide"
+  | "flower_bed"
+  | "washing"
+  | "cat"
+  | "pigeons"
+  | "parasol"
+  | "beach_hut"
+  | "rowboat"
+  | "buoy"
+  | "ducks"
   // Street dressing (DEC-114, B4): a fault's cue on its spot (./layoutV2/dressing), drawn by the art kit's `cue_<cue>`.
   | `cue_${string}`;
 
@@ -274,6 +316,8 @@ export interface TownMap {
   streetEnds?: TownStreetEnd[];
   /** 1 where walking is blocked (buildings, water, trees, the fountain). */
   solid: Uint8Array;
+  /** Cells only the town's dressing blocks (a parked car, a post box): `solid` too, but a route on the paper map runs past them (layout v2). */
+  dressed?: Uint8Array;
   /** District index per cell, -1 outside the town. */
   district: Int16Array;
   buildings: TownBuilding[];

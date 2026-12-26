@@ -17,6 +17,11 @@ name: string,
  */
 role_key: string, 
 /**
+ * They are old enough to have gone grey ([`ELDER_AGE`]), which anyone
+ * can see: how the client draws them.
+ */
+elder: boolean, 
+/**
  * `principal` | `named` | `ambient`.
  */
 tier: string, 

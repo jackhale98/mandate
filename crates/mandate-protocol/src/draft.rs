@@ -129,6 +129,8 @@ pub struct OpeningCastView {
     pub name: String,
     /// Their own role word (`role-councillor`, an occupation's name key).
     pub role_key: String,
+    /// Whether to draw them grey (`PersonRefView::elder`).
+    pub elder: bool,
 }
 
 /// The paper a town reads: its own, else its region's.
@@ -229,6 +231,7 @@ fn opening_view(engine: &Engine, a: &Auditioned) -> OpeningView {
                     id: id.0,
                     name: p.name,
                     role_key: p.role_key,
+                    elder: p.elder,
                 })
             })
             .collect(),

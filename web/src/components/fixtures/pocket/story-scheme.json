@@ -480,6 +480,7 @@
         {
           "ambient_slot": null,
           "can_talk": false,
+          "elder": false,
           "has_news": true,
           "id": 1408,
           "level": "heard",
@@ -491,6 +492,7 @@
         {
           "ambient_slot": null,
           "can_talk": false,
+          "elder": false,
           "has_news": true,
           "id": 1880,
           "level": "heard",
@@ -687,6 +689,7 @@
         {
           "ambient_slot": null,
           "can_talk": false,
+          "elder": true,
           "has_news": false,
           "id": 1024,
           "level": "known",
@@ -698,6 +701,7 @@
         {
           "ambient_slot": null,
           "can_talk": false,
+          "elder": false,
           "has_news": false,
           "id": 96,
           "level": "known",
@@ -944,6 +948,7 @@
         {
           "ambient_slot": null,
           "can_talk": false,
+          "elder": true,
           "has_news": false,
           "id": 1024,
           "level": "known",
@@ -955,6 +960,7 @@
         {
           "ambient_slot": null,
           "can_talk": false,
+          "elder": false,
           "has_news": false,
           "id": 96,
           "level": "known",
@@ -1225,6 +1231,7 @@
         {
           "ambient_slot": null,
           "can_talk": false,
+          "elder": false,
           "has_news": false,
           "id": 1409,
           "level": "heard",
@@ -1236,6 +1243,7 @@
         {
           "ambient_slot": null,
           "can_talk": false,
+          "elder": true,
           "has_news": false,
           "id": 1415,
           "level": "heard",
@@ -1247,6 +1255,7 @@
         {
           "ambient_slot": null,
           "can_talk": false,
+          "elder": false,
           "has_news": false,
           "id": 1725,
           "level": "heard",

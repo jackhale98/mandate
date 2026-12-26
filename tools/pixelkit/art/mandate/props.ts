@@ -14,6 +14,7 @@ import { blank, blit, grid, outline, type Indexed } from "../../src/core/image";
 import type { Palette } from "../../src/core/palette";
 import { marketStalls, PROP2_LEGEND_RAMPS, round4Props } from "./props2";
 import { endProps } from "./props3";
+import { boats10, fountains10, pines10, PROP4_LEGEND_RAMPS, round10Props, trees10 } from "./props4";
 import { faultCueProps } from "./faultCues";
 import { pitchProps } from "./pitch";
 import { legendFor } from "./tiles";
@@ -413,8 +414,8 @@ const PROPS: Record<string, readonly PropDef[]> = {
   ],
 };
 
-/** Every prop: round 1's, the market stall's variants after its first (round 4), the layout v2 props (./props2), the street-end props (./props3, round 6), the fault cues (./faultCues, B4) and a pitch's goals (./pitch). */
-const ALL_PROPS: Record<string, readonly PropDef[]> = { ...PROPS, stall: [...(PROPS.stall ?? []), ...marketStalls()], ...round4Props(), ...endProps(), ...faultCueProps(), ...pitchProps() };
+/** Every prop: round 1's, the market stall's variants after its first (round 4), the layout v2 props (./props2), the street-end props (./props3, round 6), the town's dressing (./props4, round 10), the fault cues (./faultCues, B4) and a pitch's goals (./pitch). */
+const ALL_PROPS: Record<string, readonly PropDef[]> = { ...PROPS, stall: [...(PROPS.stall ?? []), ...marketStalls()], tree: trees10(PROPS.tree ?? []), pine: pines10(PROPS.pine ?? []), boat: boats10(PROPS.boat ?? []), fountain: fountains10(), ...round4Props(), ...endProps(), ...round10Props(), ...faultCueProps(), ...pitchProps() };
 
 export const PROP_KINDS = Object.keys(ALL_PROPS);
 
@@ -457,7 +458,7 @@ export interface Spill {
 
 /** Build every prop variant (ahead of time). */
 export function buildProps(p: Palette, lightness: readonly number[]): Record<string, BuiltProp[]> {
-  const legend = legendFor(p, { ...PROP_LEGEND_RAMPS, ...PROP2_LEGEND_RAMPS });
+  const legend = legendFor(p, { ...PROP_LEGEND_RAMPS, ...PROP2_LEGEND_RAMPS, ...PROP4_LEGEND_RAMPS });
   const litLegend: Record<string, number> = { ...legend, g: legendFor(p, { l: ["lamp", 1] }).l as number, y: legendFor(p, { l: ["lamp", 2] }).l as number, G: legendFor(p, { l: ["lamp", 0] }).l as number };
   const works = worksLegend(p);
   const { default: _unlit, ...worksLit } = worksLitLegend(p);

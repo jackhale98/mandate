@@ -756,6 +756,7 @@
  },
  "ramps": [
   "asphalt",
+  "blush",
   "brick",
   "chalk",
   "cloth_charcoal",
@@ -779,7 +780,9 @@
   "hair_blonde",
   "hair_brown",
   "hair_dark_brown",
+  "hair_ginger",
   "hair_grey",
+  "hair_white",
   "ink",
   "iron",
   "lamp",

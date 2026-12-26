@@ -52,6 +52,7 @@
     "rival": {
       "ambient_slot": null,
       "can_talk": false,
+      "elder": false,
       "has_news": false,
       "id": 1236,
       "level": "detailed",

@@ -17,7 +17,7 @@ export const seat = (n: number): PostDto => ({ kind: "seat", id: "body_one", at,
 export function marker(id: number, over: Partial<TownMarkerView> & { name?: string; level?: TownMarkerView["person"]["level"]; role?: string } = {}): TownMarkerView {
   const { name, level, role, ...rest } = over;
   return {
-    person: { id, ambient_slot: null, name: name ?? `Person ${id}`, role_key: role ?? "role-councillor", tier: "principal", level: level ?? "known", rumoured: false, can_talk: false, has_news: false },
+    person: { id, ambient_slot: null, name: name ?? `Person ${id}`, role_key: role ?? "role-councillor", tier: "principal", level: level ?? "known", rumoured: false, can_talk: false, has_news: false, elder: false },
     is_player: false,
     party: 0,
     seat: null,
