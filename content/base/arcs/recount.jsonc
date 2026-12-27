@@ -158,7 +158,8 @@
         // The count stands: the recount found the same winner, or nobody
         // asked, or the court would not order it run again.
         { "id": "confirmed", "key": "arc-recount-confirmed",
-          "exit": { "headline_key": "headline-arc-recount-confirmed", "effects": [
+          "exit": { "moment": { "speaker": "runner_up", "line_key": "moment-arc-recount-confirmed" },
+            "headline_key": "headline-arc-recount-confirmed", "effects": [
             { "when": [ { "type": "arc_mark", "mark": "accepted" } ], "type": "approval", "area": "district", "delta": 0.005 },
             { "when": [ { "type": "arc_mark", "mark": "backed" } ], "type": "standing", "delta": -1 },
             { "when": [ { "type": "arc_mark", "mark": "accepted" } ], "type": "opinion", "role": "declared", "delta": 4 },
@@ -167,7 +168,8 @@
               "type": "opinion", "role": "runner_up", "delta": -2 } ] } },
         // The recount turned it over: the seat goes to the runner-up.
         { "id": "overturned", "key": "arc-recount-overturned",
-          "exit": { "headline_key": "headline-arc-recount-overturned", "legacy_key": "legacy-arc-recount-overturned", "effects": [
+          "exit": { "moment": { "speaker": "runner_up", "line_key": "moment-arc-recount-overturned" },
+            "headline_key": "headline-arc-recount-overturned", "legacy_key": "legacy-arc-recount-overturned", "effects": [
             { "type": "awareness", "area": "district", "delta": 0.04 },
             { "when": [ { "type": "arc_mark", "mark": "backed" } ], "type": "standing", "delta": 2 },
             { "when": [ { "type": "arc_mark", "mark": "accepted" } ], "type": "standing", "delta": -1 },
@@ -175,7 +177,8 @@
             { "when": [ { "type": "arc_mark", "mark": "backed" } ], "type": "opinion", "role": "declared", "delta": -6, "memory": "stood_against_me" } ] } },
         // Run again: the second vote decided it.
         { "id": "rerun", "key": "arc-recount-rerun",
-          "exit": { "headline_key": "headline-arc-recount-rerun", "legacy_key": "legacy-arc-recount-rerun", "effects": [
+          "exit": { "moment": { "speaker": "runner_up", "line_key": "moment-arc-recount-rerun" },
+            "headline_key": "headline-arc-recount-rerun", "legacy_key": "legacy-arc-recount-rerun", "effects": [
             { "type": "awareness", "area": "district", "delta": 0.03 },
             { "when": [ { "type": "arc_mark", "mark": "canvassed" } ], "type": "approval", "area": "district", "delta": 0.01 },
             { "when": [ { "type": "arc_mark", "mark": "petitioned" } ], "type": "opinion", "role": "runner_up", "delta": 6, "memory": "stood_with_me" },
@@ -194,6 +197,7 @@
         { "id": "runner_up", "cast": { "type": "colleague" } },
       ],
       "deadline_days": 7, "cooldown_days": 0,
+      "asker": { "role": "runner_up", "line_key": "dilemma-recount-call-asks" },
       "options": [
         { "id": "back", "label_key": "dilemma-recount-call-back", "aftermath_key": "dilemma-recount-call-back-after",
           "effects": [
@@ -215,6 +219,7 @@
         { "id": "runner_up", "cast": { "type": "colleague" } },
       ],
       "deadline_days": 7, "cooldown_days": 0,
+      "asker": { "role": "runner_up", "line_key": "dilemma-recount-court-asks" },
       "options": [
         { "id": "back", "label_key": "dilemma-recount-court-back", "aftermath_key": "dilemma-recount-court-back-after",
           "effects": [

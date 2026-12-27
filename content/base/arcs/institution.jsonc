@@ -148,27 +148,31 @@
 
         // The line is back in next year's budget.
         { "id": "restored", "key": "arc-institution-restored",
-          "exit": { "headline_key": "headline-arc-institution-restored", "legacy_key": "legacy-arc-institution-restored", "effects": [
+          "exit": { "moment": { "speaker": "regular", "line_key": "moment-arc-institution-restored" },
+            "headline_key": "headline-arc-institution-restored", "legacy_key": "legacy-arc-institution-restored", "effects": [
             { "type": "approval", "area": "hood", "delta": 0.01 },
             { "type": "record", "delta": 0.03 },
             { "type": "opinion", "role": "regular", "delta": 6, "memory": "stood_with_me" },
             { "type": "opinion", "role": "proposer", "delta": -3 } ] } },
         // The books recovered and the cut was lifted, whoever argued.
         { "id": "spared", "key": "arc-institution-spared",
-          "exit": { "effects": [
+          "exit": { "moment": { "speaker": "regular", "line_key": "moment-arc-institution-spared" },
+            "effects": [
             { "type": "approval", "area": "hood", "delta": 0.005 },
             { "when": [ { "type": "arc_mark", "mark": "visited" } ], "type": "opinion", "role": "regular", "delta": 3 },
             { "when": [ { "type": "arc_mark", "mark": "shift" } ], "type": "standing", "delta": 1 } ] } },
         // The regulars run it, with the player on the rota.
         { "id": "volunteers", "key": "arc-institution-volunteers",
-          "exit": { "headline_key": "headline-arc-institution-volunteers", "legacy_key": "legacy-arc-institution-volunteers", "effects": [
+          "exit": { "moment": { "speaker": "regular", "line_key": "moment-arc-institution-volunteers" },
+            "headline_key": "headline-arc-institution-volunteers", "legacy_key": "legacy-arc-institution-volunteers", "effects": [
             { "type": "approval", "area": "hood", "delta": 0.015 },
             { "type": "record", "delta": 0.02 },
             { "when": [ { "type": "arc_mark", "mark": "shift" } ], "type": "opinion", "role": "regular", "delta": 8, "memory": "stood_with_me" },
             { "when": [ { "type": "arc_mark", "mark": "shift" } ], "type": "standing", "delta": 1 } ] } },
         // The doors shut.
         { "id": "closed", "key": "arc-institution-closed",
-          "exit": { "headline_key": "headline-arc-institution-closed", "effects": [
+          "exit": { "moment": { "speaker": "regular", "line_key": "moment-arc-institution-closed" },
+            "headline_key": "headline-arc-institution-closed", "effects": [
             { "type": "close", "place": "site" },
             { "type": "approval", "area": "hood", "delta": -0.02 },
             { "unless": [ { "type": "arc_mark", "mark": "visited" } ], "type": "opinion", "role": "regular", "delta": -8, "memory": "ignored_me" },

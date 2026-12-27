@@ -1065,6 +1065,9 @@ pub fn dates(run: &ArcRun, today: SimDate) -> Args {
 /// they are now. Names are resolved when the event is read.
 pub fn facts(v: &View<'_>, def: &ArcDef, run: &ArcRun) -> Vec<(String, String)> {
     let mut a = dates(run, v.date());
+    if let Some(held) = super::exchange::held(v.content(), run) {
+        a.insert("held".into(), held.into());
+    }
     let people = run.narrative_cast();
     let cx = super::step::context(v, run, &people);
     for f in &def.facts {

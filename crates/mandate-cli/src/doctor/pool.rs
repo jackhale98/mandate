@@ -237,6 +237,7 @@ fn every_pool_dilemma_comes_up_and_names_what_it_reads() {
     for (id, (seed, d)) in &found {
         let def = content.dilemma(id).unwrap();
         let mut keys = vec![def.title_key.clone(), def.situation_key.clone()];
+        keys.extend(def.asker.as_ref().map(|a| a.line_key.clone()));
         for o in &def.options {
             keys.push(o.label_key.clone());
             keys.push(o.aftermath_key.clone());

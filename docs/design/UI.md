@@ -144,6 +144,21 @@ Title ── Runs (concurrent run slots, DEC-008) ── Hall of Legacies (DEC-0
   - Focus goes into the box when it opens, and back to whatever opened it when it closes (if that is still there), else to the street.
 - **Canvassing on a worry (DEC-091):** the canvass form has a **Talk about** picker, "No particular issue" first, then only the worries the player knows of in that neighbourhood (its own, then the town's). The match comes from the engine's preview (`CanvassView`): a word (strong, fair, weak fit) once the neighbourhood's worries are known, the multiplier once known in detail, "isn't known yet" before. After the canvass, a line says how the worry went down (the engine's outcome).
 
+### 3.1 The big moments (DEC-121)
+The same frames, portrait and bubble carry what a career turns on. The speaker, the words and the figures are the engine's; the client shows them in order. The pieces are in `web/src/components/moment/` (`Stage.tsx`: the portrait, the bubble and the typewriter).
+
+- **A decision** (`DecisionSheet.tsx`): the portrait of whoever asks, over a box with the situation, the deadline and the options.
+  - Where it happens, what they say is in the bubble, page by page. The options are there from the first line, so nobody has to sit through it.
+  - A decision that happens nowhere in particular is brought by someone (its `asker`), and they say their piece wherever the player is.
+  - From afar, one with a scene shows their face and none of their words, and a last choice goes to hear them out.
+  - Each option is one button. Its gains, costs and what cuts both ways stand under it before it is chosen (DEC-073).
+  - Who is involved and why it came up wait behind one line. After choosing, the box says what each effect did.
+  - It keeps its place among the sheets: the game bar stays in reach under it, and Escape, ✕ and a swipe down from its head close it.
+- **How a crisis ended, and the career's first law** (`MomentSheet.tsx`): after the night's passage, before the recap, one at a time. The person and what they say are above; what happened, "Why?" and the paper's headline are in the box. Its setting is the recap's.
+- **Election night, on the ballot** (`NightStage.tsx`): two parts of the count with a bar for each candidate, then the result with the opponent's words, then a word from the player's party, then the night's results as a list. The rows keep their order, so nothing is given away. "Skip to the result" passes over the count, and ✕ and Escape go to the results, never past them. Off the ballot, or in quick mode, the list comes at once.
+- **The end of an exchange scene** (`exchange/SceneSheet.tsx`): the other side has the last word in their bubble, over the outcome and the headline. How each group moved is a tap away.
+- **Accessibility:** everything in a bubble is also in the box for a screen reader. The keyboard lands on the choice that goes on, and Up and Down move along the choices. The bars and the typewriter do not move with reduced motion.
+
 ## 4. Interiors (DEC-088)
 - **Which places.** A place kind whose content names an interior (`places.jsonc` `interior`; M6: the council chamber, the town hall, the diner) is entered from the street: a tap on the building walks to its door and in, as does Enter at its door with the keyboard. Every other place keeps its panel. The **Places tab** and the **town map** always open the panel (DEC-051: nothing is reachable only by walking); so will quick mode.
 - **The transition.** A short fade from dark into the room (220 ms) and out again at the door; none with reduced motion.

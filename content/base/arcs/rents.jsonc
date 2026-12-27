@@ -120,14 +120,16 @@
         // Relief for the tenants is law (before or since): it carried them
         // through the winter.
         { "id": "relieved", "key": "arc-rents-relieved",
-          "exit": { "headline_key": "headline-arc-rents-relieved", "effects": [
+          "exit": { "moment": { "speaker": "tenant", "line_key": "moment-arc-rents-relieved" },
+            "headline_key": "headline-arc-rents-relieved", "effects": [
             { "type": "approval", "area": "hood", "delta": 0.01, "classes": [0] },
             { "when": [ { "type": "arc_mark", "mark": "walked" } ], "type": "opinion", "role": "tenant", "delta": 4 },
             { "when": [ { "type": "arc_mark", "mark": "table" } ], "type": "opinion", "role": "landlord", "delta": -2 } ] } },
         // A line in the budget tides the tenants over until the homes are
         // built, on the player's word.
         { "id": "tided", "key": "arc-rents-tided",
-          "exit": { "headline_key": "headline-arc-rents-tided", "legacy_key": "legacy-arc-rents-tided", "effects": [
+          "exit": { "moment": { "speaker": "tenant", "line_key": "moment-arc-rents-tided" },
+            "headline_key": "headline-arc-rents-tided", "legacy_key": "legacy-arc-rents-tided", "effects": [
             { "type": "approval", "area": "hood", "delta": 0.015, "classes": [0] },
             { "type": "record", "delta": 0.03 },
             { "when": [ { "type": "arc_mark", "mark": "need" } ], "type": "opinion", "role": "tenant", "delta": 4 },
@@ -135,14 +137,16 @@
         // The rents eased of themselves: nobody in the town's name was seen
         // to do anything.
         { "id": "eased", "key": "arc-rents-eased",
-          "exit": { "effects": [
+          "exit": { "moment": { "speaker": "tenant", "line_key": "moment-arc-rents-eased" },
+            "effects": [
             { "type": "approval", "area": "hood", "delta": 0.01, "classes": [0] },
             { "when": [ { "type": "arc_mark", "mark": "walked" } ], "type": "opinion", "role": "tenant", "delta": 2 },
             { "unless": [ { "type": "arc_mark", "mark": "walked" } ], "type": "opinion", "role": "tenant", "delta": -4 } ] } },
         // Priced out: nothing was done, and the district remembers who
         // came to the stairwells.
         { "id": "priced_out", "key": "arc-rents-priced-out",
-          "exit": { "headline_key": "headline-arc-rents-priced-out", "effects": [
+          "exit": { "moment": { "speaker": "tenant", "line_key": "moment-arc-rents-priced-out" },
+            "headline_key": "headline-arc-rents-priced-out", "effects": [
             { "unless": [ { "type": "arc_mark", "mark": "walked" } ], "type": "approval", "area": "hood", "delta": -0.03, "classes": [0] },
             { "unless": [ { "type": "arc_mark", "mark": "walked" } ], "type": "opinion", "role": "tenant", "delta": -10, "memory": "ignored_me" },
             { "when": [ { "type": "arc_mark", "mark": "walked" } ], "type": "opinion", "role": "tenant", "delta": 2 },

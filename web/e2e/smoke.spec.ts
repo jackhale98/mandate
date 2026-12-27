@@ -1,6 +1,6 @@
 import { expect, test } from "./csp";
 import type { Page } from "@playwright/test";
-import { endTurnSettled } from "./midrun";
+import { endTurnSettled, leaveNight, nightResults, nightShown } from "./midrun";
 import { openAgenda, openPocket, pocketMenu, quickMode, showPlaces } from "./pocket";
 
 // This spec opens places' panels (the Places tab, an event's Go): quick mode (otherwise a place with a room is walked into, M6 note 6).
@@ -187,13 +187,13 @@ test("a full local election", async ({ page }) => {
   // Each turn's night has passed before the next is ended: election night opens as it ends.
   for (let i = 0; i < 12 && (await page.getByTestId("election-night").count()) === 0 && (await epilogue.count()) === 0; i++) await endTurnSettled(page);
   const night = page.getByTestId("election-night");
-  await expect(night).toBeVisible();
+  await nightShown(page);
   expect(await page.evaluate(() => (window as unknown as { __overlap?: boolean }).__overlap)).toBe(false);
+  await nightResults(page);
   await expect(night.getByText(/You (won|lost)\./)).toBeVisible();
   const lost = (await night.getByText("You lost.").count()) > 0;
   await expect(night.getByText("Why it went this way").first()).toBeVisible();
-  await night.getByRole("button", { name: "Continue" }).last().click();
-  await expect(night).toHaveCount(0);
+  await leaveNight(page);
   if (lost) {
     await epilogue.click();
     await expect(page.getByTestId("epilogue-ending")).toHaveAttribute("data-ending", "ending.lost_seat");

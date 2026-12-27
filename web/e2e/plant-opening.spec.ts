@@ -5,6 +5,7 @@ import { type Browser, type Page, type TestInfo } from "@playwright/test";
 import { expect, test } from "./csp";
 import { quickMode, showPlaces } from "./pocket";
 import { seedFor } from "./seeds";
+import { leaveNight } from "./midrun";
 
 // Towns gain industry as well as lose it (DEC-110 I3, `docs/design/INDUSTRIES.md`
 // "What I3 built"): investment gathers where a town has land for another works,
@@ -90,7 +91,7 @@ test("a works opens on a new plot in the player's town: the street draws it and 
     await expect(passage).toHaveCount(0, { timeout: 60_000 });
     const night = page.getByTestId("election-night");
     if ((await night.count()) > 0) {
-      await night.getByRole("button", { name: "Continue" }).last().click();
+      await leaveNight(page);
       await expect(night).toHaveCount(0);
     }
     await expect(page.locator(".gamebar-date strong")).not.toHaveText(date ?? "", { timeout: 30_000 });

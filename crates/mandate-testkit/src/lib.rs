@@ -2,7 +2,7 @@
 //!
 //! An arc's tests used to build their own world from the whole base pack,
 //! so every new arc in the pack walked into every other arc's tests: two
-//! places for arcs a jurisdiction, one scene a chapter, a material arc that
+//! places for arcs a jurisdiction, one lead a chapter, a material arc that
 //! leads (the pilot arc met twelve tests in seven files). Here:
 //!
 //! - [`only`]: the base pack with the arcs a test names and no other, so a
@@ -18,7 +18,7 @@
 //!   from the view the player has.
 //!
 //! What stays in a test of its own is the director's real interaction:
-//! places for arcs, one scene a chapter, which arc leads
+//! places for arcs, which arc leads, scenes beside each other
 //! (`mandate-worldgen/tests/director_arcs.rs`).
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 

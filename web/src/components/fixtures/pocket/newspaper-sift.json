@@ -14,10 +14,10 @@
         "month": 11,
         "year": 2024
       },
-      "event": 4622,
+      "event": 4632,
       "framing": "sympathetic",
       "headline_key": "headline-sift-promise-reelected",
-      "id": 628,
+      "id": 627,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -39,7 +39,7 @@
         "month": 11,
         "year": 2024
       },
-      "event": 6524,
+      "event": 6526,
       "framing": "straight",
       "headline_key": "headline-councillor-elected",
       "id": 624,
@@ -63,7 +63,7 @@
         "month": 11,
         "year": 2024
       },
-      "event": 6523,
+      "event": 6525,
       "framing": "straight",
       "headline_key": "headline-councillor-elected",
       "id": 623,
@@ -87,7 +87,7 @@
         "month": 11,
         "year": 2024
       },
-      "event": 6522,
+      "event": 6524,
       "framing": "straight",
       "headline_key": "headline-mayor-elected",
       "id": 622,
@@ -102,10 +102,10 @@
     {
       "about_you": false,
       "args": {
-        "no": "5",
+        "no": "6",
         "policy_key": "policy-street-repairs",
         "town": "Mireenwick",
-        "yes": "2"
+        "yes": "1"
       },
       "date": {
         "day": 28,
@@ -113,10 +113,67 @@
         "month": 10,
         "year": 2024
       },
-      "event": 6503,
+      "event": 6507,
       "framing": "straight",
       "headline_key": "headline-policy-defeated",
-      "id": 612,
+      "id": 614,
+      "outlet": {
+        "credibility": "high",
+        "id": 8,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Mireenwick Chronicle"
+      }
+    },
+    {
+      "about_you": true,
+      "args": {
+        "ally": "Cosmo Haddadwell",
+        "ally_cast": "yes",
+        "ally_role_key": "occupation-party_chair",
+        "backer": "Esme Thornewell",
+        "backer_cast": "yes",
+        "backer_role_key": "occupation-union_steward",
+        "chair": "Jory Tull",
+        "chair_cast": "yes",
+        "chair_role_key": "occupation-journalist",
+        "chamber_key": "talk-body-council",
+        "clock_day": "26",
+        "clock_month_key": "month-10",
+        "day": "30",
+        "hall": "Harbourgate",
+        "held": "passed",
+        "month_key": "month-9",
+        "name": "Wilma Fair",
+        "nation_chamber_key": "talk-body-house",
+        "nation_office_key": "talk-office-president",
+        "office_key": "talk-office-mayor",
+        "outcome": "lost",
+        "paper": "The Mireenwick Chronicle",
+        "paper_cast": "yes",
+        "place": "Mireenwick",
+        "player": "Wilma Fair",
+        "region": "Ferrimark",
+        "region_chamber_key": "talk-body-regional-assembly",
+        "region_office_key": "talk-office-governor",
+        "rival": "Xan Sallow",
+        "rival_role_key": "occupation-shop_steward",
+        "town": "Mireenwick",
+        "ward": "Quarryrow",
+        "ward_cast": "yes",
+        "weeks": "3",
+        "year": "2024"
+      },
+      "date": {
+        "day": 28,
+        "day_number": 739060,
+        "month": 10,
+        "year": 2024
+      },
+      "event": 6490,
+      "framing": "straight",
+      "headline_key": "exchange-debate-headline-lost",
+      "id": 613,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -140,7 +197,7 @@
       },
       "framing": "sympathetic",
       "headline_key": "headline-statement-bill",
-      "id": 608,
+      "id": 610,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -164,7 +221,7 @@
       },
       "framing": "sympathetic",
       "headline_key": "headline-statement-bill",
-      "id": 607,
+      "id": 609,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -187,10 +244,10 @@
         "month": 10,
         "year": 2024
       },
-      "event": 6456,
+      "event": 6453,
       "framing": "straight",
       "headline_key": "headline-policy-enacted",
-      "id": 603,
+      "id": 605,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -213,7 +270,7 @@
       },
       "framing": "sympathetic",
       "headline_key": "headline-statement",
-      "id": 600,
+      "id": 602,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -253,7 +310,7 @@
         "rival": "Xan Sallow",
         "rival_role_key": "occupation-shop_steward",
         "town": "Mireenwick",
-        "ward": "Market Hill",
+        "ward": "Quarryrow",
         "ward_cast": "yes",
         "weeks": "0",
         "year": "2024"
@@ -264,10 +321,10 @@
         "month": 9,
         "year": 2024
       },
-      "event": 6409,
+      "event": 6408,
       "framing": "straight",
       "headline_key": "headline-arc-rival-statement",
-      "id": 599,
+      "id": 601,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -288,39 +345,15 @@
         "month": 9,
         "year": 2024
       },
-      "framing": "straight",
-      "headline_key": "headline-rumour",
-      "id": 598,
-      "outlet": {
-        "credibility": "low",
-        "id": 33,
-        "kind": "social",
-        "name_key": "outlet-social",
-        "place": ""
-      }
-    },
-    {
-      "about_you": true,
-      "args": {
-        "name": "Wilma Fair",
-        "town": "Mireenwick"
-      },
-      "date": {
-        "day": 23,
-        "day_number": 739025,
-        "month": 9,
-        "year": 2024
-      },
-      "event": 6384,
       "framing": "sympathetic",
-      "headline_key": "headline-correction",
-      "id": 597,
+      "headline_key": "headline-statement",
+      "id": 600,
       "outlet": {
         "credibility": "high",
-        "id": 32,
-        "kind": "nation",
-        "name_key": "outlet-national_broadcaster",
-        "place": ""
+        "id": 8,
+        "kind": "town",
+        "name_key": "outlet-local_paper",
+        "place": "The Mireenwick Chronicle"
       }
     },
     {
@@ -337,10 +370,10 @@
         "month": 9,
         "year": 2024
       },
-      "event": 6351,
+      "event": 6350,
       "framing": "straight",
       "headline_key": "headline-broker-funded-rival",
-      "id": 591,
+      "id": 593,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -358,7 +391,7 @@
         "clock_day": "17",
         "clock_month_key": "month-7",
         "day": "6",
-        "gap": "5",
+        "gap": "4",
         "hall": "Mireenwick",
         "hood": "Quarryrow",
         "member": "Kasia Elm",
@@ -385,10 +418,10 @@
         "month": 7,
         "year": 2024
       },
-      "event": 6271,
+      "event": 6273,
       "framing": "straight",
       "headline_key": "arc-budget-passed",
-      "id": 573,
+      "id": 569,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -438,10 +471,10 @@
         "month": 6,
         "year": 2024
       },
-      "event": 6204,
+      "event": 6203,
       "framing": "straight",
       "headline_key": "arc-plant-answered",
-      "id": 558,
+      "id": 542,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -468,10 +501,10 @@
         "month": 6,
         "year": 2024
       },
-      "event": 6194,
+      "event": 6193,
       "framing": "straight",
       "headline_key": "headline-plant-closed",
-      "id": 557,
+      "id": 541,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -489,7 +522,7 @@
         "clock_day": "17",
         "clock_month_key": "month-7",
         "day": "6",
-        "gap": "5",
+        "gap": "4",
         "hall": "Mireenwick",
         "headline_key": "headline-arc-budget-estimates",
         "hood": "Quarryrow",
@@ -518,10 +551,10 @@
         "month": 5,
         "year": 2024
       },
-      "event": 6122,
+      "event": 6121,
       "framing": "straight",
       "headline_key": "headline-arc-budget-estimates",
-      "id": 544,
+      "id": 532,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -533,10 +566,10 @@
     {
       "about_you": false,
       "args": {
-        "no": "6",
+        "no": "5",
         "policy_key": "policy-street-repairs",
         "town": "Mireenwick",
-        "yes": "1"
+        "yes": "2"
       },
       "date": {
         "day": 18,
@@ -547,7 +580,7 @@
       "event": 5987,
       "framing": "straight",
       "headline_key": "headline-policy-defeated",
-      "id": 514,
+      "id": 511,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -599,10 +632,10 @@
         "month": 12,
         "year": 2023
       },
-      "event": 5858,
+      "event": 5861,
       "framing": "straight",
       "headline_key": "headline-arc-plant-notice",
-      "id": 490,
+      "id": 485,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -628,10 +661,10 @@
         "month": 12,
         "year": 2023
       },
-      "event": 5848,
+      "event": 5851,
       "framing": "straight",
       "headline_key": "headline-plant-reopened",
-      "id": 489,
+      "id": 484,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -660,10 +693,10 @@
         "month": 12,
         "year": 2023
       },
-      "event": 5847,
+      "event": 5850,
       "framing": "straight",
       "headline_key": "headline-plant-threatened",
-      "id": 488,
+      "id": 483,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -686,10 +719,10 @@
         "month": 11,
         "year": 2023
       },
-      "event": 5792,
+      "event": 5789,
       "framing": "straight",
       "headline_key": "headline-scandal",
-      "id": 483,
+      "id": 478,
       "outlet": {
         "credibility": "low",
         "id": 33,
@@ -712,10 +745,10 @@
         "month": 11,
         "year": 2023
       },
-      "event": 5792,
+      "event": 5789,
       "framing": "straight",
       "headline_key": "headline-scandal",
-      "id": 482,
+      "id": 477,
       "outlet": {
         "credibility": "high",
         "id": 8,
@@ -738,10 +771,10 @@
         "month": 11,
         "year": 2023
       },
-      "event": 5792,
+      "event": 5789,
       "framing": "straight",
       "headline_key": "headline-scandal",
-      "id": 481,
+      "id": 476,
       "outlet": {
         "credibility": "low",
         "id": 33,

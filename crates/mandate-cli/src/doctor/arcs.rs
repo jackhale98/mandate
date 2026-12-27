@@ -220,6 +220,7 @@ fn text_keys(def: &ArcDef) -> Vec<(Option<&StageDef>, &str)> {
                 [&x.headline_key, &x.legacy_key]
                     .into_iter()
                     .flatten()
+                    .chain(x.moment.as_ref().map(|m| &m.line_key))
                     .map(|k| (Some(s), k.as_str())),
             );
         }
@@ -461,6 +462,7 @@ pub(super) fn static_checks(b: &ContentBundle, out: &mut Out) {
                     || s.exit.as_ref().is_some_and(|x| {
                         x.headline_key.as_deref() == Some(key)
                             || x.legacy_key.as_deref() == Some(key)
+                            || x.moment.as_ref().is_some_and(|m| m.line_key == key)
                     })
             });
             let guarded: BTreeSet<&str> = stage

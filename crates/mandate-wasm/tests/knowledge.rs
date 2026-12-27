@@ -609,12 +609,13 @@ fn never_gated_with_an_empty_ledger() {
             "a decision's cast is named"
         );
     }
-    // Campaigns, polls and results; the map's public layers.
+    // Campaigns, polls and results (and, by name, who speaks to the player
+    // on election night); the map's public layers.
     e.set_lab_omniscient(true);
     let omni_campaign = campaign_view(&e);
     let omni_town = municipality_view(&e, town(&e).0);
     wipe(&mut e);
-    assert_eq!(campaign_view(&e), omni_campaign);
+    assert_eq!(no_levels(&campaign_view(&e)), no_levels(&omni_campaign));
     // The town card's public figures are never gated. Its worries are a
     // learned subject (DEC-091; M6 note 22): none with an empty ledger, the
     // first three known in detail.

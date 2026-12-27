@@ -1,4 +1,4 @@
-import { expect, type Page } from "@playwright/test";
+import { expect, type Locator, type Page } from "@playwright/test";
 
 // A run some turns in, played in the browser from a pinned seed: what the
 // pocket's length budget and the arc sheet's test stand on until the
@@ -50,4 +50,36 @@ export async function endTurnSettled(page: Page) {
   // the event itself: a pointer click would first wait for the fading card to hold still.
   if ((await passage.count()) > 0) await passage.dispatchEvent("click", undefined, { timeout: 1_000 }).catch(() => undefined);
   await expect(passage).toHaveCount(0, { timeout: 30_000 });
+}
+
+/** Election night is on the screen: its count (the player on the ballot) or its results. Their wrapper has no box of its own to look for. */
+export async function nightShown(page: Page) {
+  const night = page.getByTestId("election-night");
+  await expect(night.getByTestId("night-stage").or(night.getByTestId("night-results"))).toBeVisible();
+}
+
+/**
+ * Election night to its results: someone on the ballot watches the count come in and hears what is said first
+ * (DEC-121; its own spec, moments.spec.ts, reads all of it), which ✕ passes over.
+ */
+export async function nightResults(page: Page): Promise<Locator> {
+  const night = page.getByTestId("election-night");
+  await nightShown(page);
+  if ((await night.getByTestId("night-stage").count()) > 0) await night.getByTestId("night-x").click();
+  await expect(night.getByTestId("night-results")).toBeVisible();
+  return night;
+}
+
+/** Past election night, its results left by the button at their end. */
+export async function leaveNight(page: Page) {
+  const night = await nightResults(page);
+  await night.getByRole("button", { name: "Continue" }).last().click();
+  await expect(night).toHaveCount(0);
+}
+
+/** What the night's big moments say (DEC-121) is passed over, to the recap behind them. */
+export async function passMoments(page: Page) {
+  const moment = page.getByTestId("moment");
+  if ((await moment.count()) > 0) await moment.getByTestId("moment-x").click();
+  await expect(moment).toHaveCount(0);
 }

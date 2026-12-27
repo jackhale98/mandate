@@ -300,6 +300,10 @@ exchange-debate-headline-won = Debate at { $hall }: a clear win over { $rival }
 exchange-debate-headline-split = Debate at { $hall } splits the room
 exchange-debate-headline-lost = { $rival } takes the debate at { $hall }
 exchange-debate-headline-absent = { $rival } debates an empty chair at { $hall }
+# The other side's last word, to the player's face (DEC-121).
+exchange-debate-closing-won = "Enjoy it. It's one hall. There are a lot of doors between here and the vote."
+exchange-debate-closing-split = "Call it even. My people will say I won, and yours will say you did."
+exchange-debate-closing-lost = "You turned up. I'll give you that. Plenty wouldn't have."
 
 ## Preparing for it (the showdown's other beats).
 talk-arc-rival-rehearse = Ask for a rehearsal before the debate
@@ -417,6 +421,10 @@ exchange-flood-headline-won = Meeting at { $hall }: { $hood } gets its answers
 exchange-flood-headline-split = Mixed night at { $hall } as { $hood } presses for repairs
 exchange-flood-headline-lost = Angry meeting at { $hall }: { $hood } not satisfied
 exchange-flood-headline-absent = Empty chair at { $hall } as { $hood } asks for answers
+# The other side's last word, to the player's face (DEC-121).
+exchange-flood-closing-won = "That's the first straight answer this hall has had since the water went down. Now I'll hold you to it."
+exchange-flood-closing-split = "Some of them want to believe you. Come back when there's something to show them."
+exchange-flood-closing-lost = "They've been angry since the water came in. Tonight there was somebody to be angry at."
 
 ## The members' meeting (arc.plant_closure, the hall): the floor, in the
 ## steward's voice. Arguments beside the shared set: `$steward`, `$owner`,
@@ -476,6 +484,10 @@ exchange-plant-headline-won = Meeting at { $hall }: the members hear a plan
 exchange-plant-headline-split = Divided meeting at { $hall } over the closure notice
 exchange-plant-headline-lost = Angry meeting at { $hall } over the closure notice
 exchange-plant-headline-absent = Empty chair at { $hall } as the members meet over the closure
+# The other side's last word, to the player's face (DEC-121).
+exchange-plant-closing-won = "Some of them clapped. I've been doing this a long time, and they don't clap."
+exchange-plant-closing-split = "They'll sleep on it. That's more than head office got."
+exchange-plant-closing-lost = "Don't take it home with you. They've got a date on the gate and nobody else to shout at."
 
 ## The meeting at the hall (arc.zoning's turn): the neighbor who called it
 ## has the floor; the organizer may speak for the player.
@@ -539,6 +551,10 @@ exchange-zoning-headline-won = Packed meeting at { $hall } hears a way through o
 exchange-zoning-headline-split = { $hood } divided as meeting at { $hall } argues over new homes
 exchange-zoning-headline-lost = Angry meeting at { $hall }: { $hood } says no to the plans
 exchange-zoning-headline-absent = Empty chair at { $hall } as { $hood } argues over the plans
+# The other side's last word, to the player's face (DEC-121).
+exchange-zoning-closing-won = "I still don't want it outside my window. But you said it to my face, and I'll tell people that."
+exchange-zoning-closing-split = "I've got half the room on paper. I'll get the rest on their doorsteps."
+exchange-zoning-closing-lost = "You heard them. Take that back to the members with you."
 
 ## The press interview (arc.verb_interview; EXCHANGE_SCENES §17): two people
 ## across a desk, the paper's readers as the room. Arguments beside the
@@ -643,6 +659,10 @@ exchange-interview-headline-won = { $paper } interview: a confident answer on th
 exchange-interview-headline-split = { $paper } interview: some answers, some questions left
 exchange-interview-headline-lost = { $paper } interview: no good answer on the record
 exchange-interview-headline-absent = No answers: interview with { $paper } did not take place
+# The other side's last word, to the player's face (DEC-121).
+exchange-interview-closing-won = "That'll run the way you said it. I'll even spell your name right."
+exchange-interview-closing-split = "I've got what I need. Some of it you'll like."
+exchange-interview-closing-lost = "That last one was on the record. You did know we were on the record?"
 
 ## The town hall meeting (arc.verb_town_hall): the neighborhood's residents in
 ## the room, and one true question from the floor. Arguments beside the shared
@@ -738,6 +758,10 @@ exchange-townhall-headline-won = Public meeting at { $room }: { $hood } hears a 
 exchange-townhall-headline-split = Public meeting at { $room }: { $hood } still divided
 exchange-townhall-headline-lost = Public meeting at { $room }: { $hood } is not convinced
 exchange-townhall-headline-absent = Public meeting at { $room } goes on without its speaker
+# The other side's last word, to the player's face (DEC-121).
+exchange-townhall-closing-won = "That's an answer. I came here expecting to shout."
+exchange-townhall-closing-split = "I'll think about it. That isn't a yes."
+exchange-townhall-closing-lost = "I gave up my evening for this. I could have stayed home and shouted at the paper."
 
 ## A campaign speech on a neighborhood's streets (arc.verb_speech). Arguments
 ## beside the shared set: `$hood`; `$rival` (optional: `$rival_cast`), whose
@@ -830,6 +854,10 @@ exchange-speech-headline-won = Crowd in { $hood } cheers the candidate
 exchange-speech-headline-split = Mixed reception for the candidate in { $hood }
 exchange-speech-headline-lost = Hecklers drown out the candidate in { $hood }
 exchange-speech-headline-absent = Candidate does not show for the crowd in { $hood }
+# The other side's last word, to the player's face (DEC-121).
+exchange-speech-closing-won = "Nice crowd. Did you bring them with you?"
+exchange-speech-closing-split = "You lost the back row. I was standing in it."
+exchange-speech-closing-lost = "That's the trouble with a street corner. Anybody can answer back."
 
 ## The favor's table (arc.favour_debt, the call; EXCHANGE_SCENES §6.2).
 ## Private: nobody else is in the room. `$creditor`, `$table` (the place),
@@ -879,6 +907,10 @@ exchange-table-headline-won = A deal is struck over { $law }
 exchange-table-headline-split = No agreement yet over { $law }
 exchange-table-headline-lost = Talks over { $law } break down
 exchange-table-headline-absent = An empty chair at talks over { $law }
+# The other side's last word, to the player's face (DEC-121).
+exchange-table-closing-won = "Good. I don't like carrying a debt around either. It makes lunch awkward."
+exchange-table-closing-split = "Then we both go home with what we came with. I'm patient. You know that about me."
+exchange-table-closing-lost = "I asked you for one thing. One."
 
 ## The works' table (arc.plant_closure, the second turn; §10.3). Private:
 ## the manager across it for the parent firm. `$owner`, `$plant`, `$site`.
@@ -916,6 +948,10 @@ exchange-works-headline-won = Terms agreed to keep { $plant } open
 exchange-works-headline-split = No agreement yet at { $plant }
 exchange-works-headline-lost = Talks to save { $plant } break down
 exchange-works-headline-absent = An empty chair at talks over { $plant }
+# The other side's last word, to the player's face (DEC-121).
+exchange-works-closing-won = "It goes up tonight, with my name beside yours. What they do with it is their business."
+exchange-works-closing-split = "I can't take that upstairs. You know I can't. Find me a number."
+exchange-works-closing-lost = "Thank you for coming in. I mean that. There's nothing here I can send."
 
 ## The hearing (arc.hearing; §6.3). The members question the player over a
 ## story. `$questioner`, `$ally`, `$chamber`, `$fact`.
@@ -973,3 +1009,7 @@ exchange-hearing-headline-won = Members reject the motion over { $fact }
 exchange-hearing-headline-split = A split vote over { $fact }
 exchange-hearing-headline-lost = Members censure their colleague over { $fact }
 exchange-hearing-headline-absent = Empty chair as members censure a colleague over { $fact }
+# The other side's last word, to the player's face (DEC-121).
+exchange-hearing-closing-won = "The motion falls. I asked what I had to ask. In my chair, you'd have asked it too."
+exchange-hearing-closing-split = "It didn't carry. I counted, and you'll want to count as well."
+exchange-hearing-closing-lost = "It's nothing personal. It goes in the minutes, and the minutes last."

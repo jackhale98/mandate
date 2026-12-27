@@ -3,6 +3,7 @@ import { devices, type Browser, type Page, type TestInfo } from "@playwright/tes
 import { expect, test } from "./csp";
 import { openPocket, pocketMenu, quickMode, showPlaces } from "./pocket";
 import { seedFor } from "./seeds";
+import { leaveNight, passMoments } from "./midrun";
 
 // The night's recap, "While you were away" (M6 checklist): after the night's
 // passage, one sheet says what happened overnight and why. A real world
@@ -76,13 +77,13 @@ async function endTurn(page: Page): Promise<boolean> {
   await expect(passage).toHaveCount(0, { timeout: 60_000 });
   const night = page.getByTestId("election-night");
   if ((await night.count()) > 0) {
-    await night.getByRole("button", { name: "Continue" }).last().click();
-    await expect(night).toHaveCount(0);
+    await leaveNight(page);
   }
   await expect(page.locator(".gamebar-date strong")).not.toHaveText(before ?? "", { timeout: 30_000 });
   await expect(page.getByRole("button", { name: "End turn" })).toBeEnabled({ timeout: 30_000 });
   // The recap is asked for once the desk is fresh; give it a moment to arrive.
   await page.waitForTimeout(400);
+  await passMoments(page);
   return (await page.getByTestId("recap").count()) > 0;
 }
 

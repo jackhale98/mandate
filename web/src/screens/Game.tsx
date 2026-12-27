@@ -21,6 +21,7 @@ import { DoorSheet } from "../components/doors/DoorSheet";
 import { TermReview } from "../components/act/TermReview";
 import { SkipSummary } from "../components/act/SkipSummary";
 import { RecapSheet } from "../components/recap/RecapSheet";
+import { MomentSheet } from "../components/moment/MomentSheet";
 import { Epilogue } from "../components/act/Epilogue";
 import { StepAway } from "../components/card/StepAway";
 import { PromisePicker } from "../components/asks/PromisePicker";
@@ -184,6 +185,7 @@ export function Game() {
       <ImpactSheet />
       <TermReview />
       <SkipSummary />
+      <MomentSheet />
       <RecapSheet />
       <PromisePicker />
       <Epilogue />

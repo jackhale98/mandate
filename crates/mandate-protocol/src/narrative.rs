@@ -56,6 +56,8 @@ pub struct DecisionOptionView {
 pub struct BeatView {
     /// The speaker's name (or empty for the player).
     pub speaker: String,
+    /// The speaker, to draw them (none for the player).
+    pub person: Option<PersonRefView>,
     pub key: String,
     /// The memory the speaker quotes (rendered first, passed as `memory`).
     pub quote: Option<MemoryView>,
@@ -67,7 +69,12 @@ pub struct BeatView {
 pub struct SceneView {
     pub place: Option<LocationView>,
     pub here: bool,
-    /// Only where it happens (DEC-079: going there adds context).
+    /// Who puts it to the player: the first to speak where it happens, or
+    /// whoever comes to them with it. Known from anywhere; what they say is
+    /// `beats`.
+    pub speaker: Option<PersonRefView>,
+    /// Only where it happens (DEC-079: going there adds context); one that
+    /// happens nowhere in particular is said wherever the player is.
     pub beats: Vec<BeatView>,
 }
 
@@ -1122,12 +1129,28 @@ fn scene_view(engine: &Engine, d: &Decision) -> SceneView {
     let here = d.place.is_some() && st.player.as_ref().map(|p| p.location) == d.place;
     let mut beats = Vec::new();
     let me = characters::player_character(st);
-    if here
-        && let Some(sc) = content
-            .dilemma(&d.template)
-            .and_then(|t| t.scene.as_deref())
-            .and_then(|s| content.scene(s))
-    {
+    let def = content.dilemma(&d.template);
+    let scene = def
+        .and_then(|t| t.scene.as_deref())
+        .and_then(|s| content.scene(s));
+    // No scene: someone comes to the player with it, wherever they are.
+    let asker = def.and_then(|t| t.asker.as_ref());
+    let speaker = scene
+        .into_iter()
+        .flat_map(|sc| sc.beats.iter().map(|b| b.speaker.as_str()))
+        .chain(asker.map(|a| a.role.as_str()))
+        .filter_map(|r| mandate_sim::narrative::person_of(&d.cast, r))
+        .find(|p| Some(*p) != me)
+        .and_then(|p| person_ref(engine, p));
+    if let (Some(a), Some(p)) = (asker, &speaker) {
+        beats.push(BeatView {
+            speaker: p.name.clone(),
+            person: Some(p.clone()),
+            key: a.line_key.clone(),
+            quote: None,
+        });
+    }
+    if here && let Some(sc) = scene {
         for b in &sc.beats {
             let speaker = mandate_sim::narrative::person_of(&d.cast, &b.speaker);
             let name = speaker.map(|p| name_of(engine, p)).unwrap_or_default();
@@ -1161,12 +1184,20 @@ fn scene_view(engine: &Engine, d: &Decision) -> SceneView {
             };
             beats.push(BeatView {
                 speaker: name,
+                person: speaker
+                    .filter(|p| Some(*p) != me)
+                    .and_then(|p| person_ref(engine, p)),
                 key,
                 quote,
             });
         }
     }
-    SceneView { place, here, beats }
+    SceneView {
+        place,
+        here,
+        speaker,
+        beats,
+    }
 }
 
 fn status_key(s: DecisionStatus) -> &'static str {

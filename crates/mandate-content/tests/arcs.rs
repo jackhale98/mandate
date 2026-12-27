@@ -96,6 +96,33 @@ fn the_flood_arc_loads_and_uses_only_what_is_built() {
     assert!(later.iter().any(|x| x.contains("`answers`")), "{later:?}");
 }
 
+/// A crisis's ending is told to the player's face by one of its people
+/// (DEC-121): someone always cast, in words the locale has.
+#[test]
+fn a_crisis_ending_has_someone_to_tell_it() {
+    const MOMENT: &str =
+        r#""moment": { "speaker": "organiser", "line_key": "moment-arc-flood-hollowed" },"#;
+    refused(FLOOD, MOMENT, "", "a crisis's ending is told by someone");
+    refused(
+        FLOOD,
+        MOMENT,
+        r#""moment": { "speaker": "nobody", "line_key": "moment-arc-flood-hollowed" },"#,
+        "names unknown role `nobody`",
+    );
+    refused(
+        FLOOD,
+        MOMENT,
+        r#""moment": { "speaker": "hood", "line_key": "moment-arc-flood-hollowed" },"#,
+        "role `hood` must be",
+    );
+    refused(
+        TEXT,
+        "moment-arc-flood-hollowed =",
+        "moment-arc-flood-mislaid =",
+        "missing Fluent key `moment-arc-flood-hollowed`",
+    );
+}
+
 #[test]
 fn the_graph_is_checked() {
     // Stages no edge leads to (the first stage skips past them).

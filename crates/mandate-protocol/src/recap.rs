@@ -67,6 +67,9 @@ pub struct RecapView {
     /// The paper whose morning edition this is the front of (the home
     /// town's own, else the first that reaches it).
     pub outlet: Option<crate::OutletView>,
+    /// The night's few big things, each told by someone on the conversation
+    /// screen before the sheet opens (DEC-121). Their items are below too.
+    pub moments: Vec<crate::moments::MomentView>,
     /// What happened, most important first.
     pub items: Vec<RecapItemView>,
     /// The player's figures that moved, with their reasons.
@@ -295,6 +298,7 @@ pub fn recap_view(engine: &Engine, turn: Option<u32>) -> Option<RecapView> {
         from: DateView::of(r.start.shown()),
         to: DateView::of(r.end.shown()),
         outlet: masthead(engine),
+        moments: crate::moments::moments(engine, &r.items),
         changes: changes(engine, r),
         notable,
         nights: kept.iter().map(|r| r.turn).collect(),

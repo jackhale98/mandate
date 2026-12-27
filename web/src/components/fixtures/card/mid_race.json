@@ -463,6 +463,7 @@
           "clock_month_key": "month-10",
           "day": "20",
           "hall": "Hill Green",
+          "held": "no",
           "month_key": "month-9",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
@@ -500,6 +501,7 @@
           "clock_month_key": "month-10",
           "day": "20",
           "hall": "Hill Green",
+          "held": "no",
           "month_key": "month-9",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
@@ -607,6 +609,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.6.S0.-.B2GE.BR43.-.AYTJT.3RP",
-  "build": "0.1.0 · 1b90248e"
+  "code": "M1.6.S0.-.B2GE.BR43.-.YTMNS.XD4",
+  "build": "0.1.0 · f125cec1"
 }

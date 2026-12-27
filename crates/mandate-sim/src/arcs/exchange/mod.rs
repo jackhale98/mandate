@@ -48,8 +48,7 @@ pub use state::{
 };
 pub use view::{OptionView, Phase, RoundNote, SceneView, view, view_known};
 
-use crate::arcs::{ArcId, ArcRun, BeatRef};
-use crate::narrative::Chapter;
+use crate::arcs::{ArcRun, BeatRef};
 use crate::places::Location;
 use mandate_content::ContentBundle;
 use mandate_content::arcs::{ArcBeat, ArcDef, BeatKind, StageDef};
@@ -100,55 +99,6 @@ pub fn has_scene(arc: &ArcDef) -> bool {
         .any(|(_, b)| matches!(b.kind, BeatKind::Exchange(_)))
 }
 
-/// Who may hold a scene in this chapter (DEC-112, the owner's answer 4:
-/// at most one a chapter, the lead arc's).
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Staging {
-    /// One has been held since the chapter began.
-    Nobody,
-    /// The chapter's lead has a scene: only it.
-    Only(ArcId),
-    /// The lead has none (or there is no chapter): whichever comes first.
-    Any,
-}
-
-impl Staging {
-    pub fn allows(self, run: ArcId) -> bool {
-        match self {
-            Staging::Nobody => false,
-            Staging::Only(id) => id == run,
-            Staging::Any => true,
-        }
-    }
-}
-
-/// The chapter's staging, from the live runs and the chapter.
-pub fn staging(runs: &[ArcRun], content: &ContentBundle, chapter: Option<&Chapter>) -> Staging {
-    let Some(ch) = chapter else {
-        return Staging::Any;
-    };
-    // The arc that held this chapter's scene may hold its next turn's
-    // (a plant's works after its hall, §10.3's second turn); no other.
-    let held: Vec<ArcId> = runs
-        .iter()
-        .filter(|r| r.played.iter().any(|p| p.on >= ch.start))
-        .map(|r| r.id)
-        .collect();
-    match held.as_slice() {
-        [] => {}
-        [one] => return Staging::Only(*one),
-        _ => return Staging::Nobody,
-    }
-    let lead = ch
-        .lead
-        .and_then(|id| runs.iter().find(|r| r.id.0 == id))
-        .filter(|r| content.arc(&r.template).is_some_and(has_scene));
-    match lead {
-        Some(r) => Staging::Only(r.id),
-        None => Staging::Any,
-    }
-}
-
 /// The last day the scene can be begun: the day before the stage's clock
 /// runs out (the empty chair is on the clock's day).
 pub fn last_day(run: &ArcRun) -> Option<SimDate> {
@@ -158,6 +108,36 @@ pub fn last_day(run: &ArcRun) -> Option<SimDate> {
 /// The scene's day has passed.
 pub fn day_passed(run: &ArcRun, today: SimDate) -> bool {
     run.clock.is_some_and(|c| today >= c)
+}
+
+/// How the scene of the run's stage stands, for the stage's text (`$held`):
+/// `no` while it is ahead, its outcome once it was held (`absent`: the
+/// player never came), `passed` when its day went by with nobody expected.
+/// `None` for a stage with no scene.
+pub fn held(content: &ContentBundle, run: &ArcRun) -> Option<&'static str> {
+    let stage = content.arc(&run.template)?.stage(&run.stage)?;
+    let beat = stage
+        .beats
+        .iter()
+        .find(|b| matches!(b.kind, BeatKind::Exchange(_)))?;
+    let bref = BeatRef::new(&stage.id, &beat.id);
+    Some(match run.played.iter().rev().find(|p| p.beat == bref) {
+        Some(p) => p.outcome.key(),
+        None if run.is_done(&bref) => "passed",
+        None => "no",
+    })
+}
+
+/// The run's clock while something still waits on it. Where no edge of the
+/// stage reads the clock, it is only the day its scene must be held by, and
+/// there is none once the scene is over.
+pub fn clock_ahead(content: &ContentBundle, run: &ArcRun) -> Option<SimDate> {
+    let turns_on_it = content
+        .arc(&run.template)
+        .and_then(|d| d.stage(&run.stage))
+        .is_some_and(|s| s.next.iter().any(|e| e.clock_within_days.is_some()));
+    run.clock
+        .filter(|_| turns_on_it || held(content, run).is_none_or(|h| h == "no"))
 }
 
 /// Where a scene is held: the cast place, or a neighborhood's streets (a

@@ -37,9 +37,11 @@ use std::collections::{BTreeMap, BTreeSet};
 
 /// Arguments every arc text may use: the jurisdiction (`place`), the
 /// player's home (`town`), the day the matter began (`day`, `month`,
-/// `year`), weeks since (`weeks`) and the clock's day (`clock_day`,
-/// `clock_month`). The months arrive as `month_key` and `clock_month_key`.
-pub const COMMON_ARGS: [&str; 8] = [
+/// `year`), weeks since (`weeks`), the clock's day (`clock_day`,
+/// `clock_month`) and, in a stage with a scene, how the scene stands
+/// (`held`: `no` while it is ahead, then its outcome). The months arrive as
+/// `month_key` and `clock_month_key`.
+pub const COMMON_ARGS: [&str; 9] = [
     "place",
     "town",
     "day",
@@ -48,6 +50,7 @@ pub const COMMON_ARGS: [&str; 8] = [
     "weeks",
     "clock_day",
     "clock_month",
+    "held",
 ];
 
 /// The suffix of an optional role's presence argument: `$<role>_cast` is
@@ -688,6 +691,16 @@ impl EdgeDef {
     }
 }
 
+/// Who tells the player how a story ended, and what they say (DEC-121).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct MomentDef {
+    /// A person role of the arc, always cast.
+    pub speaker: String,
+    /// What they say: speech, with the arguments of the exit's own text.
+    pub line_key: String,
+}
+
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct ExitDef {
@@ -699,6 +712,11 @@ pub struct ExitDef {
     /// text (`key`) stands for it.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub legacy_key: Option<String>,
+    /// Someone of the cast says what it came to, on the conversation screen
+    /// as the turn it ended in begins (DEC-121). A crisis's endings each
+    /// have one.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub moment: Option<MomentDef>,
     /// An arc that may follow (task A2).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub follow_up: Option<ContentKey>,
@@ -2178,6 +2196,10 @@ impl Checker<'_> {
         for o in Outcome::ALL {
             key(format!("{t}-result-{}", o.key()), issues);
             key(format!("{t}-headline-{}", o.key()), issues);
+            // The other side's last word to the player's face.
+            if o != Outcome::Absent {
+                key(format!("{t}-closing-{}", o.key()), issues);
+            }
         }
         // The scene's name on Today and on the arc's sheet.
         key(format!("{t}-title"), issues);
@@ -2775,6 +2797,27 @@ pub(crate) fn validate(b: &ContentBundle, issues: &mut Vec<Issue>) {
                     }
                     for k in x.headline_key.iter().chain(x.legacy_key.iter()) {
                         ck.story(k, issues);
+                    }
+                    match &x.moment {
+                        Some(m) => {
+                            ck.story(&m.line_key, issues);
+                            ck.role(&at, &m.speaker, RoleKind::Person, issues);
+                            if a.role(&m.speaker).is_some_and(|r| r.optional) {
+                                err(
+                                    issues,
+                                    format!(
+                                        "{at}: `moment.speaker` `{}` is optional: it is a role \
+                                         that is always cast",
+                                        m.speaker
+                                    ),
+                                );
+                            }
+                        }
+                        None if a.rank == ArcRank::Crisis => err(
+                            issues,
+                            format!("{at}: a crisis's ending is told by someone (`moment`)"),
+                        ),
+                        None => {}
                     }
                     if let Some(f) = &x.follow_up
                         && !b.arcs.iter().any(|y| &y.id == f)

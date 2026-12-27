@@ -178,7 +178,8 @@
 
         // Rebuilt, and a wall voted through.
         { "id": "defended", "key": "arc-flood-defended",
-          "exit": { "legacy_key": "legacy-arc-flood-defended", "effects": [
+          "exit": { "moment": { "speaker": "organiser", "line_key": "moment-arc-flood-defended" },
+            "legacy_key": "legacy-arc-flood-defended", "effects": [
             { "type": "approval", "area": "hood", "delta": 0.03 },
             { "when": [ { "type": "any", "of": [ { "type": "arc_mark", "mark": "meeting_won" }, { "type": "arc_mark", "mark": "meeting_split" } ] } ],
               "type": "approval", "area": "hood", "delta": 0.01 },
@@ -186,7 +187,8 @@
             { "when": [ { "type": "arc_mark", "mark": "at_hall" } ], "type": "opinion", "role": "organiser", "delta": 6 } ] } },
         // Rebuilt as it was. A player nobody saw is in nobody's memory of it.
         { "id": "rebuilt", "key": "arc-flood-rebuilt",
-          "exit": { "legacy_key": "legacy-arc-flood-rebuilt", "effects": [
+          "exit": { "moment": { "speaker": "organiser", "line_key": "moment-arc-flood-rebuilt" },
+            "legacy_key": "legacy-arc-flood-rebuilt", "effects": [
             { "when": [ { "type": "arc_mark", "mark": "at_hall" } ], "type": "approval", "area": "hood", "delta": 0.03 },
             { "when": [ { "type": "any", "of": [ { "type": "arc_mark", "mark": "meeting_won" }, { "type": "arc_mark", "mark": "meeting_split" } ] } ],
               "type": "approval", "area": "hood", "delta": 0.01 },
@@ -194,7 +196,8 @@
             { "when": [ { "type": "arc_mark", "mark": "sheltered" } ], "type": "favour", "role": "organiser", "owed_to_player": true } ] } },
         // The work stopped short: those still away go for good.
         { "id": "hollowed", "key": "arc-flood-hollowed",
-          "exit": { "headline_key": "headline-arc-flood-hollowed", "effects": [
+          "exit": { "moment": { "speaker": "organiser", "line_key": "moment-arc-flood-hollowed" },
+            "headline_key": "headline-arc-flood-hollowed", "effects": [
             { "type": "displacement", "area": "hood", "of": "still_away" },
             { "type": "approval", "area": "hood", "delta": -0.04 },
             { "when": [ { "type": "arc_mark", "mark": "stayed_away" } ], "type": "approval", "area": "hood", "delta": -0.02 },

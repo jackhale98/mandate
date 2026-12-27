@@ -3,6 +3,7 @@ import { devices, type Browser, type Page, type TestInfo } from "@playwright/tes
 import { expect, test } from "./csp";
 import { pocketMenu, quickMode, showPlaces } from "./pocket";
 import { seedFor } from "./seeds";
+import { leaveNight } from "./midrun";
 
 // The player's mark (M6 checklist, "The player's impact", item 3, "make it
 // visible"): the turn's passage and the career card name what changed in the
@@ -93,7 +94,7 @@ test("the player's own bill passes: the passage and the card say what it changed
     // Election night opens after the passage (the town votes in the run's first November): read, carry on.
     const night = page.getByTestId("election-night");
     if ((await night.count()) > 0) {
-      await night.getByRole("button", { name: "Continue" }).last().click();
+      await leaveNight(page);
       await expect(night).toHaveCount(0);
     }
     await expect(page.locator(".gamebar-date strong")).not.toHaveText(before ?? "", { timeout: 30_000 });

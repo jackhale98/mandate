@@ -3,6 +3,7 @@ import { devices, type Browser, type Page, type TestInfo } from "@playwright/tes
 import { expect, test } from "./csp";
 import { quickMode } from "./pocket";
 import { seedFor } from "./seeds";
+import { leaveNight, passMoments } from "./midrun";
 
 // "If you don't vote you should just be absent" (owner, 2026-12-15). A real world
 // (`absent_from_a_vote_early` in tests/seeds.json: within a few idle turns a vote of the player's council is held
@@ -34,12 +35,12 @@ async function endTurn(page: Page, keepRecap = false) {
   await expect(passage).toHaveCount(0, { timeout: 60_000 });
   const night = page.getByTestId("election-night");
   if ((await night.count()) > 0) {
-    await night.getByRole("button", { name: "Continue" }).last().click();
-    await expect(night).toHaveCount(0);
+    await leaveNight(page);
   }
   await expect(page.locator(".gamebar-date strong")).not.toHaveText(before ?? "", { timeout: 30_000 });
   await expect(page.getByRole("button", { name: "End turn" })).toBeEnabled({ timeout: 30_000 });
   await page.waitForTimeout(400);
+  await passMoments(page);
   const sheet = page.getByTestId("recap");
   if (!keepRecap && (await sheet.count()) > 0) {
     await sheet.getByTestId("recap-close").click();

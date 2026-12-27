@@ -1,15 +1,17 @@
-import { useEffect, useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { DecisionView } from "../engine/protocol/DecisionView";
 import type { EffectLineView } from "../engine/protocol/EffectLineView";
 import type { BeatView } from "../engine/protocol/BeatView";
 import { useGame } from "../state/gameStore";
 import type { Translator } from "../i18n/fluent";
 import { formatDate } from "../i18n/format";
-import { placeIcon, placeName } from "../places/labels";
+import { placeName } from "../places/labels";
 import { useSheetClose } from "./useSheetClose";
 import { memoryText, quoteKey, roleText } from "./CharacterSheet";
 import { WhyButton } from "./why/WhyButton";
 import { ImpactLines } from "./BillCard";
+import { splitLong } from "./talk/dialogueModel";
+import { StageTop, onChoiceKey, useTyped } from "./moment/Stage";
 
 /** One trade-off or aftermath line (facts and Fluent keys from the engine). */
 function Line({ l }: { l: EffectLineView }) {
@@ -36,196 +38,227 @@ export function deadlineText(tr: Translator, d: DecisionView): string {
   return `${tr.t("ui-decide-by", { date: formatDate(tr, d.deadline) })} · ${tr.t("ui-decide-days", { n: d.days_left })}`;
 }
 
+/** A page of the asker's side of it: one line, or a part of a long one, and who says it (nobody: the player). */
+interface Said {
+  text: string;
+  by: BeatView;
+}
+
 /**
- * A decision (DEC-077 §4): the situation, who is involved, each option with
- * its costs and gains (DEC-073), the deadline and what happens without an
- * answer; after choosing, an aftermath card with what each effect did. The
- * scene's conversation is shown where it happens (DEC-079); the decision can
- * be answered from anywhere.
+ * A decision (DEC-077 §4), put to the player by whoever asks (DEC-121): their
+ * portrait, and what they say (where it happens, DEC-079, or wherever the
+ * player is when they come with it), over the conversation's box. In the box: the situation, each option with its costs
+ * and gains before it is chosen (DEC-073), the deadline and what happens
+ * without an answer; after choosing, what each effect did. It can be answered
+ * from anywhere; away from the scene, a choice goes to meet them.
  */
 export function DecisionSheet() {
-  const tr = useGame((s) => s.tr);
   const d = useGame((s) => s.decision);
+  return d ? <Decision key={d.id} d={d} /> : null;
+}
+
+function Decision({ d }: { d: DecisionView }) {
+  const tr = useGame((s) => s.tr);
   const open = useGame((s) => s.openDecision);
   const answer = useGame((s) => s.answer);
   const visit = useGame((s) => s.visit);
   const openCharacter = useGame((s) => s.openCharacter);
   const busy = useGame((s) => s.busy);
   const sheet = useRef<HTMLElement>(null);
+  const body = useRef<HTMLDivElement>(null);
   const [closing, requestClose, sheetRef] = useSheetClose(() => void open(null), sheet);
   useLayoutEffect(() => {
-    if (sheet.current) sheet.current.scrollTop = 0;
-  }, [d?.id, d?.status]);
+    if (body.current) body.current.scrollTop = 0;
+  }, [d.status]);
   // The answer given: the option pressed is gone, so the keyboard goes to what happened (and it is read there).
   const after = useRef<HTMLHeadingElement>(null);
-  const answered = d?.aftermath?.event ?? null;
+  const answered = d.aftermath?.event ?? null;
   useEffect(() => {
     const at = document.activeElement;
     if (answered === null || !(at === document.body || at === null || sheet.current?.contains(at))) return;
     after.current?.focus({ preventScroll: true });
   }, [answered]);
-  if (!d) return null;
+
   const pending = d.status === "pending";
+  // What is said, page by page, until it is answered: where it happens, or by whoever comes to the player with it.
+  const said: Said[] = pending ? d.scene.beats.flatMap((b) => splitLong(beatText(tr, d, b)).map((text) => ({ text, by: b }))) : [];
+  const [page, setPage] = useState(0);
+  const now = said[Math.min(page, said.length - 1)];
+  const more = page + 1 < said.length;
+  const { typed, typing, finish } = useTyped(now?.text ?? null);
+  const advance = () => {
+    if (typing) finish();
+    else if (more) setPage(page + 1);
+  };
+  const asker = d.scene.speaker;
+  // Whose face: the one talking; the player's own line keeps the other side on screen.
+  const face = now?.by.person ?? asker;
+  const name = face ? face.name || tr.t(face.role_key) : null;
   const fallback = d.options.find((o) => o.id === d.default_option);
+  const title = capital(tr.event(d.title_key, d.args));
+  const place = d.scene.place;
   return (
-    <>
-      <div className={closing ? "sheet-scrim decision-scrim sheet-closing" : "sheet-scrim decision-scrim"} onClick={requestClose} aria-hidden="true" />
-      <aside ref={sheetRef} className={closing ? "sheet decision-sheet sheet-closing" : "sheet decision-sheet"} aria-labelledby="decision-title" data-testid="decision-sheet">
-        <div className="sheet-head">
-          <div>
-            <p className="muted small">
-              <span className={d.kind === "climax" ? "chip chip-warn" : "chip chip-muted"}>{tr.t(`ui-decision-kind-${d.kind}`)}</span>
+    <div className={`scn-layer dlg-layer dlg-portrait mom-layer mom-decision${closing ? " sheet-closing" : ""}`} data-testid="decision-layer">
+      <StageTop face={face} said={now?.text ?? null} who={now && !now.by.speaker ? "player" : "person"} typed={typed} more={more} onAdvance={said.length > 0 ? advance : undefined} testId="decision-bubble" />
+      <aside ref={sheetRef} className="scn-box-wrap mom-box-wrap" aria-labelledby="decision-title" data-testid="decision-sheet">
+        {face && (
+          <div className="dlg-plate dlg-frame">
+            <p className="dlg-name" data-testid="decision-speaker">
+              {name}
+            </p>
+          </div>
+        )}
+        <div className="dlg-box dlg-frame scn-box">
+          <header className="dlg-head" data-sheet-head>
+            <p className="dlg-sub">
+              {face?.name && <>{roleText(tr, face)} · </>}
+              {tr.t(`ui-decision-kind-${d.kind}`)}
               {d.storyline_key && <> · {tr.event(d.storyline_key, d.storyline_args)}</>}
             </p>
-            <h2 id="decision-title" className="decision-title">
-              {capital(tr.event(d.title_key, d.args))}
-            </h2>
             {pending && (
-              <p className="small" data-testid="decision-deadline">
+              <p className="dlg-cost mom-deadline" data-testid="decision-deadline">
                 {deadlineText(tr, d)}
               </p>
             )}
-          </div>
-          <div className="sheet-tools">
-            <button type="button" className="btn btn-ghost" onClick={requestClose} aria-label={tr.t("ui-close")}>
+            <button type="button" className="dlg-close" onClick={requestClose} aria-label={tr.t("ui-close")}>
               ✕
             </button>
-          </div>
-        </div>
-        <div className="sheet-body">
-          {d.aftermath && (
-            <section className="card aftermath" data-testid="decision-aftermath">
-              <div className="why-row">
-                <h3 ref={after} className="sub" tabIndex={-1}>
+          </header>
+          <div ref={body} className="dlg-body mom-body" data-sheet-scroll>
+            <h2 id="decision-title" className="mom-title" tabIndex={-1}>
+              {title}
+            </h2>
+            {d.aftermath && (
+              <section className="mom-after" data-testid="decision-aftermath">
+                <h3 ref={after} tabIndex={-1}>
                   {tr.t("ui-aftermath")}
                 </h3>
-                <WhyButton event={d.aftermath.event} about={capital(tr.event(d.title_key, d.args))} />
-              </div>
-              <p>
-                <strong>{d.aftermath.by_default ? tr.t("ui-aftermath-default") : tr.event(d.aftermath.label_key, d.args)}</strong>
-              </p>
-              <p>{capital(tr.event(d.aftermath.key, d.args))}</p>
-              {d.aftermath.lines.length > 0 && (
-                <ul className="plain effect-list">
-                  {d.aftermath.lines.map((l, i) => (
-                    <Line key={i} l={l} />
-                  ))}
-                </ul>
-              )}
-            </section>
-          )}
-          <section className="card">
+                <p>
+                  <strong>{d.aftermath.by_default ? tr.t("ui-aftermath-default") : tr.event(d.aftermath.label_key, d.args)}</strong>
+                </p>
+                <p>
+                  {capital(tr.event(d.aftermath.key, d.args))} <WhyButton event={d.aftermath.event} about={title} inline />
+                </p>
+                {d.aftermath.lines.length > 0 && (
+                  <ul className="effect-list">
+                    {d.aftermath.lines.map((l, i) => (
+                      <Line key={i} l={l} />
+                    ))}
+                  </ul>
+                )}
+              </section>
+            )}
             {/* A sentence starts with a capital, even when it starts with a name ("the Kesbridge smelter"). */}
-            <p data-testid="decision-situation">{capital(tr.event(d.situation_key, d.args))}</p>
-            {d.people.length > 0 && (
-              <>
-                <h3 className="sub">{tr.t("ui-who-involved")}</h3>
-                <ul className="people">
-                  {d.people.map((p) => (
-                    <li key={p.id ?? p.name}>
-                      <button type="button" className="link-btn person" onClick={() => p.id !== null && void openCharacter(p.id)}>
-                        <span>{p.name}</span>
-                        <span className="muted small">{roleText(tr, p)}</span>
+            <p className="mom-text" data-testid="decision-situation">
+              {capital(tr.event(d.situation_key, d.args))}
+            </p>
+            {/* What is said in the bubble, for a screen reader: all of it, in order. */}
+            {said.length > 0 && (
+              <ul className="visually-hidden" data-testid="decision-scene">
+                {d.scene.beats.map((b, i) => (
+                  <li key={i}>{b.speaker ? tr.t("ui-dlg-says", { name: b.speaker, line: beatText(tr, d, b) }) : beatText(tr, d, b)}</li>
+                ))}
+              </ul>
+            )}
+            {pending && (
+              <div data-testid="decision-options">
+                <ul className="dlg-choices mom-options" aria-label={tr.t("ui-choose")} onKeyDown={onChoiceKey}>
+                  {more && (
+                    <li className="dlg-item dlg-item-continue">
+                      <button type="button" className="dlg-choice" data-testid="decision-more" onClick={advance}>
+                        {tr.t("ui-dlg-continue", { n: page + 1, total: said.length })}
                       </button>
                     </li>
-                  ))}
-                </ul>
-              </>
-            )}
-            {d.reasons.length > 0 && (
-              <>
-                <h3 className="sub">{tr.t("ui-why-these")}</h3>
-                <ul className="plain small">
-                  {d.reasons.map((r, i) => (
-                    <li key={i}>{tr.event(r.key, r.args)}</li>
-                  ))}
-                </ul>
-              </>
-            )}
-          </section>
-          {d.scene.place && (
-            <section className="card scene" data-testid="decision-scene">
-              <h3 className="sub">
-                <span aria-hidden="true">{placeIcon(d.scene.place.kind_key)} </span>
-                {tr.t("ui-scene-at", { place: placeName(tr, d.scene.place) })}
-              </h3>
-              {d.scene.here ? (
-                <ul className="plain quotes">
-                  {d.scene.beats.map((b, i) => (
-                    <li key={i} className={b.quote ? `memory memory-${b.quote.tone}` : undefined}>
-                      {b.speaker && <strong>{b.speaker}: </strong>}
-                      {beatText(tr, d, b)}
+                  )}
+                  {d.options.map((o) => (
+                    <li key={o.id} className="dlg-item option">
+                      <button type="button" className="dlg-choice" disabled={busy || o.unavailable_key !== null} aria-describedby={`option-${o.id}-trade`} onClick={() => void answer(d.id, o.id)} data-testid={`option-${o.id}`}>
+                        <span className="dlg-choice-label">{tr.event(o.label_key, d.args)}</span>
+                      </button>
+                      <div className="mom-trade" id={`option-${o.id}-trade`}>
+                        {o.unavailable_key && <p className="dlg-status-out">{tr.t(o.unavailable_key)}</p>}
+                        <div className="mom-trade-lists">
+                          <Trade title={tr.t("ui-gains")} lines={o.gains} />
+                          <Trade title={tr.t("ui-costs")} lines={o.costs} />
+                          {/* What cuts both ways: once, under its own heading. */}
+                          <Trade title={tr.t("ui-cuts-both-ways")} lines={o.mixed} testId={`option-${o.id}-mixed`} />
+                        </div>
+                        {/* An option that drafts or decides a bill: the estimate of what it would do (DEC-111, task 8). */}
+                        <ImpactLines impact={o.impact} />
+                      </div>
                     </li>
                   ))}
+                  {place && !d.scene.here && (
+                    <li className="dlg-item dlg-item-go">
+                      <button type="button" className="dlg-choice" disabled={busy} onClick={() => void visit(place.location)} data-testid="decision-go" aria-describedby="decision-go-hint">
+                        <span className="dlg-choice-label">{tr.t(asker ? "ui-scene-go-hear" : "ui-scene-go", { name: asker?.name || (asker ? tr.t(asker.role_key) : ""), place: placeName(tr, place) })}</span>
+                      </button>
+                      <p className="dlg-costs" id="decision-go-hint">
+                        {tr.t("ui-scene-hint")}
+                      </p>
+                    </li>
+                  )}
                 </ul>
-              ) : (
-                pending && (
-                  <p className="small">
-                    {tr.t("ui-scene-hint")}{" "}
-                    <button type="button" className="btn btn-sm btn-ghost" disabled={busy} onClick={() => d.scene.place && void visit(d.scene.place.location)}>
-                      {tr.t("ui-scene-go")}
-                    </button>
-                  </p>
-                )
-              )}
-            </section>
-          )}
-          {pending && (
-            <section className="card" data-testid="decision-options">
-              <h3 className="sub">{tr.t("ui-choose")}</h3>
-              <ol className="options">
-                {d.options.map((o) => (
-                  <li key={o.id} className="option">
-                    <p className="option-label">
-                      <strong>{tr.event(o.label_key, d.args)}</strong>
-                    </p>
-                    <div className="option-tradeoffs">
-                      {o.gains.length > 0 && (
-                        <div>
-                          <h4 className="sub small">{tr.t("ui-gains")}</h4>
-                          <ul className="plain effect-list">
-                            {o.gains.map((l, i) => (
-                              <Line key={i} l={l} />
-                            ))}
-                          </ul>
-                        </div>
-                      )}
-                      {o.costs.length > 0 && (
-                        <div>
-                          <h4 className="sub small">{tr.t("ui-costs")}</h4>
-                          <ul className="plain effect-list">
-                            {o.costs.map((l, i) => (
-                              <Line key={i} l={l} />
-                            ))}
-                          </ul>
-                        </div>
-                      )}
-                      {/* What cuts both ways: once, under its own heading. */}
-                      {o.mixed.length > 0 && (
-                        <div data-testid={`option-${o.id}-mixed`}>
-                          <h4 className="sub small">{tr.t("ui-cuts-both-ways")}</h4>
-                          <ul className="plain effect-list">
-                            {o.mixed.map((l, i) => (
-                              <Line key={i} l={l} />
-                            ))}
-                          </ul>
-                        </div>
-                      )}
-                    </div>
-                    {/* An option that drafts or decides a bill: the estimate of what it would do (DEC-111, task 8). */}
-                    <ImpactLines impact={o.impact} />
-                    {o.unavailable_key && <p className="small muted">{tr.t(o.unavailable_key)}</p>}
-                    <button type="button" className="btn btn-sm" disabled={busy || o.unavailable_key !== null} onClick={() => void answer(d.id, o.id)} data-testid={`option-${o.id}`}>
-                      {tr.t("ui-choose")}
-                    </button>
-                  </li>
-                ))}
-              </ol>
-              {fallback && <p className="note small">{tr.t("ui-if-you-dont", { option: tr.event(fallback.label_key, d.args) })}</p>}
-            </section>
-          )}
+                {fallback && <p className="dlg-hint">{tr.t("ui-if-you-dont", { option: tr.event(fallback.label_key, d.args) })}</p>}
+              </div>
+            )}
+            {(d.people.length > 0 || d.reasons.length > 0) && (
+              <details className="mom-more" data-testid="decision-more-about">
+                <summary>{tr.t("ui-decision-about")}</summary>
+                {d.people.length > 0 && (
+                  <>
+                    <h3 className="scn-label">{tr.t("ui-who-involved")}</h3>
+                    <ul className="people">
+                      {d.people.map((p) => (
+                        <li key={p.id ?? p.name}>
+                          <button type="button" className="link-btn person" onClick={() => p.id !== null && void openCharacter(p.id)}>
+                            <span>{p.name}</span>
+                            <span className="muted small">{roleText(tr, p)}</span>
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+                {d.reasons.length > 0 && (
+                  <>
+                    <h3 className="scn-label">{tr.t("ui-why-these")}</h3>
+                    <ul className="scn-notes">
+                      {d.reasons.map((r, i) => (
+                        <li key={i}>{tr.event(r.key, r.args)}</li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+              </details>
+            )}
+            {!pending && (
+              <ul className="dlg-choices">
+                <li className="dlg-item dlg-item-continue">
+                  <button type="button" className="dlg-choice" onClick={requestClose} data-testid="decision-done">
+                    {tr.t("ui-continue-game")}
+                  </button>
+                </li>
+              </ul>
+            )}
+          </div>
         </div>
       </aside>
-    </>
+    </div>
+  );
+}
+
+/** What an option gains, costs, or both: a heading and its lines. */
+function Trade({ title, lines, testId }: { title: string; lines: EffectLineView[]; testId?: string }) {
+  if (lines.length === 0) return null;
+  return (
+    <div data-testid={testId}>
+      <h4>{title}</h4>
+      <ul className="effect-list">
+        {lines.map((l, i) => (
+          <Line key={i} l={l} />
+        ))}
+      </ul>
+    </div>
   );
 }

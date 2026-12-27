@@ -3,6 +3,7 @@ import { devices, type Browser, type Page, type TestInfo } from "@playwright/tes
 import { expect, test } from "./csp";
 import { quickMode, showPlaces } from "./pocket";
 import { seedFor } from "./seeds";
+import { leaveNight } from "./midrun";
 
 // The press covers the player's work (E5, M6 checklist (b)): the player
 // brings in a bill, it becomes law, and the town's paper runs it as a story
@@ -67,7 +68,7 @@ test("the player's bill becomes law and the paper runs it as their story", async
     await expect(passage).toHaveCount(0, { timeout: 60_000 });
     const night = page.getByTestId("election-night");
     if ((await night.count()) > 0) {
-      await night.getByRole("button", { name: "Continue" }).last().click();
+      await leaveNight(page);
       await expect(night).toHaveCount(0);
     }
     await expect(page.locator(".gamebar-date strong")).not.toHaveText(before ?? "", { timeout: 30_000 });

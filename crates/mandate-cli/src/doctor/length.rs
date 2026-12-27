@@ -146,6 +146,9 @@ pub(super) fn length_checks(b: &ContentBundle, args: &DoctorArgs, out: &mut Out)
     for d in &b.dilemmas {
         title(&mut checks, &d.id, &d.title_key);
         body(&mut checks, &d.id, &d.situation_key);
+        if let Some(a) = &d.asker {
+            line(&mut checks, &d.id, &a.line_key);
+        }
         for o in &d.options {
             label(&mut checks, &d.id, &o.label_key);
             body(&mut checks, &d.id, &o.aftermath_key);

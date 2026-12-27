@@ -448,9 +448,9 @@ fn content_with_tip() -> Arc<ContentBundle> {
         path: "zz_test/dilemmas.jsonc".into(),
         text: r#"{"kind":"dilemmas","items":[{"id":"dilemma.test_tip","category":"significant",
           "title_key":"test-tip","situation_key":"test-tip",
-          "roles":[{"id":"hood","cast":{"type":"ward_neighborhood"}}],
+          "roles":[{"id":"hood","cast":{"type":"ward_neighborhood"}},{"id":"broker","cast":{"type":"broker"}}],
           "triggers":[{"type":"months_in_play","min":1}],
-          "cooldown_days":30,
+          "cooldown_days":30, "asker":{"role":"broker","line_key":"test-tip"},
           "options":[
             {"id":"follow","label_key":"test-tip","aftermath_key":"test-tip","effects":[
               {"type":"health","delta":-1},

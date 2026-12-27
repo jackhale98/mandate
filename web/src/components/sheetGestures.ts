@@ -133,12 +133,13 @@ interface Drag {
  * once the drag is the sheet's. */
 export function attachSwipe(el: HTMLElement, close: () => void): () => void {
   let g: Drag | null = null;
+  let scroller = el;
   let springTimer: number | undefined;
   const scrim = (): HTMLElement | null => {
     const s = el.previousElementSibling;
     return s instanceof HTMLElement && s.classList.contains("sheet-scrim") ? s : null;
   };
-  const head = () => el.querySelector(":scope > .sheet-head");
+  const head = () => el.querySelector(":scope > .sheet-head, [data-sheet-head]");
 
   const follow = (dy: number) => {
     el.style.transform = dy > 0 ? `translateY(${dy}px)` : "";
@@ -176,7 +177,9 @@ export function attachSwipe(el: HTMLElement, close: () => void): () => void {
     const target = e.target instanceof Element ? e.target : null;
     if (!target || target.closest("input, select, textarea, [contenteditable], .table-scroll")) return;
     const fromHead = head()?.contains(target) ?? false;
-    if (!fromHead && el.scrollTop > 0) return;
+    // A sheet whose body scrolls on its own (a decision's box) marks it: a drag down inside it scrolls back first.
+    scroller = target.closest<HTMLElement>("[data-sheet-scroll]") ?? el;
+    if (!fromHead && scroller.scrollTop > 0) return;
     g = { id: e.pointerId, x: e.clientX, y: e.clientY, fromHead, engaged: false, dead: false, dy: 0, lastY: e.clientY, lastT: e.timeStamp, v: 0 };
   };
 
@@ -190,7 +193,7 @@ export function attachSwipe(el: HTMLElement, close: () => void): () => void {
         return;
       }
       if (dy < SLOP) return;
-      if (!g.fromHead && el.scrollTop > 0) {
+      if (!g.fromHead && scroller.scrollTop > 0) {
         g.dead = true;
         return;
       }
@@ -244,7 +247,7 @@ export function attachSwipe(el: HTMLElement, close: () => void): () => void {
     if (!t) return;
     const dx = t.clientX - g.x;
     const dy = t.clientY - g.y;
-    if (dy > 0 && dy >= Math.abs(dx) && (g.fromHead || el.scrollTop <= 0)) e.preventDefault();
+    if (dy > 0 && dy >= Math.abs(dx) && (g.fromHead || scroller.scrollTop <= 0)) e.preventDefault();
   };
 
   el.addEventListener("pointerdown", onDown);

@@ -3,6 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { devices, expect, test, type Browser, type Page, type TestInfo } from "@playwright/test";
 import { seedFor } from "./seeds";
+import { leaveNight } from "./midrun";
 
 // Works you can see (DEC-099; M6 checklist, "The player's impact", "make it
 // visible"). A real world from tests/seeds.json (`works_site_at_home_early`:
@@ -74,7 +75,7 @@ const endTurn = async (page: Page) => {
   const end = page.getByRole("button", { name: "End turn" });
   await expect(end.or(night).first()).toBeVisible({ timeout: 30_000 });
   if (await night.isVisible().catch(() => false)) {
-    await night.getByRole("button", { name: "Continue" }).last().click();
+    await leaveNight(page);
     await expect(night).toHaveCount(0, { timeout: 10_000 });
   }
   await expect(end).toBeEnabled({ timeout: 30_000 });

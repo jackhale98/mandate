@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { endTurnSettled, startRun } from "./midrun";
+import { endTurnSettled, leaveNight, nightShown, startRun } from "./midrun";
 import { openFold, openPocket, openRow } from "./pocket";
 
 // M6 note 16: a politician out of office who held a post. Starting with
@@ -13,9 +13,8 @@ test("a former officeholder's sheet says the post they held", async ({ page }, i
   const night = page.getByTestId("election-night");
   const epilogue = page.getByTestId("open-epilogue");
   for (let i = 0; i < 60 && (await night.count()) === 0 && (await epilogue.count()) === 0; i++) await endTurnSettled(page);
-  await expect(night).toBeVisible();
-  await night.getByRole("button", { name: "Continue" }).last().click();
-  await expect(night).toHaveCount(0);
+  await nightShown(page);
+  await leaveNight(page);
 
   // Those out of office now: the "Gone" fold of the People tab.
   const pocket = await openPocket(page, "people");

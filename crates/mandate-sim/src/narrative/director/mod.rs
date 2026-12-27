@@ -96,10 +96,9 @@ pub fn weekly(n: &mut NarrativeState, r: &Reads<'_>, out: &mut Outs<'_>) {
     discovery(n, &v, out, profile.as_ref(), world < target);
     if !n.spotlight {
         n.tension = world as f32;
-        // The chapter's lead is chosen as with the spotlight on: it decides
-        // which run holds the chapter's one scene (DEC-112), an outcome.
-        // Its inputs (the runs, the chapter, the arcs' uses) are none of
-        // the spotlight's, so only what is shown differs.
+        // The chapter's lead is chosen as with the spotlight on, so the
+        // chapters of the record are the same. Its inputs (the runs, the
+        // chapter, the arcs' uses) are none of the spotlight's.
         if r.player.is_some_and(|p| p.status.active()) {
             lead(n, &v, out, b);
         }

@@ -242,6 +242,7 @@
         { "id": "challenger", "cast": { "type": "colleague" } },
       ],
       "deadline_days": 7, "cooldown_days": 0,
+      "asker": { "role": "accused", "line_key": "dilemma-row-line-asks" },
       "options": [
         { "id": "stand_by", "label_key": "dilemma-row-line-stand-by", "aftermath_key": "dilemma-row-line-stand-by-after",
           "effects": [
@@ -263,6 +264,7 @@
         { "id": "challenger", "cast": { "type": "colleague" } },
       ],
       "deadline_days": 7, "cooldown_days": 0,
+      "asker": { "role": "challenger", "line_key": "dilemma-row-vote-asks" },
       "options": [
         { "id": "against", "label_key": "dilemma-row-vote-against", "aftermath_key": "dilemma-row-vote-against-after",
           "effects": [

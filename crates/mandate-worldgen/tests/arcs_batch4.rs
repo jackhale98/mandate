@@ -25,7 +25,7 @@ use mandate_sim::economy::plants;
 use mandate_sim::environment::{self, DeferredHazard, HazardKind};
 use mandate_sim::events::EventKind;
 use mandate_sim::world::{Area, PlaceKind};
-use mandate_testkit::{self as kit, Policy, no_arcs, only, world};
+use mandate_testkit::{self as kit, Policy, end_turn, exit_of, no_arcs, only, run_of, world};
 
 /// Turns enough for either arc's longest path (three clocks of up to 42,
 /// 35 and 28 days, a fortnight a turn).
@@ -330,6 +330,44 @@ fn a_passive_player_counts_the_toll_and_an_engaged_one_spares_most_of_it() {
     println!("deaths: passive {da}, engaged {db}");
     assert!(da > 0, "the planted spell takes someone");
     assert!(db < da, "{db} < {da}");
+}
+
+/// The warning is there to act on: however the draws fall, the forecast
+/// stage holds the start of at least one of the player's turns, and so does
+/// the heat after it (playtest of 2026-12-26: the forecast had come and gone
+/// between two turns in 41 of 49 heatwaves). A player who missed it can
+/// still see their old people through by doing everything in the heat.
+#[test]
+fn the_forecast_and_the_heat_each_last_a_turn_and_late_care_still_counts() {
+    let c = only(&[HEATWAVE]);
+    let mut spared_late = 0;
+    for seed in 1..=8u64 {
+        let mut e = world(&c, seed);
+        plant_heat(&mut e);
+        let (mut warned, mut hot) = (false, false);
+        for _ in 0..TURNS {
+            end_turn(&mut e);
+            match run_of(&e, HEATWAVE).map(|r| r.stage.clone()).as_deref() {
+                Some("forecast") => warned = true,
+                Some("heat") => {
+                    // Nothing was done in the weeks before.
+                    if !hot {
+                        let o = offered(&e, HEATWAVE);
+                        assert!(o.contains(&"list".to_string()), "seed {seed}: {o:?}");
+                        assert!(o.contains(&"hall".to_string()), "seed {seed}: {o:?}");
+                    }
+                    hot = true;
+                    kit::play(&mut e, HEATWAVE, Policy::BEST, TURNS);
+                    break;
+                }
+                _ => {}
+            }
+        }
+        assert!(warned && hot, "seed {seed}: warned {warned}, hot {hot}");
+        spared_late += u32::from(exit_of(&e, HEATWAVE).as_deref() == Some("spared"));
+    }
+    println!("spared by care given only in the heat: {spared_late} of 8");
+    assert!(spared_late > 0);
 }
 
 #[test]

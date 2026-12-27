@@ -22,6 +22,7 @@ pub mod layout;
 pub mod map;
 pub mod mark;
 pub mod media;
+pub mod moments;
 pub mod narrative;
 pub mod notebook;
 pub mod office;

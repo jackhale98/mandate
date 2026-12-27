@@ -183,15 +183,11 @@ fn run_all(a: &mut ArcsState, r: &Reads<'_>, out: &mut Outs<'_>, weekly: bool, e
         if !weekly && !every && a.runs[i].clock != Some(r.date) && a.runs[i].exchange.is_none() {
             continue;
         }
-        // Whose scene this chapter's is (DEC-112): read as each run's turn
-        // comes, so one held today is the chapter's.
-        let staging = exchange::staging(&a.runs, r.content, v.r.narrative().chapter.as_ref());
         let mut run = a.runs[i].clone();
         if weekly {
             crises_told(&mut run, &a.runs, &v);
         }
-        let may_hold = staging.allows(run.id);
-        let exit = tick(&mut a.deferred, &mut run, &v, out, weekly, may_hold);
+        let exit = tick(&mut a.deferred, &mut run, &v, out, weekly);
         a.runs[i] = run;
         if let Some(x) = exit {
             ended.push((i, x));
@@ -230,7 +226,6 @@ fn tick(
     v: &View<'_>,
     out: &mut Outs<'_>,
     weekly: bool,
-    may_hold: bool,
 ) -> Option<String> {
     let content = v.content();
     // An update removed the template or the stage: the run ends there.
@@ -240,7 +235,7 @@ fn tick(
     let Some(stage) = def.stage(&run.stage) else {
         return Some(EXIT_REMOVED.to_string());
     };
-    scenes(deferred, run, def, stage, v, out, may_hold);
+    scenes(deferred, run, stage, v, out);
     if weekly {
         run.add_heat(stage.rise);
         if let Some(f) = &def.heat.floor
@@ -266,8 +261,7 @@ fn tick(
 ///   (a scene never spans a turn);
 /// - one whose day has passed without the player is `absent`: every
 ///   prompt bites in full, the first one cold. An empty chair. A scene
-///   that was not this run's to hold this chapter, or that could not be
-///   held, passes with nothing.
+///   that could not be held passes with nothing.
 ///
 /// Beats write: the result's requests go to their owners with the closing
 /// event as their cause, and the outcome's marks are on the run when the
@@ -275,11 +269,9 @@ fn tick(
 fn scenes(
     deferred: &mut Vec<Request>,
     run: &mut ArcRun,
-    def: &ArcDef,
     stage: &StageDef,
     v: &View<'_>,
     out: &mut Outs<'_>,
-    may_hold: bool,
 ) {
     use exchange::play;
     let today = v.date();
@@ -314,8 +306,7 @@ fn scenes(
         let Some(sc) = exchange::scene(v.content(), run, &b) else {
             continue;
         };
-        let expected =
-            may_hold && player_active(v) && available(v, run, &run.narrative_cast(), stage, beat);
+        let expected = player_active(v) && available(v, run, &run.narrative_cast(), stage, beat);
         let chair = expected
             .then(|| play::empty_chair(v, out.events, &sc, run))
             .flatten();
@@ -326,7 +317,6 @@ fn scenes(
             None => run.mark_done(b, today),
         }
     }
-    let _ = def;
 }
 
 /// Take edges until none holds (a stage's edges are checked on entry too).

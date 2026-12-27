@@ -108,6 +108,12 @@ pub struct ResultView {
     #[ts(optional)]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub event: Option<u32>,
+    /// The player's own race as it was counted, before the result (election
+    /// night, DEC-121); none for a race they were not in or had to
+    /// themselves.
+    #[ts(optional)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub count: Option<crate::moments::CountView>,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
@@ -135,6 +141,9 @@ pub struct CampaignView {
     /// What became of the post the player held going into the latest
     /// election (election night shows it whether or not they stood).
     pub seat_outcome: Option<SeatOutcomeView>,
+    /// What the opponent, then someone of the player's party, say to the
+    /// player on election night (DEC-121); empty when they were on no ballot.
+    pub night: Vec<crate::moments::NightLineView>,
     /// Why the player is not on the ballot they filed for this campaign
     /// (`EventKind::NominationRefused`): a Fluent key with its arguments.
     pub refusal: Option<RefusalView>,
@@ -882,6 +891,7 @@ pub fn campaign_view(engine: &Engine) -> Option<CampaignView> {
                                     if *post == Some(r.seat) && *winner == r.winner.0
                             )
                     }),
+                    count: crate::moments::count_view(engine, r, pl.politician),
                 },
             )
         })
@@ -903,6 +913,7 @@ pub fn campaign_view(engine: &Engine) -> Option<CampaignView> {
         }
     };
     let clock = crate::calendar::TurnClock::of(engine);
+    let outcome = seat_outcome(engine);
     Some(CampaignView {
         election_day: day.map(|d| clock.on(d).0),
         campaign_opens: opens.map(DateView::of),
@@ -923,7 +934,14 @@ pub fn campaign_view(engine: &Engine) -> Option<CampaignView> {
         races: races.into_iter().map(|(_, r)| r).collect(),
         results: results.into_iter().map(|(_, r)| r).collect(),
         last_election: last.map(DateView::of),
-        seat_outcome: seat_outcome(engine),
+        night: crate::moments::night_lines(
+            engine,
+            last,
+            outcome
+                .as_ref()
+                .is_some_and(|o| matches!(o.key.as_str(), "ui-seat-held" | "ui-seat-lost")),
+        ),
+        seat_outcome: outcome,
         refusal: current_refusal(engine),
         standing: race_standing(engine),
     })

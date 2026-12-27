@@ -355,7 +355,7 @@ mod testkit {
         { "type": "track", "track": "standing", "min": 80 },
         { "type": "track", "track": "standing", "max": 20 }
       ],
-      "cooldown_days": 30,
+      "cooldown_days": 30, "asker": { "role": "rival", "line_key": "dilemma-planted-never-asks" },
       "options": [
         { "id": "a", "label_key": "dilemma-planted-never-a", "aftermath_key": "dilemma-planted-missing-after", "default": true,
           "effects": [ { "type": "standing", "delta": 2 }, { "type": "health", "delta": -2 } ] },
@@ -377,6 +377,7 @@ mod testkit {
             text: format!(
                 "dilemma-planted-never = A planted dilemma\n\
                  dilemma-planted-never-situation = {{ $rival }} waits.\n\
+                 dilemma-planted-never-asks = \"Well?\"\n\
                  dilemma-planted-never-a = Wait\n\
                  dilemma-planted-never-b = Act\n\
                  dilemma-planted-never-b-after = You acted.\n\

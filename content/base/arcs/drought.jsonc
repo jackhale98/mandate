@@ -121,7 +121,8 @@
 
         // The town carried its farms through on the player's line.
         { "id": "carried", "key": "arc-drought-carried",
-          "exit": { "headline_key": "headline-arc-drought-carried", "legacy_key": "legacy-arc-drought-carried", "effects": [
+          "exit": { "moment": { "speaker": "grower", "line_key": "moment-arc-drought-carried" },
+            "headline_key": "headline-arc-drought-carried", "legacy_key": "legacy-arc-drought-carried", "effects": [
             { "type": "approval", "area": "hood", "delta": 0.02 },
             { "type": "record", "delta": 0.03 },
             { "when": [ { "type": "arc_mark", "mark": "walked" } ], "type": "opinion", "role": "grower", "delta": 6 },
@@ -130,21 +131,24 @@
         // Something came from the tier above, late and not enough; nobody
         // in the town's name paid for anything.
         { "id": "relieved", "key": "arc-drought-relieved",
-          "exit": { "legacy_key": "legacy-arc-drought-relieved", "effects": [
+          "exit": { "moment": { "speaker": "grower", "line_key": "moment-arc-drought-relieved" },
+            "legacy_key": "legacy-arc-drought-relieved", "effects": [
             { "type": "approval", "area": "hood", "delta": 0.005 },
             { "when": [ { "type": "arc_mark", "mark": "walked" } ], "type": "opinion", "role": "grower", "delta": 2 },
             { "unless": [ { "type": "arc_mark", "mark": "walked" } ], "type": "opinion", "role": "grower", "delta": -4 } ] } },
         // The town's hardship fund, law before or since, saw the farms
         // through: nobody was seen to do anything for this year.
         { "id": "weathered", "key": "arc-drought-weathered",
-          "exit": { "effects": [
+          "exit": { "moment": { "speaker": "grower", "line_key": "moment-arc-drought-weathered" },
+            "effects": [
             { "type": "approval", "area": "hood", "delta": 0.005 },
             { "when": [ { "type": "arc_mark", "mark": "walked" } ], "type": "opinion", "role": "grower", "delta": 2 },
             { "unless": [ { "type": "arc_mark", "mark": "walked" } ], "type": "opinion", "role": "grower", "delta": -3 } ] } },
         // A hard year: nothing was done, and the district remembers who
         // came out to the fields.
         { "id": "hard_year", "key": "arc-drought-hard-year",
-          "exit": { "headline_key": "headline-arc-drought-hard-year", "effects": [
+          "exit": { "moment": { "speaker": "grower", "line_key": "moment-arc-drought-hard-year" },
+            "headline_key": "headline-arc-drought-hard-year", "effects": [
             { "unless": [ { "type": "arc_mark", "mark": "walked" } ], "type": "approval", "area": "hood", "delta": -0.03 },
             { "unless": [ { "type": "arc_mark", "mark": "walked" } ], "type": "opinion", "role": "grower", "delta": -10, "memory": "ignored_me" },
             { "when": [ { "type": "arc_mark", "mark": "walked" } ], "type": "opinion", "role": "grower", "delta": 2 },

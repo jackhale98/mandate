@@ -313,6 +313,9 @@ pub struct SceneResultView {
     pub text: TextView,
     /// What the paper will say (`<text>-headline-<outcome>`).
     pub headline: TextView,
+    /// The other side's last word to the player (`<text>-closing-<outcome>`;
+    /// DEC-121); none for an empty chair.
+    pub closing: Option<TextView>,
     pub groups: Vec<SceneResultGroupView>,
     pub promises: Vec<ScenePromiseView>,
     /// The closing event: "Why?" reads the rounds back from it.
@@ -884,6 +887,8 @@ fn build(engine: &Engine, arc: u32, beat: &str, known: bool) -> Option<ArcSceneV
             outcome_key: format!("exchange-outcome-{}", r.outcome.key()),
             text: TextView::of(r.key.clone(), args.clone()),
             headline: text(&format!("headline-{}", r.outcome.key())),
+            closing: (r.outcome != mandate_content::exchange::Outcome::Absent)
+                .then(|| text(&format!("closing-{}", r.outcome.key()))),
             groups: r
                 .groups
                 .iter()

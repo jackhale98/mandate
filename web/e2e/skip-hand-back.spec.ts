@@ -1,5 +1,6 @@
 import { mkdirSync } from "node:fs";
 import { devices, expect, test, type Page } from "@playwright/test";
+import { nightShown } from "./midrun";
 import { pocketMenu } from "./pocket";
 
 // Skip ahead hands back the player's choices (playtest of 2026-12-15): it
@@ -76,5 +77,5 @@ test("Skip ahead stops before election night, and the player ends that turn", as
   expect(night, `stops: ${stops.join(", ")}`).toBe(true);
   // The turn the player ends holds the vote.
   expect(await endTurn(page)).toBe(true);
-  await expect(page.getByTestId("election-night")).toBeVisible();
+  await nightShown(page);
 });

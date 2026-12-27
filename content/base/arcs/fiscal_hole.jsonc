@@ -130,7 +130,8 @@
 
         // Out of the hole: the debt back under the line.
         { "id": "recovered", "key": "arc-fiscal-recovered",
-          "exit": { "headline_key": "headline-arc-fiscal-recovered", "legacy_key": "legacy-arc-fiscal-recovered", "effects": [
+          "exit": { "moment": { "speaker": "member", "line_key": "moment-arc-fiscal-recovered" },
+            "headline_key": "headline-arc-fiscal-recovered", "legacy_key": "legacy-arc-fiscal-recovered", "effects": [
             { "unless": [ { "type": "arc_mark", "mark": "bailout" } ], "type": "standing", "delta": 3 },
             { "when": [ { "type": "arc_mark", "mark": "bailout" } ], "type": "standing", "delta": -1 },
             { "when": [ { "type": "arc_mark", "mark": "cut" } ], "type": "approval", "area": "hood", "delta": -0.01 },
@@ -141,20 +142,23 @@
         // rule; the post that ran the books emptied by politics). For
         // everyone else who sat for the town, a failure on their watch.
         { "id": "administered", "key": "arc-fiscal-administered",
-          "exit": { "headline_key": "headline-arc-fiscal-administered", "legacy_key": "legacy-arc-fiscal-administered", "effects": [
+          "exit": { "moment": { "speaker": "member", "line_key": "moment-arc-fiscal-administered" },
+            "headline_key": "headline-arc-fiscal-administered", "legacy_key": "legacy-arc-fiscal-administered", "effects": [
             { "type": "standing", "delta": -6 },
             { "type": "approval", "area": "hood", "delta": -0.02 },
             { "type": "record", "delta": -0.05 },
             { "type": "opinion", "role": "member", "delta": -4, "memory": "stood_against_me" } ] } },
         // Before the hole: the borrowing stopped.
         { "id": "eased", "key": "arc-fiscal-eased",
-          "exit": { "headline_key": "headline-arc-fiscal-eased", "effects": [
+          "exit": { "moment": { "speaker": "member", "line_key": "moment-arc-fiscal-eased" },
+            "headline_key": "headline-arc-fiscal-eased", "effects": [
             { "when": [ { "type": "any", "of": [ { "type": "arc_mark", "mark": "cut" }, { "type": "arc_mark", "mark": "sold" }, { "type": "arc_mark", "mark": "rates" } ] } ], "type": "record", "delta": 0.02 },
             { "when": [ { "type": "arc_mark", "mark": "plan" } ], "type": "opinion", "role": "proposer", "delta": 3 },
             { "type": "approval", "area": "hood", "delta": 0.005 } ] } },
         // Two years in the hole and still paying: no break, no way out.
         { "id": "endured", "key": "arc-fiscal-endured",
-          "exit": { "effects": [
+          "exit": { "moment": { "speaker": "member", "line_key": "moment-arc-fiscal-endured" },
+            "effects": [
             { "type": "standing", "delta": -2 },
             { "type": "approval", "area": "hood", "delta": -0.01 } ] } },
       ],

@@ -51,6 +51,7 @@ function campaign(over: Partial<CampaignView> = {}): CampaignView {
     results: [],
     last_election: null,
     seat_outcome: null,
+    night: [],
     refusal: null,
     ...over,
   };

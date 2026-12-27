@@ -309,6 +309,19 @@ fn a_private_table_airs_no_secret_and_names_its_wants_and_offers() {
     assert!(!SourceKind::WhoElse.built());
 }
 
+/// The other side has the last word (DEC-121), however the scene went.
+#[test]
+fn a_scene_has_a_last_word_for_each_outcome() {
+    for o in ["won", "split", "lost"] {
+        refused(
+            TEXT,
+            &format!("exchange-debate-closing-{o} ="),
+            &format!("exchange-debate-mislaid-{o} ="),
+            &format!("missing Fluent key `exchange-debate-closing-{o}`"),
+        );
+    }
+}
+
 #[test]
 fn text_and_constants_are_checked() {
     // A sentence the engine can name and nobody wrote.

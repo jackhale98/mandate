@@ -6,9 +6,10 @@
 // say, each with whom it lands with and what it risks shown before choosing,
 // and at most one locked line that names a route. After a choice the line goes
 // up in the player's bubble, the room's reaction and the other side's answer
-// follow, and Continue opens the next round; after three rounds, the result
-// card (won, split, lost; how each group moved; what the paper will say; any
-// promise made) with "Why?" on the closing event.
+// follow, and Continue opens the next round; after three rounds the other side
+// has the last word in their bubble (DEC-121) over the result: won, split or
+// lost, what the paper will say, any promise made, how each group moved a tap
+// away, and "Why?" on the closing event.
 //
 // Quick mode (§7.3) is the same scene as one plain sheet: the audience as a
 // list, the prompt as a paragraph, the lines as a list with their tags written
@@ -457,36 +458,44 @@ function Scene({ v }: { v: ArcSceneView }) {
     );
   };
 
+  // The other side's last word, in their bubble (DEC-121); nobody speaks for an empty chair.
+  const closing = showResult && v.result?.closing ? say(tr, v.result.closing) : null;
   const result = showResult && v.result && (
     <div className="scn-result" ref={resultRef} tabIndex={-1} aria-labelledby="scn-result-h" data-testid="scene-result" data-outcome={v.result.outcome}>
       <h3 id="scn-result-h" className="scn-outcome">
         {tr.t(v.result.outcome_key)}
       </h3>
       <p>{say(tr, v.result.text)}</p>
-      <table className="scn-table" data-testid="scene-result-table">
-        <caption className="visually-hidden">{tr.t("ui-scene-moved-caption")}</caption>
-        <thead>
-          <tr>
-            <th scope="col">{tr.t("ui-scene-group")}</th>
-            <th scope="col">{tr.t("ui-scene-before")}</th>
-            <th scope="col">{tr.t("ui-scene-after")}</th>
-            <th scope="col">{tr.t("ui-scene-lean-col")}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {v.result.groups.map((g) => (
-            <tr key={g.group} data-group={g.group} data-steps={g.steps}>
-              <th scope="row">{groupName(tr, v, g.group)}</th>
-              <td>{leanCell(tr, g.before)}</td>
-              <td>{leanCell(tr, g.after)}</td>
-              <td>
-                <span aria-hidden="true">{arrows({ lo_steps: g.steps, hi_steps: g.steps })} </span>
-                {resultChange(tr, g)}
-              </td>
+      {plain && closing && (
+        <p data-testid="scene-closing">{tr.t("ui-dlg-says", { name: other, line: closing })}</p>
+      )}
+      <details className="scn-moved-table" open={plain || undefined} data-testid="scene-moved">
+        <summary>{tr.t("ui-scene-room")}</summary>
+        <table className="scn-table" data-testid="scene-result-table">
+          <caption className="visually-hidden">{tr.t("ui-scene-moved-caption")}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{tr.t("ui-scene-group")}</th>
+              <th scope="col">{tr.t("ui-scene-before")}</th>
+              <th scope="col">{tr.t("ui-scene-after")}</th>
+              <th scope="col">{tr.t("ui-scene-lean-col")}</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {v.result.groups.map((g) => (
+              <tr key={g.group} data-group={g.group} data-steps={g.steps}>
+                <th scope="row">{groupName(tr, v, g.group)}</th>
+                <td>{leanCell(tr, g.before)}</td>
+                <td>{leanCell(tr, g.after)}</td>
+                <td>
+                  <span aria-hidden="true">{arrows({ lo_steps: g.steps, hi_steps: g.steps })} </span>
+                  {resultChange(tr, g)}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </details>
       {/* The table is lean; approval is the Notebook's net points, said apart (playtest of 2026-12-15: mixed scales). */}
       {v.result.approval !== null && v.result.approval !== undefined && (
         <p className="small" data-testid="scene-approval">
@@ -599,7 +608,8 @@ function Scene({ v }: { v: ArcSceneView }) {
 
   // The live region: the prompt, then the number of choices; after a choice, how the room took it and the answer.
   const live = useMemo(() => {
-    if (showResult && v.result) return `${tr.t(v.result.outcome_key)}. ${say(tr, v.result.text)}`;
+    const closing = v.result?.closing ? say(tr, v.result.closing) : null;
+    if (showResult && v.result) return [`${tr.t(v.result.outcome_key)}. ${say(tr, v.result.text)}`, closing ? tr.t("ui-dlg-says", { name: other, line: closing }) : null].filter(Boolean).join(" ");
     if (reacting && words) return [words.room, words.reply ? tr.t("ui-dlg-says", { name: other, line: words.reply }) : null].filter(Boolean).join(" ");
     if (v.phase === "under_way" && v.prompt && step.kind === "list") return `${promptLine(tr, asker, prompt)} ${tr.t("ui-scene-n-choices", { n: v.options.length })}`;
     return "";
@@ -682,7 +692,7 @@ function Scene({ v }: { v: ArcSceneView }) {
   }
 
   // The staged scene: the other side and their bubble above the box.
-  const bubble = reacting && words ? words.reply : v.phase === "under_way" ? prompt : v.phase === "open" ? null : null;
+  const bubble = closing ?? (reacting && words ? words.reply : v.phase === "under_way" ? prompt : null);
   const shownText = !reacting && v.phase === "under_way" ? prompt.slice(0, typed) : bubble;
   // Who is shown speaking: the asker while a prompt is up, the other side when they answer back.
   const asking = !reacting && v.phase === "under_way" && v.prompt !== null;

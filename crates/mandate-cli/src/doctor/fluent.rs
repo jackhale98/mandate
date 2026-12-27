@@ -400,6 +400,7 @@ pub(super) fn fluent_checks(
             ));
         }
         let mut keys = vec![d.title_key.as_str(), d.situation_key.as_str()];
+        keys.extend(d.asker.as_ref().map(|a| a.line_key.as_str()));
         for o in &d.options {
             keys.push(&o.label_key);
             keys.push(&o.aftermath_key);

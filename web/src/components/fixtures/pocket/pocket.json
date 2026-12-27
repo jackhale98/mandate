@@ -713,6 +713,18 @@
           "name": "",
           "neighborhood": 101,
           "neighborhood_name": "Orchardfield"
+        },
+        "speaker": {
+          "ambient_slot": null,
+          "can_talk": true,
+          "elder": false,
+          "has_news": true,
+          "id": 1389,
+          "level": "detailed",
+          "name": "Emeric Ormeer",
+          "role_key": "occupation-organiser",
+          "rumoured": false,
+          "tier": "named"
         }
       },
       "situation_key": "dilemma-flood-money-situation",

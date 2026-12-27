@@ -54,9 +54,15 @@
       // The draft: the seat the player arrives in, and its line.
       "frame": { "picture": { "role": "hall", "caption_key": "pitch-heatwave-picture" }, "post": { "seat_for": "hood" }, "pitch_key": "pitch-heatwave", "standfirst_key": "pitch-heatwave-standfirst" },
       "stages": [
-        // The forecast: the heat comes in days. Everything that helps is
-        // small and has to be done before it does.
-        { "id": "forecast", "key": "arc-heatwave-forecast", "rise": 0.04, "clock": { "days": [5, 8] },
+        // The forecast: the heat is four to six weeks off
+        // (`economy.hazards.heatwave.lead_days`), and the arc is raised at
+        // the next weekly tick. Everything that helps is small and does
+        // most if it is done before the heat comes. The clock is longer
+        // than the longest turn (two weeks), so a player always has a turn
+        // to do it in (playtest of 2026-12-26: at 5 to 8 days the forecast
+        // was over before the player's next turn in 41 of 49), and short
+        // enough that the next stage has begun before the heat has.
+        { "id": "forecast", "key": "arc-heatwave-forecast", "rise": 0.04, "clock": { "days": [15, 17] },
           "beats": [
             { "id": "press", "type": "press", "headline_key": "headline-arc-heatwave-forecast" },
             { "id": "talk", "type": "heard", "line": "overheard.heatwave.forecast" },
@@ -88,7 +94,7 @@
               "when": [ { "type": "arc_days", "min": 5 }, { "type": "arc_mark", "mark": "hall", "is": false } ],
               "effects": [ { "type": "heat", "delta": 0.1 } ] },
           ],
-          // A few days out, ready or not. A town with the hall open and the
+          // The heat is close, ready or not. A town with the hall open and the
           // doors being knocked has the question put to it sooner.
           "next": [
             { "to": "heat", "when": [ { "type": "arc_mark", "mark": "hall" }, { "type": "arc_mark", "mark": "rounds" } ], "after_days": 3 },
@@ -97,8 +103,11 @@
 
         // The turn: the heat is close, then on. Whether the hall stays open
         // through the nights, at the town's cost, or the clinic is left to
-        // cope.
-        { "id": "heat", "key": "arc-heatwave-heat", "climax": true, "rise": 0.05, "clock": { "days": [28, 35] },
+        // cope. The stage ends as the heat does, on the environment's own
+        // date: it has no clock of its own (one of 28 to 35 days ran out
+        // before a late spell broke, and told a town that had done
+        // everything that nobody had knocked).
+        { "id": "heat", "key": "arc-heatwave-heat", "climax": true, "rise": 0.05,
           "beats": [
             { "id": "nights", "type": "decision", "dilemma": "dilemma.heatwave_nights", "weight": "climax",
               "on": {
@@ -121,6 +130,24 @@
                 { "type": "cooling", "share": 0.15 },
                 { "type": "opinion", "role": "nurse", "delta": 4 },
                 { "type": "awareness", "area": "hood", "delta": 0.04 } ] },
+            // The list and the doors, where nobody had seen to them: late,
+            // so they do less, but a town that does everything now still
+            // sees its old people through.
+            { "id": "list", "type": "talk", "with": "nurse", "sets": "list",
+              "when": [ { "type": "arc_mark", "mark": "list", "is": false } ],
+              "effects": [ { "type": "opinion", "role": "nurse", "delta": 2 } ],
+              "choice": { "label_key": "talk-arc-heatwave-list", "say_key": "talk-arc-heatwave-list-say",
+                "replies": [ { "key": "talk-arc-heatwave-list-yes", "agrees": true } ] } },
+            { "id": "rounds", "type": "talk", "with": "volunteer",
+              "when": [ { "type": "arc_mark", "mark": "rounds", "is": false } ],
+              "choice": { "label_key": "talk-arc-heatwave-rounds", "say_key": "talk-arc-heatwave-rounds-say",
+                "replies": [
+                  { "key": "talk-arc-heatwave-rounds-yes", "agrees": true, "sets": "rounds",
+                    "when": [ { "type": "arc_mark", "mark": "list" } ],
+                    "effects": [
+                      { "type": "cooling", "share": 0.15 },
+                      { "type": "opinion", "role": "volunteer", "delta": 3 } ] },
+                  { "key": "talk-arc-heatwave-rounds-no" } ] } },
           ],
           // As the heat breaks the toll is counted: the exits read the
           // care the town gave against it.
@@ -129,12 +156,13 @@
                 { "type": "arc_mark", "mark": "nights" } ] },
             { "to": "eased", "when": [ { "type": "heatwave", "phase": ["over"], "min_care": 0.2 } ] },
             { "to": "toll", "when": [ { "type": "heatwave", "phase": ["over"] } ] },
-            { "to": "toll", "clock_within_days": 0 } ] },
+            { "to": "toll", "after_days": 90 } ] },
 
         // The hall stayed open through the nights and the doors were
         // knocked: the heat took few of those it could have.
         { "id": "spared", "key": "arc-heatwave-spared",
-          "exit": { "headline_key": "headline-arc-heatwave-spared", "legacy_key": "legacy-arc-heatwave-spared", "effects": [
+          "exit": { "moment": { "speaker": "nurse", "line_key": "moment-arc-heatwave-spared" },
+            "headline_key": "headline-arc-heatwave-spared", "legacy_key": "legacy-arc-heatwave-spared", "effects": [
             { "type": "approval", "area": "hood", "delta": 0.02 },
             { "type": "record", "delta": 0.03 },
             { "type": "opinion", "role": "nurse", "delta": 8, "memory": "stood_with_me" },
@@ -142,7 +170,8 @@
             { "type": "opinion", "role": "official", "delta": -2 } ] } },
         // Something was done, not all of it: the clinic carried the rest.
         { "id": "eased", "key": "arc-heatwave-eased",
-          "exit": { "headline_key": "headline-arc-heatwave-eased", "effects": [
+          "exit": { "moment": { "speaker": "nurse", "line_key": "moment-arc-heatwave-eased" },
+            "headline_key": "headline-arc-heatwave-eased", "effects": [
             { "type": "approval", "area": "hood", "delta": 0.005 },
             { "type": "opinion", "role": "nurse", "delta": 2 },
             // Seen knocking on doors in the heat: the district noticed.
@@ -150,7 +179,8 @@
             { "when": [ { "type": "arc_mark", "mark": "clinic" } ], "type": "opinion", "role": "nurse", "delta": -4 } ] } },
         // Nothing was opened and nobody knocked: the heat took its toll.
         { "id": "toll", "key": "arc-heatwave-toll",
-          "exit": { "headline_key": "headline-arc-heatwave-toll", "effects": [
+          "exit": { "moment": { "speaker": "nurse", "line_key": "moment-arc-heatwave-toll" },
+            "headline_key": "headline-arc-heatwave-toll", "effects": [
             { "type": "approval", "area": "hood", "delta": -0.03 },
             { "type": "record", "delta": -0.02 },
             { "when": [ { "type": "arc_mark", "mark": "warned" } ], "type": "awareness", "area": "hood", "delta": -0.04 },

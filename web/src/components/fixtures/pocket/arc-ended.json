@@ -228,6 +228,7 @@
         "crisis_key": "crisis-disaster_recovery",
         "day": "1",
         "hall": "Bridgegate",
+        "held": "no",
         "homes": "280",
         "hood": "Orchardfield",
         "month_key": "month-2",

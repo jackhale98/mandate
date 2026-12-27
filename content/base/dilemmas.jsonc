@@ -748,6 +748,7 @@
       ],
       "triggers": [ { "type": "plant", "status": ["running"], "strained": false }, { "type": "concern", "concerns": ["concern.environment", "concern.upkeep"], "top": 3 }, { "type": "months_in_play", "min": 2 } ],
       "deadline_days": 28, "cooldown_days": 400,
+      "asker": { "role": "manager", "line_key": "dilemma-works-lorries-asks" },
       "options": [
         { "id": "back_night_run", "label_key": "dilemma-works-lorries-night", "aftermath_key": "dilemma-works-lorries-night-after",
           "effects": [
@@ -784,6 +785,7 @@
       ],
       "triggers": [ { "type": "union", "min": 0.2 }, { "type": "concern", "concerns": ["concern.cost_of_living", "concern.jobs"], "top": 3, "by": "measured" } ],
       "deadline_days": 28, "cooldown_days": 450,
+      "asker": { "role": "steward", "line_key": "dilemma-pay-claim-asks" },
       "options": [
         { "id": "call_it_fair", "label_key": "dilemma-pay-claim-fair", "aftermath_key": "dilemma-pay-claim-fair-after",
           "effects": [
@@ -821,6 +823,7 @@
       ],
       "triggers": [ { "type": "club", "min_crowd": 500 }, { "type": "months_in_play", "min": 3 } ],
       "deadline_days": 35, "cooldown_days": 500,
+      "asker": { "role": "chair", "line_key": "dilemma-club-floodlights-asks" },
       "options": [
         { "id": "back_lights", "label_key": "dilemma-club-floodlights-back", "aftermath_key": "dilemma-club-floodlights-back-after",
           "effects": [
@@ -856,6 +859,7 @@
       ],
       "triggers": [ { "type": "proposal", "family": "family.market_licences" } ],
       "deadline_days": 28, "cooldown_days": 450,
+      "asker": { "role": "trader", "line_key": "dilemma-market-stalls-asks" },
       "options": [
         { "id": "draft_it", "label_key": "dilemma-market-stalls-draft", "aftermath_key": "dilemma-market-stalls-draft-after",
           "effects": [
@@ -884,6 +888,7 @@
       ],
       "triggers": [ { "type": "plant", "status": ["running"] }, { "type": "concern", "concern": "concern.services", "top": 3 }, { "type": "months_in_play", "min": 4 } ],
       "deadline_days": 28, "cooldown_days": 450,
+      "asker": { "role": "worker", "line_key": "dilemma-last-bus-asks" },
       "options": [
         { "id": "draft_it", "label_key": "dilemma-last-bus-draft", "aftermath_key": "dilemma-last-bus-draft-after",
           "effects": [
@@ -912,6 +917,7 @@
       ],
       "triggers": [ { "type": "proposal", "family": "family.port_expansion" } ],
       "deadline_days": 35, "cooldown_days": 500,
+      "asker": { "role": "harbour", "line_key": "dilemma-port-berths-asks" },
       "options": [
         { "id": "draft_it", "label_key": "dilemma-port-berths-draft", "aftermath_key": "dilemma-port-berths-draft-after",
           "effects": [
@@ -945,6 +951,7 @@
         { "type": "any", "of": [ { "type": "concern", "concern": "concern.schools_health", "top": 3 }, { "type": "indicator", "indicator": "care_shortfall", "min": 0.05 } ] },
       ],
       "deadline_days": 28, "cooldown_days": 450,
+      "asker": { "role": "voice", "line_key": "dilemma-clinic-evenings-asks" },
       "options": [
         { "id": "draft_it", "label_key": "dilemma-clinic-evenings-draft", "aftermath_key": "dilemma-clinic-evenings-draft-after",
           "effects": [
@@ -974,6 +981,7 @@
       ],
       "triggers": [ { "type": "proposal", "family": "family.mine_safety" } ],
       "deadline_days": 28, "cooldown_days": 450,
+      "asker": { "role": "steward", "line_key": "dilemma-mine-inspectors-asks" },
       "options": [
         { "id": "draft_it", "label_key": "dilemma-mine-inspectors-draft", "aftermath_key": "dilemma-mine-inspectors-draft-after",
           "effects": [
@@ -1003,6 +1011,7 @@
       ],
       "triggers": [ { "type": "proposal", "family": "family.park" } ],
       "deadline_days": 35, "cooldown_days": 450,
+      "asker": { "role": "organiser", "line_key": "dilemma-empty-plot-asks" },
       "options": [
         { "id": "draft_it", "label_key": "dilemma-empty-plot-draft", "aftermath_key": "dilemma-empty-plot-draft-after",
           "effects": [
@@ -1032,6 +1041,7 @@
       ],
       "triggers": [ { "type": "proposal", "family": "family.clean_air" }, { "type": "indicator", "indicator": "pollution", "min": 0.3 } ],
       "deadline_days": 28, "cooldown_days": 450,
+      "asker": { "role": "voice", "line_key": "dilemma-chimney-asks" },
       "options": [
         { "id": "draft_it", "label_key": "dilemma-chimney-draft", "aftermath_key": "dilemma-chimney-draft-after",
           "effects": [
@@ -1061,6 +1071,7 @@
       ],
       "triggers": [ { "type": "disaster", "within_months": 9, "except": ["subsidence"] }, { "type": "months_in_play", "min": 1 } ],
       "deadline_days": 28, "cooldown_days": 540,
+      "asker": { "role": "editor", "line_key": "dilemma-disaster-inquiry-asks" },
       "options": [
         { "id": "call_inquiry", "label_key": "dilemma-disaster-inquiry-call", "aftermath_key": "dilemma-disaster-inquiry-call-after",
           "effects": [
@@ -1089,6 +1100,7 @@
       ],
       "triggers": [ { "type": "sponsored_law", "status": "in_force", "min_age_days": 300, "slot": "law" } ],
       "deadline_days": 28, "cooldown_days": 540,
+      "asker": { "role": "critic", "line_key": "dilemma-law-a-year-on-asks" },
       "options": [
         { "id": "defend_it", "label_key": "dilemma-law-a-year-on-defend", "aftermath_key": "dilemma-law-a-year-on-defend-after",
           "effects": [
@@ -1117,6 +1129,7 @@
       ],
       "triggers": [ { "type": "sponsored_law", "status": "in_force", "min_age_days": 60, "chance": 0.5, "slot": "law" }, { "type": "election_within", "days": 365 } ],
       "deadline_days": 21, "cooldown_days": 540,
+      "asker": { "role": "rival", "line_key": "dilemma-rival-credit-asks" },
       "options": [
         { "id": "set_it_straight", "label_key": "dilemma-rival-credit-correct", "aftermath_key": "dilemma-rival-credit-correct-after",
           "effects": [
@@ -1145,6 +1158,7 @@
       ],
       "triggers": [ { "type": "fiscal", "from": "rates_up", "to": "services_cut" }, { "type": "holds_power", "power": "approve_budget" } ],
       "deadline_days": 35, "cooldown_days": 540,
+      "asker": { "role": "exec", "line_key": "dilemma-region-letter-asks" },
       "options": [
         { "id": "back_exec", "label_key": "dilemma-region-letter-back", "aftermath_key": "dilemma-region-letter-back-after",
           "effects": [
@@ -1180,6 +1194,7 @@
       ],
       "triggers": [ { "type": "indicator", "indicator": "care_shortfall", "min": 0.05 }, { "type": "concern", "concern": "concern.schools_health", "top": 3 } ],
       "deadline_days": 35, "cooldown_days": 450,
+      "asker": { "role": "carer", "line_key": "dilemma-region-health-money-asks" },
       "options": [
         { "id": "delegation", "label_key": "dilemma-region-health-money-delegation", "aftermath_key": "dilemma-region-health-money-delegation-after",
           "effects": [
@@ -1210,6 +1225,7 @@
       ],
       "triggers": [ { "type": "indicator", "indicator": "pollution", "min": 0.6 }, { "type": "industry" }, { "type": "months_in_play", "min": 4 } ],
       "deadline_days": 35, "cooldown_days": 540,
+      "asker": { "role": "owner", "line_key": "dilemma-region-air-limits-asks" },
       "options": [
         { "id": "sign_against", "label_key": "dilemma-region-air-limits-against", "aftermath_key": "dilemma-region-air-limits-against-after",
           "effects": [
@@ -1240,6 +1256,7 @@
       ],
       "triggers": [ { "type": "concern", "concern": "concern.cost_of_living", "top": 2 }, { "type": "indicator", "indicator": "cost_of_living", "min": 0.02 } ],
       "deadline_days": 35, "cooldown_days": 450,
+      "asker": { "role": "voice", "line_key": "dilemma-prices-queue-asks" },
       "options": [
         { "id": "hardship_fund", "label_key": "dilemma-prices-queue-fund", "aftermath_key": "dilemma-prices-queue-fund-after",
           "effects": [
@@ -1270,6 +1287,7 @@
         { "type": "campaigning", "is": false },
       ],
       "deadline_days": 28, "cooldown_days": 540,
+      "asker": { "role": "chair", "line_key": "dilemma-party-conference-asks" },
       "options": [
         { "id": "partys_words", "label_key": "dilemma-party-conference-party", "aftermath_key": "dilemma-party-conference-party-after",
           "effects": [
@@ -1299,6 +1317,7 @@
       ],
       "triggers": [ { "type": "concern", "concern": "concern.young_leaving", "top": 3 }, { "type": "indicator", "indicator": "young_leaving", "min": 0.01 } ],
       "deadline_days": 35, "cooldown_days": 500,
+      "asker": { "role": "teacher", "line_key": "dilemma-young-leaving-asks" },
       "options": [
         { "id": "apprenticeships", "label_key": "dilemma-young-leaving-apprentices", "aftermath_key": "dilemma-young-leaving-apprentices-after",
           "effects": [
@@ -1327,6 +1346,7 @@
       ],
       "triggers": [ { "type": "plant", "strained": true }, { "type": "industry" }, { "type": "months_in_play", "min": 6 } ],
       "deadline_days": 28, "cooldown_days": 540,
+      "asker": { "role": "leader", "line_key": "dilemma-trade-fair-asks" },
       "options": [
         { "id": "go_yourself", "label_key": "dilemma-trade-fair-go", "aftermath_key": "dilemma-trade-fair-go-after",
           "effects": [
@@ -1355,6 +1375,7 @@
       "roles": [ { "id": "broker", "cast": { "type": "broker" } }, { "id": "bill", "cast": { "type": "bill", "sponsor": "player" } } ],
       "triggers": [ { "type": "months_in_play", "min": 3 }, { "type": "opinion", "role": "broker", "min": -20 } ],
       "deadline_days": 21, "cooldown_days": 540,
+      "asker": { "role": "broker", "line_key": "dilemma-broker-breakfast-asks" },
       "options": [
         { "id": "go_and_listen", "label_key": "dilemma-broker-breakfast-go", "aftermath_key": "dilemma-broker-breakfast-go-after",
           "effects": [
@@ -1382,6 +1403,7 @@
       ],
       "triggers": [ { "type": "campaigning" }, { "type": "opinion", "role": "editor", "min": 10 } ],
       "deadline_days": 14, "cooldown_days": 400,
+      "asker": { "role": "editor", "line_key": "dilemma-paper-endorsement-asks" },
       "options": [
         { "id": "give_first", "label_key": "dilemma-paper-endorsement-give", "aftermath_key": "dilemma-paper-endorsement-give-after",
           "effects": [
@@ -1410,6 +1432,7 @@
       ],
       "triggers": [ { "type": "concern", "concern": "concern.upkeep", "top": 2 }, { "type": "months_in_play", "min": 2 } ],
       "deadline_days": 28, "cooldown_days": 400,
+      "asker": { "role": "neighbour", "line_key": "dilemma-worn-pavements-asks" },
       "options": [
         { "id": "press_officers", "label_key": "dilemma-worn-pavements-press", "aftermath_key": "dilemma-worn-pavements-press-after",
           "effects": [
@@ -1440,6 +1463,7 @@
       ],
       "triggers": [ { "type": "concern", "concerns": ["concern.jobs", "concern.housing", "concern.cost_of_living", "concern.services", "concern.schools_health", "concern.taxes", "concern.environment"], "top": 2 }, { "type": "months_in_play", "min": 4 }, { "type": "opinion", "role": "colleague", "min": 10 } ],
       "deadline_days": 21, "cooldown_days": 450,
+      "asker": { "role": "colleague", "line_key": "dilemma-cross-party-asks" },
       "options": [
         { "id": "co_sign", "label_key": "dilemma-cross-party-sign", "aftermath_key": "dilemma-cross-party-sign-after",
           "effects": [
@@ -1468,6 +1492,7 @@
       ],
       "triggers": [ { "type": "concern", "concern": "concern.housing", "top": 2 }, { "type": "housing", "max_vacancy": 0.05 } ],
       "deadline_days": 28, "cooldown_days": 450,
+      "asker": { "role": "young", "line_key": "dilemma-shared-flats-asks" },
       "options": [
         { "id": "build_up", "label_key": "dilemma-shared-flats-build", "aftermath_key": "dilemma-shared-flats-build-after",
           "effects": [

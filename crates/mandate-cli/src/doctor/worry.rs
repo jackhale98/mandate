@@ -220,6 +220,9 @@ pub(super) fn worry_checks(b: &ContentBundle, out: &mut Out) {
         let mut backed = BTreeSet::new();
         cond_worries(&d.triggers, &mut backed);
         check(out, &d.id, &d.situation_key, &backed);
+        if let Some(a) = &d.asker {
+            check(out, &d.id, &a.line_key, &backed);
+        }
     }
 }
 

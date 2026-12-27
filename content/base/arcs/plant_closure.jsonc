@@ -225,8 +225,6 @@
         // law for the plant in force, and their own word for the works.
         // Nothing put there happens unless a deal is struck; then each is
         // relief on the plant's margin, and the economy's review decides.
-        // The hall's scene was this chapter's: the same arc may hold its
-        // next turn's.
         { "id": "works", "key": "arc-plant-works", "climax": true, "rise": 0.02,
           "clock": { "days": [14, 21] },
           "beats": [
@@ -297,7 +295,8 @@
         // The notice was lifted before the date. Who put something on the
         // table is remembered.
         { "id": "reprieved", "key": "arc-plant-reprieved",
-          "exit": { "headline_key": "headline-arc-plant-reprieved", "legacy_key": "legacy-arc-plant-reprieved", "effects": [
+          "exit": { "moment": { "speaker": "steward", "line_key": "moment-arc-plant-reprieved" },
+            "headline_key": "headline-arc-plant-reprieved", "legacy_key": "legacy-arc-plant-reprieved", "effects": [
             { "type": "approval", "area": "hood", "delta": 0.01, "classes": [0] },
             { "when": [ { "type": "any", "of": [ { "type": "arc_mark", "mark": "conceded" }, { "type": "arc_mark", "mark": "offered" } ] } ],
               "type": "record", "delta": 0.04 },
@@ -307,12 +306,14 @@
             { "when": [ { "type": "arc_mark", "mark": "works_dealt" } ], "type": "opinion", "role": "owner", "delta": 4 } ] } },
         // Hours came back before any notice: nobody was told how close it was.
         { "id": "scare", "key": "arc-plant-scare",
-          "exit": { "effects": [
+          "exit": { "moment": { "speaker": "steward", "line_key": "moment-arc-plant-scare" },
+            "effects": [
             { "when": [ { "type": "arc_mark", "mark": "need" } ], "type": "record", "delta": 0.01 },
             { "when": [ { "type": "arc_mark", "mark": "need" } ], "type": "opinion", "role": "owner", "delta": 4 } ] } },
         // Closed, with help for those laid off in force.
         { "id": "answered", "key": "arc-plant-answered",
-          "exit": { "headline_key": "headline-arc-plant-closed", "legacy_key": "legacy-arc-plant-answered", "effects": [
+          "exit": { "moment": { "speaker": "steward", "line_key": "moment-arc-plant-answered" },
+            "headline_key": "headline-arc-plant-closed", "legacy_key": "legacy-arc-plant-answered", "effects": [
             { "type": "approval", "area": "hood", "delta": 0.01, "classes": [0] },
             { "when": [ { "type": "arc_mark", "mark": "tabled" } ], "type": "record", "delta": 0.04 },
             { "when": [ { "type": "any", "of": [ { "type": "arc_mark", "mark": "meeting_won" }, { "type": "arc_mark", "mark": "meeting_split" } ] } ],
@@ -322,7 +323,8 @@
             { "when": [ { "type": "arc_mark", "mark": "stayed_away" } ], "type": "approval", "area": "hood", "delta": -0.02, "classes": [0] } ] } },
         // Closed, and nothing. The district remembers who was at the gate.
         { "id": "closed", "key": "arc-plant-closed",
-          "exit": { "headline_key": "headline-arc-plant-closed", "effects": [
+          "exit": { "moment": { "speaker": "steward", "line_key": "moment-arc-plant-closed" },
+            "headline_key": "headline-arc-plant-closed", "effects": [
             { "unless": [ { "type": "arc_mark", "mark": "at_gate" } ], "type": "approval", "area": "hood", "delta": -0.03 },
             { "unless": [ { "type": "arc_mark", "mark": "at_gate" } ], "type": "opinion", "role": "steward", "delta": -10, "memory": "ignored_me" },
             { "when": [ { "type": "arc_mark", "mark": "at_gate" } ], "type": "opinion", "role": "steward", "delta": 4 },

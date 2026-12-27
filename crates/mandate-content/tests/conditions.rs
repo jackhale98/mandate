@@ -232,7 +232,7 @@ fn old_files_still_load() {
           { "type": "office", "role": "councillor" },
           { "type": "months_in_play", "min": 1 }
         ],
-        "cooldown_days":30,
+        "cooldown_days":30, "asker": { "role": "creditor", "line_key": "dilemma-favour-called-in-pay" },
         "options":[
           {"id":"a","label_key":"dilemma-favour-called-in-pay","aftermath_key":"dilemma-favour-called-in-pay-after",
            "effects":[ { "type": "vote", "role": "bill", "vote": "yes" } ]},

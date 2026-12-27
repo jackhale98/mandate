@@ -15,7 +15,7 @@
 use super::landing::{self, Span};
 use super::moves::{self, AnswerSeen, Locked, Note};
 use super::state::{ExchangePlayed, Group, RoundPlayed, What};
-use super::{Scene, Staging, audience};
+use super::{Scene, audience};
 use crate::arcs::{ArcId, ArcRun, BeatRef};
 use crate::characters::CharacterId;
 use crate::events::EventId;
@@ -31,7 +31,7 @@ use mandate_core::math::PortableFloat;
 /// Where a scene stands for the player.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Phase {
-    /// Its stage has not come (or this chapter's scene is another arc's).
+    /// Its stage has not come.
     Ahead,
     /// On offer: `Begin` at its place.
     Open,
@@ -190,8 +190,9 @@ pub struct SceneView {
 }
 
 /// Whether a scene can be begun now: its stage is current, it is not
-/// done, its day has not passed, its roles are cast, the player can act,
-/// and this chapter's scene is this run's to hold.
+/// done, its day has not passed, its roles are cast and the player can
+/// act. Whatever else the chapter holds: a scene that was announced is
+/// always held (DEC-120).
 pub fn open_now(state: &State, content: &ContentBundle, run: &ArcRun, sc: &Scene<'_>) -> bool {
     if run.stage != sc.bref.stage
         || run.is_done(&sc.bref)
@@ -200,10 +201,6 @@ pub fn open_now(state: &State, content: &ContentBundle, run: &ArcRun, sc: &Scene
         || super::place(run, sc.def).is_none()
         || !state.player.as_ref().is_some_and(|p| p.status.active())
     {
-        return false;
-    }
-    let staging = super::staging(&state.arcs.runs, content, state.narrative.chapter.as_ref());
-    if !staging.allows(run.id) {
         return false;
     }
     crate::condition::on_state(state, content, |v| {
@@ -698,10 +695,4 @@ pub(crate) fn crisis_key(state: &State, content: &ContentBundle, arc: u32) -> St
         .and_then(|p| content.arc(&p.template))
         .map(|d| d.title_key.clone())
         .unwrap_or_default()
-}
-
-/// A stand-in's reading of the staging, for the arc sheet: whether this
-/// chapter's scene is still to be held, and by whom.
-pub fn staging_now(state: &State, content: &ContentBundle) -> Staging {
-    super::staging(&state.arcs.runs, content, state.narrative.chapter.as_ref())
 }

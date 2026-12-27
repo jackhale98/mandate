@@ -40,6 +40,7 @@ use mandate_core::SimDate;
 use mandate_core::StableSort;
 use mandate_sim::Engine;
 use mandate_sim::arcs::beats::{self, BeatAction};
+use mandate_sim::arcs::exchange;
 use mandate_sim::arcs::{ArcActor, ArcCastEntry, ArcId, ArcRun, BeatRef, cast};
 use mandate_sim::events::{DomainEvent, EventKind};
 use mandate_sim::narrative::{Actor, CastEntry};
@@ -720,8 +721,8 @@ fn beats_view(engine: &Engine, run: &ArcRun, def: &ArcDef) -> Vec<ArcBeatView> {
             ask: None,
             available: true,
             blocked_key: None,
-            due: run.clock.map(|c| clock.on(c).0),
-            days_left: run.clock.map(|c| clock.left_on(c)),
+            due: exchange::clock_ahead(content, run).map(|c| clock.on(c).0),
+            days_left: exchange::clock_ahead(content, run).map(|c| clock.left_on(c)),
         };
         let mut own_due = None;
         match (&o.action, &beat.kind) {
@@ -1042,7 +1043,7 @@ pub fn arc_view(engine: &Engine, id: u32) -> Option<ArcView> {
             since: DateView::of(run.since),
             event: stage_event(engine, id, &s.id),
         });
-        v.clock = run.clock.map(|c| clock_view(TurnClock::of(engine), c));
+        v.clock = exchange::clock_ahead(content, run).map(|c| clock_view(TurnClock::of(engine), c));
         v.turn = turn_view(run, def);
         v.cast = cast_view(engine, &run.cast);
         v.beats = beats_view(engine, run, def);
@@ -1107,8 +1108,9 @@ pub fn arc_summaries(engine: &Engine) -> Vec<ArcSummaryView> {
             continue;
         }
         let args = run_args(engine, run, def);
+        let ahead = exchange::clock_ahead(content, run);
         out.push((
-            run.clock.map_or(u32::MAX, |c| c.0),
+            ahead.map_or(u32::MAX, |c| c.0),
             run.id.0,
             ArcSummaryView {
                 id: run.id.0,
@@ -1117,7 +1119,7 @@ pub fn arc_summaries(engine: &Engine) -> Vec<ArcSummaryView> {
                 args,
                 place: cast::jurisdiction_name(&st.world, run.at),
                 at: jurisdiction_dto(&st.world, run.at),
-                clock: run.clock.map(|c| clock_view(clock, c)),
+                clock: ahead.map(|c| clock_view(clock, c)),
                 open_beats: offers.iter().filter(|o| o.run == run.id).count() as u32,
             },
         ));

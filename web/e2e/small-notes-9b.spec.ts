@@ -2,6 +2,7 @@ import { devices, type Browser, type Page, type TestInfo } from "@playwright/tes
 import { expect, test } from "./csp";
 import { pocketMenu, quickMode, showPlaces } from "./pocket";
 import { seedFor } from "./seeds";
+import { passMoments } from "./midrun";
 
 // Small notes 9 (docs/development/progress/2026-12-10-small-notes-9.md):
 // - places read by their own names: two works of one kind in a town are not
@@ -136,6 +137,7 @@ test("the night's recap names others' lobbying of the player's bill", async ({ b
     await expect(page.locator(".gamebar-date strong")).not.toHaveText(before ?? "", { timeout: 30_000 });
     await expect(page.getByRole("button", { name: "End turn" })).toBeEnabled({ timeout: 30_000 });
     await page.waitForTimeout(400);
+    await passMoments(page);
     if ((await sheet.count()) === 0) continue;
     const group = sheet.getByTestId("recap-group-lobby");
     seen = (await group.count()) > 0;

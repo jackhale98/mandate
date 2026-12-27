@@ -1389,19 +1389,6 @@
         },
         {
           "about": {
-            "person": 1763,
-            "type": "person"
-          },
-          "available": true,
-          "kind": "person",
-          "label": "Rhea Beck",
-          "label_key": "occupation-resident",
-          "likely": false,
-          "odds": null,
-          "unavailable_key": null
-        },
-        {
-          "about": {
             "person": 1765,
             "type": "person"
           },
@@ -1409,6 +1396,19 @@
           "kind": "person",
           "label": "Piet Iron",
           "label_key": "occupation-resident",
+          "likely": false,
+          "odds": null,
+          "unavailable_key": null
+        },
+        {
+          "about": {
+            "person": 1766,
+            "type": "person"
+          },
+          "available": true,
+          "kind": "person",
+          "label": "Flora Harrowby",
+          "label_key": "occupation-retiree",
           "likely": false,
           "odds": null,
           "unavailable_key": null
@@ -1480,12 +1480,12 @@
         },
         {
           "about": {
-            "person": 1776,
+            "person": 1775,
             "type": "person"
           },
           "available": true,
           "kind": "person",
-          "label": "Rolf Hollis",
+          "label": "Vera Ormeley",
           "label_key": "occupation-resident",
           "likely": false,
           "odds": null,
@@ -1532,12 +1532,12 @@
         },
         {
           "about": {
-            "person": 1930,
+            "person": 1940,
             "type": "person"
           },
           "available": true,
           "kind": "person",
-          "label": "Celia Cobb",
+          "label": "Una Blackby",
           "label_key": "occupation-resident",
           "likely": false,
           "odds": null,

@@ -183,6 +183,8 @@ interface GameState {
   recap: RecapView | null;
   /** The recap's sheet is open. */
   recapOpen: boolean;
+  /** The night's moments are being told (DEC-121); the recap opens after them. */
+  momentsOpen: boolean;
   /** The act's Legacy record and epilogue (DEC-006), when open. */
   legacy: LegacyView | null;
   /** The career card (M6 note 23), once the act is over and it has been asked for. */
@@ -358,6 +360,8 @@ interface GameState {
   /** Stop the skip at the next safe point (between turns). */
   cancelSkip(): void;
   closeSkipSummary(): void;
+  /** The night's moments are told (DEC-121): on to its recap. */
+  closeMoments(): void;
   /** Open the night's recap: the latest (no `turn`), or the night that ended `turn` while it is kept. */
   openRecap(turn?: number): Promise<void>;
   closeRecap(): void;
@@ -498,12 +502,15 @@ let passageCount = 0;
 const IDLE_QUIET_MS = 800;
 let interiorCount = 0;
 
+/** What opens once the night has passed: its moments, where it had one (DEC-121), then its recap. */
+const tellNight = (r: RecapView | null) => (r && r.moments.length > 0 ? { momentsOpen: true } : { recapOpen: true });
+
 /**
  * What a run puts on the screen for a moment (a toast, the night's passage, election night, a skip's progress), reset
  * whenever a run is left or another begins (playtest 2026-12-15: "4 days later. Tuesday, October 19" outlived its run,
  * the career card and the title screen, into a new game).
  */
-const RUN_MOMENT_RESET = { toast: null, passage: null, afterPassage: { electionNight: false }, electionNight: false, walking: null, skipProgress: null, skipCancel: false } as const;
+const RUN_MOMENT_RESET = { toast: null, passage: null, afterPassage: { electionNight: false }, electionNight: false, momentsOpen: false, walking: null, skipProgress: null, skipCancel: false } as const;
 
 /** The sheets kept in their own stores (a door, a scene, a Why?, a bill's impact, a proposal) and the live region's words: closed and emptied with the run. */
 function clearRunSheets() {
@@ -690,6 +697,7 @@ export const useGame = create<GameState>((set, get) => {
     skipSummary: null,
     recap: null,
     recapOpen: false,
+    momentsOpen: false,
     legacy: null,
     careerCard: null,
     cardLoading: false,
@@ -960,7 +968,7 @@ export const useGame = create<GameState>((set, get) => {
 
     closeElectionNight() {
       const recap = get().recapAfterNight;
-      set({ electionNight: false, recapAfterNight: false, ...(recap ? { recapOpen: true } : {}) });
+      set({ electionNight: false, recapAfterNight: false, ...(recap ? tellNight(get().recap) : {}) });
     },
 
     async loadOffice() {
@@ -1319,6 +1327,10 @@ export const useGame = create<GameState>((set, get) => {
       set({ recapOpen: false });
     },
 
+    closeMoments() {
+      set({ momentsOpen: false, recapOpen: true });
+    },
+
     async respondAsk(ask, accept) {
       await get().command({ type: "respond_ask", ask, accept });
     },
@@ -1644,7 +1656,7 @@ export const useGame = create<GameState>((set, get) => {
     },
 
     async endTurn() {
-      if (get().recapOpen) set({ recapOpen: false });
+      if (get().recapOpen || get().momentsOpen) set({ recapOpen: false, momentsOpen: false });
       const running = get().passage;
       if (running) {
         // Ending the turn again while the night passes: let it pass now; if something waited for it, show that first.
@@ -1687,7 +1699,7 @@ export const useGame = create<GameState>((set, get) => {
         const days = ov ? ov.day.day_number - (p?.from.day_number ?? ov.day.day_number) : 0;
         if (p && ov) set({ passage: { ...p, to: ov.day, toWeekday: ov.weekday_key, fortnight: ov.passage, impact: ov.impact ?? [], days: days > 0 ? days : p.days }, afterPassage: { electionNight: night, recap } });
         else if (night) set({ electionNight: true });
-        else if (recap) set({ recapOpen: true });
+        else if (recap) set(tellNight(get().recap));
       } catch (e) {
         set({ error: errText(e), passage: null });
       } finally {
@@ -1702,7 +1714,7 @@ export const useGame = create<GameState>((set, get) => {
 
     finishPassage() {
       const after = get().afterPassage;
-      set({ passage: null, afterPassage: { electionNight: false }, ...(after.electionNight ? { electionNight: true } : {}), ...(after.recap ? { recapOpen: true } : {}) });
+      set({ passage: null, afterPassage: { electionNight: false }, ...(after.electionNight ? { electionNight: true } : {}), ...(after.recap ? tellNight(get().recap) : {}) });
     },
 
     async saveAndQuit() {

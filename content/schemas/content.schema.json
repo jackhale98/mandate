@@ -1880,6 +1880,25 @@
       ],
       "type": "object"
     },
+    "AskerDef": {
+      "additionalProperties": false,
+      "description": "Someone of a dilemma's cast who puts it to the player in person, and\nwhat they say (DEC-121).",
+      "properties": {
+        "line_key": {
+          "description": "What they say (speech, in quotation marks), with the cast as\narguments.",
+          "type": "string"
+        },
+        "role": {
+          "description": "The role of the one who asks: a person.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "role",
+        "line_key"
+      ],
+      "type": "object"
+    },
     "AttendanceDef": {
       "additionalProperties": false,
       "description": "Who comes to a place's own occasions (STAGED_ARCS §8 item 10, a club's\nmatches): `share` of a town's adults, × a weight by age band (18–29,\n30–44, 45–64, 65 and over) and by income class (low, middle, high).\nA reading of the town's people, never stored.",
@@ -8983,6 +9002,17 @@
           "description": "Only presented as an arc's beat, never on its own (the old spelling\n`storyline_only` still reads).",
           "type": "boolean"
         },
+        "asker": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AskerDef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Who puts it to the player when no scene does (DEC-121): they come to\nthe player, wherever the player is."
+        },
         "category": {
           "$ref": "#/$defs/DilemmaCategory"
         },
@@ -11758,6 +11788,17 @@
             "string",
             "null"
           ]
+        },
+        "moment": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MomentDef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Someone of the cast says what it came to, on the conversation screen\nas the turn it ended in begins (DEC-121). A crisis's endings each\nhave one."
         }
       },
       "required": [
@@ -18704,6 +18745,25 @@
           "type": "string"
         }
       ]
+    },
+    "MomentDef": {
+      "additionalProperties": false,
+      "description": "Who tells the player how a story ended, and what they say (DEC-121).",
+      "properties": {
+        "line_key": {
+          "description": "What they say: speech, with the arguments of the exit's own text.",
+          "type": "string"
+        },
+        "speaker": {
+          "description": "A person role of the arc, always cast.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "speaker",
+        "line_key"
+      ],
+      "type": "object"
     },
     "MoveKind": {
       "description": "The kinds of line (§3.1), in the order the list shows them.",

@@ -26,10 +26,11 @@ fn dilemma(options: &str, roles: &str) -> String {
     format!(
         r#"{{"kind":"dilemmas","items":[{{"id":"dilemma.test","category":"significant",
         "title_key":"dilemma-pollution","situation_key":"dilemma-pollution-situation",
-        "roles":[{roles}],"cooldown_days":30,"options":[{options}]}}]}}"#
+        "roles":[{roles}],"cooldown_days":30,"asker":{ASKER},"options":[{options}]}}]}}"#
     )
 }
 
+const ASKER: &str = r#"{"role":"who","line_key":"dilemma-pollution-wait"}"#;
 const ROLE: &str = r#"{"id":"who","cast":{"type":"office"}}"#;
 
 fn opt(id: &str, default: bool, effects: &str) -> String {
@@ -83,6 +84,40 @@ fn a_cast_names_no_office_by_a_word_of_its_own() {
     assert!(with(&dilemma(&options, ROLE)).is_empty());
     let old = r#"{"id":"who","cast":{"type":"mayor"}}"#;
     assert!(!with(&dilemma(&options, old)).is_empty());
+}
+
+/// Someone puts every decision to the player (DEC-121): a scene's people,
+/// or an asker, who is a person of the cast with words the locale has.
+#[test]
+fn a_decision_has_someone_who_asks() {
+    let both = r#"{"type":"opinion","role":"who","delta":-5},{"type":"money","amount":500}"#;
+    let options = [opt("a", true, both), opt("b", false, both)].join(",");
+    let asked = format!(r#""asker":{ASKER},"#);
+    let good = dilemma(&options, ROLE);
+    assert!(with(&good).is_empty());
+    for (to, why) in [
+        ("", "someone puts a decision to the player"),
+        (
+            r#""asker":{"role":"ghost","line_key":"dilemma-pollution-wait"},"#,
+            "unknown role `ghost`",
+        ),
+        (
+            r#""asker":{"role":"who","line_key":"dilemma-pollution-mislaid"},"#,
+            "missing Fluent key `dilemma-pollution-mislaid`",
+        ),
+    ] {
+        let e = with(&good.replace(&asked, to));
+        assert!(e.iter().any(|x| x.contains(why)), "{why}: {e:?}");
+    }
+    let scene = format!(r#"{asked}"scene":"scene.pollution","#);
+    let e = with(&good.replace(&asked, &scene));
+    assert!(e.iter().any(|x| x.contains("with no scene")), "{e:?}");
+    // A neighborhood says nothing.
+    let hood = format!(r#"{ROLE},{{"id":"hood","cast":{{"type":"ward_neighborhood"}}}}"#);
+    let e = with(
+        &dilemma(&options, &hood).replace(r#""asker":{"role":"who""#, r#""asker":{"role":"hood""#),
+    );
+    assert!(e.iter().any(|x| x.contains("is not a person")), "{e:?}");
 }
 
 #[test]

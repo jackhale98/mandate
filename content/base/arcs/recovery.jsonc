@@ -141,7 +141,8 @@
 
         // The district rebuilt, with the player's line or the fund behind it.
         { "id": "rebuilt", "key": "arc-recovery-rebuilt",
-          "exit": { "headline_key": "headline-arc-recovery-rebuilt", "legacy_key": "legacy-arc-recovery-rebuilt", "effects": [
+          "exit": { "moment": { "speaker": "helper", "line_key": "moment-arc-recovery-rebuilt" },
+            "headline_key": "headline-arc-recovery-rebuilt", "legacy_key": "legacy-arc-recovery-rebuilt", "effects": [
             { "type": "approval", "area": "hood", "delta": 0.02 },
             { "when": [ { "type": "any", "of": [ { "type": "arc_mark", "mark": "funded" }, { "type": "arc_mark", "mark": "fund" } ] } ], "type": "record", "delta": 0.04 },
             { "when": [ { "type": "arc_mark", "mark": "at_hall" } ], "type": "opinion", "role": "helper", "delta": 6 },
@@ -151,13 +152,15 @@
         // Half mended, by the insurers and the street's own hands: nobody
         // in the town's name was seen to do it.
         { "id": "patched", "key": "arc-recovery-patched",
-          "exit": { "legacy_key": "legacy-arc-recovery-patched", "effects": [
+          "exit": { "moment": { "speaker": "helper", "line_key": "moment-arc-recovery-patched" },
+            "legacy_key": "legacy-arc-recovery-patched", "effects": [
             { "type": "approval", "area": "hood", "delta": -0.01 },
             { "unless": [ { "type": "arc_mark", "mark": "at_hall" } ], "type": "opinion", "role": "helper", "delta": -6, "memory": "ignored_me" },
             { "when": [ { "type": "arc_mark", "mark": "at_hall" } ], "type": "opinion", "role": "helper", "delta": 2 } ] } },
         // The work stopped short: those still away go for good.
         { "id": "hollowed", "key": "arc-recovery-hollowed",
-          "exit": { "headline_key": "headline-arc-recovery-hollowed", "effects": [
+          "exit": { "moment": { "speaker": "helper", "line_key": "moment-arc-recovery-hollowed" },
+            "headline_key": "headline-arc-recovery-hollowed", "effects": [
             { "type": "displacement", "area": "hood", "of": "still_away" },
             { "type": "approval", "area": "hood", "delta": -0.03 },
             { "when": [ { "type": "arc_mark", "mark": "faced" } ], "type": "approval", "area": "hood", "delta": 0.01 },

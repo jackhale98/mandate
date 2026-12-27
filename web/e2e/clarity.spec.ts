@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { endTurnSettled } from "./midrun";
+import { endTurnSettled, leaveNight, nightShown } from "./midrun";
 import { openPocket, pocketMenu, quickMode } from "./pocket";
 import { seedFor } from "./seeds";
 
@@ -131,6 +131,8 @@ test("the playtest's clarity bugs through a challenger's campaign, at 390 px", a
   const result = scene.getByTestId("scene-result");
   await expect(result).toBeVisible({ timeout: 15_000 });
   await fits(page);
+  // How each group moved is a tap away, under what the other side says (DEC-121).
+  await result.getByTestId("scene-moved").locator("summary").click();
   const table = await result.getByRole("table").evaluate((t) => {
     const box = t.closest(".scn-body") ?? t.parentElement;
     return { right: t.getBoundingClientRect().right, edge: (box as HTMLElement).getBoundingClientRect().right };
@@ -147,9 +149,8 @@ test("the playtest's clarity bugs through a challenger's campaign, at 390 px", a
     await closePocket(page);
     await endTurnSettled(page);
   }
-  await expect(night).toBeVisible();
-  await night.getByRole("button", { name: "Continue" }).last().click();
-  await expect(night).toHaveCount(0);
+  await nightShown(page);
+  await leaveNight(page);
   await expect(page.getByRole("button", { name: "End turn" })).toBeEnabled({ timeout: 30_000 });
   pocket = await openPocket(page, "today");
   await expect(pocket).not.toContainText(/debate/i);

@@ -500,24 +500,20 @@ html:has(.game), html:has(.game) body { overflow: hidden; overscroll-behavior: n
 .transfer-error { border-left-color: var(--danger); background: color-mix(in srgb, var(--danger) 16%, var(--surface)); }
 .transfer-detail { overflow-wrap: anywhere; }
 
-/* Decisions (DEC-077 §4) and the story so far (DEC-033). */
-.decision-scrim { z-index: 6; }
-.sheet.decision-sheet { z-index: 6; }
+/* The story so far (DEC-033). A decision is on the conversation screen (components/moment/moment.css). */
 .sheet.story-sheet { z-index: 6; }
 /* The arc sheet (A3) opens over the pocket on phones (the same height), and on the left on wide screens. */
 .arc-scrim { z-index: 6; }
 .sheet.arc-sheet { z-index: 6; }
 /* Scrolling something into view (keyboard focus, links) keeps it clear of the sticky
-   head and the bottom bar. Decisions get more of the screen on phones. */
+   head and the bottom bar. A story gets more of the screen on phones. */
 .sheet { scroll-padding-top: 30%; scroll-padding-bottom: 96px; }
-@media (max-width: 899px) { .sheet.decision-sheet, .sheet.arc-sheet { max-height: 85vh; } }
+@media (max-width: 899px) { .sheet.arc-sheet { max-height: 85vh; } }
 @media (min-width: 900px) {
   .arc-scrim { display: none; }
   .arc-sheet { max-height: none; }
-  .decision-scrim { display: block; background: transparent; }
-  .decision-sheet, .story-sheet { max-height: none; }
+  .story-sheet { max-height: none; }
 }
-.decision-title { margin: 4px 0; }
 .options { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
 /* A choice, laid out as a ballot's line. */
 .option { border: var(--rule-section); background: var(--surface); padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
@@ -531,8 +527,6 @@ html:has(.game), html:has(.game) body { overflow: hidden; overscroll-behavior: n
 .effect-cost { border-left: 3px solid var(--bad); padding-left: 6px; }
 .effect-gain { border-left: 3px solid var(--good); padding-left: 6px; }
 .effect-mixed { border-left: 3px solid var(--border); padding-left: 6px; }
-/* What came of it: a cutting laid on the page. */
-.sheet .card.aftermath { padding: 12px 14px; border: var(--rule-section); background: var(--surface); box-shadow: var(--lift); }
 .badge-decisions { background: var(--accent); }
 .storyline + .storyline { margin-top: 8px; }
 

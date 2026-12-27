@@ -133,7 +133,8 @@
         // The street is rebuilt on firm ground, and the works' owners pay:
         // the old plans put the galleries under their lease.
         { "id": "settled", "key": "arc-sinkhole-settled",
-          "exit": { "headline_key": "headline-arc-sinkhole-settled", "legacy_key": "legacy-arc-sinkhole-settled", "effects": [
+          "exit": { "moment": { "speaker": "resident", "line_key": "moment-arc-sinkhole-settled" },
+            "headline_key": "headline-arc-sinkhole-settled", "legacy_key": "legacy-arc-sinkhole-settled", "effects": [
             { "type": "recovery", "area": "hood", "repair": 2.5, "months": 12 },
             { "type": "approval", "area": "hood", "delta": 0.03 },
             { "type": "record", "delta": 0.05 },
@@ -141,7 +142,8 @@
             { "type": "opinion", "role": "hand", "delta": 4 } ] } },
         // The street is rebuilt on firm ground, on the town's money.
         { "id": "moved", "key": "arc-sinkhole-moved",
-          "exit": { "headline_key": "headline-arc-sinkhole-moved", "legacy_key": "legacy-arc-sinkhole-moved", "effects": [
+          "exit": { "moment": { "speaker": "resident", "line_key": "moment-arc-sinkhole-moved" },
+            "headline_key": "headline-arc-sinkhole-moved", "legacy_key": "legacy-arc-sinkhole-moved", "effects": [
             { "type": "recovery", "area": "hood", "repair": 2.5, "months": 12 },
             { "type": "budget", "factor": 1.02, "category": "housing" },
             { "type": "approval", "area": "hood", "delta": 0.02 },
@@ -152,7 +154,8 @@
         // Filled and shored where it is: the street goes home, over the
         // same galleries.
         { "id": "filled", "key": "arc-sinkhole-filled",
-          "exit": { "effects": [
+          "exit": { "moment": { "speaker": "resident", "line_key": "moment-arc-sinkhole-filled" },
+            "effects": [
             { "type": "recovery", "area": "hood", "repair": 1.5, "months": 6 },
             { "type": "approval", "area": "hood", "delta": -0.005 },
             { "type": "standing", "delta": 1 },
@@ -161,7 +164,8 @@
         // Nothing was decided: the street stays fenced, and those still
         // away find homes somewhere else.
         { "id": "condemned", "key": "arc-sinkhole-condemned",
-          "exit": { "headline_key": "headline-arc-sinkhole-condemned", "effects": [
+          "exit": { "moment": { "speaker": "resident", "line_key": "moment-arc-sinkhole-condemned" },
+            "headline_key": "headline-arc-sinkhole-condemned", "effects": [
             { "type": "displacement", "area": "hood", "of": "still_away" },
             { "type": "approval", "area": "hood", "delta": -0.03 },
             { "when": [ { "type": "arc_mark", "mark": "letters" } ], "type": "awareness", "area": "hood", "delta": -0.04 },

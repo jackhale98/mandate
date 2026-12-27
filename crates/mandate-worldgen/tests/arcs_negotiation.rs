@@ -332,7 +332,7 @@ fn the_plants_second_turn_is_a_table_at_the_works_and_a_deal_is_relief() {
     let r = run_of(&e, PLANT).expect("the run").clone();
     assert_eq!(r.stage, "works");
     assert!(r.played.iter().any(|p| p.beat.key() == "hall.meeting"));
-    // The hall was this chapter's scene: the same arc holds its next.
+    // The hall was this arc's first scene: its next is there to be held.
     let (run, beat, at) = open(&e, PLANT).expect("the works' table is on offer");
     assert_eq!(beat.key(), "works.table");
     // The manager wants the gap closed; a word in public is always there

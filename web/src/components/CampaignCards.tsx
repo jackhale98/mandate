@@ -9,7 +9,8 @@ import { PartyChip, PollChart, ResultBars, WhyBars } from "./ElectionCharts";
 import { postTitle } from "./posts";
 import { WhyButton } from "./why/WhyButton";
 import { useWhy } from "./why/whyStore";
-import { useRef } from "react";
+import { useRef, useState } from "react";
+import { NightStage } from "./moment/NightStage";
 import { useModalFocus } from "./modalFocus";
 
 export function Calendar({ c }: { c: CampaignView }) {
@@ -257,27 +258,46 @@ export function CampaignHub() {
   );
 }
 
+/**
+ * Election night. Someone on the ballot watches their own race come in and hears what is said to their face
+ * (DEC-121, ./moment/NightStage), then reads the night's results; anyone else, and quick mode, gets the results.
+ */
+export function ElectionNight() {
+  const c = useGame((s) => s.campaign);
+  const open = useGame((s) => s.electionNight);
+  if (!open || !c) return null;
+  return <Night key={c.last_election?.day_number ?? 0} c={c} />;
+}
+
+function Night({ c }: { c: CampaignView }) {
+  const quick = useGame((s) => s.quickMode);
+  const race = c.results.find((r) => r.player_ran && (r.count || c.night.length > 0));
+  const [seen, setSeen] = useState(quick || !race);
+  return (
+    <div data-testid="election-night">
+      {race && !seen ? <NightStage r={race} c={c} onDone={() => setSeen(true)} /> : <NightResults c={c} />}
+    </div>
+  );
+}
+
 /** Election night: the player's result first (or that they were on no
  * ballot), what became of the post they held, the offices' results, then
  * who won each other seat. Shown whether or not the player stood. */
-export function ElectionNight() {
+function NightResults({ c }: { c: CampaignView }) {
   const tr = useGame((s) => s.tr);
-  const c = useGame((s) => s.campaign);
-  const open = useGame((s) => s.electionNight);
   const close = useGame((s) => s.closeElectionNight);
   // The "Why?" panel opens over the night: while it is up it has the keyboard (Escape closes it), not this dialog.
   const whyOpen = useWhy((s) => s.open !== null);
   const box = useRef<HTMLDivElement>(null);
   // Tab stays in the night (not while "Why?" is over it); closing gives the keyboard back.
-  useModalFocus(box, open && c !== null);
-  if (!open || !c) return null;
+  useModalFocus(box, true);
   const mine = c.results.filter((r) => r.player_ran);
   // The rest of the night: the offices' results (the town's headline races).
   const rest = c.results.filter((r) => !r.player_ran && r.post.kind === "office");
   const seats = c.results.filter((r) => !r.player_ran && r.post.kind !== "office");
   const outcome = c.seat_outcome;
   return (
-    <div ref={box} className="modal-backdrop" role="dialog" aria-modal={whyOpen ? "false" : "true"} aria-labelledby="election-night-title" data-testid="election-night">
+    <div ref={box} className="modal-backdrop" role="dialog" aria-modal={whyOpen ? "false" : "true"} aria-labelledby="election-night-title" data-testid="night-results">
       <div className="modal">
         <div className="sheet-head">
           <h2 id="election-night-title">{tr.t("ui-election-night")}</h2>

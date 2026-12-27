@@ -42,7 +42,14 @@ arc-flood-counting = The water has gone from { $hood }. { $repaired } of { $home
         [yes] { $official }, who draws up the budget, decides where the repair crews go.
        *[no] Nobody has said where the repair crews will go.
     }
-arc-flood-meeting = { $weeks } weeks on, { $repaired } of { $homes } damaged homes in { $hood } are repaired. { $organiser } has called a meeting at { $hall }.
+arc-flood-meeting = { $weeks } weeks on, { $repaired } of { $homes } damaged homes in { $hood } are repaired. { $held ->
+        [won] The meeting at { $hall } came around to you.
+        [split] The meeting at { $hall } could not agree about you.
+        [lost] The meeting at { $hall } went against you.
+        [absent] The meeting at { $hall } was held without you, and people noticed.
+        [passed] The day of the meeting at { $hall } went by.
+       *[no] { $organiser } has called a meeting at { $hall }.
+    }
 arc-flood-rebuilding = Work has started in { $hood }. { $repaired } of { $homes } damaged homes are fit to live in.
 arc-flood-defended = { $repaired } of the { $homes } homes damaged in { $hood } are fit to live in again, and a flood wall has been voted through.
 arc-flood-rebuilt = { $repaired } of the { $homes } homes damaged in { $hood } are fit to live in again. They stand at the same height above the water as before.
@@ -108,9 +115,16 @@ arc-rival-shadow = The campaign is open, and { $rival } turns up wherever you go
 arc-rival-offer = { $rival } has made you an offer.
 arc-rival-pact = The pact with { $rival } is holding.
 arc-rival-lead-up = { $rival } has called you out to a public debate at { $hall } before the vote.
-arc-rival-showdown = The debate with { $rival } at { $hall } must be held before { $clock_month } { $clock_day }: go any day until then. { $chair_cast ->
-        [yes] { $chair }, from the paper, is in the chair and puts the last question.
-       *[no] Nobody is in the chair, so { $rival } puts every question.
+arc-rival-showdown = { $held ->
+        [won] You had the better of the debate with { $rival } at { $hall }. The vote is next.
+        [split] The debate with { $rival } at { $hall } went both ways. The vote is next.
+        [lost] { $rival } had the better of the debate at { $hall }. The vote is next.
+        [absent] The debate at { $hall } was held without you, and { $rival } had the hall to themselves. The vote is next.
+        [passed] The day of the debate with { $rival } went by, and it was not held. The vote is next.
+       *[no] The debate with { $rival } at { $hall } must be held before { $clock_month } { $clock_day }: go any day until then. { $chair_cast ->
+            [yes] { $chair }, from the paper, is in the chair and puts the last question.
+           *[no] Nobody is in the chair, so { $rival } puts every question.
+        }
     }
 headline-arc-rival-statement = { $rival } opens a campaign in { $place }
 headline-arc-rival-challenge = { $rival } calls for a public debate at { $hall }
@@ -186,8 +200,22 @@ ask-favour-statement-broken = You said you would speak up for { $bill }, and you
 arc-plant = the plant
 arc-plant-short-time = Short weeks at { $plant } since { $month } { $year }, and nobody has said for how long.
 arc-plant-notice = A closure notice is up at { $plant }: it shuts on { $closes_month } { $closes_day }, { $closes_year } unless orders come back.
-arc-plant-hall = { $steward } has called the members of { $plant } to { $hall }. The notice runs out on { $closes_month } { $closes_day }.
-arc-plant-works = { $owner } will sit down at { $plant } before the notice runs out on { $closes_month } { $closes_day }. Head office wants the gap closed.
+arc-plant-hall = { $held ->
+        [won] The members of { $plant } came around to you at { $hall }.
+        [split] The members of { $plant } could not agree about you at { $hall }.
+        [lost] The members of { $plant } turned against you at { $hall }.
+        [absent] The members of { $plant } met at { $hall } without you, and { $steward } told them you were asked.
+        [passed] The day of the members' meeting at { $hall } went by.
+       *[no] { $steward } has called the members of { $plant } to { $hall }.
+    } The notice runs out on { $closes_month } { $closes_day }.
+arc-plant-works = { $held ->
+        [won] You and { $owner } struck a deal, and it has gone to head office. The notice at { $plant } runs out on { $closes_month } { $closes_day }.
+        [split] You and { $owner } sat down and settled nothing. The notice at { $plant } runs out on { $closes_month } { $closes_day }.
+        [lost] You and { $owner } sat down and left without a deal. The notice at { $plant } runs out on { $closes_month } { $closes_day }.
+        [absent] { $owner } waited at { $plant } and you did not come. The notice runs out on { $closes_month } { $closes_day }.
+        [passed] The day of the talks with { $owner } went by. The notice at { $plant } runs out on { $closes_month } { $closes_day }.
+       *[no] { $owner } will sit down at { $plant } before the notice runs out on { $closes_month } { $closes_day }. Head office wants the gap closed.
+    }
 arc-plant-eve = The last weeks of the notice at { $plant }. It shuts on { $closes_month } { $closes_day } unless orders come back.
 arc-plant-reprieved = The notice at { $plant } has been lifted. { $jobs } jobs stay, on short weeks for now.
 arc-plant-scare = Full weeks are back at { $plant }. The short time ended before any notice went up.
@@ -335,7 +363,14 @@ talk-ask-budget-second-no = "I've heard from { $asker } already, at length. Not 
 arc-zoning = the plans for { $hood }
 arc-zoning-plans = Since { $month } { $day }, { $developer } has had plans for new homes in { $hood }. The rules there say two stories, and the drawings say more.
 arc-zoning-split = { $hood } has split over the plans. { $organiser } wants the homes built; { $neighbour } wants the street left as it is.
-arc-zoning-meeting = { $neighbour } has called a meeting at { $hall } about the plans for { $hood }, and the hall will be full.
+arc-zoning-meeting = { $held ->
+        [won] The meeting at { $hall } about the plans for { $hood } came around to you. It goes to the members next.
+        [split] The meeting at { $hall } about the plans for { $hood } could not agree. It goes to the members next.
+        [lost] The meeting at { $hall } about the plans for { $hood } went against you. It goes to the members next.
+        [absent] The meeting at { $hall } about the plans for { $hood } was held without you, and { $neighbour } said so from the front. It goes to the members next.
+        [passed] The day of the meeting about the plans for { $hood } went by. It goes to the members next.
+       *[no] { $neighbour } has called a meeting at { $hall } about the plans for { $hood }, and the hall will be full.
+    }
 arc-zoning-chamber = { $weeks } weeks on, the plans for { $hood } wait on the rules. Only a bill changes them. { $member_cast ->
         [yes] { $member }, of another party, knows how their side would vote on one.
        *[no] Nobody has counted the votes for one.
@@ -852,6 +887,7 @@ scene-missing-money-auditor = "The accounts are short, and the signature on ever
 
 dilemma-missing-money-early = the payments nobody can match
 dilemma-missing-money-early-situation = Payments have gone out of the accounts with no bill behind them, and { $suspect } ({ $suspect_role }) signed for them. { $auditor } ({ $auditor_role }) could have them checked before the year's audit.
+dilemma-missing-money-early-asks = "I can have those payments checked now, before the audit. It's quieter that way. Shall I?"
 dilemma-missing-money-early-check = Ask for the payments to be checked now
 dilemma-missing-money-early-check-after = You asked for the payments to be checked. { $auditor } called an inquiry the next morning; { $suspect } heard about it by lunch.
 dilemma-missing-money-early-leave = Leave it to the year's audit
@@ -1222,6 +1258,7 @@ legacy-arc-recount-rerun = Saw { $seat_area } vote a second time when the court 
 
 dilemma-recount-call = a recount
 dilemma-recount-call-situation = { $declared } won by a handful of votes. { $runner_up } can ask for them to be counted again, and wants someone to say they should be. { $declared } says the count was fair and should stand.
+dilemma-recount-call-asks = "It's a handful of votes. I can ask for them to be counted again. I'd like to hear somebody else say they should be."
 dilemma-recount-call-back = Say the ballots should be counted again
 dilemma-recount-call-back-after = You said the count was too close to let stand. { $runner_up } asked for the recount within the hour.
 dilemma-recount-call-accept = Say the count should stand
@@ -1231,6 +1268,7 @@ dilemma-recount-call-lapse-after = You said nothing. Both of them noticed.
 
 dilemma-recount-court = the court
 dilemma-recount-court-situation = The recount kept { $declared } ahead, but by fewer votes than the ballots set aside in dispute. { $runner_up } can ask the court to have the race run again, and wants your name on the petition.
+dilemma-recount-court-asks = "There are more ballots set aside than votes between us. I can take that to the court. Will you sign it with me?"
 dilemma-recount-court-back = Put your name to the petition
 dilemma-recount-court-back-after = You put your name to { $runner_up }'s petition. The court will rule on it this week.
 dilemma-recount-court-settle = Say the recount settles it
@@ -1305,6 +1343,7 @@ ask-row-hold-broken = You gave { $asker } your word and then went to the press a
 
 dilemma-row-line = a line for the paper
 dilemma-row-line-situation = The paper has run a story on { $accused } ({ $accused_role }). The reporter wants a line from you by six. Anyone in the party who speaks now will be quoted ahead of the local party's meeting.
+dilemma-row-line-asks = "They've got their story. What they haven't got is anybody standing next to me in it. You have until six."
 dilemma-row-line-stand-by = Stand by { $accused } in print
 dilemma-row-line-stand-by-after = You stood by { $accused } in print. { $accused } thanked you. { $challenger } did not.
 dilemma-row-line-go = Say { $accused } should step down
@@ -1314,6 +1353,7 @@ dilemma-row-line-lapse-after = The paper printed that you were asked and said no
 
 dilemma-row-vote = the local party's vote
 dilemma-row-vote-situation = The local party votes tonight on whether { $accused } keeps the party's backing. { $challenger } has a letter asking them to go. Your vote is counted with the rest, and read out.
+dilemma-row-vote-asks = "I've put my name on a letter asking them to go. Tonight it takes votes. I'd like one of them to be yours."
 dilemma-row-vote-against = Vote to withdraw the party's backing
 dilemma-row-vote-against-after = You voted to withdraw the party's backing. { $accused } watched you put your hand up.
 dilemma-row-vote-for = Vote to keep { $accused }
@@ -1633,7 +1673,14 @@ talk-arc-broker-scheme-tip-no = "I'd need more than that before I'd go near { $b
 ## player over a story about them. `$questioner`, `$ally`, `$chamber`,
 ## `$fact`, `$subject`.
 arc-hearing = the motion over { $fact }
-arc-hearing-motion = { $questioner } has moved a motion over { $fact }. The members will question you at { $chamber } by { $clock_month } { $clock_day }.
+arc-hearing-motion = { $held ->
+        [won] The members questioned you over { $fact }, and you answered them. The vote on the motion is next.
+        [split] The members questioned you over { $fact }, and could not agree. The vote on the motion is next.
+        [lost] The members questioned you over { $fact }, and it went badly. The vote on the motion is next.
+        [absent] The members met to question you over { $fact }, and your chair was empty. The vote on the motion is next.
+        [passed] The day the members meant to question you over { $fact } went by. The vote on the motion is next.
+       *[no] { $questioner } has moved a motion over { $fact }. The members will question you at { $chamber } by { $clock_month } { $clock_day }.
+    }
 arc-hearing-cleared = The members kept their confidence in you over { $fact }.
 arc-hearing-warned = The members split over { $fact }. You keep your seat, with a warning.
 arc-hearing-censured = The members censured you over { $fact }.
@@ -1645,3 +1692,63 @@ talk-arc-hearing-brief = Ask { $questioner } what they mean to ask
 talk-arc-hearing-brief-say = "If you are going to question me, tell me what about."
 talk-arc-hearing-brief-cold = "You will hear it with everyone else."
 talk-arc-hearing-brief-yes = "The story first. Then what you told the paper. Then whether we should trust you."
+
+## Moments (DEC-121): as the turn a crisis ended in begins, someone of its
+## cast says what it came to, on the conversation screen, under the exit's
+## own text. Speech, with the arguments of that text. `$heat_deaths` and
+## `$overturned` as in `arc-heatwave-toll` and `arc-recount-rerun`.
+moment-arc-drought-carried = "We'll sow in the spring. Say it quietly. The ground's listening."
+moment-arc-drought-relieved = "It came late and it came short. It came, though. I've known years it didn't."
+moment-arc-drought-weathered = "The hardship money held us up. I kept waiting for somebody to come out and look. Nobody did."
+moment-arc-drought-hard-year = "I'm not sowing the top field next year. I'm telling you now, so nobody acts surprised."
+moment-arc-fiscal-recovered = "We're out of it. Don't cheer. Somebody will hear, and they'll want a swimming pool."
+moment-arc-fiscal-administered = "There's a stranger in the budget office with a key. We get to keep the meetings. They get to keep the decisions."
+moment-arc-fiscal-eased = "We stopped in time. Nobody will ever thank you for a hole they didn't fall in."
+moment-arc-fiscal-endured = "Two years, and the first line on every page is still what we owe. I've stopped reading the rest of the page."
+moment-arc-flood-defended = "The wall's voted through. People have stopped sleeping with the radio on."
+moment-arc-flood-rebuilt = "They're home, and the paint's dry. Same street, same height above the water. We all know it."
+moment-arc-flood-hollowed = "There are doors I've stopped knocking on. They never said goodbye. They just stopped saying when."
+moment-arc-heatwave-spared = { $heat_deaths ->
+        [0] "I had a list of everyone I was afraid for. I went down it this morning, and every one of them picked up the phone."
+       *[other] "I had a list of everyone I was afraid for. I went down it this morning, and most of them picked up the phone. I don't get many mornings like that."
+    }
+moment-arc-heatwave-eased = "We got to some of them. I keep thinking about the doors we didn't get to."
+moment-arc-heatwave-toll = { $heat_deaths ->
+        [0] "Nobody died. That was luck. I don't like planning on luck."
+       *[other] "Names, streets, who lived alone. I had the list on my desk the whole time, and nobody came to knock."
+    }
+moment-arc-layoffs-answered = "It isn't the job back, and nobody's pretending it is. But there's help, and it's the law now. They can't be told to come back Tuesday."
+moment-arc-layoffs-retrained = "I put my own name down for the first course, to show them it doesn't bite. I haven't sat at a desk since school."
+moment-arc-layoffs-recovered = "The club was quiet this week. I've never been so happy to sit in an empty room."
+moment-arc-layoffs-lean = "Fewer people come now. It isn't that they found work. They got tired of being asked."
+moment-arc-plant-reprieved = "Short weeks, but there are weeks. I told them at the gate and nobody cheered. They just went back in."
+moment-arc-plant-scare = "Full weeks from here on. I've had members cry on me in that parking lot, and this time it was the good kind."
+moment-arc-plant-answered = "They locked the gate and I stayed to see it. There's money to tide people over. That's more than my father's plant got."
+moment-arc-plant-closed = "They locked the gate, and somebody asked me what time to come in tomorrow. Habit. I didn't have an answer."
+moment-arc-recount-confirmed = "I asked them to count it again, and they did, and here we are. I'll say it once. I lost."
+moment-arc-recount-overturned = "The same ballots, out of the same boxes. I'd like to know what they were looking at the first time."
+moment-arc-recount-rerun = { $overturned ->
+        [yes] "They made people vote twice, and the second time people got it right. I would say that."
+       *[no] "I've now lost the same race twice. I don't recommend it."
+    }
+moment-arc-recovery-rebuilt = "The last of them are home. I stood in the road last night and counted the lights."
+moment-arc-recovery-patched = "It's patched. Tarps and favors, mostly. You can tell from the road who had insurance."
+moment-arc-recovery-hollowed = "They found somewhere else. I don't blame them. I've still got their keys in a jar."
+moment-arc-rents-relieved = "I unpacked the boxes last night. That's all. I wanted somebody to know."
+moment-arc-rents-tided = "It's a line in a budget. I've read it four times. I've never been in a budget before."
+moment-arc-rents-eased = "The people upstairs signed for another year. You'd be amazed how loud good news is through a ceiling."
+moment-arc-rents-priced-out = "The moving van couldn't get down our street for the other moving van."
+moment-arc-sinkhole-settled = "The company's paying. They sent somebody to say sorry, and he wouldn't stand on the road."
+moment-arc-sinkhole-moved = "Firm ground, and the bill's on everybody's property tax. I've had looks in the store."
+moment-arc-sinkhole-filled = "They filled it. I still drive around it. Everyone on the street does."
+moment-arc-sinkhole-condemned = "I still get mail at a house I can't walk up to. The carrier leaves it on the fence."
+moment-arc-strike-settled = "Half. I've got members who say I sold them out, and members who can pay the rent. Some of them are both."
+moment-arc-strike-won = "In full. I had them read it to me twice. Come by the gate. They'll want to shake somebody's hand."
+moment-arc-strike-broken = "They went back in this morning and nobody looked at me. We'll ask again. We always ask again."
+moment-arc-institution-restored = "I've got the key back on my ring. It's heavier than I remember."
+moment-arc-institution-spared = "It's off the list. Nobody saved it, they tell me. The books got better. I'll take it."
+moment-arc-institution-volunteers = "You're on the roster for Thursday. Bring your own cup. We're down to three."
+moment-arc-institution-closed = "They let me take the clock off the wall. It's in my kitchen now, and it still runs four minutes fast."
+moment-arc-water-cleaner = "I took a sample on my way in. It's the clearest one since I started."
+moment-arc-water-exposed = "I've been saying it for years in letters nobody answered. It took a headline."
+moment-arc-water-muddied = "I'll keep taking samples. One day somebody will want to know when it started."

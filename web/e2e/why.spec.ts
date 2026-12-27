@@ -1,6 +1,6 @@
 import { expect, test } from "./csp";
 import type { Locator, Page } from "@playwright/test";
-import { endTurnSettled } from "./midrun";
+import { endTurnSettled, leaveNight, nightResults, nightShown } from "./midrun";
 import { pocketMenu, quickMode, showPlaces } from "./pocket";
 import { seedFor } from "./seeds";
 import { useWideFont } from "./wide-font";
@@ -229,7 +229,8 @@ test("election night: a result's Why? shows the race's chain with the engine's f
   const epilogue = page.getByTestId("open-epilogue");
   // Each turn's night has passed before the next is ended: election night opens as it ends.
   for (let i = 0; i < 45 && (await night.count()) === 0 && (await epilogue.count()) === 0; i++) await endTurnSettled(page);
-  await expect(night).toBeVisible();
+  await nightShown(page);
+  await nightResults(page);
   // The player's own result: its card has the control, under the factors.
   const mine = night.getByTestId("my-result").first();
   await expect(mine).toBeVisible();
@@ -256,9 +257,8 @@ test("election night: a result's Why? shows the race's chain with the engine's f
   // The panel is over the night: Escape closes the panel, and the night is still there.
   await page.keyboard.press("Escape");
   await expect(panel).toHaveCount(0);
-  await expect(night).toBeVisible();
-  await night.getByRole("button", { name: "Continue" }).last().click();
-  await expect(night).toHaveCount(0);
+  await nightShown(page);
+  await leaveNight(page);
 });
 
 // The wide-font cases use a deliberately wide face, so the result does not depend on the machine's fonts.

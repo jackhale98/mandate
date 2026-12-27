@@ -115,6 +115,10 @@
 .scn-table th:first-child, .scn-table td:first-child { overflow-wrap: anywhere; }
 .scn-table td:last-child { white-space: nowrap; }
 @media (max-width: 480px) { .scn-table th, .scn-table td { padding: 3px 2px; } .scn-table { font-size: 0.76rem; } }
+/* How the room moved, a tap away once a scene is over. */
+.scn-moved-table > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--dlg-muted); font-size: 0.85rem; }
+.scn-moved-table > summary::before { content: "▸"; content: "▸" / ""; margin-right: 6px; }
+.scn-moved-table[open] > summary::before { content: "▾"; content: "▾" / ""; }
 .scn-label { margin: 6px 0 2px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--dlg-muted); }
 .scn-paper { font-style: italic; }
 .scn-paper .scn-label { font-style: normal; margin-right: 4px; }

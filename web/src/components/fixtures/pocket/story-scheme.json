@@ -54,7 +54,7 @@
         "month": 10,
         "year": 2020
       },
-      "event": 3702,
+      "event": 3704,
       "id": 51,
       "text_key": "event-polls-published"
     },
@@ -68,7 +68,7 @@
         "month": 10,
         "year": 2020
       },
-      "event": 3696,
+      "event": 3694,
       "id": 49,
       "text_key": "event-polls-published"
     },
@@ -82,7 +82,7 @@
         "month": 10,
         "year": 2020
       },
-      "event": 3698,
+      "event": 3696,
       "id": 48,
       "text_key": "event-decision-defaulted"
     },
@@ -96,7 +96,7 @@
         "month": 10,
         "year": 2020
       },
-      "event": 3693,
+      "event": 3691,
       "id": 47,
       "text_key": "event-polls-published"
     },
@@ -110,7 +110,7 @@
         "month": 10,
         "year": 2020
       },
-      "event": 3688,
+      "event": 3686,
       "id": 46,
       "text_key": "event-polls-published"
     },
@@ -124,7 +124,7 @@
         "month": 10,
         "year": 2020
       },
-      "event": 3691,
+      "event": 3689,
       "id": 45,
       "text_key": "event-decision-opened"
     },
@@ -138,7 +138,7 @@
         "month": 9,
         "year": 2020
       },
-      "event": 3676,
+      "event": 3674,
       "id": 43,
       "text_key": "event-polls-published"
     },
@@ -152,7 +152,7 @@
         "month": 9,
         "year": 2020
       },
-      "event": 3665,
+      "event": 3663,
       "id": 41,
       "text_key": "event-polls-published"
     },
@@ -166,7 +166,7 @@
         "month": 9,
         "year": 2020
       },
-      "event": 3667,
+      "event": 3665,
       "id": 40,
       "text_key": "event-decision-defaulted"
     },
@@ -180,7 +180,7 @@
         "month": 9,
         "year": 2020
       },
-      "event": 3651,
+      "event": 3649,
       "id": 28,
       "text_key": "event-polls-published"
     },
@@ -194,7 +194,7 @@
         "month": 9,
         "year": 2020
       },
-      "event": 3628,
+      "event": 3625,
       "id": 16,
       "text_key": "event-polls-published"
     },
@@ -208,7 +208,7 @@
         "month": 9,
         "year": 2020
       },
-      "event": 3648,
+      "event": 3646,
       "id": 15,
       "text_key": "event-decision-opened"
     },
@@ -222,7 +222,7 @@
         "month": 9,
         "year": 2020
       },
-      "event": 3646,
+      "event": 3644,
       "id": 14,
       "text_key": "event-chapter-began"
     },
@@ -236,7 +236,7 @@
         "month": 8,
         "year": 2020
       },
-      "event": 3590,
+      "event": 3589,
       "id": 13,
       "text_key": "event-decision-defaulted"
     },
@@ -250,7 +250,7 @@
         "month": 8,
         "year": 2020
       },
-      "event": 3586,
+      "event": 3585,
       "id": 11,
       "text_key": "event-decision-opened"
     },
@@ -264,7 +264,7 @@
         "month": 7,
         "year": 2020
       },
-      "event": 3564,
+      "event": 3562,
       "id": 10,
       "text_key": "event-decision-defaulted"
     },
@@ -395,7 +395,7 @@
           "month": 10,
           "year": 2020
         },
-        "event": 3698,
+        "event": 3696,
         "key": "dilemma-attack-ad-none-after",
         "label_key": "dilemma-attack-ad-none",
         "lines": [
@@ -648,7 +648,8 @@
           },
           "neighborhood_key": "ui-hood-centre",
           "neighborhood_name": "Halobridge"
-        }
+        },
+        "speaker": null
       },
       "situation_key": "dilemma-attack-ad-situation",
       "status": "defaulted",
@@ -666,7 +667,7 @@
           "month": 9,
           "year": 2020
         },
-        "event": 3667,
+        "event": 3665,
         "key": "dilemma-paper-endorsement-none-after",
         "label_key": "dilemma-paper-endorsement-none",
         "lines": [
@@ -842,9 +843,39 @@
         }
       ],
       "scene": {
-        "beats": [],
+        "beats": [
+          {
+            "key": "dilemma-paper-endorsement-asks",
+            "person": {
+              "ambient_slot": null,
+              "can_talk": false,
+              "elder": false,
+              "has_news": true,
+              "id": 1392,
+              "level": "heard",
+              "name": "Rafe Raskuley",
+              "role_key": "occupation-journalist",
+              "rumoured": false,
+              "tier": "named"
+            },
+            "quote": null,
+            "speaker": "Rafe Raskuley"
+          }
+        ],
         "here": false,
-        "place": null
+        "place": null,
+        "speaker": {
+          "ambient_slot": null,
+          "can_talk": false,
+          "elder": false,
+          "has_news": true,
+          "id": 1392,
+          "level": "heard",
+          "name": "Rafe Raskuley",
+          "role_key": "occupation-journalist",
+          "rumoured": false,
+          "tier": "named"
+        }
       },
       "situation_key": "dilemma-paper-endorsement-situation",
       "status": "defaulted",
@@ -862,7 +893,7 @@
           "month": 8,
           "year": 2020
         },
-        "event": 3590,
+        "event": 3589,
         "key": "dilemma-budget-row-abstain-after",
         "label_key": "dilemma-budget-row-abstain",
         "lines": [
@@ -1109,6 +1140,18 @@
           },
           "neighborhood_key": "ui-hood-centre",
           "neighborhood_name": "Halobridge"
+        },
+        "speaker": {
+          "ambient_slot": null,
+          "can_talk": false,
+          "elder": false,
+          "has_news": false,
+          "id": 96,
+          "level": "known",
+          "name": "Yara Moreauley",
+          "role_key": "role-councillor",
+          "rumoured": false,
+          "tier": "principal"
         }
       },
       "situation_key": "dilemma-budget-row-situation",
@@ -1144,7 +1187,7 @@
           "month": 7,
           "year": 2020
         },
-        "event": 3564,
+        "event": 3562,
         "key": "dilemma-budget-line-wait-after",
         "label_key": "dilemma-budget-line-wait",
         "lines": [
@@ -1368,6 +1411,18 @@
           },
           "neighborhood_key": "ui-hood-centre",
           "neighborhood_name": "Halobridge"
+        },
+        "speaker": {
+          "ambient_slot": null,
+          "can_talk": false,
+          "elder": false,
+          "has_news": false,
+          "id": 96,
+          "level": "known",
+          "name": "Yara Moreauley",
+          "role_key": "role-councillor",
+          "rumoured": false,
+          "tier": "principal"
         }
       },
       "situation_key": "dilemma-budget-line-situation",
@@ -1608,6 +1663,18 @@
           },
           "neighborhood_key": "ui-hood-centre",
           "neighborhood_name": "Halobridge"
+        },
+        "speaker": {
+          "ambient_slot": null,
+          "can_talk": false,
+          "elder": false,
+          "has_news": true,
+          "id": 1393,
+          "level": "heard",
+          "name": "Piet Teagueer",
+          "role_key": "occupation-business_leader",
+          "rumoured": false,
+          "tier": "principal"
         }
       },
       "situation_key": "dilemma-donor-offer-situation",
@@ -1894,6 +1961,18 @@
           },
           "neighborhood_key": "ui-hood-centre",
           "neighborhood_name": "Halobridge"
+        },
+        "speaker": {
+          "ambient_slot": null,
+          "can_talk": false,
+          "elder": false,
+          "has_news": false,
+          "id": 1388,
+          "level": "heard",
+          "name": "Aurel Fenn",
+          "role_key": "occupation-teacher",
+          "rumoured": false,
+          "tier": "named"
         }
       },
       "situation_key": "dilemma-water-inspection-situation",
@@ -2034,8 +2113,8 @@
             "month": 11,
             "year": 2020
           },
-          "event": 3705,
-          "id": 3705,
+          "event": 3707,
+          "id": 3707,
           "text_key": "arc-broker-scheme-dealing"
         }
       ],
@@ -2119,8 +2198,8 @@
             "month": 9,
             "year": 2020
           },
-          "event": 3620,
-          "id": 3620,
+          "event": 3616,
+          "id": 3616,
           "text_key": "arc-plant-notice"
         }
       ],
@@ -2143,6 +2222,7 @@
         "clock_month_key": "month-10",
         "day": "27",
         "hall": "Bridgegate",
+        "held": "no",
         "month_key": "month-9",
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
@@ -2204,8 +2284,8 @@
             "month": 9,
             "year": 2020
           },
-          "event": 3672,
-          "id": 3672,
+          "event": 3670,
+          "id": 3670,
           "text_key": "arc-rival-shadow"
         },
         {
@@ -2247,8 +2327,8 @@
             "month": 10,
             "year": 2020
           },
-          "event": 3683,
-          "id": 3683,
+          "event": 3681,
+          "id": 3681,
           "text_key": "arc-rival-offer"
         },
         {
@@ -2290,8 +2370,8 @@
             "month": 10,
             "year": 2020
           },
-          "event": 3684,
-          "id": 3684,
+          "event": 3682,
+          "id": 3682,
           "text_key": "arc-rival-lead-up"
         },
         {
@@ -2310,6 +2390,7 @@
             "clock_month_key": "month-10",
             "day": "27",
             "hall": "Bridgegate",
+            "held": "no",
             "month_key": "month-9",
             "nation_chamber_key": "talk-body-house",
             "nation_office_key": "talk-office-president",
@@ -2335,8 +2416,8 @@
             "month": 10,
             "year": 2020
           },
-          "event": 3685,
-          "id": 3685,
+          "event": 3683,
+          "id": 3683,
           "text_key": "arc-rival-showdown"
         },
         {
@@ -2380,8 +2461,8 @@
             "month": 11,
             "year": 2020
           },
-          "event": 3728,
-          "id": 3728,
+          "event": 3730,
+          "id": 3730,
           "text_key": "arc-rival-lost"
         }
       ],
@@ -2397,6 +2478,7 @@
         "developer": "Piet Teagueer",
         "developer_role_key": "occupation-business_leader",
         "hall": "Bridgegate",
+        "held": "no",
         "hood": "Orchardfield",
         "member": "Yara Moreauley",
         "member_cast": "yes",
@@ -2510,6 +2592,7 @@
             "developer": "Piet Teagueer",
             "developer_role_key": "occupation-business_leader",
             "hall": "Bridgegate",
+            "held": "no",
             "hood": "Orchardfield",
             "member": "Yara Moreauley",
             "member_cast": "yes",
@@ -2617,8 +2700,8 @@
             "month": 9,
             "year": 2020
           },
-          "event": 3618,
-          "id": 3618,
+          "event": 3614,
+          "id": 3614,
           "text_key": "arc-zoning-shelved"
         }
       ],
@@ -2692,8 +2775,8 @@
             "month": 6,
             "year": 2020
           },
-          "event": 3539,
-          "id": 3539,
+          "event": 3538,
+          "id": 3538,
           "text_key": "arc-budget-estimates"
         },
         {
@@ -2770,8 +2853,8 @@
             "month": 8,
             "year": 2020
           },
-          "event": 3585,
-          "id": 3585,
+          "event": 3584,
+          "id": 3584,
           "text_key": "arc-budget-turn-line"
         },
         {
@@ -2809,8 +2892,8 @@
             "month": 8,
             "year": 2020
           },
-          "event": 3599,
-          "id": 3599,
+          "event": 3597,
+          "id": 3597,
           "text_key": "arc-budget-passed"
         }
       ],
@@ -2994,5 +3077,5 @@
       "title_key": "arc-water"
     }
   ],
-  "tension": 0.4445980489253998
+  "tension": 0.4480980634689331
 }

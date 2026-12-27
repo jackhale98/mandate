@@ -824,6 +824,18 @@ pub struct OptionDef {
     pub default: bool,
 }
 
+/// Someone of a dilemma's cast who puts it to the player in person, and
+/// what they say (DEC-121).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct AskerDef {
+    /// The role of the one who asks: a person.
+    pub role: String,
+    /// What they say (speech, in quotation marks), with the cast as
+    /// arguments.
+    pub line_key: String,
+}
+
 /// A dilemma (DEC-077 §4): a moment where every option costs someone, built
 /// from live state, warned in advance, and explained afterwards.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
@@ -850,6 +862,10 @@ pub struct DilemmaDef {
     /// The scene that presents it (`scenes`).
     #[serde(default)]
     pub scene: Option<ContentKey>,
+    /// Who puts it to the player when no scene does (DEC-121): they come to
+    /// the player, wherever the player is.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub asker: Option<AskerDef>,
     /// Only presented as an arc's beat, never on its own (the old spelling
     /// `storyline_only` still reads).
     #[serde(default, alias = "storyline_only")]
@@ -1635,6 +1651,35 @@ fn check_dilemma(b: &ContentBundle, d: &DilemmaDef, issues: &mut Vec<Issue>) {
             "a raised decision is significant and stands on its own",
         ));
     }
+    // Someone puts it to the player (DEC-121): a scene's people where it
+    // happens, or an asker who comes to them. What a story or a case raises
+    // comes from nobody.
+    if let Some(a) = &d.asker {
+        scope.role(&a.role, issues);
+        if d.roles.iter().any(|r| {
+            r.id == a.role
+                && matches!(
+                    r.cast,
+                    Cast::Bill { .. } | Cast::Law { .. } | Cast::WardNeighborhood
+                )
+        }) {
+            issues.push(Issue::error(
+                owner,
+                &format!("`asker.role` `{}` is not a person", a.role),
+            ));
+        }
+        if d.scene.is_some() || d.raised_by.is_some() {
+            issues.push(Issue::error(
+                owner,
+                "an asker is for a decision with no scene, not raised by a story or a case",
+            ));
+        }
+    } else if d.scene.is_none() && d.raised_by.is_none() {
+        issues.push(Issue::error(
+            owner,
+            "someone puts a decision to the player: give it a `scene` or an `asker`",
+        ));
+    }
     if let Some(s) = &d.scene {
         match b.scene(s) {
             None => issues.push(Issue::error(owner, &format!("unknown scene `{s}`"))),
@@ -1878,6 +1923,9 @@ pub(crate) fn validate(b: &ContentBundle, issues: &mut Vec<Issue>) {
     for x in &b.dilemmas {
         keys.push((&x.id, &x.title_key));
         keys.push((&x.id, &x.situation_key));
+        if let Some(a) = &x.asker {
+            keys.push((&x.id, &a.line_key));
+        }
         for o in &x.options {
             keys.push((&x.id, &o.label_key));
             keys.push((&x.id, &o.aftermath_key));

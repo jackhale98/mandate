@@ -126,6 +126,8 @@ Accepted decisions are not changed silently. Revisions get a new entry that supe
 | [DEC-117](decisions/DEC-117.md) | Power shapes: how power is held in a town varies by run (a patron, in the open, two camps, a family, the paper's owner, nobody), as data from the town's character; built with fallible answers | Accepted |
 | [DEC-118](decisions/DEC-118.md) | One save format until launch: no upgrade steps; an older save is refused by its number, and the title screen says so | Accepted |
 | [DEC-119](decisions/DEC-119.md) | Rarer mines: a town on rich ground begins with a mine, a quarry or an oil field, as its industries are | Accepted |
+| [DEC-120](decisions/DEC-120.md) | An announced scene is always held: no limit of one scene a chapter (revises DEC-112, answer 4) | Accepted |
+| [DEC-121](decisions/DEC-121.md) | The big moments are told on the conversation screen: a crisis's end, the first law, election night, a debate's last word, and decisions put by whoever asks | Accepted |
 
 ---
 

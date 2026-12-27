@@ -11,11 +11,13 @@
 //! - a run resting in a stage `aside` (the favour's debt waiting on its
 //!   call) holds no place (arc reach, 2026-12-02);
 //! - a crisis runs beside a standing arc and leads the chapter over it;
-//! - one scene a chapter.
+//! - a scene that was announced can be held, whichever arc leads the
+//!   chapter (DEC-120; one scene a chapter until 2026-12-26).
 
 use mandate_content::ContentBundle;
 use mandate_content::arcs::ArcRank;
 use mandate_sim::Engine;
+use mandate_sim::arcs::exchange;
 use mandate_sim::world::Jurisdiction;
 use mandate_testkit::{self as kit, end_turn, plant_flood, run_of, summary_of, world};
 use std::sync::Arc;
@@ -24,6 +26,7 @@ const FLOOD: &str = "arc.flood";
 const ZONING: &str = "arc.zoning";
 const FAVOUR: &str = "arc.favour_debt";
 const ROUND: &str = "arc.budget_round";
+const RIVAL: &str = "arc.rival";
 
 /// A world whose home town has housing as its strongest worry from the
 /// start: the zoning fight is raised in the first turns (the zoning fight's
@@ -203,17 +206,58 @@ fn a_flood_runs_beside_the_round_and_leads_the_chapter() {
     assert_eq!(first.turn.as_deref(), Some("arc.flood/meeting"));
     let turned = rounds[0].turn.as_ref().unwrap().on;
     assert!(turned >= first.start && Some(turned) <= first.closed);
-    // One scene a chapter, and one climax.
     assert!(st.narrative.chapters.iter().all(|ch| ch.climaxes <= 1));
-    for ch in &st.narrative.chapters {
-        let end = ch.closed.unwrap_or(st.calendar.date);
-        let scenes = st
-            .arcs
-            .runs
+}
+
+/// The rival's debate is announced as its stage begins, and is there to be
+/// held every day until its last, whichever arc leads the chapter (DEC-120).
+/// Under the old rule of one scene a chapter, the lead's, it was told and
+/// never opened in 20 careers of 64.
+#[test]
+fn an_announced_debate_can_be_held_whichever_arc_leads() {
+    let c = kit::only(&[RIVAL, FAVOUR]);
+    let open = |e: &Engine| {
+        let r = run_of(e, RIVAL).unwrap();
+        let bref = exchange::beat_ref(r, "debate");
+        exchange::view::open_scenes(e.state(), &c)
             .iter()
-            .flat_map(|r| r.played.iter())
-            .filter(|p| p.on >= ch.start && p.on <= end && p.outcome.key() != "absent")
-            .count();
-        assert!(scenes <= 1, "chapter {}: {scenes} scenes played", ch.index);
+            .any(|(run, b, _)| *run == r.id && *b == bref)
+    };
+    let (mut turns, mut beside) = (0, 0);
+    for seed in 1..=4u64 {
+        let mut e = world(&c, seed);
+        let (mut announced, mut owed) = (false, false);
+        for _ in 0..32 {
+            end_turn(&mut e);
+            // A debt taken on as the campaign opens is still waiting at the
+            // debate.
+            if !owed && run_of(&e, RIVAL).is_some() {
+                owe_a_favour(&mut e);
+                owed = true;
+            }
+            if run_of(&e, RIVAL).is_none_or(|r| r.stage != "showdown") {
+                continue;
+            }
+            announced = true;
+            if exchange::held(&c, run_of(&e, RIVAL).unwrap()) != Some("no") {
+                break;
+            }
+            turns += 1;
+            assert!(open(&e), "seed {seed}: announced and not open");
+            // The favour, whose table is a scene too, leads the chapter.
+            if let Some(favour) = run_of(&e, FAVOUR).map(|r| r.id.0) {
+                beside += 1;
+                e.setup(|st| st.narrative.chapter.as_mut().unwrap().lead = Some(favour));
+                assert!(open(&e), "seed {seed}: shut because another arc leads");
+            }
+        }
+        assert!(announced, "seed {seed}: no debate was called");
+        // Never gone to: the empty chair, and nothing left to go to.
+        let r = run_of(&e, RIVAL).unwrap();
+        assert_eq!(exchange::held(&c, r), Some("absent"));
+        assert_eq!(exchange::clock_ahead(&c, r), None);
+        assert!(!open(&e));
     }
+    println!("a debate open on {turns} turns, on {beside} beside a debt that led");
+    assert!(turns >= 4 && beside > 0, "{turns}, {beside}");
 }

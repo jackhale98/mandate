@@ -119,7 +119,8 @@
         // The inspectors went in: the outfall is fixed, part of the line
         // stopped while it was. The district remembers who sent them.
         { "id": "cleaner", "key": "arc-water-cleaner",
-          "exit": { "headline_key": "headline-arc-water-cleaner", "legacy_key": "legacy-arc-water-cleaner", "effects": [
+          "exit": { "moment": { "speaker": "doctor", "line_key": "moment-arc-water-cleaner" },
+            "headline_key": "headline-arc-water-cleaner", "legacy_key": "legacy-arc-water-cleaner", "effects": [
             { "type": "approval", "area": "hood", "delta": 0.02, "classes": [2] },
             { "type": "record", "delta": 0.04 },
             { "when": [ { "type": "arc_mark", "mark": "figures" } ], "type": "opinion", "role": "doctor", "delta": 6, "memory": "stood_with_me" },
@@ -127,14 +128,16 @@
             { "when": [ { "type": "arc_mark", "mark": "admitted" } ], "type": "opinion", "role": "manager", "delta": -4 } ] } },
         // The clinic's figures are in the paper before anything was done.
         { "id": "exposed", "key": "arc-water-exposed",
-          "exit": { "headline_key": "headline-arc-water-exposed", "effects": [
+          "exit": { "moment": { "speaker": "doctor", "line_key": "moment-arc-water-exposed" },
+            "headline_key": "headline-arc-water-exposed", "effects": [
             { "type": "approval", "area": "hood", "delta": -0.02 },
             { "when": [ { "type": "arc_mark", "mark": "buried" } ], "type": "standing", "delta": -2 },
             { "when": [ { "type": "arc_mark", "mark": "word" } ], "type": "opinion", "role": "manager", "delta": 2 },
             { "unless": [ { "type": "arc_mark", "mark": "figures" } ], "type": "opinion", "role": "doctor", "delta": -4 } ] } },
         // Nothing was proved and nothing was done.
         { "id": "muddied", "key": "arc-water-muddied",
-          "exit": { "effects": [
+          "exit": { "moment": { "speaker": "doctor", "line_key": "moment-arc-water-muddied" },
+            "effects": [
             { "type": "approval", "area": "hood", "delta": -0.01, "classes": [2] },
             { "unless": [ { "type": "arc_mark", "mark": "figures" } ], "type": "opinion", "role": "doctor", "delta": -6, "memory": "ignored_me" },
             { "when": [ { "type": "any", "of": [ { "type": "arc_mark", "mark": "word" }, { "type": "arc_mark", "mark": "buried" } ] } ],

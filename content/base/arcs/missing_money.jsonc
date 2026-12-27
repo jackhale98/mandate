@@ -266,6 +266,7 @@
         { "id": "auditor", "cast": { "type": "colleague" } },
       ],
       "deadline_days": 21, "cooldown_days": 0,
+      "asker": { "role": "auditor", "line_key": "dilemma-missing-money-early-asks" },
       "options": [
         { "id": "check", "label_key": "dilemma-missing-money-early-check", "aftermath_key": "dilemma-missing-money-early-check-after",
           "effects": [

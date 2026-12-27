@@ -423,6 +423,16 @@ fn decision_items(
             &v.args,
             &sit,
         ));
+        // Someone who comes to the player with it says so (DEC-121).
+        if let Some(a) = content.dilemma(id).and_then(|x| x.asker.as_ref()) {
+            let mut s = sit.clone();
+            if let (Some(w), Value::Object(o)) =
+                (mandate_sim::narrative::person_of(&d.cast, &a.role), &mut s)
+            {
+                o.insert("speaker".into(), person(st, content, w));
+            }
+            bag.push(event_item("dilemma", "asks", id, &a.line_key, &v.args, &s));
+        }
         for o in &v.options {
             bag.push(event_item(
                 "dilemma",

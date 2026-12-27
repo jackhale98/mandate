@@ -137,13 +137,15 @@
 
         // Help for those laid off is law.
         { "id": "answered", "key": "arc-layoffs-answered",
-          "exit": { "headline_key": "headline-arc-layoffs-answered", "legacy_key": "legacy-arc-layoffs-answered", "effects": [
+          "exit": { "moment": { "speaker": "steward", "line_key": "moment-arc-layoffs-answered" },
+            "headline_key": "headline-arc-layoffs-answered", "legacy_key": "legacy-arc-layoffs-answered", "effects": [
             { "type": "approval", "area": "hood", "delta": 0.02, "classes": [0] },
             { "when": [ { "type": "any", "of": [ { "type": "arc_mark", "mark": "with_workers" }, { "type": "arc_mark", "mark": "funded" } ] } ], "type": "record", "delta": 0.04 },
             { "when": [ { "type": "arc_mark", "mark": "at_club" } ], "type": "opinion", "role": "steward", "delta": 6 } ] } },
         // Retraining voted into the budget on the player's word.
         { "id": "retrained", "key": "arc-layoffs-retrained",
-          "exit": { "headline_key": "headline-arc-layoffs-retrained", "legacy_key": "legacy-arc-layoffs-retrained", "effects": [
+          "exit": { "moment": { "speaker": "steward", "line_key": "moment-arc-layoffs-retrained" },
+            "headline_key": "headline-arc-layoffs-retrained", "legacy_key": "legacy-arc-layoffs-retrained", "effects": [
             { "type": "approval", "area": "hood", "delta": 0.015, "classes": [0] },
             { "type": "record", "delta": 0.03 },
             { "when": [ { "type": "arc_mark", "mark": "need" } ], "type": "opinion", "role": "steward", "delta": 4 },
@@ -152,7 +154,8 @@
         // The jobs came back of themselves: nobody in the town's name was
         // seen to do anything.
         { "id": "recovered", "key": "arc-layoffs-recovered",
-          "exit": { "effects": [
+          "exit": { "moment": { "speaker": "steward", "line_key": "moment-arc-layoffs-recovered" },
+            "effects": [
             // The district's mood lifts with the jobs, whoever was seen.
             { "type": "approval", "area": "hood", "delta": 0.01, "classes": [0] },
             { "when": [ { "type": "arc_mark", "mark": "at_club" } ], "type": "opinion", "role": "steward", "delta": 2 },
@@ -160,7 +163,8 @@
         // Lean years: nothing was done, and the district remembers who was
         // at the club.
         { "id": "lean", "key": "arc-layoffs-lean",
-          "exit": { "headline_key": "headline-arc-layoffs-lean", "effects": [
+          "exit": { "moment": { "speaker": "steward", "line_key": "moment-arc-layoffs-lean" },
+            "headline_key": "headline-arc-layoffs-lean", "effects": [
             { "unless": [ { "type": "arc_mark", "mark": "at_club" } ], "type": "approval", "area": "hood", "delta": -0.03, "classes": [0] },
             { "unless": [ { "type": "arc_mark", "mark": "at_club" } ], "type": "opinion", "role": "steward", "delta": -10, "memory": "ignored_me" },
             { "when": [ { "type": "arc_mark", "mark": "at_club" } ], "type": "opinion", "role": "steward", "delta": 3 },

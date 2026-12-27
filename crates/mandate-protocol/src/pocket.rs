@@ -390,7 +390,8 @@ impl Matters {
                 continue;
             }
             let make = |line: NowLine| {
-                let mut r = NowReasonView::new(NowKind::Arc, line, today, run.clock);
+                let ahead = mandate_sim::arcs::exchange::clock_ahead(content, run);
+                let mut r = NowReasonView::new(NowKind::Arc, line, today, ahead);
                 r.title = Some(crate::arcs::title(engine, run, def));
                 r.arc = Some(run.id.0);
                 r
@@ -806,7 +807,9 @@ pub fn needs_you(engine: &Engine) -> Vec<NeedView> {
         let Some(def) = content.arc(&run.template) else {
             continue;
         };
-        let Some(ends) = run.clock.filter(|c| clock.left_on(*c) == 0) else {
+        let Some(ends) = mandate_sim::arcs::exchange::clock_ahead(content, run)
+            .filter(|c| clock.left_on(*c) == 0)
+        else {
             continue;
         };
         if crate::arcs::arc_level(engine, run, def) < Level::Known {
@@ -1098,7 +1101,10 @@ pub fn next_up(engine: &Engine) -> Option<NextUpView> {
         );
     }
     for run in &st.arcs.runs {
-        let (Some(def), Some(clock)) = (content.arc(&run.template), run.clock) else {
+        let (Some(def), Some(clock)) = (
+            content.arc(&run.template),
+            mandate_sim::arcs::exchange::clock_ahead(content, run),
+        ) else {
             continue;
         };
         if crate::arcs::arc_level(engine, run, def) >= Level::Known {

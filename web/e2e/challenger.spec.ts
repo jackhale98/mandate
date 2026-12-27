@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { endTurnSettled } from "./midrun";
+import { endTurnSettled, leaveNight, nightResults, nightShown } from "./midrun";
 import { openPocket } from "./pocket";
 import { seedFor } from "./seeds";
 
@@ -70,12 +70,13 @@ test("no paper is the race: it is chosen outright under them, turn 1 is the camp
   const night = page.getByTestId("election-night");
   const epilogue = page.getByTestId("open-epilogue");
   for (let i = 0; i < 16 && (await night.count()) === 0 && (await epilogue.count()) === 0; i++) await endTurnSettled(page);
-  await expect(night).toBeVisible();
+  await nightShown(page);
+  await expect(night).not.toContainText("⟦");
+  await nightResults(page);
   await expect(night.getByTestId("night-not-running")).toHaveCount(0);
   await expect(night).not.toContainText("⟦");
   if (phone) await page.screenshot({ path: shot(info, "challenger-night.png") });
-  await night.getByRole("button", { name: "Continue" }).last().click();
-  await expect(night).toHaveCount(0);
+  await leaveNight(page);
 });
 
 test("a world whose draft offers the race prints it as a paper that says what the player runs for, and nothing under the papers", async ({ page }, info) => {

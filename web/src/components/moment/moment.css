@@ -1,0 +1,70 @@
+/* The big moments (DEC-121): a crisis's end, the player's first law, election
+   night and a decision, in the conversation view's frames (../talk/talk.css)
+   and the scene's column (../exchange/exchange.css): someone's portrait and
+   words above, the box below. */
+.mom-modal { z-index: 10; }
+/* A decision keeps its place among the sheets: the game bar stays in reach under it, and a person's page opens over it. */
+.mom-decision { z-index: 6; bottom: calc(var(--bar-h, 0px) + env(safe-area-inset-bottom)); }
+.mom-decision .mom-box-wrap { z-index: 6; margin-bottom: 8px; }
+.mom-decision.sheet-closing { animation: fade-out 200ms ease-in forwards; }
+.mom-stage { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.mom-bubbles { padding-bottom: 18px; }
+.mom-box-wrap { max-height: 66%; }
+@media (min-width: 720px) { .mom-box-wrap { max-height: 62%; } }
+/* Two people waiting for the same count. */
+.mom-versus { justify-content: space-between; max-width: 460px; }
+.mom-facing { transform: scaleX(-1); }
+
+.mom-body { padding: 6px 10px 4px; }
+.mom-title { margin: 4px 0 4px; font-size: 1.15rem; line-height: 1.25; }
+.mom-title:focus { outline: none; }
+.mom-text { margin: 0 0 8px; font-size: 0.95rem; line-height: 1.45; }
+.mom-text:empty { display: none; }
+/* "Why?" at the end of a sentence: a full touch target that does not push its line away. */
+.mom-body .why-btn-inline { margin-block: -12px; }
+.mom-paper { margin: 0 0 8px; font-size: 0.9rem; font-style: italic; }
+.mom-paper .scn-label { font-style: normal; margin-right: 4px; }
+.mom-body .dlg-choices { margin: 0 -6px; }
+
+/* The count: a bar each, the same order from the first part to the last. */
+.mom-count { list-style: none; margin: 0 0 8px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.mom-count-row { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; font-size: 0.9rem; }
+.mom-count-name { min-width: 0; overflow-wrap: anywhere; }
+.mom-count-me .mom-count-name { font-weight: 700; }
+.mom-count-figure { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mom-count-bar { grid-column: 1 / -1; display: block; height: 12px; border: 2px solid var(--dlg-muted); background: var(--dlg-paper-2); }
+.mom-count-bar > span { display: block; height: 100%; transition: width 700ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.mom-count-me .mom-count-bar { border-color: var(--dlg-rim); }
+
+/* A decision's options: what is chosen, then what it costs and gains, before the choice is made. */
+.mom-body .mom-options { margin: 0; padding-top: 10px; border-top: 2px dotted color-mix(in srgb, var(--dlg-muted) 55%, transparent); }
+.dlg-layer .option { border: 0; background: none; padding: 0 0 12px; gap: 4px; }
+/* An option is a button to look at too: its costs and gains sit below it, so a bare line would read as their heading. */
+.dlg-layer .option .dlg-choice { font-weight: 700; align-self: stretch; border: 2px solid var(--dlg-rim); background: var(--dlg-paper-2); }
+.dlg-layer .option .dlg-choice::before { opacity: 1; }
+.dlg-layer .option .dlg-choice:disabled::before { opacity: 0; }
+.dlg-layer .option .dlg-choice:disabled { color: var(--dlg-muted); cursor: default; background: none; border-style: dotted; border-color: var(--dlg-muted); }
+@media (hover: hover) { .dlg-layer .option .dlg-choice:enabled:hover { background: var(--dlg-hi); } }
+.mom-trade { margin: 0 8px 0 28px; display: grid; gap: 4px; font-size: 0.85rem; }
+@media (min-width: 720px) { .mom-trade-lists { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; } }
+.mom-trade h4 { margin: 0; font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dlg-muted); }
+.mom-trade ul, .mom-after ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.dlg-layer .effect { border-left-width: 3px; padding-left: 6px; }
+.mom-trade .impact { margin-top: 4px; }
+.mom-more { margin: 4px 0 6px; font-size: 0.9rem; }
+.mom-more > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--dlg-muted); }
+.mom-more > summary::before { content: "▸"; content: "▸" / ""; margin-right: 6px; }
+.mom-more[open] > summary::before { content: "▾"; content: "▾" / ""; }
+.mom-more .people { list-style: none; margin: 0 0 6px; padding: 0; }
+.mom-after { margin-bottom: 6px; }
+.mom-after h3 { margin: 6px 0 2px; font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--dlg-muted); }
+.mom-after h3:focus { outline: none; }
+.mom-after p { margin: 4px 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  :where(:root:not([data-motion="full"])) .mom-count-bar > span { transition: none; }
+  :where(:root:not([data-motion="full"])) .scn-layer.mom-layer, :where(:root:not([data-motion="full"])) .scn-layer.mom-layer .scn-box-wrap { animation: none; }
+}
+:where(:root[data-motion="reduce"]) .mom-count-bar > span { transition: none; }
+:where(:root[data-motion="reduce"]) .scn-layer.mom-layer, :where(:root[data-motion="reduce"]) .scn-layer.mom-layer .scn-box-wrap { animation: none; }
+.mom-deadline { white-space: normal; }

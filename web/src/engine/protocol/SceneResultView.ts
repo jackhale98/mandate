@@ -22,7 +22,12 @@ text: TextView,
 /**
  * What the paper will say (`<text>-headline-<outcome>`).
  */
-headline: TextView, groups: Array<SceneResultGroupView>, promises: Array<ScenePromiseView>, 
+headline: TextView, 
+/**
+ * The other side's last word to the player (`<text>-closing-<outcome>`;
+ * DEC-121); none for an empty chair.
+ */
+closing: TextView | null, groups: Array<SceneResultGroupView>, promises: Array<ScenePromiseView>, 
 /**
  * The closing event: "Why?" reads the rounds back from it.
  */

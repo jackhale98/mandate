@@ -197,6 +197,7 @@ const KIND_LIMITS: &[(&str, &str, usize, &str)] = &[
     ("skip-item-", "", 110, "summary line"),
     ("legacy-", "", 110, "epilogue line"),
     ("dilemma-", "-situation", 460, "dilemma situation"),
+    ("dilemma-", "-asks", 200, "what the asker says"),
     ("dilemma-", "-after", 300, "aftermath"),
     ("ask-", "-detail", 340, "ask"),
     ("ask-", "-kept", 170, "ask outcome"),

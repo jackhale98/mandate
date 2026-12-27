@@ -190,7 +190,8 @@
         // A deal at the table: half the claim, with the town's money on the
         // table to help the firm pay it.
         { "id": "settled", "key": "arc-strike-settled",
-          "exit": { "headline_key": "headline-arc-strike-settled", "legacy_key": "legacy-arc-strike-settled", "effects": [
+          "exit": { "moment": { "speaker": "steward", "line_key": "moment-arc-strike-settled" },
+            "headline_key": "headline-arc-strike-settled", "legacy_key": "legacy-arc-strike-settled", "effects": [
             { "type": "pay_rise", "place": "works", "share": 0.03 },
             { "unless": [ { "type": "law_in_force", "templates": ["family.living_wage_deal"] } ],
               "type": "plant_relief", "place": "works", "relief": 0.03, "months": 12 },
@@ -202,7 +203,8 @@
         // The firm pays the claim in full, and carries the cost: a works
         // under strain may cut its hours to pay it.
         { "id": "won", "key": "arc-strike-won",
-          "exit": { "headline_key": "headline-arc-strike-won", "legacy_key": "legacy-arc-strike-won", "effects": [
+          "exit": { "moment": { "speaker": "steward", "line_key": "moment-arc-strike-won" },
+            "headline_key": "headline-arc-strike-won", "legacy_key": "legacy-arc-strike-won", "effects": [
             { "type": "pay_rise", "place": "works", "share": 0.06 },
             { "type": "plant_relief", "place": "works", "relief": -0.04, "months": 12 },
             { "type": "approval", "area": "hood", "delta": 0.01, "classes": [0] },
@@ -212,7 +214,8 @@
         // The members drift back with nothing: the works lost its output,
         // they lost their pay, and the claim is where it was.
         { "id": "broken", "key": "arc-strike-broken",
-          "exit": { "headline_key": "headline-arc-strike-broken", "effects": [
+          "exit": { "moment": { "speaker": "steward", "line_key": "moment-arc-strike-broken" },
+            "headline_key": "headline-arc-strike-broken", "effects": [
             { "type": "approval", "area": "hood", "delta": -0.02, "classes": [0] },
             { "when": [ { "type": "arc_mark", "mark": "firm" } ], "type": "awareness", "area": "hood", "delta": 0.06 },
             { "when": [ { "type": "arc_mark", "mark": "firm" } ], "type": "opinion", "role": "steward", "delta": -10, "memory": "stood_against_me" },

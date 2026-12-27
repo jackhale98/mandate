@@ -278,7 +278,7 @@ Read-only queries the narrative layer can build on:
 
 Lab switches: `narrative.spotlight = false` (chance shaping unchanged, nothing spotlighted) and `narrative.resolve_defaults = false` (past-deadline decisions lapse without consequence). `mandate-cli story --seed N --years Y --strategy S [--profile P]` prints a career's decisions as Fluent keys and arguments.
 
-**A dilemma**, as content:
+**A dilemma**, as content. Someone puts it to the player (DEC-121): a `scene`, whose people speak where it happens, or an `asker` (`{ "role": "steward", "line_key": "dilemma-pay-claim-asks" }`), who comes to the player with it. Only what a story or a case raises (`raised_by`) has neither:
 
 ```jsonc
 { "id": "dilemma.pollution", "category": "significant",
