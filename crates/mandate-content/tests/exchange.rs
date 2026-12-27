@@ -337,6 +337,13 @@ fn text_and_constants_are_checked() {
         "exchange-locked-heard-x =",
         "missing Fluent key `exchange-locked-heard`",
     );
+    // Each term on a table is said in its own words.
+    refused(
+        TEXT,
+        "exchange-table-say-offer-statement-2 =",
+        "exchange-table-say-offer-2 =",
+        "missing Fluent key `exchange-table-say-offer-statement-2`",
+    );
     // An argument no scene gives.
     refused(
         TEXT,

@@ -34,9 +34,14 @@ pub const ROLE_ASKER: &str = "asker";
 pub const ROLE_ASKER_HOOD: &str = "asker_hood";
 /// The implicit role of a promise's chosen answer (a policy template).
 pub const ROLE_ANSWER: &str = "answer";
-/// The one tag `against_all` knows: a bill that raises the town's taxes
-/// (a `local_tax_rate` mechanism set above zero).
+/// A tag `against_all` knows: a bill that raises the town's taxes (a
+/// `local_tax_rate` mechanism set above zero).
 pub const TAG_TAX_RISE: &str = "tax_rise";
+/// A tag `against_all` knows: a bill that lets builders build denser (a
+/// `zoning` mechanism set above zero).
+pub const TAG_DENSER: &str = "denser";
+/// The tags `against_all` knows.
+pub const TAGS: [&str; 2] = [TAG_TAX_RISE, TAG_DENSER];
 /// Deadlines are within these bounds (days).
 pub const DEADLINE_DAYS: [u32; 2] = [7, 900];
 
@@ -249,7 +254,8 @@ pub enum NeedDef {
     /// council); due by its vote unless `deadline_days` says otherwise.
     Vote { role: String, vote: NeedVote },
     /// No yes vote on (and no sponsoring of) any bill with this tag until
-    /// the deadline (`tax_rise`): kept at the deadline unless broken.
+    /// the deadline (`tax_rise`, `denser`): kept at the deadline unless
+    /// broken.
     AgainstAll { tag: String },
     /// A press statement.
     Statement { about: StatementDef },
@@ -462,10 +468,27 @@ pub enum PromiseAnswers {
     Crisis,
     /// A worry of the constituency's voters.
     Concern { concern: ContentKey },
-    /// No one worry (a promise of presence, of honesty).
-    Any,
+    /// No one worry of the voters' (a promise of presence, of honesty):
+    /// always on the menu. `about`: the worry it speaks to when someone
+    /// asks about one (EXCHANGE_SCENES §17: a line keeps to the round's
+    /// topic); none: it is only ever said where no worry was asked about.
+    Any {
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        about: Option<ContentKey>,
+    },
 }
 mandate_core::internally_tagged!(PromiseAnswers, "type");
+
+impl PromiseAnswers {
+    /// The worry a promise speaks to, where it names one.
+    pub fn about(&self) -> Option<&ContentKey> {
+        match self {
+            PromiseAnswers::Concern { concern } => Some(concern),
+            PromiseAnswers::Any { about } => about.as_ref(),
+            PromiseAnswers::Crisis => None,
+        }
+    }
+}
 
 /// When a promise falls due.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
@@ -767,15 +790,14 @@ pub(crate) fn validate(b: &ContentBundle, issues: &mut Vec<Issue>) {
         if !x.id.starts_with("promise.") {
             err(issues, owner, "promise ids start with `promise.`");
         }
-        match &x.answers {
-            PromiseAnswers::Concern { concern } if !b.concerns.iter().any(|c| &c.id == concern) => {
-                // The concern registry is moddable (as in conditions).
-                issues.push(Issue::warning(
-                    owner,
-                    &format!("unknown concern `{concern}` (the promise is never offered)"),
-                ));
-            }
-            _ => {}
+        if let Some(concern) = x.answers.about()
+            && !b.concerns.iter().any(|c| &c.id == concern)
+        {
+            // The concern registry is moddable (as in conditions).
+            issues.push(Issue::warning(
+                owner,
+                &format!("unknown concern `{concern}` (the promise never answers it)"),
+            ));
         }
         let chosen = x.needs.iter().any(|n| {
             matches!(
@@ -942,7 +964,8 @@ fn check_needs(
                     err(issues, "`templates` needs at least one policy");
                 }
                 for t in templates {
-                    if !b.policies.contains_key(t) {
+                    // A custom proposal's bills carry its family's id.
+                    if !b.policies.contains_key(t) && b.family(t).is_none() {
                         err(issues, &format!("unknown policy `{t}`"));
                     }
                 }
@@ -1031,10 +1054,10 @@ fn check_needs(
             NeedDef::Talk { role, .. } | NeedDef::Quiet { role } if !is_person(role) => {
                 err(issues, &format!("`{role}` is not a person"));
             }
-            NeedDef::AgainstAll { tag } if tag != TAG_TAX_RISE => {
+            NeedDef::AgainstAll { tag } if !TAGS.contains(&tag.as_str()) => {
                 err(
                     issues,
-                    &format!("unknown tag `{tag}` (tags: {TAG_TAX_RISE})"),
+                    &format!("unknown tag `{tag}` (tags: {})", TAGS.join(", ")),
                 );
             }
             NeedDef::Introduce { bills: x } | NeedDef::Enacted { bills: x, .. } => {

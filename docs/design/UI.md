@@ -96,7 +96,7 @@ Title ── Runs (concurrent run slots, DEC-008) ── Hall of Legacies (DEC-0
                   before the next turn and they have not voted: "You'll be absent from the vote
                   on X" with "Vote now"; it never blocks End Turn. §5)
         Chapter flow: chapter resolution (election night, session record, budget passed)
-        Act flow: act epilogue → Term in review (directives, time skip, interrupts, DEC-012)
+        Act flow: act epilogue → Skip ahead (where to stop, directives, interrupts, DEC-012, DEC-122)
                   → Homecoming / new hub (DEC-009 addendum)
         Run end: terminal or summit scene → Legacy epilogue → unlocks (DEC-006/039)
 ```

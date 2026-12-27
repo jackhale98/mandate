@@ -77,7 +77,9 @@ pub fn raises_taxes(r: &Reads<'_>, policy: u32) -> bool {
     let Some(p) = r.policy().instances.get(policy as usize) else {
         return false;
     };
-    let Some(t) = r.content.policies.get(&p.template) else {
+    // With the choices a custom proposal was drafted with: a levy to pay
+    // for rent relief is a tax increase too.
+    let Some(t) = crate::policy::resolve(r.content, r.policy(), p) else {
         return false;
     };
     t.mechanisms.iter().any(|m| match m {
@@ -86,9 +88,28 @@ pub fn raises_taxes(r: &Reads<'_>, policy: u32) -> bool {
     })
 }
 
+/// A bill lets builders build denser: a `zoning` mechanism set above zero.
+fn builds_denser(r: &Reads<'_>, policy: u32) -> bool {
+    let Some(p) = r.policy().instances.get(policy as usize) else {
+        return false;
+    };
+    let Some(t) = crate::policy::resolve(r.content, r.policy(), p) else {
+        return false;
+    };
+    t.mechanisms.iter().any(|m| match m {
+        MechanismDef::Zoning { param, per_unit } => p.param(param) * per_unit > 0.0,
+        _ => false,
+    })
+}
+
 /// A bill has a tag (`against_all`).
 pub(crate) fn tagged(r: &Reads<'_>, policy: u32, tag: &str) -> bool {
-    tag == mandate_content::asks::TAG_TAX_RISE && raises_taxes(r, policy)
+    use mandate_content::asks::{TAG_DENSER, TAG_TAX_RISE};
+    match tag {
+        TAG_TAX_RISE => raises_taxes(r, policy),
+        TAG_DENSER => builds_denser(r, policy),
+        _ => false,
+    }
 }
 
 /// The templates that answer a crisis kind, or a worry.

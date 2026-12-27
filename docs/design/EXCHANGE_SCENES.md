@@ -108,7 +108,7 @@ This replaces the decision beat in `arc.rival`'s `showdown` stage. Field names a
     { "round": 1, "by": "other", "from": ["broken_promise", "vote_against_lean", "failed_law", "thin_record"] },
     { "round": 2, "by": "other", "from": ["scandal", "hidden_fact", "absent", "vote_against_lean", "governing_record"] },
     { "round": 3, "by": "chair", "from": ["top_worry"] } ],
-  "moves": ["record", "heard", "turn", "promise", "act", "own", "second", "pass"],
+  "moves": ["record", "heard", "stance", "turn", "promise", "act", "own", "second", "pass"],
   "prep": [
     { "mark": "rehearsed", "removes": "cold" },             // set by a talk beat in the stage before
     { "mark": "endorsed",  "adds": "second" },              // set by a talk beat with `backer`
@@ -274,6 +274,8 @@ A prompt is a true thing about the player, or about the matter, put by someone w
 | `thin_record` | `Politician::record` under a line (the reading `Condition::RivalRecord` uses for the rival) | `1 − record` | none: a level, not an event |
 | `absent` | In this arc: beats never taken, a decision let pass (`PlayerAct::LetPass`), an ask left to lapse; a cast person who remembers `ignored_me` | by count | the arc's own events (`Thread::Arc`) |
 | `scandal` | A story running about the player (`MediaState::running_about`) | its heat | `Thread::Scandal` |
+| `their_record` | The speaker's own case (DEC-122): a law in force that they brought in, or voted for, and that has done some good on a worry of the room | what it delivered, × `case` | the law's (`Thread::Bill`) |
+| `their_stand` | The speaker's own case: which way their convictions lean on a worry of the room | by how clearly they lean, × `case` | none |
 | `hidden_fact` | A hidden fact about the player that the speaker knows (`MediaState::knowledge` with `Knower::Person`) | its gravity × the evidence they hold | `Thread::Hidden`. Saying it makes it public |
 | `governing_record` | Where the player's party governs: the group's approval of the government (`Cohort::gov_approval`) | how far under a half | none |
 | `the_matter`, `who_pays` | The arc's own readings (`facts`): weeks, people away, homes repaired, jobs; and whether a named mark of the run is missing (the money was never put up) | by the reading, in content | the run's root event |
@@ -1265,3 +1267,15 @@ The last two of §6's four scenes, on the core as it stands (`docs/development/p
 8. **In a counted room the faces read from the count's line.** A member is shown leaning the player's way from `member_line` (the count's own rule), not from `group_margin`, so the strip and "2 with you" agree.
 9. **A room of members asks the town's worries.** `top_worry` in a scene with no areas (a hearing, a table) ranks the worries of the towns its members sit for.
 10. **Every size is a placeholder** (`size.demand` 0.8, `relief_scale` 5, `debt_record` 0.5, `bind` 0.5, `contradiction` 0.7; `world.watch_paid` 2, `watch_burned` −2; the table scenes' `gain` 1.6 so an offer's worth is about the lean it moves), for the end-of-M6 tuning pass.
+
+## 19. What the simulated playthrough changed (DEC-122, 2026-12-27)
+
+The playthrough of 2026-12-26 played first races through to the vote and read every scene as a player would.
+
+- **The other side has a case.** Every round used to be an attack on the player, so a rival never said what they were for. Two sources read their own record and convictions (`their_record`, `their_stand`, §4.1). They close when the player has turned that law on them, and they never state a figure the ledger does not hold.
+- **A promise is about something.** `PromiseAnswers::Any { about }` names the worry a general promise speaks to. A line offering something new that does not speak to the round's worry is not offered (`Opt::changes_subject`). Before, "Clean politics" was the strongest line on rents in 45 rounds of 72.
+- **A candidate always has an answer.** With unrelated promises gone, a player with no record who had learned nothing was left with the safe line alone in some rounds. Three things close that: a debate offers `stance`, as the rival has `their_stand`; `act` offers a law on the round's worry in any scene whose arc names no `answers` of its own (it had been a verb scene's only); and every worry but recovery (a crisis's answer) and newcomers has a promise that speaks to it. `promise.development` is a no, kept by votes: `against_all` knows a second tag, `denser`. In 24 worlds a player with a blank notebook had a line that could win a round in all 24, against 16 before these three.
+- **The player's own work is theirs to mention.** `record:bill.<id>` is a bill before the body, `record:new.<id>` a law of the last `lines.new_law_days` whose results are not in. Both are weaker than a law with results (`lines.own_bill`, `lines.new_law`), and the choice says it is early (`exchange-note-record-early`).
+- **The words come first.** `SceneOptionView.said` is the sentence the player will say, on the button. `Opt::wording` draws it once for the button and the scene. A sentence takes two or three lines on a phone, so a line that lands alike with the whole room says so once ("Costs you a little with everyone"), in the plain list as on the stage. Under it is the line's kind; an offer, a line turned back and a friend's word carry their whole label there, since their sentence may not name its matter ("Your own record is not clean"). Several terms are on offer at once across a table, so each is said in its own words (`<text>-say-offer-<term>-<n>`).
+- **A room does not ask twice.** A meeting, an interview or a speech reads the scenes of its kind played here in the last `deck.ask_again_days` (`attacks::Heard`): what they put is left out while anything else is left to put, and otherwise it is worded another way.
+- **A law is named with its own places.** `law.hood` is the law's neighborhood and never the scene's.

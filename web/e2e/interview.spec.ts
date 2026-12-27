@@ -1,6 +1,7 @@
 import { devices, expect, test, type Locator, type Page } from "@playwright/test";
 import { startRun } from "./midrun";
 import { openAgenda, openPocket, quickMode } from "./pocket";
+import { seedFor } from "./seeds";
 
 // Interviews and speeches as exchange scenes (EXCHANGE_SCENES §17;
 // BEING_THERE §2). The press is an interview: from the agenda's "Talk to the
@@ -163,6 +164,7 @@ test("the default mode: the town hall walks there first, and the meeting opens t
   const scene = page.getByTestId("scene");
   await expect(scene).toHaveAttribute("data-phase", "under_way", { timeout: 30_000 });
   await expect(scene).toHaveAttribute("data-layout", "crowd");
+  await shot(page, "town-hall-walked-to");
   await fits(page, scene);
 });
 
@@ -175,7 +177,7 @@ test("screenshots: a debate round where the record speaks", async ({ page }, inf
   await quickMode(page);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await startRun(page, SEED, false);
+  await startRun(page, seedFor("campaign_debate_on_turn_22"), false);
   let voted = 0;
   for (;;) {
     const sub = (await page.locator(".gamebar-sub").first().textContent()) ?? "";
@@ -186,7 +188,8 @@ test("screenshots: a debate round where the record speaks", async ({ page }, inf
       const pocket = await openPocket(page, "today");
       const row = pocket.locator("[data-need='vote']").first();
       if ((await row.count()) === 0) break;
-      await row.locator(".rw-main").click();
+      // The row goes as its vote is recorded: nothing to open then.
+      if (!(await row.locator(".rw-main").click({ timeout: 5_000 }).then(() => true, () => false))) break;
       const ward = page.getByTestId("ward-view").first();
       await ward.waitFor({ timeout: 5_000 }).catch(() => undefined);
       if ((await ward.count()) === 0) break;

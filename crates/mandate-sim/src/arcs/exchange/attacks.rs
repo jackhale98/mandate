@@ -61,14 +61,44 @@ pub(crate) fn keyed(
     )
 }
 
-/// The worry a policy template is about: the concern whose attitudes it
-/// lines up with most (by either sign: a rates rise is about taxes), if
-/// at least `worry_match`. Data, not a table of names.
+/// The worries a policy template is about, the main one first: those it
+/// says it answers (`addresses`), else the one its values line up with.
+pub fn worries_of_template(
+    content: &ContentBundle,
+    p: &ExchangeParams,
+    t: &PolicyTemplate,
+) -> Vec<String> {
+    let mut named = t.address_weights.clone();
+    // The heaviest first; a tie keeps the content's order.
+    named.stable_sort_by(|a, b| b.1.pcmp(&a.1));
+    let named: Vec<String> = named
+        .into_iter()
+        .filter_map(|(i, _)| content.concerns.get(i).map(|c| c.id.clone()))
+        .collect();
+    if named.is_empty() {
+        leaning_of(content, p, t).into_iter().collect()
+    } else {
+        named
+    }
+}
+
+/// The worry a template speaks to when `topic` is what was asked about:
+/// that one if it answers it, else its main one.
 pub fn worry_of_template(
     content: &ContentBundle,
     p: &ExchangeParams,
     t: &PolicyTemplate,
+    topic: Option<&str>,
 ) -> Option<String> {
+    let all = worries_of_template(content, p, t);
+    let on = topic.and_then(|x| all.iter().find(|c| c.as_str() == x).cloned());
+    on.or_else(|| all.into_iter().next())
+}
+
+/// The worry a template that names none is about: the concern whose
+/// attitudes it lines up with most (by either sign: a rates rise is about
+/// taxes), if at least `worry_match`. Data, not a table of names.
+fn leaning_of(content: &ContentBundle, p: &ExchangeParams, t: &PolicyTemplate) -> Option<String> {
     let norm = |v: &[f64]| mandate_core::math::sqrt(v.iter().map(|x| x * x).sum::<f64>());
     let nt = norm(&t.signature_weights);
     if nt <= 0.0 {
@@ -94,17 +124,29 @@ pub fn worry_of_template(
     best.map(|b| b.1.to_string())
 }
 
-/// The worry a bill or a law is about.
-pub fn worry_of(v: &View<'_>, p: &ExchangeParams, inst: &PolicyInstance) -> Option<String> {
-    let t = v.content().policies.get(&inst.template)?;
-    worry_of_template(v.content(), p, t)
+/// The worry a bill or a law is about (`worry_of_template`), a custom
+/// proposal's with the choices it was drafted with.
+pub fn worry_of(
+    v: &View<'_>,
+    p: &ExchangeParams,
+    inst: &PolicyInstance,
+    topic: Option<&str>,
+) -> Option<String> {
+    let t = crate::policy::resolve(v.content(), v.r.policy(), inst)?;
+    worry_of_template(v.content(), p, &t, topic)
 }
 
 /// What a law has delivered against what a worry needs (§3.1, `record`):
 /// its ledger's readings for the worry ÷ the worry's full amount for a
 /// place that size, × its progress. The worry it answers best, and how
-/// far (0..1). `None` when its ledger shows nothing on any worry.
-pub fn delivery(v: &View<'_>, p: &ExchangeParams, inst: &PolicyInstance) -> Option<(String, f64)> {
+/// far (0..1), or `topic` where it has done something for it. `None` when
+/// its ledger shows nothing on any worry.
+pub fn delivery(
+    v: &View<'_>,
+    p: &ExchangeParams,
+    inst: &PolicyInstance,
+    topic: Option<&str>,
+) -> Option<(String, f64)> {
     if !inst.active() {
         return None;
     }
@@ -138,12 +180,18 @@ pub fn delivery(v: &View<'_>, p: &ExchangeParams, inst: &PolicyInstance) -> Opti
             }
         }
         let s = share.clamp(0.0, 1.0) * f64::from(inst.progress).clamp(0.0, 1.0);
+        if s > SHOWS && topic == Some(w.concern.as_str()) {
+            return Some((w.concern.clone(), s));
+        }
         if s > 0.0 && best.as_ref().is_none_or(|b| s > b.1) {
             best = Some((w.concern.clone(), s));
         }
     }
     best
 }
+
+/// A law that has done less than this for a worry has nothing to show.
+const SHOWS: f64 = 0.005;
 
 /// What a law has done on a worry, in its own measure (the playtest of
 /// 2026-12-15: a record line names the law's real effect): the reading of
@@ -391,12 +439,9 @@ pub fn attacks(
                     let days = f64::from(on.days_until(today.max(on)));
                     let recency =
                         mandate_core::math::pow(0.5, days / f64::from(p.size.recency_days.max(1)));
-                    let concern = content.promise(&a.template).and_then(|t| match &t.answers {
-                        mandate_content::asks::PromiseAnswers::Concern { concern } => {
-                            Some(concern.clone())
-                        }
-                        _ => None,
-                    });
+                    let concern = content
+                        .promise(&a.template)
+                        .and_then(|t| t.answers.about().cloned());
                     Some(Attack {
                         subject: Subject::of(What::Promise { ask: a.id.0 }, concern),
                         ..flat(source, What::None, p.size.promise * recency, Some(anchor))
@@ -415,7 +460,7 @@ pub fn attacks(
                     return None;
                 }
                 Some(Attack {
-                    subject: Subject::of(What::Bill { policy }, worry_of(v, p, inst)),
+                    subject: Subject::of(What::Bill { policy }, worry_of(v, p, inst, None)),
                     group: Some(groups[gi].group.key()),
                     ..flat(source, What::None, against, Some(anchor))
                 })
@@ -429,7 +474,7 @@ pub fn attacks(
                         Some(EndReason::Defeated | EndReason::Vetoed | EndReason::Withdrawn),
                     ) => 1.0,
                     (PolicyStatus::InEffect, _) if i.progress >= 0.5 => {
-                        let d = delivery(v, p, i).map_or(0.0, |x| x.1);
+                        let d = delivery(v, p, i, None).map_or(0.0, |x| x.1);
                         if d >= p.size.failed_line {
                             return None;
                         }
@@ -440,7 +485,7 @@ pub fn attacks(
                 let live = i.status != PolicyStatus::Ended;
                 let anchor = remembered(log, today, live, log.head(Thread::Bill(i.id.0)))?;
                 Some(Attack {
-                    subject: Subject::of(What::Law { policy: i.id.0 }, worry_of(v, p, i)),
+                    subject: Subject::of(What::Law { policy: i.id.0 }, worry_of(v, p, i, None)),
                     ..flat(source, What::None, size, Some(anchor))
                 })
             })
@@ -589,7 +634,7 @@ pub fn attacks(
                 _ => Vec::new(),
             }
         }
-        SourceKind::TopWorry => vec![question(v, p, groups, &[])],
+        SourceKind::TopWorry => vec![question(v, p, groups, &[], &[])],
         // A crisis let pass (§17): one that ended where the player looks,
         // with answers to it in the book and none of them a law of theirs.
         SourceKind::CrisisRecord => crises(v, p)
@@ -727,7 +772,7 @@ pub fn crises(v: &View<'_>, p: &ExchangeParams) -> Vec<CrisisSeen> {
                 .answers
                 .iter()
                 .filter_map(|t| content.policies.get(t))
-                .find_map(|t| worry_of_template(content, p, t));
+                .find_map(|t| worry_of_template(content, p, t, None));
             Some(CrisisSeen {
                 arc: s.id.0,
                 title_key: def.title_key.clone(),
@@ -748,13 +793,14 @@ pub fn matter(
     run: &ArcRun,
     groups: &[GroupLean],
     asked: &[String],
+    before: &[Heard],
 ) -> Attack {
     if let Some(policy) = super::verbs::reading(run, super::verbs::BILL)
         && let Some(inst) = v.r.policy().instances.get(policy as usize)
     {
         let a = Attack {
             source: SourceKind::TheMatter,
-            subject: Subject::of(What::Bill { policy }, worry_of(v, p, inst)),
+            subject: Subject::of(What::Bill { policy }, worry_of(v, p, inst, None)),
             size: p.size.question as f32,
             anchor: None,
             p: 1.0,
@@ -767,7 +813,7 @@ pub fn matter(
     let prefer: Vec<String> = super::verbs::outlet_of(v.r.media(), run)
         .map(|o| o.interests.clone())
         .unwrap_or_default();
-    ask(v, p, groups, asked, SourceKind::TheMatter, &prefer)
+    ask(v, p, groups, asked, before, SourceKind::TheMatter, &prefer)
 }
 
 /// The room's question (§4.5): the audience's strongest worry, as its
@@ -779,20 +825,41 @@ pub fn question(
     p: &ExchangeParams,
     groups: &[GroupLean],
     asked: &[String],
+    before: &[Heard],
 ) -> Attack {
-    ask(v, p, groups, asked, SourceKind::TopWorry, &[])
+    ask(v, p, groups, asked, before, SourceKind::TopWorry, &[])
 }
 
-/// A question about a worry of the room's, by `source`: the strongest not
-/// asked yet, or among the three strongest the first in `prefer`.
-fn ask(
-    v: &View<'_>,
-    p: &ExchangeParams,
-    groups: &[GroupLean],
-    asked: &[String],
-    source: SourceKind,
-    prefer: &[String],
-) -> Attack {
+/// What was put to the player, and in which wording (from 1).
+pub struct Heard {
+    pub key: String,
+    pub variant: u8,
+}
+
+/// What the scenes of this kind here put to the player lately
+/// (`deck.ask_again_days`), from the finished ones still kept
+/// (`ArcsState::scenes`: the everyday verbs' alone). A month later the
+/// next meeting asks something else while it has something else to ask.
+fn heard_before(v: &View<'_>, p: &ExchangeParams, run: &ArcRun) -> Vec<Heard> {
+    let Some(arcs) = v.r.arcs() else {
+        return Vec::new();
+    };
+    let today = v.date();
+    arcs.scenes
+        .iter()
+        .filter(|s| s.id != run.id && s.template == run.template && s.at == run.at)
+        .flat_map(|s| &s.played)
+        .filter(|x| x.on.days_until(today.max(x.on)) <= p.deck.ask_again_days)
+        .flat_map(|x| &x.rounds)
+        .map(|r| Heard {
+            key: r.prompt.attack.key(),
+            variant: r.prompt.variant,
+        })
+        .collect()
+}
+
+/// The worries of a room, the one felt most first.
+fn room_worries(v: &View<'_>, groups: &[GroupLean]) -> Vec<String> {
     let mut hoods: Vec<usize> = groups
         .iter()
         .flat_map(|g| audience::hoods_of(v.r.world, &g.group))
@@ -811,29 +878,55 @@ fn ask(
     }
     hoods.stable_sort();
     hoods.dedup();
-    let concern = (!hoods.is_empty())
-        .then(|| {
-            let ranking = crate::concerns::ranked(
-                v.r.population(),
-                v.content(),
-                v.r.world,
-                crate::concerns::Scope::District(&hoods),
-                Worry::Felt,
-            );
-            let ids: Vec<String> = crate::concerns::top(&ranking, usize::MAX)
-                .filter_map(|(i, _)| v.content().concerns.get(i).map(|c| c.id.clone()))
-                .collect();
-            let key = |c: &String| format!("{}:{c}", source.key());
-            let open: Vec<&String> = ids.iter().filter(|c| !asked.contains(&key(c))).collect();
-            open.iter()
-                .take(3)
-                .find(|c| prefer.contains(c))
-                .or(open.first())
-                .copied()
-                .or(ids.first())
-                .cloned()
-        })
-        .flatten();
+    if hoods.is_empty() {
+        return Vec::new();
+    }
+    let ranking = crate::concerns::ranked(
+        v.r.population(),
+        v.content(),
+        v.r.world,
+        crate::concerns::Scope::District(&hoods),
+        Worry::Felt,
+    );
+    crate::concerns::top(&ranking, usize::MAX)
+        .filter_map(|(i, _)| v.content().concerns.get(i).map(|c| c.id.clone()))
+        .collect()
+}
+
+/// How many of a room's worries are what it came about.
+const ROOM_WORRIES: usize = 3;
+
+/// A question about a worry of the room's, by `source`: the strongest not
+/// asked yet, or among the three strongest the first in `prefer`; of those
+/// three, first one no scene like this has asked lately (`before`).
+#[allow(clippy::too_many_arguments)]
+fn ask(
+    v: &View<'_>,
+    p: &ExchangeParams,
+    groups: &[GroupLean],
+    asked: &[String],
+    before: &[Heard],
+    source: SourceKind,
+    prefer: &[String],
+) -> Attack {
+    let ids = room_worries(v, groups);
+    let key = |c: &String| format!("{}:{c}", source.key());
+    let open: Vec<&String> = ids.iter().filter(|c| !asked.contains(&key(c))).collect();
+    let fresh: Vec<&String> = open
+        .iter()
+        .take(ROOM_WORRIES)
+        .filter(|c| !before.iter().any(|h| h.key == key(c)))
+        .copied()
+        .collect();
+    let from = if fresh.is_empty() { &open } else { &fresh };
+    let concern = from
+        .iter()
+        .take(ROOM_WORRIES)
+        .find(|c| prefer.contains(c))
+        .or(from.first())
+        .copied()
+        .or(ids.first())
+        .cloned();
     Attack {
         source,
         subject: Subject::of(What::Worry, concern),
@@ -842,6 +935,67 @@ fn ask(
         p: 1.0,
         group: None,
     }
+}
+
+/// The other side's case for themselves (DEC-122), about a worry this room
+/// came with and nobody has raised yet: the law they brought in, or voted
+/// for, that has done the most about one (`their_record`), or the one their
+/// own values lean toward
+/// (`their_stand`). `None` when neither is true of them.
+fn own_case(
+    v: &View<'_>,
+    p: &ExchangeParams,
+    groups: &[GroupLean],
+    asked: &[String],
+    opp: &Opponent,
+    source: SourceKind,
+) -> Option<Attack> {
+    let them = v.pol.characters.get(opp.id?)?.politician?;
+    let question = SourceKind::TopWorry;
+    let open: Vec<String> = room_worries(v, groups)
+        .into_iter()
+        .filter(|c| !asked.contains(&format!("{}:{c}", question.key())))
+        .take(ROOM_WORRIES)
+        .collect();
+    let (what, concern, size) = if source == SourceKind::TheirRecord {
+        let votes = declared(v, them);
+        let mut best: Option<(u32, String, f64)> = None;
+        for i in &v.r.policy().instances {
+            // Theirs, or one they voted for (worth less, as the player's).
+            let share = if i.sponsor == Some(them) {
+                1.0
+            } else if votes.iter().any(|(b, vote)| *b == i.id.0 && *vote > 0) {
+                p.voted_share
+            } else {
+                continue;
+            };
+            for c in &open {
+                if let Some((of, d)) = delivery(v, p, i, Some(c))
+                    && &of == c
+                    && d > SHOWS
+                    && best.as_ref().is_none_or(|b| d * share > b.2)
+                {
+                    best = Some((i.id.0, of, d * share));
+                }
+            }
+        }
+        let (policy, concern, d) = best?;
+        (What::Law { policy }, concern, p.size.case * (0.5 + 0.5 * d))
+    } else {
+        let mine = &v.pol.get(them)?.attitudes;
+        let concern = open
+            .into_iter()
+            .find(|c| super::moves::alignment(v.content(), c, mine) >= p.size.case_line)?;
+        (What::Worry, concern, p.size.question)
+    };
+    Some(Attack {
+        source,
+        subject: Subject::of(what, Some(concern)),
+        size: size as f32,
+        anchor: None,
+        p: 1.0,
+        group: None,
+    })
 }
 
 /// How hard an attack bites by weight, as the other side reads the room.
@@ -934,7 +1088,7 @@ pub fn deck(
     let bars = barred(run, def);
     let mut all: Vec<(f64, Attack)> = listed(def)
         .into_iter()
-        .filter(|s| !s.always() && !bars.contains(s))
+        .filter(|s| !s.always() && !s.case() && !bars.contains(s))
         .flat_map(|s| attacks(v, log, p, run, def, groups, opp, s))
         .filter(|a| a.size > 0.0)
         .map(|a| (weighted_bite(v, p, run, groups, opp, &a), a))
@@ -957,8 +1111,8 @@ fn full_term(v: &View<'_>) -> u32 {
 
 /// The laws the player may speak for (§3.1, `record`): in force, and
 /// theirs (sponsored: whole; only declared for: `voted_share`). With the
-/// worry each answers best and how far.
-pub fn laws(v: &View<'_>, p: &ExchangeParams) -> Vec<(u32, String, f64)> {
+/// worry each answers best (or `topic`) and how far.
+pub fn laws(v: &View<'_>, p: &ExchangeParams, topic: Option<&str>) -> Vec<(u32, String, f64)> {
     let Some(pl) = v.player() else {
         return Vec::new();
     };
@@ -978,10 +1132,49 @@ pub fn laws(v: &View<'_>, p: &ExchangeParams) -> Vec<(u32, String, f64)> {
             } else {
                 return None;
             };
-            let (concern, d) = delivery(v, p, i)?;
+            let (concern, d) = delivery(v, p, i, topic)?;
             Some((i.id.0, concern, d * share))
         })
-        .filter(|x| x.2 > 0.005)
+        .filter(|x| x.2 > SHOWS)
+        .collect()
+}
+
+/// How far a bill or a law of the player's own is, when it has nothing to
+/// show yet (§17: playtest 2026-12-27, a law passed last month could not be
+/// spoken of until its effect was measured).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum OwnWork {
+    /// Before the people who vote on it.
+    Bill,
+    /// Passed not long ago, its ledger still empty.
+    New,
+}
+
+/// The player's own bills before a vote, and their own laws too new to have
+/// done anything, with the worry each is about: what they can say they have
+/// *done*, before `laws` can say what it did.
+pub fn own_work(
+    v: &View<'_>,
+    p: &ExchangeParams,
+    topic: Option<&str>,
+) -> Vec<(u32, OwnWork, Option<String>)> {
+    let shown: Vec<u32> = laws(v, p, None).into_iter().map(|x| x.0).collect();
+    let today = v.date();
+    sponsored(v)
+        .filter(|i| !shown.contains(&i.id.0))
+        .filter_map(|i| {
+            let work = match i.status {
+                PolicyStatus::UnderConsideration => OwnWork::Bill,
+                PolicyStatus::Enacted | PolicyStatus::InEffect
+                    if i.enacted_on
+                        .is_some_and(|on| on.days_until(today.max(on)) <= p.lines.new_law_days) =>
+                {
+                    OwnWork::New
+                }
+                _ => return None,
+            };
+            Some((i.id.0, work, worry_of(v, p, i, topic)))
+        })
         .collect()
 }
 
@@ -1012,7 +1205,7 @@ pub fn answers(
         match kind {
             // The group a law hurt: its declared grievance.
             MoveKind::Record => {
-                for (policy, _, _) in laws(v, p) {
+                for (policy, _, _) in laws(v, p, None) {
                     let hurts = v
                         .r
                         .policy()
@@ -1028,6 +1221,10 @@ pub fn answers(
                     if hurts {
                         out.push(held(*kind, Some(What::Law { policy })));
                     }
+                }
+                // "Nobody has seen anything from it": true of any of them.
+                for (policy, _, _) in own_work(v, p, None) {
+                    out.push(held(*kind, Some(What::Law { policy })));
                 }
             }
             // "Another promise": one broken and not owned.
@@ -1084,7 +1281,9 @@ pub fn answers(
 /// The round's prompt (§4.2): the first of the round's sources that gives
 /// an attack the deck holds and that has not been retired; the best of
 /// them, or one of the best few for a weaker opponent, by a keyed draw.
-/// A round with no source left asks the room's question.
+/// A round with no source left asks the room's question. What a scene like
+/// this one put to the player lately is left alone while there is anything
+/// else, and is worded another way when it comes back.
 #[allow(clippy::too_many_arguments)]
 pub fn draw(
     v: &View<'_>,
@@ -1107,6 +1306,7 @@ pub fn draw(
         _ => Speaker::Other,
     };
     let bars = barred(run, def);
+    let before = heard_before(v, p, run);
     let mut attack: Option<Attack> = None;
     for s in rdef.map(|r| r.from.as_slice()).unwrap_or(&[]) {
         if bars.contains(s) {
@@ -1114,17 +1314,26 @@ pub fn draw(
         }
         if s.always() {
             attack = Some(match s {
-                SourceKind::TheMatter => matter(v, p, run, groups, retired),
+                SourceKind::TheMatter => matter(v, p, run, groups, retired, &before),
                 SourceKind::Terms => super::table::terms(v, p, run, def)
-                    .unwrap_or_else(|| question(v, p, groups, retired)),
+                    .unwrap_or_else(|| question(v, p, groups, retired, &before)),
                 SourceKind::Fitness => fitness(v, p),
-                _ => question(v, p, groups, retired),
+                _ => question(v, p, groups, retired, &before),
             });
             break;
+        }
+        // Their own case is read now, and never takes a place in the deck.
+        if s.case() {
+            attack = own_case(v, p, groups, retired, opp, *s);
+            if attack.is_some() {
+                break;
+            }
+            continue;
         }
         let cands: Vec<&Attack> = deck
             .iter()
             .filter(|a| a.source == *s && !retired.contains(&a.key()))
+            .filter(|a| !before.iter().any(|h| h.key == a.key()))
             .collect();
         if cands.is_empty() {
             continue;
@@ -1144,11 +1353,20 @@ pub fn draw(
         attack = Some(cands[i.min(cands.len() - 1)].clone());
         break;
     }
-    let attack = attack.unwrap_or_else(|| question(v, p, groups, retired));
+    let attack = attack.unwrap_or_else(|| question(v, p, groups, retired, &before));
     let stood = attack.p >= 1.0
         || keyed(seed, KEY_PROMPT_HOLDS, run, beat, round, 0).chance(f64::from(attack.p));
-    let variants = i64::from(p.prompt_variants.max(1));
-    let variant = keyed(seed, KEY_VARIANT, run, beat, round, 0).range_i64(1, variants) as u8;
+    // Its wording: one not used for it lately, while there is one.
+    let all: Vec<u8> = (1..=p.prompt_variants.max(1)).collect();
+    let used = |n: &u8| {
+        before
+            .iter()
+            .any(|h| h.variant == *n && h.key == attack.key())
+    };
+    let new: Vec<u8> = all.iter().copied().filter(|n| !used(n)).collect();
+    let from = if new.is_empty() { &all } else { &new };
+    let n = keyed(seed, KEY_VARIANT, run, beat, round, 0).range_i64(1, from.len() as i64);
+    let variant = from[n as usize - 1];
     PromptNow {
         attack,
         by,

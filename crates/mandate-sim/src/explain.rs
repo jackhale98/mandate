@@ -947,6 +947,7 @@ fn observe(cx: &condition::Ctx<'_>, c: &Condition) -> Vec<(String, String)> {
             }
         }
         C::LastRace { .. }
+        | C::Opponent { .. }
         | C::SponsorsBill { .. }
         | C::Proposal { .. }
         | C::HoldsPost { .. }

@@ -76,7 +76,9 @@ const SEED: u64 = 3;
 /// 2045 is the first after it to look ahead (two months on).
 /// Since mines became rarer (DEC-119, 2026-12-26) 2045 drafts as play begins;
 /// 2050 is the first after it to look ahead (a month on).
-const AHEAD: u64 = 2050;
+/// Since votes lost and won by argument (DEC-122, 2026-12-27: the burn-in's
+/// votes moved) 2050 drafts as play begins; 2051 looks ahead (four months on).
+const AHEAD: u64 = 2051;
 
 /// Step a world's audition a message at a time: the draft, the furthest
 /// month the scan reached, and the messages taken.

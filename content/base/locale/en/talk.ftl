@@ -127,40 +127,80 @@ talk-open-familiar-ours = "There's our { $player }," says { $speaker }, and shif
 
 # Blunt.
 talk-open-blunt-cool = { $speaker } doesn't look up. "What now?"
+talk-open-blunt-cool-2 = "Make it quick," says { $speaker }. "Then make it quicker."
 talk-open-blunt-neutral = { $speaker } skips hello. "Well?"
+talk-open-blunt-neutral-2 = { $speaker } gets in first. "What do you need? Short version."
+talk-open-blunt-neutral-3 = "If it's a speech, save it," says { $speaker }. "If it's a question, ask it."
 talk-open-blunt-warm = "Right," says { $speaker }. "You've got my attention. Don't waste it."
+talk-open-blunt-warm-2 = { $speaker } almost smiles. "You don't waste my time. Go on."
 talk-open-blunt-trusted = { $speaker } eyes you. "You'll want it straight. You usually do."
+talk-open-blunt-trusted-2 = "No need to dress it up for me," says { $speaker }. "What is it?"
 # Folksy.
 talk-open-folksy-cool = { $speaker } manages a smile, just about. "Well, look who it is. I won't pretend I'm thrilled."
+talk-open-folksy-cool-2 = "Well now," says { $speaker }, in the voice kept for people selling something.
 talk-open-folksy-neutral = "Hello, hello," says { $speaker }. "You look like you've not sat down all day."
+talk-open-folksy-neutral-2 = "Don't mind me, I talk to everybody," says { $speaker }. "What's on your mind, hon?"
+talk-open-folksy-neutral-3 = { $speaker } tips a hat that isn't there. "Now, what can I do you for?"
 talk-open-folksy-warm = { $speaker } beams. "Come here, you. How are you keeping? Honestly, now."
+talk-open-folksy-warm-2 = "There's a face I like," says { $speaker }. "Sit, stand, lean, whatever suits you."
 talk-open-folksy-trusted = { $speaker } squeezes your arm. "I've been fretting about you, you know."
+talk-open-folksy-trusted-2 = "You're family, near enough," says { $speaker }. "So, out with it."
 # Smooth.
 talk-open-smooth-cool = { $speaker } smiles as though nothing had ever passed between you. "What a lovely surprise."
+talk-open-smooth-cool-2 = "Always a pleasure," says { $speaker }, and makes it sound like an invoice.
 talk-open-smooth-neutral = "I've been hearing good things about you," says { $speaker }, and doesn't say what.
+talk-open-smooth-neutral-2 = { $speaker } straightens a cuff that was already straight. "And how may I help?"
+talk-open-smooth-neutral-3 = "Perfect timing," says { $speaker }, as they surely say to everyone.
 talk-open-smooth-warm = { $speaker } takes your hand and holds it a beat longer than necessary.
+talk-open-smooth-warm-2 = "Now this improves my day," says { $speaker }, and for once it sounds unrehearsed.
 talk-open-smooth-trusted = "My favorite person in { $town }," says { $speaker }. "Don't tell the others."
+talk-open-smooth-trusted-2 = { $speaker } drops the smile, which is how you know it's real. "Talk to me."
 # Guarded.
 talk-open-guarded-cool = { $speaker } glances past your shoulder before answering at all.
+talk-open-guarded-cool-2 = "Who's asking?" says { $speaker }, who knows perfectly well.
 talk-open-guarded-neutral = { $speaker } looks at you as if you might be a trap. "That depends what you're after."
+talk-open-guarded-neutral-2 = { $speaker } lets a moment go by. "Is this just between us?"
+talk-open-guarded-neutral-3 = "I might know something. I might not," says { $speaker }. "What is it about?"
 talk-open-guarded-here = { $speaker } glances around { $here } before answering, voice low.
 talk-open-guarded-warm = { $speaker } waits until the nearest pair of ears has drifted off.
+talk-open-guarded-warm-2 = { $speaker } sees who else is near, then nods. "Go on. You're all right."
+talk-open-guarded-trusted = "I wouldn't say this to most people," says { $speaker }, very quietly. "But go ahead and ask."
 # Earnest.
 talk-open-earnest-cool = { $speaker } meets your eye. "I'll be honest with you, because somebody ought to be."
+talk-open-earnest-cool-2 = { $speaker } takes a breath. "I want to be fair to you. I'm finding it hard."
 talk-open-earnest-neutral = { $speaker } puts everything else down and gives you full attention.
+talk-open-earnest-neutral-2 = "Ask away," says { $speaker }. "If I don't know, I'll say so."
+talk-open-earnest-neutral-3 = { $speaker } looks at you as if this might matter. "What can I do?"
 talk-open-earnest-warm = "Good," says { $speaker }. "I wanted to talk to someone who might actually do something."
+talk-open-earnest-warm-2 = "You actually listen," says { $speaker }. "Do you know how rare that is?"
+talk-open-earnest-trusted = "Whatever it is, I'm glad you brought it to me," says { $speaker }.
 # Wry.
 talk-open-wry-cool = { $speaker } looks you up and down. "Well. To what do I owe the displeasure?"
+talk-open-wry-cool-2 = "Ah," says { $speaker }. "And the day was going so well."
 talk-open-wry-neutral = { $speaker } raises an eyebrow, which seems to be the whole greeting.
+talk-open-wry-neutral-2 = "If you're selling something, I already have two," says { $speaker }.
+talk-open-wry-neutral-3 = { $speaker } tilts their head. "Let me guess. You have a question."
 talk-open-wry-warm = "Well, well," says { $speaker }. "People will talk. Mostly about me, I hope."
+talk-open-wry-warm-2 = "Oh, good," says { $speaker }. "Somebody I don't have to be polite to."
+talk-open-wry-trusted = { $speaker } grins. "Tell me the worst of it. I could use the cheering up."
 # Anxious.
 talk-open-anxious-cool = { $speaker } looks around as if hoping someone else will deal with you.
+talk-open-anxious-cool-2 = "I can't really talk," says { $speaker }, not moving. "Is it something bad?"
 talk-open-anxious-neutral = { $speaker } starts. "Oh! Sorry, I was miles away. Is this – are you after me?"
+talk-open-anxious-neutral-2 = "Is something wrong?" says { $speaker }. "People don't usually just come up to me."
+talk-open-anxious-neutral-3 = { $speaker } half raises a hand, thinks better of it, and says "Hello?" as if it were a question.
 talk-open-anxious-warm = "Oh, it's you. Good," says { $speaker }. "I mean, hello. Sorry. Hello."
+talk-open-anxious-warm-2 = "Oh, thank goodness," says { $speaker }. "I thought you were somebody else."
+talk-open-anxious-trusted = "Can I tell you something? No. You first," says { $speaker }, all in one breath.
 # Pompous.
 talk-open-pompous-cool = { $speaker } makes a show of finishing something important first.
+talk-open-pompous-cool-2 = "I can spare you a moment," says { $speaker }. "One."
 talk-open-pompous-neutral = "Ah, it's you," says { $speaker }. "You'll have heard I'm rather in demand these days."
+talk-open-pompous-neutral-2 = { $speaker } clears their throat as if a hall had gone quiet. "Yes?"
+talk-open-pompous-neutral-3 = "You've come to the right person," says { $speaker }. "People generally do."
 talk-open-pompous-warm = "Come, come," says { $speaker }, a little louder than needed. "People ought to see us talking."
+talk-open-pompous-warm-2 = { $speaker } spreads both arms. "Somebody with taste! Do go on."
+talk-open-pompous-trusted = "I don't say this to everyone," says { $speaker }, who does. "I rather value your opinion."
 
 ## Openers, by role.
 talk-open-press = { $speaker } flips a notebook to a clean page, then thinks better of it and closes it.
@@ -972,6 +1012,38 @@ talk-open-ask-kept = { $speaker } waves you over. "There you are. You came throu
 talk-open-ask-broken = { $speaker } sees you coming and doesn't smile.
 talk-open-story-canvass = "You're the one going door to door on our side of town," says { $speaker }.
 talk-open-story-broken = { $speaker } turns away, then turns back. "Well. You've got a nerve."
+
+## Whoever stands against the player (DEC-122): the same person across the
+## whole campaign, and after it.
+talk-open-opponent-first = "So you're the one I have to beat," says { $speaker }, and holds out a hand. "I'm told you're good. Don't tell anyone I said so."
+talk-open-opponent-first-holder = "So you're the one who wants my job," says { $speaker }, and holds out a hand. "It's harder than it looks. Most things are."
+talk-open-opponent-first-cool = { $speaker } looks at your hand and leaves it there. "You're standing against me. Let's not pretend we're going to be friends."
+talk-open-opponent-neutral-1 = { $speaker } keeps a smile on for anyone watching. "Shouldn't you be out asking somebody for a vote?"
+talk-open-opponent-neutral-2 = "My opponent," says { $speaker }, to nobody in particular. "Go on, then. What do you want from me?"
+talk-open-opponent-neutral-3 = { $speaker } nods, one candidate to another. "How are your feet? Mine gave up on Tuesday."
+talk-open-opponent-cool-1 = { $speaker } doesn't stop walking until you're in the way. "Say it quickly. I have a race to win."
+talk-open-opponent-cool-2 = "If this is about the campaign, tell the voters," says { $speaker }. "They're the ones who'll have to put up with you."
+talk-open-opponent-cool-3 = { $speaker } gives you the look they keep for your flyers. "You again."
+talk-open-opponent-warm-1 = { $speaker } laughs. "We have to stop meeting like this. People will think we get along."
+talk-open-opponent-warm-2 = "I'd vote for you," says { $speaker }, "if it weren't for the other name on the ballot."
+talk-open-opponent-close-1 = "Not long now," says { $speaker }. "May the best of us win. I have somebody in mind."
+talk-open-opponent-close-2 = { $speaker } looks as tired as you feel. "Nearly over. One of us gets to sleep, and the other gets the keys."
+talk-open-opponent-pact = { $speaker } is almost friendly. "Our truce is holding. I had a small bet with myself, and I'm glad I lost it."
+talk-open-opponent-refused = "You turned my offer down," says { $speaker }. "That's fine. We'll do it the loud way."
+talk-open-opponent-debate-won = { $speaker } claps, twice. "You had the better of me in that hall. Enjoy it. I'm a quick learner."
+talk-open-opponent-debate-split = "I'd call that debate a draw," says { $speaker }. "My people say I won it. I expect yours say the same."
+talk-open-opponent-debate-lost = "Still thinking about that debate?" asks { $speaker }. "I would be, in your shoes."
+talk-open-opponent-debate-ducked = "They kept a chair for you at that debate," says { $speaker }. "It was the quietest I've ever heard you."
+talk-open-opponent-after-won = { $speaker } holds out a hand. "You won. I'll say it once, so I hope you were listening."
+talk-open-opponent-after-won-cool = { $speaker } can't quite look at you. "Congratulations. They tell me I have to say that."
+talk-open-opponent-after-lost = { $speaker } is kind about it, which is worse. "You ran a real campaign. I was worried, and I don't worry easily."
+talk-open-opponent-after-lost-cool = "Oh," says { $speaker }. "It's you. I thought we'd settled this."
+talk-small-opponent-1 = "I think I'd do it better than you. That isn't an insult. It's the whole idea of an election."
+talk-small-opponent-2 = "Do people stop you to say what they think of me? They stop me to say what they think of you. Some of it's quite inventive."
+talk-small-opponent-3 = "You don't know somebody until you've stood against them. I've learned a good deal about you, and none of it from your flyers."
+talk-small-opponent-4 = "I read your flyer twice. I was looking for the part where you say what you'd do."
+talk-small-opponent-holder = "They'll tell you I've had my turn. Then something breaks, and it's my phone that rings."
+talk-small-opponent-challenger = "Nobody owes me this. I know that much, which is why I'm still knocking on doors."
 
 # Small talk.
 talk-small-did-vote-home = { $vote ->

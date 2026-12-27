@@ -117,8 +117,58 @@ pub struct Opt {
     pub args: Vec<(String, String)>,
     pub answer_seen: AnswerSeen,
     /// About another worry than the prompt's: never shown (§17, the
-    /// round's topic). A line with no worry of its own is not.
+    /// round's topic). A line with no worry of its own is not, unless it
+    /// offers something new (`Opt::changes_subject`).
     pub off_topic: bool,
+}
+
+impl Opt {
+    /// Which of the line's wordings (`<text>-say-<kind>-<n>`) the player
+    /// says this round. One draw for the choice and for the scene: the
+    /// words on the button are the words said (playtest 2026-12-27).
+    pub fn wording(
+        &self,
+        p: &ExchangeParams,
+        seed: u64,
+        run: &ArcRun,
+        beat: &crate::arcs::BeatRef,
+        round: u8,
+    ) -> u8 {
+        let key = mandate_core::hash::derive_u64(&self.id, &[]);
+        attacks::keyed(seed, attacks::KEY_SAY, run, beat, round, key)
+            .range_i64(1, i64::from(p.say_variants.max(1))) as u8
+    }
+
+    /// The words of this line in its `wording`: see [`say_key`].
+    pub fn say_key(&self, def: &ArcExchangeDef, wording: u8) -> String {
+        say_key(def, self.kind, &self.id, wording)
+    }
+
+    /// Whether this line, which does not answer the prompt, is about
+    /// something else than the worry asked about. A record, a doorstep or a
+    /// turn with no worry of its own is the player's to bring up anywhere;
+    /// an offer of something new is not ("Clean politics", asked about
+    /// rents): it has to speak to the worry, or to the arc's own matter.
+    fn changes_subject(&self, topic: &str, arcs: &[String]) -> bool {
+        match (&self.subject.concern, &self.subject.what) {
+            (Some(c), _) => c != topic,
+            (None, What::Template { template }) => !arcs.contains(template),
+            (None, _) => self.kind == MoveKind::Promise,
+        }
+    }
+}
+
+/// The sentence a line is said in: `<text>-say-<kind>-<n>`, and for a term
+/// put on a table `<text>-say-offer-<term>-<n>`. A table has several terms
+/// on offer at once, so each is said in its own words.
+pub fn say_key(def: &ArcExchangeDef, kind: MoveKind, option: &str, wording: u8) -> String {
+    let term = option
+        .strip_prefix("offer:")
+        .filter(|_| kind == MoveKind::Offer && def.table.is_some());
+    match term {
+        Some(t) => format!("{}-say-{}-{t}-{wording}", def.text, kind.key()),
+        None => format!("{}-say-{}-{wording}", def.text, kind.key()),
+    }
 }
 
 /// The line the scene allows and the player cannot say, with a route.
@@ -202,7 +252,7 @@ fn concern_key(content: &ContentBundle, id: &str) -> String {
 
 /// How far some attitudes lean the way a worry's worried voters do, −1..1
 /// (`concerns::ranked`'s lean, for one person).
-fn alignment(content: &ContentBundle, concern: &str, attitudes: &[f32]) -> f64 {
+pub(crate) fn alignment(content: &ContentBundle, concern: &str, attitudes: &[f32]) -> f64 {
     let Some(c) = content.concerns.iter().find(|c| c.id == concern) else {
         return 0.0;
     };
@@ -284,7 +334,7 @@ fn contrary(v: &View<'_>, p: &ExchangeParams, concern: &str) -> u32 {
             v.r.policy()
                 .instances
                 .get(*policy as usize)
-                .and_then(|i| attacks::worry_of(v, p, i))
+                .and_then(|i| attacks::worry_of(v, p, i, Some(concern)))
                 .as_deref()
                 == Some(concern)
         })
@@ -296,10 +346,9 @@ fn contrary(v: &View<'_>, p: &ExchangeParams, concern: &str) -> u32 {
             .filter(|a| a.promise || a.public)
             .filter(|a| matches!(a.status, crate::asks::AskStatus::Broken { .. }))
             .filter(|a| {
-                content.promise(&a.template).is_some_and(|t| {
-                    matches!(&t.answers,
-                    mandate_content::asks::PromiseAnswers::Concern { concern: c } if c == concern)
-                })
+                content
+                    .promise(&a.template)
+                    .is_some_and(|t| t.answers.about().is_some_and(|c| c == concern))
             })
             .count();
     u32::try_from(votes + broken).unwrap_or(u32::MAX)
@@ -420,9 +469,9 @@ pub fn options(
                     ))
                 || (o.kind == MoveKind::Record && prompt.attack.source == SourceKind::Fitness);
             o.off_topic = !o.line.answers
-                && topic.is_some()
-                && o.subject.concern.is_some()
-                && o.subject.concern != topic;
+                && topic
+                    .as_deref()
+                    .is_some_and(|t| o.changes_subject(t, &arc.answers));
             if slip > 0.0 && o.kind != MoveKind::Pass {
                 o.line.p *= 1.0 - slip;
                 o.notes.push(note(
@@ -482,7 +531,7 @@ pub fn options(
             }
             match kind {
                 MoveKind::Record => {
-                    for (policy, concern, s) in attacks::laws(v, p) {
+                    for (policy, concern, s) in attacks::laws(v, p, topic.as_deref()) {
                         let inst = v.r.policy().instances.get(policy as usize);
                         let subject = Subject::of(What::Law { policy }, Some(concern.clone()));
                         let mut o = blank(
@@ -505,10 +554,6 @@ pub fn options(
                                 }
                             }
                         }
-                        let law_key = inst
-                            .and_then(|i| content.policies.get(&i.template))
-                            .map(|t| t.name_key.clone())
-                            .unwrap_or_default();
                         // Works the player opened (the Legacy's works
                         // categories) speak as works, the rest as laws.
                         let works = inst
@@ -522,9 +567,12 @@ pub fn options(
                             });
                         o.args = vec![
                             ("record".into(), if works { "works" } else { "law" }.into()),
-                            ("law_key".into(), law_key),
                             ("worry_key".into(), concern_key(content, &concern)),
                         ];
+                        o.args.extend(
+                            crate::policy::law_args(content, v.r.policy(), policy)
+                                .unwrap_or_default(),
+                        );
                         // What it has done, in its own measure (playtest
                         // 2026-12-15: the record names the law's effect).
                         if let Some((reading, amount)) =
@@ -549,10 +597,49 @@ pub fn options(
                         }
                         push(o, false);
                     }
+                    // Their own bill before a vote, their own law too new to
+                    // have done anything: said as what it is, and worth less
+                    // than a law that is working.
+                    let work = attacks::own_work(v, p, topic.as_deref());
+                    for (policy, how, concern) in &work {
+                        let (key, strength) = match how {
+                            attacks::OwnWork::Bill => ("bill", p.lines.own_bill),
+                            attacks::OwnWork::New => ("new", p.lines.new_law),
+                        };
+                        let mut o = blank(
+                            format!("record:{key}.{policy}"),
+                            kind,
+                            Subject::of(What::Law { policy: *policy }, concern.clone()),
+                            strength * repeat(kind),
+                        );
+                        o.args = vec![
+                            ("record".into(), key.into()),
+                            (
+                                "worry_key".into(),
+                                concern
+                                    .as_deref()
+                                    .map(|c| concern_key(content, c))
+                                    .unwrap_or_default(),
+                            ),
+                        ];
+                        o.args.extend(
+                            crate::policy::law_args(content, v.r.policy(), *policy)
+                                .unwrap_or_default(),
+                        );
+                        o.notes.push(note(
+                            "exchange-note-record-early",
+                            &[("record", key.into())],
+                        ));
+                        push(o, false);
+                    }
                     // The rest of the record speaks too (§17): a vote cast
                     // the way the room leans, a promise kept, a crisis met
                     // with a law of the player's.
-                    let laws: Vec<u32> = attacks::laws(v, p).iter().map(|x| x.0).collect();
+                    let laws: Vec<u32> = attacks::laws(v, p, None)
+                        .iter()
+                        .map(|x| x.0)
+                        .chain(work.iter().map(|x| x.0))
+                        .collect();
                     for (policy, vote) in attacks::declared(v, pl.politician) {
                         if laws.contains(&policy) {
                             continue;
@@ -567,7 +654,7 @@ pub fn options(
                         let Some(inst) = v.r.policy().instances.get(policy as usize) else {
                             continue;
                         };
-                        let concern = attacks::worry_of(v, p, inst);
+                        let concern = attacks::worry_of(v, p, inst, topic.as_deref());
                         let mut o = blank(
                             format!("record:vote.{policy}"),
                             kind,
@@ -581,14 +668,6 @@ pub fn options(
                                 if vote > 0 { "vote_for" } else { "vote_against" }.into(),
                             ),
                             (
-                                "law_key".into(),
-                                content
-                                    .policies
-                                    .get(&inst.template)
-                                    .map(|t| t.name_key.clone())
-                                    .unwrap_or_default(),
-                            ),
-                            (
                                 "worry_key".into(),
                                 concern
                                     .as_deref()
@@ -596,6 +675,10 @@ pub fn options(
                                     .unwrap_or_default(),
                             ),
                         ];
+                        o.args.extend(
+                            crate::policy::law_args(content, v.r.policy(), policy)
+                                .unwrap_or_default(),
+                        );
                         push(o, false);
                     }
                     for a in v.r.asks().asks.iter().filter(|a| a.promise || a.public) {
@@ -607,12 +690,9 @@ pub fn options(
                             0.5,
                             days / f64::from(p.size.recency_days.max(1)),
                         );
-                        let concern = content.promise(&a.template).and_then(|t| match &t.answers {
-                            mandate_content::asks::PromiseAnswers::Concern { concern } => {
-                                Some(concern.clone())
-                            }
-                            _ => None,
-                        });
+                        let concern = content
+                            .promise(&a.template)
+                            .and_then(|t| t.answers.about().cloned());
                         let name_key = content
                             .promise(&a.template)
                             .map(|t| t.name_key.clone())
@@ -869,7 +949,7 @@ pub fn options(
                                 v.r.policy()
                                     .instances
                                     .get(policy as usize)
-                                    .and_then(|i| attacks::worry_of(v, p, i));
+                                    .and_then(|i| attacks::worry_of(v, p, i, topic.as_deref()));
                             faults.push((
                                 format!("turn:vote.{policy}"),
                                 Subject::of(What::Bill { policy }, concern),
@@ -935,15 +1015,12 @@ pub fn options(
                             What::Hidden { .. } => "secret",
                             _ => "record",
                         };
-                        let law_key = match &subject.what {
+                        let law = match &subject.what {
                             What::Bill { policy } => {
-                                v.r.policy()
-                                    .instances
-                                    .get(*policy as usize)
-                                    .and_then(|i| content.policies.get(&i.template))
-                                    .map(|t| t.name_key.clone())
+                                crate::policy::law_args(content, v.r.policy(), *policy)
+                                    .unwrap_or_default()
                             }
-                            _ => None,
+                            _ => Vec::new(),
                         };
                         let mut o = blank(id, kind, subject, strength * repeat(kind));
                         o.line.p = chance;
@@ -968,9 +1045,7 @@ pub fn options(
                                     .unwrap_or_default(),
                             ),
                         ];
-                        if let Some(k) = law_key {
-                            o.args.push(("law_key".into(), k));
-                        }
+                        o.args.extend(law);
                         push(o, false);
                     }
                 }
@@ -988,6 +1063,12 @@ pub fn options(
                         f64::from(v.r.asks().broken_public_promises()),
                     );
                     for m in &menu {
+                        // The worry it answers, or the one it speaks to.
+                        let concern = m.concern.clone().or_else(|| {
+                            content
+                                .promise(&m.template)
+                                .and_then(|t| t.answers.about().cloned())
+                        });
                         let id = match &m.answer {
                             Some(a) => format!("promise:{}/{a}", m.template),
                             None => format!("promise:{}", m.template),
@@ -1000,7 +1081,7 @@ pub fn options(
                                     template: m.template.clone(),
                                     answer: m.answer.clone(),
                                 },
-                                m.concern.clone(),
+                                concern.clone(),
                             ),
                             word * repeat(kind),
                         );
@@ -1030,7 +1111,7 @@ pub fn options(
                             ),
                             (
                                 "worry_key".into(),
-                                m.concern
+                                concern
                                     .as_deref()
                                     .map(|c| concern_key(content, c))
                                     .unwrap_or_default(),
@@ -1045,14 +1126,14 @@ pub fn options(
                     let home = pl.home();
                     let at = Jurisdiction::town(home);
                     let mut templates: Vec<String> = arc.answers.clone();
-                    // A verb's scene (§17) has no matter of its own: a
-                    // law that answers the round's worry.
-                    if arc.verb.is_some()
+                    // A scene with no matter of its own (a verb's, §17; the
+                    // rival's debate): a law that answers the round's worry.
+                    if arc.answers.is_empty()
                         && let Some(topic) = topic.as_deref()
                     {
                         for (id, t) in &content.policies {
                             if !templates.contains(id)
-                                && attacks::worry_of_template(content, p, t).as_deref()
+                                && attacks::worry_of_template(content, p, t, Some(topic)).as_deref()
                                     == Some(topic)
                             {
                                 templates.push(id.clone());
@@ -1077,15 +1158,23 @@ pub fn options(
                         {
                             continue;
                         }
-                        // Not one already on the player's desk or in force.
+                        // Not one already on the player's desk, nor one that
+                        // is law here or before a vote, whoever wrote it
+                        // (playtest 2026-12-27: the player offered to bring
+                        // in a law the town already had).
                         if v.r.policy().instances.iter().any(|i| {
-                            i.sponsor == Some(pl.politician)
-                                && i.template == id
-                                && i.status != crate::policy::PolicyStatus::Ended
+                            i.template == id
+                                && match i.status {
+                                    crate::policy::PolicyStatus::Ended => false,
+                                    crate::policy::PolicyStatus::Draft => {
+                                        i.sponsor == Some(pl.politician)
+                                    }
+                                    _ => i.sponsor == Some(pl.politician) || i.at() == at,
+                                }
                         }) {
                             continue;
                         }
-                        let concern = attacks::worry_of_template(content, p, t);
+                        let concern = attacks::worry_of_template(content, p, t, topic.as_deref());
                         let votes = backing(v, at, t.requires) >= 0.5;
                         let strength = p.act_base + if votes { p.act_votes } else { 0.0 };
                         let mut o = blank(
@@ -1118,9 +1207,11 @@ pub fn options(
                         ];
                         // "You have had N years" bites only where the
                         // player has no law on the subject.
-                        let has_law = concern
-                            .as_deref()
-                            .is_some_and(|c| attacks::laws(v, p).iter().any(|(_, lc, _)| lc == c));
+                        let has_law = concern.as_deref().is_some_and(|c| {
+                            attacks::laws(v, p, Some(c))
+                                .iter()
+                                .any(|(_, lc, _)| lc == c)
+                        });
                         push(o, has_law);
                     }
                 }
@@ -1202,14 +1293,10 @@ pub fn options(
                                 if !v.can_vote(policy) {
                                     continue;
                                 }
-                                let law_key =
-                                    v.r.policy()
-                                        .instances
-                                        .get(policy as usize)
-                                        .and_then(|i| content.policies.get(&i.template))
-                                        .map(|t| t.name_key.clone())
-                                        .unwrap_or_default();
-                                args.push(("law_key".into(), law_key));
+                                args.extend(
+                                    crate::policy::law_args(content, v.r.policy(), policy)
+                                        .unwrap_or_default(),
+                                );
                                 if let Some(b) = super::table::bind(v, policy) {
                                     notes.push(note("exchange-cost-vote", &[("bind", b.into())]));
                                 }
@@ -1449,6 +1536,14 @@ pub fn shown(p: &ExchangeParams, r: &RoundIn, weights: &[f64], opts: &[Opt]) -> 
     picked
 }
 
+/// Whether the player has given every promise this campaign allows.
+fn promises_spent(v: &View<'_>) -> bool {
+    audience::my_race(v).is_some_and(|(race, _)| {
+        v.r.asks().promises_race == Some(race)
+            && v.r.asks().promises_this_campaign >= v.content().ask_params.promises.max_per_campaign
+    })
+}
+
 /// The locked line (§3.3, step 4; §9): one kind the scene allows that the
 /// state gives no line for, with a route to it. At most one a round, a
 /// different one each round, and never a list of what was missed.
@@ -1513,7 +1608,10 @@ pub fn locked(
                     };
                     (reason, vec![("other".into(), other_name.clone())])
                 }
-                MoveKind::Promise => ("promise", Vec::new()),
+                // Only when their promises are used up: asked about a worry
+                // no promise answers, there is nothing to unlock.
+                MoveKind::Promise if promises_spent(v) => ("promise", Vec::new()),
+                MoveKind::Promise => continue,
                 MoveKind::Act => ("act", Vec::new()),
                 MoveKind::Second => ("second", Vec::new()),
                 MoveKind::Proof => ("proof", Vec::new()),

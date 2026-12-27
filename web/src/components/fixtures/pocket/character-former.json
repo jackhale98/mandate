@@ -22,20 +22,8 @@
   "familiar_key": null,
   "bonds": [],
   "owes_you": 0,
-  "you_owe": 1,
-  "favours": [
-    {
-      "you_owe": true,
-      "count": 1,
-      "context_key": "favour-broker",
-      "subject": {
-        "key": "policy-street-repairs",
-        "n": null,
-        "post": null
-      },
-      "since_year": 2017
-    }
-  ],
+  "you_owe": 0,
+  "favours": [],
   "memories": [],
   "is_player": false,
   "is_rival": false,
@@ -44,82 +32,19 @@
   "favours_with_others": [
     {
       "counterpart": {
-        "id": 97,
-        "ambient_slot": null,
-        "name": "Ursel Galloway",
-        "role_key": "occupation-teacher",
-        "elder": true,
-        "tier": "named",
-        "level": "known",
-        "rumoured": false,
-        "can_talk": false,
-        "has_news": false
-      },
-      "they_owe": false,
-      "count": 1
-    },
-    {
-      "counterpart": {
         "id": 362,
         "ambient_slot": null,
         "name": "Lena Tull",
-        "role_key": "role-councillor",
+        "role_key": "role-mayor",
         "elder": false,
         "tier": "principal",
         "level": "known",
         "rumoured": false,
         "can_talk": false,
-        "has_news": false
-      },
-      "they_owe": false,
-      "count": 1
-    },
-    {
-      "counterpart": {
-        "id": 366,
-        "ambient_slot": null,
-        "name": "Thea Quarryfield",
-        "role_key": "role-councillor",
-        "elder": true,
-        "tier": "principal",
-        "level": "heard",
-        "rumoured": false,
-        "can_talk": false,
-        "has_news": false
+        "has_news": true,
+        "against": false
       },
       "they_owe": true,
-      "count": 1
-    },
-    {
-      "counterpart": {
-        "id": 868,
-        "ambient_slot": null,
-        "name": "Enzo Gold",
-        "role_key": "role-councillor",
-        "elder": true,
-        "tier": "principal",
-        "level": "known",
-        "rumoured": false,
-        "can_talk": false,
-        "has_news": false
-      },
-      "they_owe": false,
-      "count": 1
-    },
-    {
-      "counterpart": {
-        "id": 1228,
-        "ambient_slot": null,
-        "name": "Rolf Gold",
-        "role_key": "role-councillor",
-        "elder": false,
-        "tier": "principal",
-        "level": "known",
-        "rumoured": false,
-        "can_talk": false,
-        "has_news": false
-      },
-      "they_owe": false,
       "count": 1
     }
   ],

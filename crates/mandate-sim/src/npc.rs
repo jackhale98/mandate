@@ -101,6 +101,24 @@ pub fn profile_of(content: &ContentBundle, p: &crate::politics::Politician) -> &
     }
 }
 
+/// The members of the town's legislature.
+fn colleagues<'a>(state: &'a State, content: &ContentBundle, m: u32) -> &'a [PoliticianId] {
+    let at = Jurisdiction::town(MunicipalityId(m));
+    content
+        .constitutions
+        .get(&state.meta.constitution)
+        .map(|c| crate::politics::legislature_of(&state.politics, c, at))
+        .unwrap_or_default()
+}
+
+/// Whether another member's pitch for a side (`dir`) of a bill can still
+/// move a colleague: members talk each other round only so far
+/// (`npc.lobby_heard`), and the player is never lobbied this way.
+fn unheard(state: &State, content: &ContentBundle, who: PoliticianId, bill: u32, dir: f64) -> bool {
+    state.politics.get(who).is_some_and(|p| !p.is_player)
+        && f64::from(state.politics.sway(who, bill)) * dir < content.npc.lobby_heard
+}
+
 /// The leans of a bill's legislature (whip counts), as the constitution
 /// names it (DEC-098).
 fn legislature_leans(
@@ -263,7 +281,19 @@ fn inputs_memo(
     };
     if me.in_office() {
         let mut best: Option<(u32, f64, f64)> = None;
-        for p in &pending {
+        // Bills their colleagues have still to vote on.
+        let open: Vec<&PolicyInstance> = content
+            .constitutions
+            .get(&state.meta.constitution)
+            .map(|c| {
+                pending
+                    .iter()
+                    .copied()
+                    .filter(|p| crate::policy::vote_ahead(c, p))
+                    .collect()
+            })
+            .unwrap_or_default();
+        for p in &open {
             let Some(t) = crate::policy::resolve(content, &state.policy, p) else {
                 continue;
             };
@@ -284,7 +314,7 @@ fn inputs_memo(
         // A goal against the player (DEC-032) makes the player's bill the
         // one to fight.
         if crate::characters::goals::opposes_player(&state.politics, me.character)
-            && let Some(p) = pending.iter().find(|p| {
+            && let Some(p) = open.iter().find(|p| {
                 p.sponsor
                     .and_then(|s| state.politics.get(s))
                     .is_some_and(|s| s.is_player)
@@ -319,6 +349,13 @@ fn inputs_memo(
                 };
                 x.bill_closeness = clamp(1.0 - gap.pmax(0.0) / n.safe_gap, 0.0, 1.0)
                     * if gap < 0.0 { 1.0 } else { n.comfortable_weight };
+            }
+            // Nobody is left to talk round: every colleague has heard it.
+            if !colleagues(state, content, m)
+                .iter()
+                .any(|c| *c != id && unheard(state, content, *c, bill, dir))
+            {
+                x.bill_closeness = 0.0;
             }
         }
         if holds_power(state, content, id, Power::ProposeOrdinance) {
@@ -950,7 +987,7 @@ fn act(
             // not settled: the sponsor, or committed, as for the player).
             let target = leans
                 .iter()
-                .filter(|(p, _)| *p != id && state.politics.get(*p).is_some_and(|q| !q.is_player))
+                .filter(|(p, _)| *p != id && unheard(state, content, *p, bill, dir))
                 .filter(|(p, _)| !crate::actions::lobbying::settled(state, *p, bill))
                 .map(|(p, l)| {
                     let y = crate::policy::yes_probability(&content.legislature, *l);
@@ -974,6 +1011,8 @@ fn act(
                 return;
             };
             let (success, gain) = crate::actions::lobbying::roll(rng, &pitch);
+            let heard = f64::from(state.politics.sway(target, bill)) * dir;
+            let gain = gain.pmin((content.npc.lobby_heard - heard).pmax(0.0));
             *state.politics.sway.entry((target.0, bill)).or_default() += (gain * dir) as f32;
             // Done, whether it worked or not (the deeds log, E4).
             if let Some(t) = state.politics.get(target).map(|p| p.character) {

@@ -1,14 +1,15 @@
 {
   "character": {
     "broker": {
+      "against": false,
       "ambient_slot": null,
       "can_talk": false,
-      "elder": true,
+      "elder": false,
       "has_news": false,
-      "id": 596,
+      "id": 1346,
       "level": "unknown",
-      "name": "Ewan Tallis",
-      "role_key": "role-mayor",
+      "name": "Ilse Pryce",
+      "role_key": "occupation-business_leader",
       "rumoured": false,
       "tier": "principal"
     },
@@ -24,13 +25,13 @@
       "id": "sector.retail",
       "name_key": "sector-retail"
     },
-    "industry_share": 0.30000000000000004,
+    "industry_share": 0.25,
     "power": {
       "belief": {
         "claims": [
           {
             "args": {
-              "name": "Ewan Tallis"
+              "name": "Ilse Pryce"
             },
             "believed": true,
             "confidence": "people_agree",
@@ -42,14 +43,15 @@
             },
             "key": "claim-person",
             "person": {
+              "against": false,
               "ambient_slot": null,
               "can_talk": false,
-              "elder": true,
+              "elder": false,
               "has_news": false,
-              "id": 596,
+              "id": 1346,
               "level": "unknown",
-              "name": "Ewan Tallis",
-              "role_key": "role-mayor",
+              "name": "Ilse Pryce",
+              "role_key": "occupation-business_leader",
               "rumoured": false,
               "tier": "principal"
             },
@@ -58,7 +60,7 @@
             "sources": [
               {
                 "args": {
-                  "person": "Zeno Birchley",
+                  "person": "Tobias Ironley",
                   "topic": "topic.who_runs"
                 },
                 "closeness": "far",
@@ -72,13 +74,14 @@
                   "year": 2020
                 },
                 "person": {
+                  "against": false,
                   "ambient_slot": null,
                   "can_talk": false,
                   "elder": false,
                   "has_news": false,
-                  "id": 1290,
+                  "id": 1340,
                   "level": "heard",
-                  "name": "Zeno Birchley",
+                  "name": "Tobias Ironley",
                   "role_key": "occupation-shopkeeper",
                   "rumoured": false,
                   "tier": "named"
@@ -86,7 +89,7 @@
               },
               {
                 "args": {
-                  "person": "Keir Goldley",
+                  "person": "Mara Mossley",
                   "topic": "topic.who_runs"
                 },
                 "closeness": "far",
@@ -100,13 +103,14 @@
                   "year": 2020
                 },
                 "person": {
+                  "against": false,
                   "ambient_slot": null,
                   "can_talk": false,
                   "elder": false,
                   "has_news": false,
-                  "id": 1289,
+                  "id": 1339,
                   "level": "heard",
-                  "name": "Keir Goldley",
+                  "name": "Mara Mossley",
                   "role_key": "occupation-diner_owner",
                   "rumoured": false,
                   "tier": "named"
@@ -116,7 +120,7 @@
           },
           {
             "args": {
-              "name": "Marek Fenn"
+              "name": "Pavel Novak"
             },
             "believed": false,
             "confidence": "one_says",
@@ -128,14 +132,15 @@
             },
             "key": "claim-person",
             "person": {
+              "against": false,
               "ambient_slot": null,
               "can_talk": false,
-              "elder": true,
+              "elder": false,
               "has_news": false,
-              "id": 1291,
+              "id": 1341,
               "level": "known",
-              "name": "Marek Fenn",
-              "role_key": "occupation-teacher",
+              "name": "Pavel Novak",
+              "role_key": "occupation-nurse",
               "rumoured": false,
               "tier": "named"
             },
@@ -144,7 +149,7 @@
             "sources": [
               {
                 "args": {
-                  "person": "Hector Tallis",
+                  "person": "Fiora Achter",
                   "topic": "topic.who_runs"
                 },
                 "closeness": "near",
@@ -158,13 +163,14 @@
                   "year": 2020
                 },
                 "person": {
+                  "against": false,
                   "ambient_slot": null,
                   "can_talk": false,
                   "elder": false,
                   "has_news": false,
-                  "id": 1288,
+                  "id": 1338,
                   "level": "heard",
-                  "name": "Hector Tallis",
+                  "name": "Fiora Achter",
                   "role_key": "occupation-party_chair",
                   "rumoured": false,
                   "tier": "principal"
@@ -174,7 +180,7 @@
           },
           {
             "args": {
-              "name": "Pia Calder"
+              "name": "Damaris Grayfield"
             },
             "believed": false,
             "confidence": "one_says",
@@ -186,13 +192,14 @@
             },
             "key": "claim-person",
             "person": {
+              "against": false,
               "ambient_slot": null,
               "can_talk": false,
               "elder": false,
               "has_news": false,
-              "id": 1292,
+              "id": 1342,
               "level": "unknown",
-              "name": "Pia Calder",
+              "name": "Damaris Grayfield",
               "role_key": "occupation-organiser",
               "rumoured": false,
               "tier": "named"
@@ -210,7 +217,7 @@
             "sources": [
               {
                 "args": {
-                  "person": "Hector Tallis",
+                  "person": "Fiora Achter",
                   "topic": "topic.who_runs"
                 },
                 "closeness": "near",
@@ -224,13 +231,14 @@
                   "year": 2020
                 },
                 "person": {
+                  "against": false,
                   "ambient_slot": null,
                   "can_talk": false,
                   "elder": false,
                   "has_news": false,
-                  "id": 1288,
+                  "id": 1338,
                   "level": "heard",
-                  "name": "Hector Tallis",
+                  "name": "Fiora Achter",
                   "role_key": "occupation-party_chair",
                   "rumoured": false,
                   "tier": "principal"
@@ -246,31 +254,32 @@
       "family": null,
       "holders": [
         {
+          "against": false,
           "ambient_slot": null,
           "can_talk": false,
-          "elder": true,
+          "elder": false,
           "has_news": false,
-          "id": 596,
+          "id": 1346,
           "level": "unknown",
-          "name": "Ewan Tallis",
-          "role_key": "role-mayor",
+          "name": "Ilse Pryce",
+          "role_key": "occupation-business_leader",
           "rumoured": false,
           "tier": "principal"
         }
       ],
-      "name_key": "shape-open",
-      "shape": "shape.open"
+      "name_key": "shape-paper",
+      "shape": "shape.paper"
     },
     "priorities": [
       {
         "id": "concern.development",
         "name_key": "concern-development",
-        "weight": 0.7000000000000001
+        "weight": 0.4
       },
       {
-        "id": "concern.newcomers",
-        "name_key": "concern-newcomers",
-        "weight": 0.5
+        "id": "concern.environment",
+        "name_key": "concern-environment",
+        "weight": 0.4
       },
       {
         "id": "concern.housing",
@@ -285,14 +294,15 @@
       "stale": false
     },
     "rival": {
+      "against": false,
       "ambient_slot": null,
       "can_talk": false,
-      "elder": true,
+      "elder": false,
       "has_news": false,
-      "id": 303,
+      "id": 91,
       "level": "unknown",
-      "name": "Dita Kader",
-      "role_key": "occupation-shop_steward",
+      "name": "Toma Tull",
+      "role_key": "occupation-clergy",
       "rumoured": false,
       "tier": "named"
     },
@@ -316,7 +326,7 @@
             "sources": [
               {
                 "args": {
-                  "person": "Hector Tallis",
+                  "person": "Fiora Achter",
                   "topic": "topic.who_runs"
                 },
                 "closeness": "far",
@@ -330,13 +340,14 @@
                   "year": 2020
                 },
                 "person": {
+                  "against": false,
                   "ambient_slot": null,
                   "can_talk": false,
                   "elder": false,
                   "has_news": false,
-                  "id": 1288,
+                  "id": 1338,
                   "level": "heard",
-                  "name": "Hector Tallis",
+                  "name": "Fiora Achter",
                   "role_key": "occupation-party_chair",
                   "rumoured": false,
                   "tier": "principal"
@@ -361,9 +372,9 @@
             "person": null,
             "post": {
               "at": {
-                "id": 6,
+                "id": 8,
                 "kind": "municipality",
-                "name": "Vellenbridge",
+                "name": "Pellholm",
                 "name_key": "jurisdiction-municipality",
                 "tier": "local"
               },
@@ -377,7 +388,7 @@
             "sources": [
               {
                 "args": {
-                  "person": "Keir Goldley",
+                  "person": "Mara Mossley",
                   "topic": "topic.who_runs"
                 },
                 "closeness": "far",
@@ -391,13 +402,14 @@
                   "year": 2020
                 },
                 "person": {
+                  "against": false,
                   "ambient_slot": null,
                   "can_talk": false,
                   "elder": false,
                   "has_news": false,
-                  "id": 1289,
+                  "id": 1339,
                   "level": "heard",
-                  "name": "Keir Goldley",
+                  "name": "Mara Mossley",
                   "role_key": "occupation-diner_owner",
                   "rumoured": false,
                   "tier": "named"
@@ -419,9 +431,9 @@
       },
       "post": {
         "at": {
-          "id": 6,
+          "id": 8,
           "kind": "municipality",
-          "name": "Vellenbridge",
+          "name": "Pellholm",
           "name_key": "jurisdiction-municipality",
           "tier": "local"
         },
@@ -440,16 +452,718 @@
     {
       "kind_key": "back_room",
       "looks_like": "shop",
-      "neighborhood": 81,
-      "place": 462
+      "neighborhood": 98,
+      "place": 488
+    },
+    {
+      "kind_key": "works_yard",
+      "looks_like": "warehouse",
+      "neighborhood": 99,
+      "place": 489
+    },
+    {
+      "kind_key": "allotments",
+      "looks_like": "shed",
+      "neighborhood": 100,
+      "place": 490
+    },
+    {
+      "kind_key": "lookout",
+      "looks_like": "shed",
+      "neighborhood": 101,
+      "place": 491
     }
   ],
-  "home_neighborhood": 81,
+  "home_neighborhood": 103,
   "location": {
     "type": "home"
   },
-  "municipality": "Vellenbridge",
+  "municipality": "Pellholm",
   "neighborhoods": [
+    {
+      "concern_knowledge": {
+        "as_of": null,
+        "lead": null,
+        "level": "unknown",
+        "stale": false
+      },
+      "doors": 60,
+      "id": 98,
+      "in_ward": false,
+      "is_home": false,
+      "kind": "core",
+      "name": "Pellholm",
+      "name_args": {
+        "centre_town": "Pellholm"
+      },
+      "name_key": "ui-hood-centre",
+      "spots": [
+        {
+          "actions": [
+            "canvass",
+            "speech",
+            "town_hall"
+          ],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "streets",
+            "location": {
+              "neighborhood": 98,
+              "type": "street"
+            },
+            "name": "",
+            "neighborhood": 98,
+            "neighborhood_args": {
+              "centre_town": "Pellholm"
+            },
+            "neighborhood_key": "ui-hood-centre",
+            "neighborhood_name": "Pellholm"
+          },
+          "now": [],
+          "rank": 1,
+          "services": [],
+          "verbs": []
+        },
+        {
+          "actions": [
+            "draft",
+            "file",
+            "withdraw",
+            "casework",
+            "investigate"
+          ],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "town_hall",
+            "location": {
+              "place": 129,
+              "type": "place"
+            },
+            "name": "",
+            "neighborhood": 98,
+            "neighborhood_args": {
+              "centre_town": "Pellholm"
+            },
+            "neighborhood_key": "ui-hood-centre",
+            "neighborhood_name": "Pellholm"
+          },
+          "now": [],
+          "rank": 2,
+          "services": [
+            "town_data_detailed",
+            "budget_papers"
+          ],
+          "verbs": []
+        },
+        {
+          "actions": [
+            "lobby",
+            "trade_favor",
+            "introduce",
+            "amend",
+            "vote",
+            "withdraw"
+          ],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "council_chamber",
+            "location": {
+              "place": 130,
+              "type": "place"
+            },
+            "name": "",
+            "neighborhood": 98,
+            "neighborhood_args": {
+              "centre_town": "Pellholm"
+            },
+            "neighborhood_key": "ui-hood-centre",
+            "neighborhood_name": "Pellholm"
+          },
+          "now": [],
+          "rank": 3,
+          "services": [
+            "whip_exact"
+          ],
+          "verbs": []
+        },
+        {
+          "actions": [
+            "fundraise",
+            "dip_funds"
+          ],
+          "here": false,
+          "late_night": [
+            "fundraise"
+          ],
+          "location": {
+            "kind_key": "party_office",
+            "location": {
+              "place": 131,
+              "type": "place"
+            },
+            "name": "",
+            "neighborhood": 98,
+            "neighborhood_args": {
+              "centre_town": "Pellholm"
+            },
+            "neighborhood_key": "ui-hood-centre",
+            "neighborhood_name": "Pellholm"
+          },
+          "now": [],
+          "rank": 4,
+          "services": [
+            "internal_polls"
+          ],
+          "verbs": []
+        },
+        {
+          "actions": [
+            "lobby",
+            "trade_favor"
+          ],
+          "here": false,
+          "late_night": [
+            "lobby",
+            "trade_favor",
+            "take_bribe"
+          ],
+          "location": {
+            "kind_key": "diner",
+            "location": {
+              "place": 132,
+              "type": "place"
+            },
+            "name": "Aurel's",
+            "neighborhood": 98,
+            "neighborhood_args": {
+              "centre_town": "Pellholm"
+            },
+            "neighborhood_key": "ui-hood-centre",
+            "neighborhood_name": "Pellholm"
+          },
+          "now": [],
+          "rank": 5,
+          "services": [
+            "overheard"
+          ],
+          "verbs": []
+        },
+        {
+          "actions": [
+            "lobby",
+            "trade_favor"
+          ],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "market",
+            "location": {
+              "place": 133,
+              "type": "place"
+            },
+            "name": "",
+            "neighborhood": 98,
+            "neighborhood_args": {
+              "centre_town": "Pellholm"
+            },
+            "neighborhood_key": "ui-hood-centre",
+            "neighborhood_name": "Pellholm"
+          },
+          "now": [],
+          "rank": 6,
+          "services": [
+            "overheard"
+          ],
+          "verbs": [
+            "verb-be_seen"
+          ]
+        },
+        {
+          "actions": [],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "clinic",
+            "location": {
+              "place": 135,
+              "type": "place"
+            },
+            "name": "",
+            "neighborhood": 98,
+            "neighborhood_args": {
+              "centre_town": "Pellholm"
+            },
+            "neighborhood_key": "ui-hood-centre",
+            "neighborhood_name": "Pellholm"
+          },
+          "now": [],
+          "rank": 7,
+          "services": [],
+          "verbs": [
+            "verb-visit_service",
+            "verb-talk_to_head"
+          ]
+        },
+        {
+          "actions": [],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "park",
+            "location": {
+              "place": 137,
+              "type": "place"
+            },
+            "name": "",
+            "neighborhood": 98,
+            "neighborhood_args": {
+              "centre_town": "Pellholm"
+            },
+            "neighborhood_key": "ui-hood-centre",
+            "neighborhood_name": "Pellholm"
+          },
+          "now": [],
+          "rank": 8,
+          "services": [],
+          "verbs": [
+            "verb-be_seen"
+          ]
+        },
+        {
+          "actions": [
+            "press",
+            "advertise",
+            "leak_file",
+            "investigate",
+            "tip_press"
+          ],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "news_office",
+            "location": {
+              "place": 138,
+              "type": "place"
+            },
+            "name": "The Pellholm Herald",
+            "neighborhood": 98,
+            "neighborhood_args": {
+              "centre_town": "Pellholm"
+            },
+            "neighborhood_key": "ui-hood-centre",
+            "neighborhood_name": "Pellholm"
+          },
+          "now": [],
+          "rank": 9,
+          "services": [
+            "newspaper"
+          ],
+          "verbs": []
+        },
+        {
+          "actions": [
+            "fundraise",
+            "lobby",
+            "trade_favor"
+          ],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "business_association",
+            "location": {
+              "place": 139,
+              "type": "place"
+            },
+            "name": "",
+            "neighborhood": 98,
+            "neighborhood_args": {
+              "centre_town": "Pellholm"
+            },
+            "neighborhood_key": "ui-hood-centre",
+            "neighborhood_name": "Pellholm"
+          },
+          "now": [],
+          "rank": 10,
+          "services": [],
+          "verbs": []
+        },
+        {
+          "actions": [
+            "fundraise"
+          ],
+          "here": false,
+          "late_night": [
+            "fundraise"
+          ],
+          "location": {
+            "kind_key": "hotel",
+            "location": {
+              "place": 142,
+              "type": "place"
+            },
+            "name": "",
+            "neighborhood": 98,
+            "neighborhood_args": {
+              "centre_town": "Pellholm"
+            },
+            "neighborhood_key": "ui-hood-centre",
+            "neighborhood_name": "Pellholm"
+          },
+          "now": [],
+          "rank": 11,
+          "services": [],
+          "verbs": []
+        }
+      ],
+      "top_concern_key": null,
+      "ward_number": 3
+    },
+    {
+      "concern_knowledge": {
+        "as_of": null,
+        "lead": null,
+        "level": "unknown",
+        "stale": false
+      },
+      "doors": 60,
+      "id": 99,
+      "in_ward": false,
+      "is_home": false,
+      "kind": "industrial",
+      "name": "Castle Hill",
+      "spots": [
+        {
+          "actions": [
+            "canvass",
+            "speech",
+            "town_hall"
+          ],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "streets",
+            "location": {
+              "neighborhood": 99,
+              "type": "street"
+            },
+            "name": "",
+            "neighborhood": 99,
+            "neighborhood_name": "Castle Hill"
+          },
+          "now": [],
+          "rank": 12,
+          "services": [],
+          "verbs": []
+        },
+        {
+          "actions": [
+            "lobby",
+            "trade_favor",
+            "investigate"
+          ],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "union_hall",
+            "location": {
+              "place": 140,
+              "type": "place"
+            },
+            "name": "",
+            "neighborhood": 99,
+            "neighborhood_name": "Castle Hill"
+          },
+          "now": [],
+          "rank": 13,
+          "services": [
+            "overheard"
+          ],
+          "verbs": []
+        },
+        {
+          "actions": [],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "factory",
+            "location": {
+              "place": 141,
+              "type": "place"
+            },
+            "name": "",
+            "name_args": {
+              "stem": "North",
+              "works_key": "works-steelworks"
+            },
+            "name_key": "place-plant-family",
+            "neighborhood": 99,
+            "neighborhood_name": "Castle Hill"
+          },
+          "now": [],
+          "rank": 14,
+          "services": [],
+          "verbs": [
+            "verb-tour_works",
+            "verb-listen_at_gate",
+            "verb-photo_op_gate"
+          ]
+        },
+        {
+          "actions": [],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "factory",
+            "location": {
+              "place": 563,
+              "type": "place"
+            },
+            "name": "",
+            "name_args": {
+              "stem": "Pellholm",
+              "works_key": "works-tool_works"
+            },
+            "name_key": "place-plant-old",
+            "neighborhood": 99,
+            "neighborhood_name": "Castle Hill"
+          },
+          "note": {
+            "args": {},
+            "key": "know-place-shut"
+          },
+          "now": [],
+          "rank": 15,
+          "services": [],
+          "verbs": []
+        }
+      ],
+      "top_concern_key": null,
+      "ward_number": 6
+    },
+    {
+      "concern_knowledge": {
+        "as_of": null,
+        "lead": null,
+        "level": "unknown",
+        "stale": false
+      },
+      "doors": 60,
+      "id": 100,
+      "in_ward": false,
+      "is_home": false,
+      "kind": "suburb",
+      "name": "Foundrytown",
+      "spots": [
+        {
+          "actions": [
+            "canvass",
+            "speech"
+          ],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "streets",
+            "location": {
+              "neighborhood": 100,
+              "type": "street"
+            },
+            "name": "",
+            "neighborhood": 100,
+            "neighborhood_name": "Foundrytown"
+          },
+          "now": [],
+          "rank": 16,
+          "services": [],
+          "verbs": []
+        },
+        {
+          "actions": [],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "school",
+            "location": {
+              "place": 134,
+              "type": "place"
+            },
+            "name": "",
+            "neighborhood": 100,
+            "neighborhood_name": "Foundrytown"
+          },
+          "now": [],
+          "rank": 17,
+          "services": [],
+          "verbs": [
+            "verb-visit_service",
+            "verb-talk_to_head"
+          ]
+        },
+        {
+          "actions": [
+            "town_hall"
+          ],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "community_centre",
+            "location": {
+              "place": 136,
+              "type": "place"
+            },
+            "name": "",
+            "neighborhood": 100,
+            "neighborhood_name": "Foundrytown"
+          },
+          "now": [],
+          "rank": 18,
+          "services": [],
+          "verbs": []
+        }
+      ],
+      "top_concern_key": null,
+      "ward_number": 2
+    },
+    {
+      "concern_knowledge": {
+        "as_of": null,
+        "lead": null,
+        "level": "unknown",
+        "stale": false
+      },
+      "doors": 60,
+      "id": 101,
+      "in_ward": false,
+      "is_home": false,
+      "kind": "rural",
+      "name": "Kingsrow",
+      "spots": [
+        {
+          "actions": [
+            "canvass",
+            "speech",
+            "town_hall"
+          ],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "streets",
+            "location": {
+              "neighborhood": 101,
+              "type": "street"
+            },
+            "name": "",
+            "neighborhood": 101,
+            "neighborhood_name": "Kingsrow"
+          },
+          "now": [],
+          "rank": 19,
+          "services": [],
+          "verbs": []
+        },
+        {
+          "actions": [],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "quarry",
+            "location": {
+              "place": 440,
+              "type": "place"
+            },
+            "name": "",
+            "name_args": {
+              "stem": "Pellholm",
+              "works_key": "works-quarry"
+            },
+            "name_key": "place-plant-place",
+            "neighborhood": 101,
+            "neighborhood_name": "Kingsrow"
+          },
+          "now": [],
+          "rank": 20,
+          "services": [],
+          "verbs": [
+            "verb-tour_works",
+            "verb-listen_at_gate",
+            "verb-photo_op_gate"
+          ]
+        },
+        {
+          "actions": [],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "mill",
+            "location": {
+              "place": 552,
+              "type": "place"
+            },
+            "name": "",
+            "name_args": {
+              "stem": "Moss",
+              "works_key": "works-paper_mill"
+            },
+            "name_key": "place-plant-family",
+            "neighborhood": 101,
+            "neighborhood_name": "Kingsrow"
+          },
+          "now": [],
+          "rank": 21,
+          "services": [],
+          "verbs": [
+            "verb-tour_works",
+            "verb-listen_at_gate",
+            "verb-photo_op_gate"
+          ]
+        }
+      ],
+      "top_concern_key": null,
+      "ward_number": 7
+    },
+    {
+      "concern_knowledge": {
+        "as_of": null,
+        "lead": null,
+        "level": "unknown",
+        "stale": false
+      },
+      "doors": 60,
+      "id": 102,
+      "in_ward": false,
+      "is_home": false,
+      "kind": "suburb",
+      "name": "Crosslands",
+      "spots": [
+        {
+          "actions": [
+            "canvass",
+            "speech",
+            "town_hall"
+          ],
+          "here": false,
+          "late_night": [],
+          "location": {
+            "kind_key": "streets",
+            "location": {
+              "neighborhood": 102,
+              "type": "street"
+            },
+            "name": "",
+            "neighborhood": 102,
+            "neighborhood_name": "Crosslands"
+          },
+          "now": [],
+          "rank": 22,
+          "services": [],
+          "verbs": []
+        }
+      ],
+      "top_concern_key": null,
+      "ward_number": 4
+    },
     {
       "concern_knowledge": {
         "as_of": null,
@@ -458,15 +1172,11 @@
         "stale": false
       },
       "doors": 60,
-      "id": 81,
+      "id": 103,
       "in_ward": true,
       "is_home": true,
-      "kind": "core",
-      "name": "Vellenbridge",
-      "name_args": {
-        "centre_town": "Vellenbridge"
-      },
-      "name_key": "ui-hood-centre",
+      "kind": "suburb",
+      "name": "Parkend",
       "spots": [
         {
           "actions": [
@@ -480,12 +1190,8 @@
               "type": "home"
             },
             "name": "",
-            "neighborhood": 81,
-            "neighborhood_args": {
-              "centre_town": "Vellenbridge"
-            },
-            "neighborhood_key": "ui-hood-centre",
-            "neighborhood_name": "Vellenbridge"
+            "neighborhood": 103,
+            "neighborhood_name": "Parkend"
           },
           "now": [
             {
@@ -516,284 +1222,15 @@
           "location": {
             "kind_key": "streets",
             "location": {
-              "neighborhood": 81,
+              "neighborhood": 103,
               "type": "street"
             },
             "name": "",
-            "neighborhood": 81,
-            "neighborhood_args": {
-              "centre_town": "Vellenbridge"
-            },
-            "neighborhood_key": "ui-hood-centre",
-            "neighborhood_name": "Vellenbridge"
+            "neighborhood": 103,
+            "neighborhood_name": "Parkend"
           },
           "now": [],
-          "rank": 1,
-          "services": [],
-          "verbs": []
-        },
-        {
-          "actions": [
-            "draft",
-            "file",
-            "withdraw",
-            "casework",
-            "investigate"
-          ],
-          "here": false,
-          "late_night": [],
-          "location": {
-            "kind_key": "town_hall",
-            "location": {
-              "place": 96,
-              "type": "place"
-            },
-            "name": "",
-            "neighborhood": 81,
-            "neighborhood_args": {
-              "centre_town": "Vellenbridge"
-            },
-            "neighborhood_key": "ui-hood-centre",
-            "neighborhood_name": "Vellenbridge"
-          },
-          "now": [],
-          "rank": 2,
-          "services": [
-            "town_data_detailed",
-            "budget_papers"
-          ],
-          "verbs": []
-        },
-        {
-          "actions": [
-            "lobby",
-            "trade_favor",
-            "introduce",
-            "amend",
-            "vote",
-            "withdraw"
-          ],
-          "here": false,
-          "late_night": [],
-          "location": {
-            "kind_key": "council_chamber",
-            "location": {
-              "place": 97,
-              "type": "place"
-            },
-            "name": "",
-            "neighborhood": 81,
-            "neighborhood_args": {
-              "centre_town": "Vellenbridge"
-            },
-            "neighborhood_key": "ui-hood-centre",
-            "neighborhood_name": "Vellenbridge"
-          },
-          "now": [],
-          "rank": 3,
-          "services": [
-            "whip_exact"
-          ],
-          "verbs": []
-        },
-        {
-          "actions": [
-            "fundraise",
-            "dip_funds"
-          ],
-          "here": false,
-          "late_night": [
-            "fundraise"
-          ],
-          "location": {
-            "kind_key": "party_office",
-            "location": {
-              "place": 98,
-              "type": "place"
-            },
-            "name": "",
-            "neighborhood": 81,
-            "neighborhood_args": {
-              "centre_town": "Vellenbridge"
-            },
-            "neighborhood_key": "ui-hood-centre",
-            "neighborhood_name": "Vellenbridge"
-          },
-          "now": [],
-          "rank": 4,
-          "services": [
-            "internal_polls"
-          ],
-          "verbs": []
-        },
-        {
-          "actions": [
-            "lobby",
-            "trade_favor"
-          ],
-          "here": false,
-          "late_night": [
-            "lobby",
-            "trade_favor",
-            "take_bribe"
-          ],
-          "location": {
-            "kind_key": "diner",
-            "location": {
-              "place": 99,
-              "type": "place"
-            },
-            "name": "Dov's",
-            "neighborhood": 81,
-            "neighborhood_args": {
-              "centre_town": "Vellenbridge"
-            },
-            "neighborhood_key": "ui-hood-centre",
-            "neighborhood_name": "Vellenbridge"
-          },
-          "now": [],
-          "rank": 5,
-          "services": [
-            "overheard"
-          ],
-          "verbs": []
-        },
-        {
-          "actions": [
-            "lobby",
-            "trade_favor"
-          ],
-          "here": false,
-          "late_night": [],
-          "location": {
-            "kind_key": "market",
-            "location": {
-              "place": 100,
-              "type": "place"
-            },
-            "name": "",
-            "neighborhood": 81,
-            "neighborhood_args": {
-              "centre_town": "Vellenbridge"
-            },
-            "neighborhood_key": "ui-hood-centre",
-            "neighborhood_name": "Vellenbridge"
-          },
-          "now": [],
-          "rank": 6,
-          "services": [
-            "overheard"
-          ],
-          "verbs": [
-            "verb-be_seen"
-          ]
-        },
-        {
-          "actions": [],
-          "here": false,
-          "late_night": [],
-          "location": {
-            "kind_key": "clinic",
-            "location": {
-              "place": 102,
-              "type": "place"
-            },
-            "name": "",
-            "neighborhood": 81,
-            "neighborhood_args": {
-              "centre_town": "Vellenbridge"
-            },
-            "neighborhood_key": "ui-hood-centre",
-            "neighborhood_name": "Vellenbridge"
-          },
-          "now": [],
-          "rank": 7,
-          "services": [],
-          "verbs": [
-            "verb-visit_service",
-            "verb-talk_to_head"
-          ]
-        },
-        {
-          "actions": [],
-          "here": false,
-          "late_night": [],
-          "location": {
-            "kind_key": "park",
-            "location": {
-              "place": 104,
-              "type": "place"
-            },
-            "name": "",
-            "neighborhood": 81,
-            "neighborhood_args": {
-              "centre_town": "Vellenbridge"
-            },
-            "neighborhood_key": "ui-hood-centre",
-            "neighborhood_name": "Vellenbridge"
-          },
-          "now": [],
-          "rank": 8,
-          "services": [],
-          "verbs": [
-            "verb-be_seen"
-          ]
-        },
-        {
-          "actions": [
-            "press",
-            "advertise",
-            "leak_file",
-            "investigate",
-            "tip_press"
-          ],
-          "here": false,
-          "late_night": [],
-          "location": {
-            "kind_key": "news_office",
-            "location": {
-              "place": 105,
-              "type": "place"
-            },
-            "name": "The Vellenbridge Gazette",
-            "neighborhood": 81,
-            "neighborhood_args": {
-              "centre_town": "Vellenbridge"
-            },
-            "neighborhood_key": "ui-hood-centre",
-            "neighborhood_name": "Vellenbridge"
-          },
-          "now": [],
-          "rank": 9,
-          "services": [
-            "newspaper"
-          ],
-          "verbs": []
-        },
-        {
-          "actions": [
-            "fundraise",
-            "lobby",
-            "trade_favor"
-          ],
-          "here": false,
-          "late_night": [],
-          "location": {
-            "kind_key": "business_association",
-            "location": {
-              "place": 106,
-              "type": "place"
-            },
-            "name": "",
-            "neighborhood": 81,
-            "neighborhood_args": {
-              "centre_town": "Vellenbridge"
-            },
-            "neighborhood_key": "ui-hood-centre",
-            "neighborhood_name": "Vellenbridge"
-          },
-          "now": [],
-          "rank": 10,
+          "rank": 23,
           "services": [],
           "verbs": []
         }
@@ -809,11 +1246,11 @@
         "stale": false
       },
       "doors": 60,
-      "id": 82,
+      "id": 104,
       "in_ward": false,
       "is_home": false,
-      "kind": "waterfront",
-      "name": "Bridgeside",
+      "kind": "rural",
+      "name": "Newheath",
       "spots": [
         {
           "actions": [
@@ -826,324 +1263,21 @@
           "location": {
             "kind_key": "streets",
             "location": {
-              "neighborhood": 82,
+              "neighborhood": 104,
               "type": "street"
             },
             "name": "",
-            "neighborhood": 82,
-            "neighborhood_name": "Bridgeside"
+            "neighborhood": 104,
+            "neighborhood_name": "Newheath"
           },
           "now": [],
-          "rank": 11,
+          "rank": 24,
           "services": [],
           "verbs": []
-        },
-        {
-          "actions": [],
-          "here": false,
-          "late_night": [],
-          "location": {
-            "kind_key": "port",
-            "location": {
-              "place": 107,
-              "type": "place"
-            },
-            "name": "",
-            "name_args": {
-              "stem": "Vellenbridge",
-              "works_key": "works-fish_quay"
-            },
-            "name_key": "place-plant-place",
-            "neighborhood": 82,
-            "neighborhood_name": "Bridgeside"
-          },
-          "now": [],
-          "rank": 12,
-          "services": [],
-          "verbs": [
-            "verb-tour_works",
-            "verb-listen_at_gate",
-            "verb-photo_op_gate"
-          ]
         }
       ],
       "top_concern_key": null,
       "ward_number": 5
-    },
-    {
-      "concern_knowledge": {
-        "as_of": null,
-        "lead": null,
-        "level": "unknown",
-        "stale": false
-      },
-      "doors": 60,
-      "id": 83,
-      "in_ward": false,
-      "is_home": false,
-      "kind": "suburb",
-      "name": "Orchard Green",
-      "spots": [
-        {
-          "actions": [
-            "canvass",
-            "speech"
-          ],
-          "here": false,
-          "late_night": [],
-          "location": {
-            "kind_key": "streets",
-            "location": {
-              "neighborhood": 83,
-              "type": "street"
-            },
-            "name": "",
-            "neighborhood": 83,
-            "neighborhood_name": "Orchard Green"
-          },
-          "now": [],
-          "rank": 13,
-          "services": [],
-          "verbs": []
-        },
-        {
-          "actions": [],
-          "here": false,
-          "late_night": [],
-          "location": {
-            "kind_key": "school",
-            "location": {
-              "place": 101,
-              "type": "place"
-            },
-            "name": "",
-            "neighborhood": 83,
-            "neighborhood_name": "Orchard Green"
-          },
-          "now": [],
-          "rank": 14,
-          "services": [],
-          "verbs": [
-            "verb-visit_service",
-            "verb-talk_to_head"
-          ]
-        },
-        {
-          "actions": [
-            "town_hall"
-          ],
-          "here": false,
-          "late_night": [],
-          "location": {
-            "kind_key": "community_centre",
-            "location": {
-              "place": 103,
-              "type": "place"
-            },
-            "name": "",
-            "neighborhood": 83,
-            "neighborhood_name": "Orchard Green"
-          },
-          "now": [],
-          "rank": 15,
-          "services": [],
-          "verbs": []
-        }
-      ],
-      "top_concern_key": null,
-      "ward_number": 3
-    },
-    {
-      "concern_knowledge": {
-        "as_of": null,
-        "lead": null,
-        "level": "unknown",
-        "stale": false
-      },
-      "doors": 60,
-      "id": 84,
-      "in_ward": false,
-      "is_home": false,
-      "kind": "rural",
-      "name": "Hillvale",
-      "spots": [
-        {
-          "actions": [
-            "canvass",
-            "speech",
-            "town_hall"
-          ],
-          "here": false,
-          "late_night": [],
-          "location": {
-            "kind_key": "streets",
-            "location": {
-              "neighborhood": 84,
-              "type": "street"
-            },
-            "name": "",
-            "neighborhood": 84,
-            "neighborhood_name": "Hillvale"
-          },
-          "now": [],
-          "rank": 16,
-          "services": [],
-          "verbs": []
-        },
-        {
-          "actions": [],
-          "here": false,
-          "late_night": [],
-          "location": {
-            "kind_key": "mill",
-            "location": {
-              "place": 528,
-              "type": "place"
-            },
-            "name": "",
-            "name_args": {
-              "stem": "Vellenbridge",
-              "works_key": "works-sawmill"
-            },
-            "name_key": "place-plant-place",
-            "neighborhood": 84,
-            "neighborhood_name": "Hillvale"
-          },
-          "now": [],
-          "rank": 17,
-          "services": [],
-          "verbs": [
-            "verb-tour_works",
-            "verb-listen_at_gate",
-            "verb-photo_op_gate"
-          ]
-        }
-      ],
-      "top_concern_key": null,
-      "ward_number": 6
-    },
-    {
-      "concern_knowledge": {
-        "as_of": null,
-        "lead": null,
-        "level": "unknown",
-        "stale": false
-      },
-      "doors": 60,
-      "id": 85,
-      "in_ward": false,
-      "is_home": false,
-      "kind": "suburb",
-      "name": "Crosslands",
-      "spots": [
-        {
-          "actions": [
-            "canvass",
-            "speech",
-            "town_hall"
-          ],
-          "here": false,
-          "late_night": [],
-          "location": {
-            "kind_key": "streets",
-            "location": {
-              "neighborhood": 85,
-              "type": "street"
-            },
-            "name": "",
-            "neighborhood": 85,
-            "neighborhood_name": "Crosslands"
-          },
-          "now": [],
-          "rank": 18,
-          "services": [],
-          "verbs": []
-        }
-      ],
-      "top_concern_key": null,
-      "ward_number": 2
-    },
-    {
-      "concern_knowledge": {
-        "as_of": null,
-        "lead": null,
-        "level": "unknown",
-        "stale": false
-      },
-      "doors": 60,
-      "id": 86,
-      "in_ward": false,
-      "is_home": false,
-      "kind": "suburb",
-      "name": "Southend",
-      "spots": [
-        {
-          "actions": [
-            "canvass",
-            "speech",
-            "town_hall"
-          ],
-          "here": false,
-          "late_night": [],
-          "location": {
-            "kind_key": "streets",
-            "location": {
-              "neighborhood": 86,
-              "type": "street"
-            },
-            "name": "",
-            "neighborhood": 86,
-            "neighborhood_name": "Southend"
-          },
-          "now": [],
-          "rank": 19,
-          "services": [],
-          "verbs": []
-        }
-      ],
-      "top_concern_key": null,
-      "ward_number": 4
-    },
-    {
-      "concern_knowledge": {
-        "as_of": null,
-        "lead": null,
-        "level": "unknown",
-        "stale": false
-      },
-      "doors": 60,
-      "id": 87,
-      "in_ward": false,
-      "is_home": false,
-      "kind": "rural",
-      "name": "Lower Hill",
-      "spots": [
-        {
-          "actions": [
-            "canvass",
-            "speech",
-            "town_hall"
-          ],
-          "here": false,
-          "late_night": [],
-          "location": {
-            "kind_key": "streets",
-            "location": {
-              "neighborhood": 87,
-              "type": "street"
-            },
-            "name": "",
-            "neighborhood": 87,
-            "neighborhood_name": "Lower Hill"
-          },
-          "now": [],
-          "rank": 20,
-          "services": [],
-          "verbs": []
-        }
-      ],
-      "top_concern_key": null,
-      "ward_number": 7
     }
   ]
 }

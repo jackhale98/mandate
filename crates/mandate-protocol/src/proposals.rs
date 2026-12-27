@@ -547,6 +547,17 @@ fn probe(
     Ok((p, bill))
 }
 
+/// The measure a proposal makes with its usual choices (what its support is
+/// read from in the notebook). `None` when it can no longer be drafted.
+pub(crate) fn usual_template(
+    engine: &Engine,
+    inst: &FamilyInstance,
+) -> Option<mandate_content::PolicyTemplate> {
+    let (st, content) = (engine.state(), engine.content());
+    let (_, bill) = probe(st, content, inst, &BTreeMap::new(), &BTreeMap::new()).ok()?;
+    mandate_sim::policy::resolve(content, &st.policy, &bill).map(|t| (*t).clone())
+}
+
 /// A proposal's title key and the arguments it takes, as the player may see
 /// them (the notebook's entry for it).
 pub fn title(engine: &Engine, inst: &FamilyInstance) -> Option<(String, BTreeMap<String, String>)> {

@@ -190,7 +190,7 @@ function Decision({ d }: { d: DecisionView }) {
                   ))}
                   {place && !d.scene.here && (
                     <li className="dlg-item dlg-item-go">
-                      <button type="button" className="dlg-choice" disabled={busy} onClick={() => void visit(place.location)} data-testid="decision-go" aria-describedby="decision-go-hint">
+                      <button type="button" className="dlg-choice" disabled={busy} onClick={() => void visit(place.location, () => open(d.id))} data-testid="decision-go" aria-describedby="decision-go-hint">
                         <span className="dlg-choice-label">{tr.t(asker ? "ui-scene-go-hear" : "ui-scene-go", { name: asker?.name || (asker ? tr.t(asker.role_key) : ""), place: placeName(tr, place) })}</span>
                       </button>
                       <p className="dlg-costs" id="decision-go-hint">

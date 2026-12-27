@@ -28,6 +28,11 @@
       "other_sponsor": -0.2,
       "free_band": 0.25,
       "npc_pull": 0.6,
+      // A line binds only as hard as there is someone to hold it against: with
+      // every seat the party's own, this share of the pull is left; in full
+      // once others hold opposed_at of the seats.
+      "unopposed": 0.3,
+      "opposed_at": 0.4,
     },
     // How well votes are counted (STAGED_ARCS §8 item 11): a recount reads
     // each pile again and finds it out by a normal share of itself (sd

@@ -40,6 +40,9 @@ pub struct CalendarEventView {
     pub main: bool,
     /// Its part is the player's part of the day now.
     pub now: bool,
+    /// Held today, its part still to come: how many more slots the player
+    /// spends before it begins (going there sooner finds an empty hall).
+    pub starts_after: Option<u32>,
     /// The player is there now.
     pub here: bool,
     /// The player has been there this turn, in its part.
@@ -74,6 +77,10 @@ fn view(engine: &Engine, h: &Held) -> CalendarEventView {
         today: h.today(),
         main: h.main,
         now: h.part == Some(now),
+        starts_after: h
+            .part
+            .and_then(|p| mandate_sim::characters::routines::slots_until(st, p))
+            .filter(|n| *n > 0),
         here: pl.is_some_and(|p| p.location == h.location()),
         attended: calendar::attended(st, content, h),
         expected: h.expected,
@@ -101,6 +108,7 @@ pub fn next_expected(engine: &Engine) -> Option<CalendarEventView> {
     next.iter().find(|h| h.expected).map(|h| {
         let mut v = view(engine, h);
         v.now = false;
+        v.starts_after = None;
         v.here = false;
         v.attended = false;
         v

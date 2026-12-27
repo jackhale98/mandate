@@ -205,8 +205,12 @@ pub struct SceneOptionView {
     /// `record`, `heard`, `turn`, `promise`, `act`, `own`, `deny`,
     /// `offer`, `second`, `proof`, `pass`.
     pub kind: String,
-    /// The row's label (`exchange-label-<kind>`).
+    /// What saying it does, in a few words (`exchange-label-<kind>`).
     pub label: TextView,
+    /// The words the player will say (`<text>-say-<kind>-<n>`, a table's
+    /// term `<text>-say-offer-<term>-<n>`): the same sentence the round
+    /// then shows as said.
+    pub said: TextView,
     /// The line's own arguments (a law, a group, a promise): what the
     /// sentence said, its answer and the round's notes read.
     pub args: BTreeMap<String, String>,
@@ -819,7 +823,8 @@ fn build(engine: &Engine, arc: u32, beat: &str, known: bool) -> Option<ArcSceneV
             SceneOptionView {
                 id: o.id.clone(),
                 kind: o.kind.key().into(),
-                label: TextView::of(o.label_key.clone(), largs),
+                label: TextView::of(o.label_key.clone(), largs.clone()),
+                said: TextView::of(o.say_key.clone(), largs),
                 args: args_of(engine, &o.args),
                 answers: o.answers,
                 safe: o.kind == MoveKind::Pass,

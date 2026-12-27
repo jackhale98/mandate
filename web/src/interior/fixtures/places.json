@@ -8,7 +8,7 @@
       "kind_key": "community_centre",
       "name": "",
       "neighborhood": 100,
-      "neighborhood_name": "Harbourgate"
+      "neighborhood_name": "Foundrytown"
     },
     "here": true,
     "plant": null,
@@ -18,7 +18,7 @@
         "late_night": false,
         "slots": 1,
         "health": 1.0,
-        "risk": 0.16077174344898967,
+        "risk": 0.16236511263409598,
         "shady": null
       }
     ],
@@ -31,28 +31,30 @@
     "newspaper": null,
     "people": [
       {
-        "id": 1267,
+        "id": 1342,
         "ambient_slot": null,
-        "name": "Wilma Kell",
+        "name": "Damaris Grayfield",
         "role_key": "occupation-organiser",
         "elder": false,
         "tier": "named",
         "level": "heard",
         "rumoured": false,
         "can_talk": true,
-        "has_news": false
+        "has_news": false,
+        "against": false
       },
       {
-        "id": 1268,
+        "id": 1343,
         "ambient_slot": null,
-        "name": "Wren Holliser",
+        "name": "Jonah Hollis",
         "role_key": "occupation-clergy",
         "elder": false,
         "tier": "named",
         "level": "heard",
         "rumoured": false,
         "can_talk": true,
-        "has_news": false
+        "has_news": false,
+        "against": false
       }
     ],
     "here_as": [
@@ -931,12 +933,12 @@
         "place": 138
       },
       "kind_key": "news_office",
-      "name": "The Mireenwick Chronicle",
+      "name": "The Pellholm Herald",
       "neighborhood": 98,
-      "neighborhood_name": "Mireenwick",
+      "neighborhood_name": "Pellholm",
       "neighborhood_key": "ui-hood-centre",
       "neighborhood_args": {
-        "centre_town": "Mireenwick"
+        "centre_town": "Pellholm"
       }
     },
     "here": true,
@@ -950,16 +952,17 @@
         "risk": 0.1699999928474426,
         "shady": null,
         "with": {
-          "id": 1269,
+          "id": 1344,
           "ambient_slot": null,
-          "name": "Vic Dacewood",
+          "name": "Sunniva Orme",
           "role_key": "occupation-editor",
           "elder": false,
           "tier": "principal",
           "level": "heard",
           "rumoured": false,
           "can_talk": true,
-          "has_news": false
+          "has_news": false,
+          "against": false
         },
         "topic": "choice.press.interview"
       },
@@ -986,16 +989,17 @@
           "unavailable_key": null
         },
         "with": {
-          "id": 1269,
+          "id": 1344,
           "ambient_slot": null,
-          "name": "Vic Dacewood",
+          "name": "Sunniva Orme",
           "role_key": "occupation-editor",
           "elder": false,
           "tier": "principal",
           "level": "heard",
           "rumoured": false,
           "can_talk": true,
-          "has_news": false
+          "has_news": false,
+          "against": false
         },
         "topic": "choice.leak.file"
       },
@@ -1029,26 +1033,26 @@
         {
           "id": 8,
           "name_key": "outlet-local_paper",
-          "place": "The Mireenwick Chronicle",
+          "place": "The Pellholm Herald",
           "kind": "town",
-          "credibility": "high"
+          "credibility": "medium"
         },
         {
-          "id": 26,
+          "id": 27,
           "name_key": "outlet-regional_paper",
-          "place": "Ferrimark",
+          "place": "Valevale",
           "kind": "region",
           "credibility": "high"
         },
         {
-          "id": 32,
+          "id": 31,
           "name_key": "outlet-national_broadcaster",
           "place": "",
           "kind": "nation",
           "credibility": "high"
         },
         {
-          "id": 33,
+          "id": 32,
           "name_key": "outlet-social",
           "place": "",
           "kind": "social",
@@ -1059,28 +1063,30 @@
     },
     "people": [
       {
-        "id": 1269,
+        "id": 1344,
         "ambient_slot": null,
-        "name": "Vic Dacewood",
+        "name": "Sunniva Orme",
         "role_key": "occupation-editor",
         "elder": false,
         "tier": "principal",
         "level": "heard",
         "rumoured": false,
         "can_talk": true,
-        "has_news": false
+        "has_news": false,
+        "against": false
       },
       {
-        "id": 1270,
+        "id": 1345,
         "ambient_slot": null,
-        "name": "Jory Tull",
+        "name": "Fen Thorne",
         "role_key": "occupation-journalist",
         "elder": false,
         "tier": "named",
         "level": "heard",
         "rumoured": false,
         "can_talk": true,
-        "has_news": false
+        "has_news": false,
+        "against": false
       }
     ],
     "here_as": [
@@ -1759,10 +1765,10 @@
       "kind_key": "party_office",
       "name": "",
       "neighborhood": 98,
-      "neighborhood_name": "Mireenwick",
+      "neighborhood_name": "Pellholm",
       "neighborhood_key": "ui-hood-centre",
       "neighborhood_args": {
-        "centre_town": "Mireenwick"
+        "centre_town": "Pellholm"
       }
     },
     "here": true,
@@ -1776,16 +1782,17 @@
         "risk": null,
         "shady": null,
         "with": {
-          "id": 1263,
+          "id": 1338,
           "ambient_slot": null,
-          "name": "Cosmo Haddadwell",
+          "name": "Fiora Achter",
           "role_key": "occupation-party_chair",
           "elder": false,
           "tier": "principal",
           "level": "heard",
           "rumoured": false,
           "can_talk": true,
-          "has_news": false
+          "has_news": false,
+          "against": false
         },
         "topic": "choice.fundraise.day"
       },
@@ -1797,16 +1804,17 @@
         "risk": null,
         "shady": null,
         "with": {
-          "id": 1263,
+          "id": 1338,
           "ambient_slot": null,
-          "name": "Cosmo Haddadwell",
+          "name": "Fiora Achter",
           "role_key": "occupation-party_chair",
           "elder": false,
           "tier": "principal",
           "level": "heard",
           "rumoured": false,
           "can_talk": true,
-          "has_news": false
+          "has_news": false,
+          "against": false
         },
         "topic": "choice.fundraise.late"
       },
@@ -1834,27 +1842,28 @@
     "budget": null,
     "internal_poll": {
       "race": null,
-      "ward_awareness": 0.3064007834421864,
-      "ward_approval": 0.11793582676754559,
+      "ward_awareness": 0.30738265263358905,
+      "ward_approval": 0.10141483028640427,
       "margin": 0.03
     },
     "overheard": null,
     "newspaper": null,
     "people": [
       {
-        "id": 1263,
+        "id": 1338,
         "ambient_slot": null,
-        "name": "Cosmo Haddadwell",
+        "name": "Fiora Achter",
         "role_key": "occupation-party_chair",
         "elder": false,
         "tier": "principal",
         "level": "heard",
         "rumoured": false,
         "can_talk": true,
-        "has_news": false
+        "has_news": false,
+        "against": false
       },
       {
-        "id": 1271,
+        "id": 1346,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-business_leader",
@@ -1863,10 +1872,11 @@
         "level": "unknown",
         "rumoured": false,
         "can_talk": true,
-        "has_news": false
+        "has_news": false,
+        "against": false
       },
       {
-        "id": 1273,
+        "id": 1348,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-plant_manager",
@@ -1875,10 +1885,11 @@
         "level": "unknown",
         "rumoured": false,
         "can_talk": true,
-        "has_news": false
+        "has_news": false,
+        "against": false
       },
       {
-        "id": 1495,
+        "id": 1573,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-plant_manager",
@@ -1887,10 +1898,24 @@
         "level": "unknown",
         "rumoured": false,
         "can_talk": true,
-        "has_news": false
+        "has_news": false,
+        "against": false
       },
       {
-        "id": 1514,
+        "id": 1590,
+        "ambient_slot": null,
+        "name": "",
+        "role_key": "occupation-plant_manager",
+        "elder": true,
+        "tier": "principal",
+        "level": "unknown",
+        "rumoured": false,
+        "can_talk": true,
+        "has_news": false,
+        "against": false
+      },
+      {
+        "id": 1600,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-plant_manager",
@@ -1899,11 +1924,27 @@
         "level": "unknown",
         "rumoured": false,
         "can_talk": true,
-        "has_news": false
+        "has_news": false,
+        "against": false
+      },
+      {
+        "id": 1674,
+        "ambient_slot": null,
+        "name": "",
+        "role_key": "occupation-hotel_manager",
+        "elder": false,
+        "tier": "named",
+        "level": "unknown",
+        "rumoured": false,
+        "can_talk": true,
+        "has_news": false,
+        "against": false
       }
     ],
     "here_as": [
       "presiding",
+      "visitor",
+      "visitor",
       "visitor",
       "visitor",
       "visitor",
@@ -2527,7 +2568,7 @@
       "kind_key": "union_hall",
       "name": "",
       "neighborhood": 99,
-      "neighborhood_name": "Quarryrow"
+      "neighborhood_name": "Castle Hill"
     },
     "here": true,
     "plant": null,
@@ -2566,30 +2607,30 @@
     "internal_poll": null,
     "overheard": {
       "neighborhood": 99,
-      "neighborhood_name": "Quarryrow",
+      "neighborhood_name": "Castle Hill",
       "lines": [
         {
-          "id": "overheard.young_leaving.school_rolls",
-          "key": "heard-young-school-rolls",
+          "id": "overheard.environment.trees",
+          "key": "heard-environment-trees",
           "args": {
-            "hood": "Quarryrow",
-            "town": "Mireenwick"
+            "hood": "Castle Hill",
+            "town": "Pellholm"
           }
         },
         {
-          "id": "overheard.environment.river",
-          "key": "heard-environment-river",
+          "id": "overheard.development.cranes",
+          "key": "heard-development-cranes",
           "args": {
-            "hood": "Quarryrow",
-            "town": "Mireenwick"
+            "hood": "Castle Hill",
+            "town": "Pellholm"
           }
         },
         {
-          "id": "overheard.development.views",
-          "key": "heard-development-views",
+          "id": "overheard.jobs.shifts",
+          "key": "heard-jobs-shifts",
           "args": {
-            "hood": "Quarryrow",
-            "town": "Mireenwick"
+            "hood": "Castle Hill",
+            "town": "Pellholm"
           }
         }
       ]
@@ -2597,19 +2638,20 @@
     "newspaper": null,
     "people": [
       {
-        "id": 1272,
+        "id": 1347,
         "ambient_slot": null,
-        "name": "Esme Thornewell",
+        "name": "Sunniva Mossby",
         "role_key": "occupation-union_steward",
         "elder": false,
         "tier": "principal",
         "level": "known",
         "rumoured": false,
         "can_talk": true,
-        "has_news": false
+        "has_news": false,
+        "against": false
       },
       {
-        "id": 1708,
+        "id": 1825,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-shop_steward",
@@ -2618,7 +2660,8 @@
         "level": "unknown",
         "rumoured": false,
         "can_talk": true,
-        "has_news": false
+        "has_news": false,
+        "against": false
       }
     ],
     "here_as": [

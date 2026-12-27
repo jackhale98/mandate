@@ -1,7 +1,7 @@
 {
   "available": true,
-  "budget_share": 0.003914020314690148,
-  "est_annual_cost": 1688800.341844765,
+  "budget_share": 0.00391545735367389,
+  "est_annual_cost": 1679915.1059270864,
   "family": {
     "axes": [
       {
@@ -11,10 +11,10 @@
         "options": [
           {
             "available": true,
-            "budget_share": 0.000978505078672537,
+            "budget_share": 0.0009788643384184726,
             "chosen": false,
             "desc_key": "opt-wage-everyone-desc",
-            "est_annual_cost": 422200.08546119125,
+            "est_annual_cost": 419978.7764817716,
             "id": "everyone",
             "impact": {
               "at": {
@@ -40,12 +40,12 @@
                   "gap_key": "impact-room-gap",
                   "key": "impact-room-none",
                   "later_pct": 100,
-                  "needs": 422200.08546119125,
+                  "needs": 419978.7764817716,
                   "paid_by": "rates",
                   "room": 0.0,
-                  "unfunded": 422200.08546119125
+                  "unfunded": 419978.7764817716
                 },
-                "yearly": 422200.08546119125
+                "yearly": 419978.7764817716
               },
               "groups": [],
               "horizon_key": "impact-horizon-y1",
@@ -272,7 +272,7 @@
                   "in_time": false,
                   "key": "impact-jobs-down",
                   "lead": false,
-                  "lo": 620.0,
+                  "lo": 610.0,
                   "outcome": "jobs",
                   "tradeoff": true,
                   "unit": "count"
@@ -644,10 +644,10 @@
           },
           {
             "available": true,
-            "budget_share": 0.003914020314690148,
+            "budget_share": 0.00391545735367389,
             "chosen": true,
             "desc_key": "opt-wage-council-desc",
-            "est_annual_cost": 1688800.341844765,
+            "est_annual_cost": 1679915.1059270864,
             "id": "council",
             "impact": {
               "at": {
@@ -673,12 +673,12 @@
                   "gap_key": "impact-room-gap",
                   "key": "impact-room-none",
                   "later_pct": 100,
-                  "needs": 1688800.341844765,
+                  "needs": 1679915.1059270864,
                   "paid_by": "rates",
                   "room": 0.0,
-                  "unfunded": 1688800.341844765
+                  "unfunded": 1679915.1059270864
                 },
-                "yearly": 1688800.341844765
+                "yearly": 1679915.1059270864
               },
               "groups": [],
               "horizon_key": "impact-horizon-y1",
@@ -1277,10 +1277,10 @@
         "options": [
           {
             "available": true,
-            "budget_share": 0.003914020314690148,
+            "budget_share": 0.00391545735367389,
             "chosen": true,
             "desc_key": "opt-wage-at-once-desc",
-            "est_annual_cost": 1688800.341844765,
+            "est_annual_cost": 1679915.1059270864,
             "id": "at_once",
             "impact": {
               "at": {
@@ -1306,12 +1306,12 @@
                   "gap_key": "impact-room-gap",
                   "key": "impact-room-none",
                   "later_pct": 100,
-                  "needs": 1688800.341844765,
+                  "needs": 1679915.1059270864,
                   "paid_by": "rates",
                   "room": 0.0,
-                  "unfunded": 1688800.341844765
+                  "unfunded": 1679915.1059270864
                 },
-                "yearly": 1688800.341844765
+                "yearly": 1679915.1059270864
               },
               "groups": [],
               "horizon_key": "impact-horizon-y1",
@@ -1903,10 +1903,10 @@
           },
           {
             "available": true,
-            "budget_share": 0.003914020314690148,
+            "budget_share": 0.00391545735367389,
             "chosen": false,
             "desc_key": "opt-wage-phased-desc",
-            "est_annual_cost": 1688800.341844765,
+            "est_annual_cost": 1679915.1059270864,
             "id": "phased",
             "impact": {
               "at": {
@@ -1932,12 +1932,12 @@
                   "gap_key": "impact-room-gap",
                   "key": "impact-room-none",
                   "later_pct": 100,
-                  "needs": 1688800.341844765,
+                  "needs": 1679915.1059270864,
                   "paid_by": "rates",
                   "room": 0.0,
-                  "unfunded": 1688800.341844765
+                  "unfunded": 1679915.1059270864
                 },
-                "yearly": 1688800.341844765
+                "yearly": 1679915.1059270864
               },
               "groups": [],
               "horizon_key": "impact-horizon-y1",
@@ -2557,7 +2557,7 @@
         "tier": "local"
       },
       "bills": [
-        607
+        581
       ],
       "bindings": [
         {
@@ -2566,11 +2566,12 @@
           "name": "Bianca Loweley",
           "name_key": null,
           "person": {
+            "against": false,
             "ambient_slot": null,
             "can_talk": false,
             "elder": false,
             "has_news": true,
-            "id": 1310,
+            "id": 1301,
             "level": "unknown",
             "name": "Bianca Loweley",
             "role_key": "occupation-union_steward",
@@ -2585,11 +2586,12 @@
           "name": "Cora Farrow",
           "name_key": null,
           "person": {
+            "against": false,
             "ambient_slot": null,
             "can_talk": false,
             "elder": false,
             "has_news": true,
-            "id": 1309,
+            "id": 1300,
             "level": "heard",
             "name": "Cora Farrow",
             "role_key": "occupation-business_leader",
@@ -2603,7 +2605,7 @@
       "can_draft": true,
       "category": "administration",
       "desc_key": "family-living-wage-desc",
-      "est_annual_cost": 422200.08546119125,
+      "est_annual_cost": 419978.7764817716,
       "family": "family.living_wage_deal",
       "id": 0,
       "knowledge": {
@@ -2659,11 +2661,12 @@
           "id": "union",
           "name_key": "sponsor-union-version",
           "person": {
+            "against": false,
             "ambient_slot": null,
             "can_talk": false,
             "elder": false,
             "has_news": true,
-            "id": 1310,
+            "id": 1301,
             "level": "unknown",
             "name": "Bianca Loweley",
             "role_key": "occupation-union_steward",
@@ -2675,11 +2678,12 @@
           "id": "business",
           "name_key": "sponsor-business-version",
           "person": {
+            "against": false,
             "ambient_slot": null,
             "can_talk": false,
             "elder": false,
             "has_news": true,
-            "id": 1309,
+            "id": 1300,
             "level": "heard",
             "name": "Cora Farrow",
             "role_key": "occupation-business_leader",
@@ -2702,11 +2706,12 @@
           }
         ],
         "person": {
+          "against": false,
           "ambient_slot": null,
           "can_talk": false,
           "elder": false,
           "has_news": true,
-          "id": 1310,
+          "id": 1301,
           "level": "unknown",
           "name": "Bianca Loweley",
           "role_key": "occupation-union_steward",
@@ -2746,11 +2751,12 @@
           }
         ],
         "person": {
+          "against": false,
           "ambient_slot": null,
           "can_talk": false,
           "elder": false,
           "has_news": true,
-          "id": 1309,
+          "id": 1300,
           "level": "heard",
           "name": "Cora Farrow",
           "role_key": "occupation-business_leader",
@@ -2807,12 +2813,12 @@
         "gap_key": "impact-room-gap",
         "key": "impact-room-none",
         "later_pct": 100,
-        "needs": 1688800.341844765,
+        "needs": 1679915.1059270864,
         "paid_by": "rates",
         "room": 0.0,
-        "unfunded": 1688800.341844765
+        "unfunded": 1679915.1059270864
       },
-      "yearly": 1688800.341844765
+      "yearly": 1679915.1059270864
     },
     "groups": [],
     "horizon_key": "impact-horizon-y1",

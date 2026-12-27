@@ -100,7 +100,9 @@ const BUYER: &str = "arc.buyer";
 /// of 140 to 188, 3 raise the buyer, and 174 is the first that holds.
 /// 174 until mines became rarer (DEC-119, 2026-12-26): of 1 to 104, 8
 /// raise the buyer, and 38 is the first that holds.
-const BUYER_SEED: u64 = 38;
+/// 38 until the council weighs its votes (DEC-122, 2026-12-27): 10 is the
+/// first that holds.
+const BUYER_SEED: u64 = 10;
 
 #[test]
 fn a_firm_looks_at_a_closed_works_with_its_own_people() {

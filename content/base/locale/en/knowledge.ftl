@@ -64,7 +64,13 @@ notebook-person = { $name }
 notebook-rival-plans = What the rival is planning
 notebook-policy-support = Who supports { $policy }
 notebook-bill-impact = What { $policy } would do
-notebook-proposal = A proposal
+notebook-proposal = { $policy }
+# Under a proposal's name: where it stands.
+ui-notebook-proposal-state = { $state ->
+        [open] A proposal on the table
+        [drafted] A proposal, now a bill
+       *[lapsed] A proposal that left the table
+    }
 notebook-situational = { $policy }
 notebook-place = { $place }, { $hood }
 notebook-layer = A map of { $town }

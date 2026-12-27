@@ -75,8 +75,9 @@ pub struct OpeningView {
     /// and stands for `post` in a race whose campaign is open as play
     /// begins.
     pub stands: bool,
-    /// The day play begins on this opening: the draft's (`DraftView.opens`),
-    /// or for a challenger the day after their race's campaign opens.
+    /// The day play begins on this opening: the day its first turn is
+    /// played (what the game bar then reads); a challenger's is in their
+    /// race's campaign, later than the others'.
     pub opens: DateView,
     /// The frame's line (`pitch-*`): the front page's headline.
     pub pitch_key: Option<String>,
@@ -167,9 +168,6 @@ pub struct DraftView {
     /// playing, before play begins (0: it begins as generated).
     pub months_ahead: u32,
     pub scan_step_days: u32,
-    /// The day play begins (the day after the world the draft was found
-    /// in: the frame steps one, on which the opening's run is raised).
-    pub opens: DateView,
 }
 
 /// The audition under way (`QueryDto::DraftStep`): forks played of those
@@ -208,7 +206,7 @@ fn opening_view(engine: &Engine, a: &Auditioned) -> OpeningView {
         live: matches!(c.situation, audition::Situation::Live { .. }),
         post: a.arrival.post.or(c.post).map(|p| post_dto(engine, p)),
         stands: a.arrival.stands,
-        opens: DateView::of(a.arrival.opens),
+        opens: DateView::of(a.arrival.day),
         // A run that opens before anything is public runs its frame's
         // secret's line (E9).
         pitch_key: match secret_line {
@@ -256,7 +254,6 @@ pub fn draft_view_of(engine: &Engine, d: &Draft) -> DraftView {
         challenger: d.challenger().map(|a| opening_view(engine, a)),
         months_ahead: d.months_ahead,
         scan_step_days: SCAN_STEP_DAYS,
-        opens: DateView::of(d.opens.add_days(1)),
     }
 }
 

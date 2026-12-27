@@ -26,7 +26,7 @@ test-both = The hospital hears about it.
 test-role = Doctor
 `,
 );
-const doctor: PersonRefView = { id: 7, ambient_slot: null, name: "Ada Holt", role_key: "test-role", tier: "named", level: "known", rumoured: false, can_talk: false, has_news: false, elder: false };
+const doctor: PersonRefView = { id: 7, ambient_slot: null, name: "Ada Holt", role_key: "test-role", tier: "named", level: "known", rumoured: false, can_talk: false, has_news: false, elder: false, against: false };
 const place = { location: { town: 1, place: 4 }, kind_key: "place-clinic", name: "Harbor Clinic", hood: "Kingsrow" };
 const line = (key: string, tone: string) => ({ key, args: {}, tone });
 const option = (id: string, over: object = {}) => ({ id, label_key: `test-${id}`, costs: [], gains: [], mixed: [], unavailable_key: null, impact: null, ...over });
@@ -124,7 +124,8 @@ describe("a decision", () => {
     const go = screen.getByTestId("decision-go");
     expect(go.textContent).toContain("Ada Holt");
     fireEvent.click(go);
-    expect(visit).toHaveBeenCalledWith(place.location);
+    // There, they put it to the player: the decision opens again.
+    expect(visit).toHaveBeenCalledWith(place.location, expect.any(Function));
   });
 
   it("an option that cannot be taken says why and cannot be pressed", () => {

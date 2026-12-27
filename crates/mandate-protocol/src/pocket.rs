@@ -101,6 +101,7 @@ pub enum NowLine {
     Decision,
     VoteUndecided,
     VoteMember,
+    Signs,
     Here,
     Rival,
     PlaceScene,
@@ -111,13 +112,14 @@ pub enum NowLine {
     ClockTomorrow,
     ClockDays,
     NextVote,
+    NextSign,
     NextAsk,
     NextArc,
     NextElection,
 }
 
 impl NowLine {
-    pub const ALL: [NowLine; 21] = [
+    pub const ALL: [NowLine; 23] = [
         NowLine::AskOffer,
         NowLine::AskPromised,
         NowLine::AskTalk,
@@ -126,6 +128,7 @@ impl NowLine {
         NowLine::Decision,
         NowLine::VoteUndecided,
         NowLine::VoteMember,
+        NowLine::Signs,
         NowLine::Here,
         NowLine::Rival,
         NowLine::PlaceScene,
@@ -136,6 +139,7 @@ impl NowLine {
         NowLine::ClockTomorrow,
         NowLine::ClockDays,
         NowLine::NextVote,
+        NowLine::NextSign,
         NowLine::NextAsk,
         NowLine::NextArc,
         NowLine::NextElection,
@@ -152,6 +156,7 @@ impl NowLine {
             NowLine::Decision => "now-decision",
             NowLine::VoteUndecided => "now-vote-undecided",
             NowLine::VoteMember => "now-vote-member",
+            NowLine::Signs => "now-signs",
             NowLine::Here => "now-here",
             NowLine::Rival => "now-rival",
             NowLine::PlaceScene => "now-place-scene",
@@ -162,6 +167,7 @@ impl NowLine {
             NowLine::ClockTomorrow => "now-clock-tomorrow",
             NowLine::ClockDays => "now-clock-days",
             NowLine::NextVote => "now-next-vote",
+            NowLine::NextSign => "now-next-sign",
             NowLine::NextAsk => "now-next-ask",
             NowLine::NextArc => "now-next-arc",
             NowLine::NextElection => "now-next-election",
@@ -433,25 +439,34 @@ impl Matters {
                 r.bill = Some(b.id);
                 r
             };
-            let voters: Vec<(mandate_sim::politics::PoliticianId, NowLine)> = if b.whip_exact {
-                b.whip
-                    .iter()
-                    .filter(|w| !w.is_player && w.lean == "undecided")
-                    .map(|w| {
-                        (
-                            mandate_sim::politics::PoliticianId(w.politician),
-                            NowLine::VoteUndecided,
-                        )
-                    })
-                    .collect()
-            } else {
-                constitution
-                    .map(|c| mandate_sim::politics::legislature_of(&st.politics, c, p.at()))
-                    .unwrap_or(&[])
-                    .iter()
-                    .map(|id| (*id, NowLine::VoteMember))
-                    .collect()
-            };
+            // Voted through: whoever signs it is the one it waits on.
+            let voters: Vec<(mandate_sim::politics::PoliticianId, NowLine)> =
+                if b.awaiting_signature {
+                    constitution
+                        .and_then(|c| mandate_sim::politics::executive_of(&st.politics, c, p.at()))
+                        .filter(|id| *id != pl.politician)
+                        .map(|id| (id, NowLine::Signs))
+                        .into_iter()
+                        .collect()
+                } else if b.whip_exact {
+                    b.whip
+                        .iter()
+                        .filter(|w| !w.is_player && w.lean == "undecided")
+                        .map(|w| {
+                            (
+                                mandate_sim::politics::PoliticianId(w.politician),
+                                NowLine::VoteUndecided,
+                            )
+                        })
+                        .collect()
+                } else {
+                    constitution
+                        .map(|c| mandate_sim::politics::legislature_of(&st.politics, c, p.at()))
+                        .unwrap_or(&[])
+                        .iter()
+                        .map(|id| (*id, NowLine::VoteMember))
+                        .collect()
+                };
             for (id, line) in voters {
                 if let Some(pol) = st.politics.get(id) {
                     person(&mut m, pol.character, make(line));
@@ -630,6 +645,11 @@ pub struct NeedView {
     pub target: NeedTargetDto,
     /// The arc run it belongs to (`QueryDto::Arc`), if any.
     pub arc: Option<u32>,
+    /// One short fact about it: for a vote, what the player's ballot is
+    /// worth (`need-vote-<BillView.vote_weight>`).
+    #[ts(optional)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub note: Option<TextView>,
 }
 
 /// A vote of a body the player sits in, held before the next turn, on a
@@ -743,6 +763,7 @@ pub fn needs_you(engine: &Engine) -> Vec<NeedView> {
                 due: shown.map(|d| d.0),
                 target,
                 arc,
+                note: None,
             },
         ));
     };
@@ -780,6 +801,7 @@ pub fn needs_you(engine: &Engine) -> Vec<NeedView> {
         );
     }
     let focus = pl.focus();
+    let mut weights: Vec<(u32, TextView)> = Vec::new();
     for p in st.policy.instances.iter().filter(|p| {
         p.status == PolicyStatus::UnderConsideration
             && p.sponsor != Some(pl.politician)
@@ -796,6 +818,12 @@ pub fn needs_you(engine: &Engine) -> Vec<NeedView> {
             NeedTargetDto::Bill { id: b.id },
             None,
         );
+        if let Some(w) = &b.vote_weight {
+            weights.push((
+                b.id,
+                TextView::of(format!("need-vote-{w}"), BTreeMap::new()),
+            ));
+        }
     }
     for o in mandate_sim::arcs::beats::offers(st, content) {
         if !matches!(o.action, BeatAction::Visit { .. } | BeatAction::Talk { .. }) {
@@ -844,6 +872,13 @@ pub fn needs_you(engine: &Engine) -> Vec<NeedView> {
             NeedTargetDto::Scene { arc, beat, place },
             Some(arc),
         );
+    }
+    for (bill, note) in weights {
+        for (_, _, _, n) in &mut out {
+            if n.target == (NeedTargetDto::Bill { id: bill }) {
+                n.note = Some(note.clone());
+            }
+        }
     }
     out.stable_sort_by_key(|a| (a.0, a.1, a.2));
     out.into_iter().map(|x| x.3).collect()
@@ -1079,7 +1114,11 @@ pub fn next_up(engine: &Engine) -> Option<NextUpView> {
         if let Some(d) = p.next_stage_on {
             push(
                 NextKind::Vote,
-                NowLine::NextVote,
+                if b.awaiting_signature {
+                    NowLine::NextSign
+                } else {
+                    NowLine::NextVote
+                },
                 b.id,
                 d,
                 Some(crate::office::bill_title(&b)),

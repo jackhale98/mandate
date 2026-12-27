@@ -62,6 +62,9 @@ pub struct Arrival {
     /// The day play begins (the challenger's is the race's, later than the
     /// draft's).
     pub opens: mandate_core::SimDate,
+    /// The day the first turn is played on (DEC-114): what the game bar
+    /// reads as play begins, and the date the town's front page carries.
+    pub day: mandate_core::SimDate,
     /// A beat of the run is on offer on turn 1, and the player knows of it.
     pub first_beat: bool,
     /// The pitch's arguments: the run's text arguments now.
@@ -299,6 +302,7 @@ pub fn arrive(
         post: held.or(filed),
         stands: held.is_none() && filed.is_some(),
         opens: st.calendar.date,
+        day: st.calendar.day,
         first_beat: run.is_some_and(|r| first_beat(st, &content, r)),
         secret,
         hidden: run.is_some_and(|r| def.stage(&r.stage).is_some_and(|s| s.hidden)),
@@ -306,7 +310,7 @@ pub fn arrive(
             .map(|r| {
                 let mut a = pitch_args(st, &content, def, r);
                 if challenger {
-                    a.extend(race_args(st));
+                    a.extend(race_args(st, &content));
                 }
                 a
             })
@@ -347,18 +351,21 @@ pub fn open(engine: &mut Engine, choice: &OpeningChoice) -> Result<Arrival, Stri
 /// A challenger's race as the front page tells it: its day
 /// (`race_day`, `race_month_key`), whether the seat's holder stands again
 /// (`holder_stands`, `yes` or `no`) and by how many points they won it
-/// last time (`margin`). Facts, no prose (DEC-054).
-pub fn race_args(state: &State) -> Args {
+/// last time (`margin`), and how the first polls have the player (`poll`:
+/// `ahead`, `behind`, `close`, or `none` before one; `lead`, in points): a
+/// narrow win last time says little of this one. Facts, no prose (DEC-054).
+pub fn race_args(state: &State, content: &ContentBundle) -> Args {
     let mut a = Args::new();
     let Some(me) = state.player.as_ref().map(|p| p.politician) else {
         return a;
     };
-    let Some(race) = state
+    let Some((index, race)) = state
         .politics
         .elections
         .races
         .iter()
-        .find(|r| r.candidates.iter().any(|c| c.politician == me))
+        .enumerate()
+        .find(|(_, r)| r.candidates.iter().any(|c| c.politician == me))
     else {
         return a;
     };
@@ -376,6 +383,12 @@ pub fn race_args(state: &State) -> Args {
         let m = crate::player::start::margin(&state.politics, i);
         a.insert("margin".into(), format!("{:.0}", f64::from(m) * 100.0));
     }
+    let poll = crate::politics::elections::poll_lead(&state.politics.elections, content, index, me);
+    a.insert(
+        "poll".into(),
+        poll.map_or("none", |(_, s)| s.key()).to_string(),
+    );
+    a.insert("lead".into(), poll.map_or(0, |(l, _)| l.abs()).to_string());
     a
 }
 

@@ -315,7 +315,7 @@ describe("interior goldens", () => {
     "interior.back_room@1 90": "23a32ca3",
   };
   it("match the pinned rooms", () => {
-    assert.equal(PACK_VERSION, "mandate-p0.12");
+    assert.equal(PACK_VERSION, "mandate-p0.13");
     const now: Record<string, string> = {};
     for (const r of RECIPES) for (const s of INTERIOR_SEEDS) now[`${r.id}@${r.version} ${s}`] = h(flattenInterior(compose(r, s)));
     if (process.env.UPDATE_GOLDENS) {

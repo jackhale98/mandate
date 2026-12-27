@@ -63,7 +63,15 @@ export class Translator {
   event(key: string, args: Record<string, string>): string {
     const resolved: Record<string, FluentVariable> = {};
     // Counts select plural variants and take the locale's grouping, as numbers (`fluentArgs`).
-    for (const [k, v] of Object.entries(fluentArgs(args) ?? {})) if (!k.endsWith("_key")) resolved[k] = v;
+    // An argument written `law.hood` is `law_key`'s own: its name reads it,
+    // nothing else does (a speech in one neighborhood names rent relief for
+    // another).
+    const own: Record<string, Record<string, string>> = {};
+    for (const [k, v] of Object.entries(args)) {
+      const dot = k.indexOf(".");
+      if (dot > 0) (own[k.slice(0, dot)] ??= {})[k.slice(dot + 1)] = v;
+    }
+    for (const [k, v] of Object.entries(fluentArgs(args) ?? {})) if (!k.endsWith("_key") && !k.includes(".")) resolved[k] = v;
     // Keys see the plain arguments too (an outlet's name takes its place),
     // and the other keys' text: a retold headline (`headline_key`) names a
     // policy of its own (`policy_key`), and an arc's title names a plant
@@ -76,9 +84,9 @@ export class Translator {
       const next: Record<string, FluentVariable> = {};
       let changed = false;
       for (const [k, v] of Object.entries(args)) {
-        if (!k.endsWith("_key")) continue;
+        if (!k.endsWith("_key") || k.includes(".")) continue;
         const name = k.slice(0, -4);
-        next[name] = this.t(v, { ...plain, ...text });
+        next[name] = own[name] ? this.event(v, own[name]) : this.t(v, { ...plain, ...text });
         if (next[name] !== text[name]) changed = true;
       }
       text = next;

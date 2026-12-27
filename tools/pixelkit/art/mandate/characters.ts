@@ -482,7 +482,8 @@ export function slotTable(l: Look, p: Palette): Uint8Array {
   t[SLOT.eye] = t[SLOT.ink] as number;
   t[SLOT.mouth] = step(p, ...(MOUTH_TONES[l.skin] as [string, number]));
   t[SLOT.blush] = l.cheeks ? step(p, ...(BLUSH_TONES[l.skin] as [string, number])) : (t[SLOT.skin] as number);
-  t[SLOT.lens] = step(p, "glass", 1);
+  // The lenses are a tint of the light on the face: a pale one on light skins, a deeper one on dark skins.
+  t[SLOT.lens] = step(p, "glass", l.skin >= 3 ? 0 : 1);
   t[SLOT.whiteS] = step(p, "cloth_shirt", 0);
   t[SLOT.neck] = step(p, l.neckRamp, 0);
   t[SLOT.neckS] = step(p, l.neckRamp, -1);

@@ -47,4 +47,9 @@ can_talk: boolean,
  * player last asked them. The engine decides (`news`); a passer-by not
  * met yet: never.
  */
-has_news: boolean, };
+has_news: boolean, 
+/**
+ * They are standing against the player for the same post in a race now
+ * running: public, so never gated (DEC-091).
+ */
+against: boolean, };

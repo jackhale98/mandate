@@ -29,8 +29,25 @@ exchange-label-record = { $record ->
         [vote_against] Answer with your vote against { $law }
         [kept] Answer with a promise kept: { $promise }
         [crisis] Answer with how you met { $crisis }
+        [new] Answer with your new law: { $law }
+        [bill] Answer with your bill: { $law }
        *[law] Answer with your record: { $law }
     }
+## What kind of line it is, in a word or two, under the words said.
+exchange-kind-record = Your record
+exchange-kind-heard = What you heard
+exchange-kind-turn = Turn it on them
+exchange-kind-promise = A promise
+exchange-kind-act = A new bill
+exchange-kind-own = Own it
+exchange-kind-deny = Deny it
+exchange-kind-offer = An offer
+exchange-kind-second = Someone speaks for you
+exchange-kind-proof = Your evidence
+exchange-kind-pass = Move on
+exchange-kind-stance = Where you stand
+exchange-kind-figures = The figures
+exchange-kind-pivot = Change the subject
 exchange-label-heard = { $part ->
         [class] What you heard from { $class } in { $group }
        *[place] What you heard in { $group }
@@ -101,6 +118,14 @@ exchange-note-votes = You have the votes for it.
 ## What a law of the player's has done, in its own measure (`$effect`: the
 ## ledger reading; `$amount`: its amount, rounded; `$money`: a sum paid, at
 ## today's prices, in the game's money format).
+exchange-note-record-early = { $record ->
+        [bill] It is not law yet, so it counts for less than a law that is working.
+       *[new] It has nothing to show yet, so it counts for less than a law that is working.
+    }
+exchange-note-record-early-short = { $record ->
+        [bill] Not law yet
+       *[new] Nothing to show yet
+    }
 exchange-note-record-effect = { $effect ->
         [homes_added] It has added { $amount } homes so far.
         [homes_building] It has { $amount } homes being built.
@@ -241,6 +266,21 @@ exchange-debate-prompt-governing_record-3 = "What is wrong in { $group } went wr
 exchange-debate-prompt-crisis_record-1 = "Remember { $crisis }? This town does. Name the law you passed for it. You cannot, because there is none."
 exchange-debate-prompt-crisis_record-2 = "When { $crisis } came, you were in that chair. What did you put on the books? Nothing."
 exchange-debate-prompt-crisis_record-3 = "{ $crisis } is over, and nothing of yours came out of it. People here paid for that."
+exchange-debate-prompt-their_record-1 = { $whose ->
+        [voted] "On { $worry }, I can point at { $law }. I voted for it, and it is in force. What can you point at?"
+       *[passed] "On { $worry }, I can point at { $law }. It is mine, and it is in force. What can you point at?"
+    }
+exchange-debate-prompt-their_record-2 = { $whose ->
+        [voted] "Somebody had to do something about { $worry }, so I voted for { $law }. What have you done?"
+       *[passed] "Somebody had to do something about { $worry }, so I brought in { $law }. What did you bring in?"
+    }
+exchange-debate-prompt-their_record-3 = { $whose ->
+        [voted] "You will hear a lot about { $worry } tonight. When { $law } came up, I said yes. Ask my opponent what they did."
+       *[passed] "You will hear a lot about { $worry } tonight. I passed { $law }. Ask my opponent what they passed."
+    }
+exchange-debate-prompt-their_stand-1 = "If you elect me, { $worry } is where I start. Let us hear where my opponent starts."
+exchange-debate-prompt-their_stand-2 = "People here know where I stand on { $worry }. Where do you stand? Take your time."
+exchange-debate-prompt-their_stand-3 = "{ $worry } is why I am standing up here at all. What is it to you, a line on a flyer?"
 exchange-debate-prompt-top_worry-1 = "Let me ask what this room came to ask. On { $worry }: what have you done, and what will you do?"
 exchange-debate-prompt-top_worry-2 = "Every hand I can see is up about { $worry }. What is your answer?"
 exchange-debate-prompt-top_worry-3 = "One question keeps coming from the floor, and it is { $worry }. What do you say?"
@@ -251,6 +291,8 @@ exchange-debate-say-record-1 = { $record ->
         [vote_against] "I voted against { $law }, and I would again. Ask the people it would have hurt."
         [kept] "I said I would: { $promise }. I did it. You can check."
         [crisis] "When { $crisis } came, I put a law on the books, and it is doing its work."
+        [new] "{ $law } is law now, and I wrote it. It is too new to show you much. Watch what it does."
+        [bill] "The bill is already written: { $law }. It has my name on it, and I mean to see it through."
        [works] "{ $law } is open. I opened it. Go and see it working."
        *[law] "Look at { $law }. It is in force, it is mine, and it is doing its work."
     }
@@ -259,6 +301,8 @@ exchange-debate-say-record-2 = { $record ->
         [vote_against] "Look at how I voted on { $law }. I was against it, on the record, when it counted."
         [kept] "I made a promise, { $promise }, and I kept it. That is what my word is worth."
         [crisis] "Remember { $crisis }. I did not wait for it to pass. There is a law for it now, with my name on it."
+        [new] "I did not only talk. { $law } passed, and it has my name on it. The work is just beginning."
+        [bill] "Others talk. I wrote { $law }, and I put it forward. Hold me to it."
        [works] "Walk past { $law } on your way home. That is my record."
        *[law] "I will answer with what is on the books. { $law } is law because I carried it."
     }
@@ -266,6 +310,8 @@ exchange-debate-say-heard-1 = "I have stood on doorsteps in { $group }. What I h
 exchange-debate-say-heard-2 = "{ $group } told me what keeps it awake: { $worry }. I listened, and I am here."
 exchange-debate-say-turn-1 = "Since records are the subject: { $other }, shall we read yours?"
 exchange-debate-say-turn-2 = "{ $other } has a record too. It is shorter than the speeches."
+exchange-debate-say-stance-1 = "Let me say where I stand on { $worry }: beside the people who live with it."
+exchange-debate-say-stance-2 = "I care about { $worry }. Nobody had to write that on a card for me."
 exchange-debate-say-promise-1 = "Then hold me to this, in front of everyone: { $promise }."
 exchange-debate-say-promise-2 = "Write it down. { $promise }. You can count the days."
 exchange-debate-say-act-1 = "I will table { $law } myself. The draft goes in this week."
@@ -283,6 +329,8 @@ exchange-debate-reply-record = { $record ->
         [vote_against] "Voting no is easy. What did you put in its place?"
         [kept] "One promise kept. Shall we count the others?"
         [crisis] "A law after the fact. People paid before it came."
+        [new] "It passed. And what has it done for anyone in this hall so far?"
+        [bill] "A bill is a piece of paper. What has it done for anyone?"
        [works] "Opened, and paid for by whom?"
        *[law] "And who paid for it? Ask the people { $law } left worse off."
     }
@@ -390,6 +438,8 @@ exchange-flood-say-record-1 = { $record ->
         [vote_against] "I voted against { $law }, and I would again. Ask the people it would have hurt."
         [kept] "I said I would: { $promise }. I did it. You can check."
         [crisis] "When { $crisis } came, I put a law on the books, and it is doing its work."
+        [new] "{ $law } is law now, and I wrote it. You will not have seen much of it yet. You will."
+        [bill] "I have put a bill forward: { $law }. It has my name on it, and I mean to see it through."
        [works] "{ $law } is open, and it is mine. It was built for nights like that one."
        *[law] "{ $law } is in force, and I carried it. It is doing its work here."
     }
@@ -398,6 +448,8 @@ exchange-flood-say-record-2 = { $record ->
         [vote_against] "Look at how I voted on { $law }. I was against it, on the record, when it counted."
         [kept] "I made a promise, { $promise }, and I kept it. That is what my word is worth."
         [crisis] "Remember { $crisis }. I did not wait for it to pass. There is a law for it now, with my name on it."
+        [new] "I got { $law } passed. It is new, and I will be here while it takes hold."
+        [bill] "I have written { $law } and put it forward. I did not wait to be asked."
        [works] "Go and look at { $law }. I opened it, and it is working."
        *[law] "I will answer with what is on the books: { $law }."
     }
@@ -411,7 +463,11 @@ exchange-flood-say-offer-1 = "I am not going anywhere tonight. I will stay until
 exchange-flood-say-offer-2 = "Ask me anything. I will be here until everyone has had their say."
 exchange-flood-say-pass-1 = "I have said what I can say on that. Next question."
 exchange-flood-say-pass-2 = "We could go around on that all night. Let us take the next one."
-exchange-flood-reply-record = "And who got the money from it? Not the streets that flooded."
+exchange-flood-reply-record = { $record ->
+        [new] "It passed. We have not seen a thing from it down here."
+        [bill] "A bill. We have had bills. We want a date."
+       *[law] "And who got the money from it? Not the streets that flooded."
+    }
 exchange-flood-reply-act = "A draft. We have had drafts. We want a date."
 exchange-flood-result-won = The meeting at { $hall } went your way. People from { $hood } left talking about what you said.
 exchange-flood-result-split = The meeting at { $hall } ended with half the room behind you and half still angry.
@@ -453,6 +509,8 @@ exchange-plant-say-record-1 = { $record ->
         [vote_against] "I voted against { $law }, and I would again. Ask the people it would have hurt."
         [kept] "I said I would: { $promise }. I did it. You can check."
         [crisis] "When { $crisis } came, I put a law on the books, and it is doing its work."
+        [new] "{ $law } is law now, and I wrote it. It is new. Give it a chance to reach this gate."
+        [bill] "I have put a bill forward: { $law }. It has my name on it, and I mean to see it through."
        [works] "{ $law } is open, and I opened it. That is work this town can see."
        *[law] "{ $law } is in force, and I carried it. It is there for people in this hall."
     }
@@ -461,6 +519,8 @@ exchange-plant-say-record-2 = { $record ->
         [vote_against] "Look at how I voted on { $law }. I was against it, on the record, when it counted."
         [kept] "I made a promise, { $promise }, and I kept it. That is what my word is worth."
         [crisis] "Remember { $crisis }. I did not wait for it to pass. There is a law for it now, with my name on it."
+        [new] "I got { $law } passed. It has not done its work yet, and I will not pretend it has."
+        [bill] "I have written { $law } and put it forward. I did not wait to be asked."
        [works] "I did not just talk about jobs. { $law } is open."
        *[law] "I will answer with what is on the books: { $law }."
     }
@@ -515,6 +575,8 @@ exchange-zoning-say-record-1 = { $record ->
         [vote_against] "I voted against { $law }, and I would again. Ask the people it would have hurt."
         [kept] "I said I would: { $promise }. I did it. You can check."
         [crisis] "When { $crisis } came, I put a law on the books, and it is doing its work."
+        [new] "{ $law } is law now, and I wrote it. It is too new to have changed your street. It will."
+        [bill] "I have put a bill forward: { $law }. It has my name on it, and I mean to see it through."
        [works] "{ $law } is open, and I opened it. I build things here."
        *[law] "{ $law } is in force, and I carried it. It is already doing its work here."
     }
@@ -523,6 +585,8 @@ exchange-zoning-say-record-2 = { $record ->
         [vote_against] "Look at how I voted on { $law }. I was against it, on the record, when it counted."
         [kept] "I made a promise, { $promise }, and I kept it. That is what my word is worth."
         [crisis] "Remember { $crisis }. I did not wait for it to pass. There is a law for it now, with my name on it."
+        [new] "I got { $law } passed. It has not done its work yet, and I will not pretend it has."
+        [bill] "I have written { $law } and put it forward. I did not wait to be asked."
        [works] "Look at { $law }. It is open, it is mine, and it works."
        *[law] "I will answer with what is on the books: { $law }."
     }
@@ -607,6 +671,8 @@ exchange-interview-say-record-1 = { $record ->
         [vote_against] "I voted against { $law }. It is in the minutes, and I would do it again."
         [kept] "I said I would: { $promise }. It is done. Your readers can check."
         [crisis] "When { $crisis } hit, I put a law on the books. It is still doing its work."
+        [new] "{ $law } has passed, and it is my law. Come back in a year and print what it did."
+        [bill] "There is a bill, { $law }, and I wrote it. Print that, and print how it ends."
        [works] "{ $law } is open. I opened it. Send a photographer."
        *[law] "Print this: { $law } is in force, it is mine, and it is working."
     }
@@ -615,6 +681,8 @@ exchange-interview-say-record-2 = { $record ->
         [vote_against] "Look up my vote on { $law }. I was against it when it counted."
         [kept] "{ $promise }: I promised it and I delivered. Write that down."
         [crisis] "{ $crisis } is behind us, and the law I passed for it is not going anywhere."
+        [new] "Write this down: { $law } is on the books. It is early, but it is real."
+        [bill] "I have put { $law } forward. My name is on it, so your readers know whom to ask."
        [works] "Your readers can go and see { $law }. It is open, and it is mine."
        *[law] "You want results? { $law }. Go and see it for yourself."
     }
@@ -646,6 +714,8 @@ exchange-interview-reply-record = { $record ->
         [vote_against] "Voting no is easy. What did you offer instead?"
         [kept] "One kept promise. Our readers will remember the others too."
         [crisis] "A law that came late. People paid in the meantime."
+        [new] "It passed. Our readers will ask what it has done, and the answer is nothing yet."
+        [bill] "A bill is not a law. What do our readers have today?"
        [works] "Opened, yes. Our readers will want to know what it cost."
        *[law] "On paper, maybe. Our readers have not felt it yet."
     }
@@ -708,6 +778,8 @@ exchange-townhall-say-record-1 = { $record ->
         [vote_against] "I voted against { $law }, because it would have hurt this neighborhood."
         [kept] "I promised you { $promise }, and I kept that promise. You can see it."
         [crisis] "When { $crisis } hit, I passed a law for it. It is still in force."
+        [new] "{ $law } has passed. I wrote it. You will not feel it yet, but you will."
+        [bill] "I have written a bill, { $law }, and put it forward. I am not waiting for someone else to do it."
        [works] "{ $law } is open, a few streets from here. I opened it."
        *[law] "{ $law } is mine, and it is working. Ask your neighbors."
     }
@@ -716,6 +788,8 @@ exchange-townhall-say-record-2 = { $record ->
         [vote_against] "Check the minutes. I was against { $law } when it counted."
         [kept] "{ $promise }: I said it, and I did it."
         [crisis] "{ $crisis } got an answer from me, and it is on the books."
+        [new] "I got { $law } passed for people like you. It is new. Hold me to what it does."
+        [bill] "There is a bill with my name on it: { $law }. I came here to tell you I mean it."
        [works] "You can see { $law } from your windows. I opened it."
        *[law] "Look at { $law }. That is my answer, and it is already working."
     }
@@ -745,6 +819,8 @@ exchange-townhall-reply-record = { $record ->
         [vote_against] "So you voted no. What did you vote yes to?"
         [kept] "That one, maybe. What about the rest?"
         [crisis] "It came after we had already paid for it."
+        [new] "Passed, maybe. I have not seen anything from it."
+        [bill] "A bill? Come back when it is a law."
        [works] "We walk past it. It has not changed our street."
        *[law] "Maybe on paper. Not on my street."
     }
@@ -801,6 +877,8 @@ exchange-speech-say-record-1 = { $record ->
         [vote_against] "I voted against { $law }, because it was wrong for { $hood }."
         [kept] "I promised { $promise }, and I delivered. Go and look!"
         [crisis] "When { $crisis } hit, I passed a law, and it is still working for you."
+        [new] "We passed { $law }! I wrote it, and it is only getting started!"
+        [bill] "I have a bill for you: { $law }! My name is on it, and I will see it through!"
        [works] "{ $law } is open, right here! I opened it!"
        *[law] "{ $law } is my law, and it is working right here in { $hood }."
     }
@@ -809,6 +887,8 @@ exchange-speech-say-record-2 = { $record ->
         [vote_against] "Check my vote on { $law }. I stood up against it, for you."
         [kept] "{ $promise }: promised, and done!"
         [crisis] "{ $crisis } got an answer, and the answer was mine."
+        [new] "I do not only talk! { $law } is law now, and it is mine!"
+        [bill] "I did not wait! { $law } is written, and I put it forward!"
        [works] "Go and see { $law }! It is open, and it is mine!"
        *[law] "You want a record? { $law }. That is my record."
     }
@@ -840,6 +920,8 @@ exchange-speech-reply-record = { $record ->
         [vote_against] "Voting no is easy!"
         [kept] "One! You kept one!"
         [crisis] "Too late, and too little!"
+        [new] "Where is it, then? We have not seen it!"
+        [bill] "A bill! Bring us a law!"
        [works] "We have seen it! What else?"
        *[law] "We have not seen it!"
     }
@@ -890,8 +972,13 @@ exchange-table-prompt-bind-2 = { $bind ->
        *[promise] "A promise to a crowd, and a debt to me. Which one keeps you in office?"
     }
 exchange-table-prompt-bind-3 = "I know what a yes on { $law } costs you. I know what I paid for you, too."
-exchange-table-say-offer-1 = "Here is what I can do, and I will put it in writing if you want."
-exchange-table-say-offer-2 = "Put this down as mine. If we shake on it, it happens."
+# Each term is said in its own words: several are on offer at once.
+exchange-table-say-offer-vote-1 = "You want my vote for { $law }. If we shake on it, you have it."
+exchange-table-say-offer-vote-2 = "All right. My vote for { $law }, and I will put it in writing if you want."
+exchange-table-say-offer-statement-1 = "I will speak up for the bill in public. My name goes with it."
+exchange-table-say-offer-statement-2 = "If it helps, I will say a word for the bill where people can hear me."
+exchange-table-say-offer-next-1 = "Your next bill has my vote, if we shake on it today."
+exchange-table-say-offer-next-2 = "When your next bill comes up, count me in. Put that down as mine."
 exchange-table-say-own-1 = "I owe you. I am not disputing that."
 exchange-table-say-own-2 = "You are right. I let you down, and I know it."
 exchange-table-say-turn-1 = "You are not asking for nothing either. Your own record is not clean."
@@ -931,8 +1018,12 @@ exchange-works-prompt-terms-3 = "What do I tell head office on Monday?"
 exchange-works-prompt-debt_record-1 = "Last time you said you would help, I heard nothing back."
 exchange-works-prompt-debt_record-2 = "You have let me down before. Head office remembers it as well as I do."
 exchange-works-prompt-debt_record-3 = "I asked for your help once already. Why should I believe you now?"
-exchange-works-say-offer-1 = "Here is what I can bring. If we agree, it is yours."
-exchange-works-say-offer-2 = "Put this in front of head office. It is real, and it is on the table."
+exchange-works-say-offer-short_time-1 = "The members will carry short time. Put that in front of head office."
+exchange-works-say-offer-short_time-2 = "I can bring you short time: fewer hours, and the members will carry it."
+exchange-works-say-offer-law-1 = "There is a law in force that can help this plant. Put it in the case."
+exchange-works-say-offer-law-2 = "The law is already there to help you. Head office should count it."
+exchange-works-say-offer-word-1 = "I will stand up for this works in public, with my own name on it."
+exchange-works-say-offer-word-2 = "I will say it in public: this works is worth keeping. Head office can quote me."
 exchange-works-say-own-1 = "I should have been here sooner. That is fair."
 exchange-works-say-own-2 = "You are right, and I am not going to argue it."
 exchange-works-say-turn-1 = "The firm took the town's help for years. That counts for something."
@@ -979,6 +1070,8 @@ exchange-hearing-say-record-1 = { $record ->
         [vote_against] "I stood against { $law } when it was hard. Judge me on that."
         [kept] "I promised { $promise }, and I kept it. Judge me on that."
         [crisis] "When { $crisis } came, I answered it. Judge me on that."
+        [new] "I got { $law } passed. It is new, and it is mine. Judge me on what it does."
+        [bill] "I have { $law } in front of you now. That is what I do here: I bring work."
        *[other] "{ $law } is mine, and it works. That is my record."
     }
 exchange-hearing-say-record-2 = { $record ->
@@ -986,6 +1079,8 @@ exchange-hearing-say-record-2 = { $record ->
         [vote_against] "My vote against { $law } is on the record. I would cast it again."
         [kept] "I said { $promise }, and it was done."
         [crisis] "Ask anyone what I did when { $crisis } hit."
+        [new] "{ $law } is on the books because I wrote it. Give it time, then judge me."
+        [bill] "I wrote { $law } and I put it forward. That is my record."
        *[other] "I wrote { $law }. Ask the people it helped."
     }
 exchange-hearing-say-own-1 = "It is true. I should not have done it, and I am sorry."

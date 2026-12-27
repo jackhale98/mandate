@@ -19,7 +19,7 @@
     "proposal": {
       "args": {
         "industry_key": "industry-mining",
-        "manager": "",
+        "manager": "Lio Quint",
         "mine_key": "plant-name-place",
         "product_key": "product-ore",
         "sector_key": "sector-resources",
@@ -48,12 +48,13 @@
         "lead": {
           "args": {
             "industry_key": "industry-mining",
-            "manager": "",
+            "manager": "Lio Quint",
             "mine_key": "plant-name-place",
             "policy_key": "family-mine-safety",
             "product_key": "product-ore",
             "proposal": "1",
             "sector_key": "sector-resources",
+            "state": "open",
             "stem": "Belenmouth",
             "to_person": "",
             "to_role_key": "occupation-union_steward",
@@ -149,11 +150,12 @@
           "id": "union",
           "name_key": "sponsor-union-version",
           "person": {
+            "against": false,
             "ambient_slot": null,
             "can_talk": false,
             "elder": false,
             "has_news": true,
-            "id": 1310,
+            "id": 1301,
             "level": "unknown",
             "name": "",
             "role_key": "occupation-union_steward",
@@ -165,13 +167,14 @@
           "id": "manager",
           "name_key": "sponsor-owner-version",
           "person": {
+            "against": false,
             "ambient_slot": null,
             "can_talk": false,
             "elder": false,
             "has_news": false,
-            "id": 1531,
-            "level": "unknown",
-            "name": "",
+            "id": 1522,
+            "level": "heard",
+            "name": "Lio Quint",
             "role_key": "occupation-plant_manager",
             "rumoured": false,
             "tier": "principal"

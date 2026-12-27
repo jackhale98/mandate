@@ -48,9 +48,9 @@ ui-start-help = Begin starts at once, in the largest town.
 ui-draft-start = Begin a career
 ui-draft-heading = Where to begin
 ui-draft-intro = Each town's paper leads on what is underway there. In the one you choose you hold a seat, or run for one.
-# The first turn's first day: the bar then shows the day played within it
-# (DEC-114), so this names the turn, not the day (playtest fixes 1).
-ui-draft-opens = Your first turn begins on { $date }.
+# Over the papers: each carries the day its first turn is played, which the
+# game bar then shows (DEC-114; the playtest of 2026-12-21).
+ui-draft-opens = Each paper carries the date play begins there.
 ui-draft-choose = Begin in { $town }
 ui-draft-surprise = Surprise me
 ui-draft-reroll = Other openings
@@ -61,7 +61,7 @@ ui-draft-tags = What it is
 # The challenger's start chosen outright (DEC-101 amended), under the papers:
 # no seat, running for one at the next election.
 ui-draft-challenger-kicker = Or begin with no seat
-ui-draft-challenger-help = You hold no seat. Run for { $seat } in { $town } at the next election: the campaign is open when your first turn begins, on { $date }.
+ui-draft-challenger-help = You hold no seat. Run for { $seat } in { $town } at the next election: play begins on { $date }, with the campaign open.
 ui-draft-challenger-choose = Run in { $town }
 ## The title page and the draft as front pages: the landing page's broadsheet.
 ui-front-strip-free = Free to play
@@ -717,6 +717,7 @@ ui-pragmatic = Pragmatist
 ui-ideologue = Conviction politician
 status-draft = Draft
 status-under_consideration = Before the council
+status-awaiting_signature = Passed, waiting to be signed
 status-enacted = Law (awaiting funds)
 status-in_effect = In effect
 status-ended = Ended

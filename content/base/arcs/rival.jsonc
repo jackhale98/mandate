@@ -17,7 +17,8 @@
 // Preparation is ordinary play in the stage before (`lead_up`): walk the
 // area least pleased with the player with someone who lives there (its
 // worries: the `heard` line there), read the rival's cuttings (their faults:
-// `turn` lines, and exact previews of their answers), rehearse with an ally
+// `turn` lines, and exact previews of their answers), ask the rival to
+// keep it clean (nothing personal), rehearse with an ally
 // (round 1 is not cold), ask someone with a name to speak (the `second`
 // line). None is the price of entry: the record, owning it and the safe line
 // can still carry a room. A player who reaches the showdown without the
@@ -26,7 +27,8 @@
 // Transitions read; beats write. The edges read the campaign (is the player
 // still standing, how near is the vote), the result of the race once it is
 // decided (`last_race`), and the run's marks. Marks: `pact` (the truce was
-// taken), `refused` (the offer was turned down), `read` (the cuttings);
+// taken), `refused` (the offer was turned down), `read` (the cuttings),
+// `clean` (they agreed to leave the personal out of the debate);
 // from the debate `debate_won`, `debate_split`, `debate_lost`,
 // `debate_ducked` (its four ends) and what a line leaves (`promised`,
 // `aired`, `owned`, `tabled`); and what preparing for it gave (`rehearsed`,
@@ -83,6 +85,18 @@
                   { "key": "talk-arc-rival-who-yes", "agrees": true,
                     "when": [ { "type": "opinion", "slot": "speaker", "min": 0 } ] },
                   { "key": "talk-arc-rival-who-no" } ] } },
+            // Meet the person across from the player: the plainest way to
+            // know them, and a civil start costs nobody anything.
+            { "id": "meet", "type": "talk", "with": "rival",
+              "effects": [ { "type": "learn", "role": "rival", "level": "known" } ],
+              "choice": { "label_key": "talk-arc-rival-meet", "say_key": "talk-arc-rival-meet-say",
+                "replies": [
+                  { "key": "talk-arc-rival-meet-yes", "agrees": true,
+                    "when": [ { "type": "opinion", "slot": "speaker", "min": 0 } ],
+                    "effects": [ { "type": "opinion", "role": "rival", "delta": 3 } ] },
+                  { "key": "talk-arc-rival-meet-cool", "agrees": true,
+                    "when": [ { "type": "opinion", "slot": "speaker", "min": -40 } ] },
+                  { "key": "talk-arc-rival-meet-no" } ] } },
           ],
           "next": [
             { "to": "won", "when": [ { "type": "last_race", "won": true } ] },
@@ -143,6 +157,19 @@
                       { "type": "opinion", "slot": "speaker", "min": 0 },
                       { "type": "favour", "slot": "speaker", "owed_to_player": true } ] } ] },
                   { "key": "talk-arc-rival-rehearse-no" } ] } },
+            // Ask them to keep it clean: nothing personal in the debate. A
+            // fair-minded rival agrees, and so does one who likes the
+            // player well enough; one with a grudge does not.
+            { "id": "clean", "type": "talk", "with": "rival", "sets": "clean",
+              "when": [ { "type": "arc_mark", "mark": "pact", "is": false } ],
+              "choice": { "label_key": "talk-arc-rival-clean", "say_key": "talk-arc-rival-clean-say",
+                "replies": [
+                  { "key": "talk-arc-rival-clean-yes", "agrees": true,
+                    "when": [ { "type": "opinion", "slot": "speaker", "min": -20 },
+                              { "type": "any", "of": [
+                                { "type": "personality", "slot": "speaker", "axis": "integrity", "min": 0.55 },
+                                { "type": "opinion", "slot": "speaker", "min": 10 } ] } ] },
+                  { "key": "talk-arc-rival-clean-no" } ] } },
             // Ask someone with a name to speak for the player. A friend says
             // yes; someone who is not yet one says yes for a favour later.
             { "id": "backer", "type": "talk", "with": "backer", "sets": "endorsed",
@@ -200,6 +227,16 @@
               "when": [ { "type": "arc_mark", "mark": "read", "is": false } ],
               "verb_key": "visit-arc-rival-cuttings", "outcome_key": "outcome-arc-rival-cuttings",
               "effects": [ { "type": "learn", "role": "rival", "level": "detailed" } ] },
+            { "id": "clean", "type": "talk", "with": "rival", "sets": "clean",
+              "when": [ { "type": "arc_mark", "mark": "pact", "is": false }, { "type": "arc_mark", "mark": "clean", "is": false } ],
+              "choice": { "label_key": "talk-arc-rival-clean", "say_key": "talk-arc-rival-clean-say",
+                "replies": [
+                  { "key": "talk-arc-rival-clean-yes", "agrees": true,
+                    "when": [ { "type": "opinion", "slot": "speaker", "min": -20 },
+                              { "type": "any", "of": [
+                                { "type": "personality", "slot": "speaker", "axis": "integrity", "min": 0.55 },
+                                { "type": "opinion", "slot": "speaker", "min": 10 } ] } ] },
+                  { "key": "talk-arc-rival-clean-no" } ] } },
             // The debate (EXCHANGE_SCENES §2.3).
             { "id": "debate", "type": "exchange", "once": true,
               "at": "hall",
@@ -214,16 +251,24 @@
                 // Each round: the sources the other side may use, best
                 // first. The first that gives an attack they hold is used;
                 // `top_worry` always gives one, so a clean record is asked
-                // a question and never charged with something invented.
-                { "round": 1, "by": "other", "from": ["broken_promise", "vote_against_lean", "failed_law", "thin_record", "top_worry"] },
-                { "round": 2, "by": "other", "from": ["scandal", "hidden_fact", "absent", "vote_against_lean", "governing_record", "top_worry"] },
+                // a question and never charged with something invented. With
+                // nothing against the player they make their own case first
+                // (DEC-122): a law of theirs at work on a worry of the
+                // room's, or the one their own values lean toward.
+                { "round": 1, "by": "other", "from": ["broken_promise", "vote_against_lean", "failed_law", "thin_record", "their_record", "their_stand", "top_worry"] },
+                { "round": 2, "by": "other", "from": ["scandal", "hidden_fact", "absent", "vote_against_lean", "governing_record", "their_record", "their_stand", "top_worry"] },
                 { "round": 3, "by": "chair", "from": ["top_worry"] } ],
-              "moves": ["record", "heard", "turn", "promise", "act", "own", "second", "pass"],
+              // `stance`: both sides can say what they stand for (DEC-122), and it
+              // needs nothing learned, so the unprepared are not left with
+              // the safe line alone.
+              "moves": ["record", "heard", "stance", "turn", "promise", "act", "own", "second", "pass"],
               "prep": [
                 { "mark": "rehearsed", "removes": "cold" },
                 { "mark": "endorsed", "adds": "second" },
                 // A truce taken earlier: the rival keeps off the personal.
-                { "mark": "pact", "bars": ["hidden_fact", "scandal"] } ],
+                { "mark": "pact", "bars": ["hidden_fact", "scandal"] },
+                // The same, asked of them face to face.
+                { "mark": "clean", "bars": ["hidden_fact", "scandal"] } ],
               "outcome": {
                 "won": { "sets": "debate_won", "heat": -0.10 },
                 "split": { "sets": "debate_split" },

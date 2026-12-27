@@ -17,7 +17,7 @@ import { MomentSheet } from "./MomentSheet";
 
 // A constitution whose offices have other names (DEC-098).
 const tr = new Translator("en", `${englishFtl()}\noffice-reeve = Reeve\nrole-reeve = Reeve\n`);
-const person = (id: number, name: string, role_key = "role-councillor"): PersonRefView => ({ id, ambient_slot: null, name, role_key, tier: "named", level: "known", rumoured: false, can_talk: false, has_news: false, elder: false });
+const person = (id: number, name: string, role_key = "role-councillor"): PersonRefView => ({ id, ambient_slot: null, name, role_key, tier: "named", level: "known", rumoured: false, can_talk: false, has_news: false, elder: false, against: false });
 
 const toll: MomentView = {
   kind: "ending",

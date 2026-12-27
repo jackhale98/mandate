@@ -236,6 +236,17 @@ fn a_called_favour_is_negotiated_across_a_table_and_a_deal_declares_the_vote() {
             .expect("the vote can be put on the table");
         assert!(vote.answers, "an offer answers the demand");
         assert!(vote.notes.iter().any(|n| n.key == "exchange-cost-table"));
+        // Each term is said in its own words (DEC-122).
+        for o in &v.options {
+            if let Some(term) = o.id.strip_prefix("offer:") {
+                assert!(
+                    o.say_key.contains(&format!("-say-offer-{term}-")),
+                    "{} is said as {}",
+                    o.id,
+                    o.say_key
+                );
+            }
+        }
         play(&mut passive, run, &beat, &|_| None);
         assert_ne!(outcome(&passive, run, &beat), Outcome::Won);
         assert!(

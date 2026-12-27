@@ -2128,6 +2128,58 @@ pub fn poll_average(st: &ElectionState, race: usize) -> Option<Vec<f32>> {
     Some(avg)
 }
 
+/// How the polls have a candidate in a race.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum PollState {
+    Ahead,
+    Behind,
+    /// Within the polls' own error (two standard errors of a lead in a
+    /// sample of the pollsters' size): too close to call.
+    Close,
+}
+
+impl PollState {
+    pub fn key(self) -> &'static str {
+        match self {
+            PollState::Ahead => "ahead",
+            PollState::Behind => "behind",
+            PollState::Close => "close",
+        }
+    }
+}
+
+/// A candidate's lead over the best of the others in a race's poll average,
+/// in whole points, and how that reads. `None` before a poll.
+pub fn poll_lead(
+    st: &ElectionState,
+    content: &ContentBundle,
+    race: usize,
+    who: PoliticianId,
+) -> Option<(i32, PollState)> {
+    let avg = poll_average(st, race)?;
+    let me = st
+        .races
+        .get(race)?
+        .candidates
+        .iter()
+        .position(|c| c.politician == who)?;
+    let best = avg
+        .iter()
+        .enumerate()
+        .filter(|(i, _)| *i != me)
+        .map(|(_, s)| f64::from(*s))
+        .reduce(|a, b| a.pmax(b))?;
+    let lead = ((f64::from(*avg.get(me)?) - best) * 100.0).round() as i32;
+    let n = f64::from(content.politics.polls.sample_size.max(1));
+    let error = (2.0 * mandate_core::math::sqrt(0.5 / n) * 100.0).round() as i32;
+    let state = match lead {
+        l if l.abs() <= error => PollState::Close,
+        l if l > 0 => PollState::Ahead,
+        _ => PollState::Behind,
+    };
+    Some((lead, state))
+}
+
 // --- Election day ------------------------------------------------------------------
 
 const FACTORS: [&str; 7] = [

@@ -550,6 +550,33 @@ fn waits_this_turn(a: &Ask, clock: TurnClock) -> bool {
     }
 }
 
+/// The small asks on offer that run out on a skip to `until`, soonest first
+/// (`act_flow`: a big one stops the skip, a small one lapses).
+pub(crate) fn lapsing_before(
+    engine: &Engine,
+    until: mandate_core::SimDate,
+) -> Vec<crate::LapsingAskView> {
+    let mut asks: Vec<&Ask> = engine
+        .state()
+        .asks
+        .open()
+        .filter(|a| a.offered() && !a.big && a.respond_by < until)
+        .collect();
+    asks.sort_by_key(|a| (a.respond_by, a.id));
+    let clock = TurnClock::of(engine);
+    asks.into_iter()
+        .map(|a| {
+            let [title_key, ..] = template_keys(engine, a);
+            crate::LapsingAskView {
+                id: a.id.0,
+                title_key,
+                args: args_of(engine, a),
+                by: clock.after(a.respond_by).0,
+            }
+        })
+        .collect()
+}
+
 /// An ask or promise as the client shows it.
 pub fn ask_view(engine: &Engine, a: &Ask) -> AskView {
     let st = engine.state();

@@ -11,16 +11,16 @@
         "chair": "Cora Vargaer",
         "clock_day": "15",
         "clock_month_key": "month-2",
-        "crowd": "1810",
+        "crowd": "1750",
         "crowd_share": "3",
         "day": "2",
         "fan": "Frida Birchson",
         "hood": "Gariwick",
-        "member": "Milo Leachson",
+        "member": "Osric Kell",
         "member_cast": "yes",
         "members": "4",
         "month_key": "month-1",
-        "other": "Fenimoor",
+        "other": "Caladale",
         "pitch": "Gariwick",
         "place": "Gariwick",
         "town": "Gariwick",
@@ -44,10 +44,10 @@
       },
       "stands": false,
       "opens": {
-        "day_number": 737301,
+        "day_number": 737309,
         "year": 2020,
         "month": 1,
-        "day": 2
+        "day": 10
       },
       "pitch_key": "pitch-team",
       "standfirst_key": "pitch-team-standfirst",
@@ -61,22 +61,22 @@
       "cast": [
         {
           "role": "fan",
-          "id": 1674,
+          "id": 1667,
           "name": "Frida Birchson",
           "role_key": "occupation-shop_steward",
           "elder": false
         },
         {
           "role": "chair",
-          "id": 1410,
+          "id": 1401,
           "name": "Cora Vargaer",
           "role_key": "occupation-business_leader",
           "elder": false
         },
         {
           "role": "member",
-          "id": 1169,
-          "name": "Milo Leachson",
+          "id": 1157,
+          "name": "Osric Kell",
           "role_key": "role-councillor",
           "elder": false
         }
@@ -94,103 +94,6 @@
       "picture_caption_key": "pitch-team-picture"
     },
     {
-      "town": 13,
-      "town_name": "Yarenport",
-      "town_class": "town",
-      "template": "arc.institution",
-      "title_key": "arc-institution",
-      "args": {
-        "backers": "5",
-        "clock_day": "13",
-        "clock_month_key": "month-2",
-        "cut": "3",
-        "day": "1",
-        "debt": "0",
-        "hood": "Orchardrow",
-        "laws": "3",
-        "member": "Noor Kemp",
-        "member_cast": "yes",
-        "members": "5",
-        "month_key": "month-1",
-        "place": "Yarenport",
-        "proposer": "Rolf Leach",
-        "proposer_cast": "yes",
-        "rate": "3",
-        "regular": "Zia Quillwell",
-        "site": "Orchardrow",
-        "spread": "0",
-        "step": "services_cut",
-        "town": "Yarenport",
-        "weeks": "0",
-        "year": "2020"
-      },
-      "live": false,
-      "post": {
-        "kind": "seat",
-        "id": "council",
-        "at": {
-          "kind": "municipality",
-          "tier": "local",
-          "id": 13,
-          "name": "Yarenport",
-          "name_key": "jurisdiction-municipality"
-        },
-        "constituency_number": 1,
-        "label_key": "body-council",
-        "role_key": "role-councillor"
-      },
-      "stands": false,
-      "opens": {
-        "day_number": 737301,
-        "year": 2020,
-        "month": 1,
-        "day": 2
-      },
-      "pitch_key": "pitch-institution",
-      "standfirst_key": "pitch-institution-standfirst",
-      "paper": {
-        "id": 13,
-        "name_key": "outlet-local_paper",
-        "place": "The Yarenport Gazette",
-        "kind": "town",
-        "credibility": "medium"
-      },
-      "cast": [
-        {
-          "role": "regular",
-          "id": 1362,
-          "name": "Zia Quillwell",
-          "role_key": "occupation-organiser",
-          "elder": false
-        },
-        {
-          "role": "member",
-          "id": 1139,
-          "name": "Noor Kemp",
-          "role_key": "role-councillor",
-          "elder": false
-        },
-        {
-          "role": "proposer",
-          "id": 965,
-          "name": "Rolf Leach",
-          "role_key": "role-mayor",
-          "elder": true
-        }
-      ],
-      "tag": {
-        "template": "arc.institution",
-        "matter": "sector.retail",
-        "post": "councillor",
-        "town_class": "town"
-      },
-      "picture": {
-        "kind": "place",
-        "id": 204
-      },
-      "picture_caption_key": "pitch-institution-picture"
-    },
-    {
       "town": 6,
       "town_name": "Elderford",
       "town_class": "city",
@@ -202,13 +105,13 @@
         "concern_key": "concern-environment",
         "concern_talk_key": "talk-concern-environment",
         "day": "1",
-        "doctor": "Tess Lowewell",
+        "doctor": "Tess Ash",
         "founded": "1927",
         "hood": "Orchard Hill",
         "industry_key": "industry-food_processing",
         "jobs": "4225",
         "manager": "Jonah Iron",
-        "month_key": "month-6",
+        "month_key": "month-8",
         "place": "Elderford",
         "plant_key": "plant-name-word",
         "product_key": "product-canned_fish",
@@ -217,7 +120,7 @@
         "steward": "Ulla Castellwell",
         "steward_cast": "yes",
         "town": "Elderford",
-        "weeks": "82",
+        "weeks": "74",
         "works_key": "works-cannery",
         "year": "2018"
       },
@@ -238,10 +141,10 @@
       },
       "stands": false,
       "opens": {
-        "day_number": 737301,
+        "day_number": 737313,
         "year": 2020,
         "month": 1,
-        "day": 2
+        "day": 14
       },
       "pitch_key": "pitch-water",
       "standfirst_key": "pitch-water-standfirst",
@@ -255,21 +158,21 @@
       "cast": [
         {
           "role": "doctor",
-          "id": 1610,
-          "name": "Tess Lowewell",
+          "id": 1603,
+          "name": "Tess Ash",
           "role_key": "occupation-gp",
           "elder": false
         },
         {
           "role": "manager",
-          "id": 1288,
+          "id": 1279,
           "name": "Jonah Iron",
           "role_key": "occupation-plant_manager",
           "elder": false
         },
         {
           "role": "steward",
-          "id": 1612,
+          "id": 1605,
           "name": "Ulla Castellwell",
           "role_key": "occupation-shop_steward",
           "elder": false
@@ -286,34 +189,134 @@
         "id": 110
       },
       "picture_caption_key": "pitch-water-picture"
+    },
+    {
+      "town": 5,
+      "town_name": "Rosiridge",
+      "town_class": "city",
+      "template": "arc.zoning",
+      "title_key": "arc-zoning",
+      "args": {
+        "clock_day": "11",
+        "clock_month_key": "month-2",
+        "concern_key": "concern-housing",
+        "concern_talk_key": "talk-concern-housing",
+        "day": "2",
+        "developer": "Agnes Flintwood",
+        "hall": "Westend",
+        "hood": "Queensfield",
+        "member": "Gideon Elm",
+        "member_cast": "yes",
+        "month_key": "month-1",
+        "neighbour": "Lena Vane",
+        "organiser": "Pavel Birch",
+        "place": "Rosiridge",
+        "town": "Rosiridge",
+        "weeks": "0",
+        "year": "2020"
+      },
+      "live": false,
+      "post": {
+        "kind": "seat",
+        "id": "council",
+        "at": {
+          "kind": "municipality",
+          "tier": "local",
+          "id": 5,
+          "name": "Rosiridge",
+          "name_key": "jurisdiction-municipality"
+        },
+        "constituency_number": 6,
+        "label_key": "body-council",
+        "role_key": "role-councillor"
+      },
+      "stands": false,
+      "opens": {
+        "day_number": 737308,
+        "year": 2020,
+        "month": 1,
+        "day": 9
+      },
+      "pitch_key": "pitch-zoning",
+      "standfirst_key": "pitch-zoning-standfirst",
+      "paper": {
+        "id": 5,
+        "name_key": "outlet-local_paper",
+        "place": "The Rosiridge Ledger",
+        "kind": "town",
+        "credibility": "medium"
+      },
+      "cast": [
+        {
+          "role": "developer",
+          "id": 1267,
+          "name": "Agnes Flintwood",
+          "role_key": "occupation-business_leader",
+          "elder": false
+        },
+        {
+          "role": "organiser",
+          "id": 1264,
+          "name": "Pavel Birch",
+          "role_key": "occupation-organiser",
+          "elder": false
+        },
+        {
+          "role": "neighbour",
+          "id": 1261,
+          "name": "Lena Vane",
+          "role_key": "occupation-shopkeeper",
+          "elder": false
+        },
+        {
+          "role": "member",
+          "id": 1081,
+          "name": "Gideon Elm",
+          "role_key": "role-councillor",
+          "elder": false
+        }
+      ],
+      "tag": {
+        "template": "arc.zoning",
+        "matter": "sector.manufacturing",
+        "post": "councillor",
+        "town_class": "city"
+      },
+      "picture": {
+        "kind": "hood",
+        "id": 76
+      },
+      "picture_caption_key": "pitch-zoning-picture"
     }
   ],
   "challenger": {
-    "town": 3,
-    "town_name": "Oakaridge",
-    "town_class": "city",
+    "town": 19,
+    "town_name": "Wexfield",
+    "town_class": "town",
     "template": "arc.rival",
     "title_key": "arc-rival",
     "args": {
-      "ally": "Wim Wade",
+      "ally": "Otto Sedgeley",
       "ally_cast": "yes",
-      "backer": "Aurel West",
+      "backer": "Lucan Quarryer",
       "backer_cast": "yes",
-      "chair": "Ada Sallow",
+      "chair": "Kerstin Yatesfield",
       "chair_cast": "yes",
       "day": "9",
-      "hall": "Harbourrow",
+      "hall": "Harbourwood",
       "holder_stands": "yes",
+      "lead": "15",
       "margin": "0",
       "month_key": "month-9",
-      "paper": "The Oakaridge Ledger",
+      "paper": "The Wexfield Gazette",
       "paper_cast": "yes",
-      "place": "Oakaridge",
+      "place": "Wexfield",
+      "poll": "ahead",
       "race_day": "3",
       "race_month_key": "month-11",
-      "rival": "Bianca Brackenfield",
-      "town": "Oakaridge",
-      "ward": "Oakaridge",
+      "rival": "Ewan Carr",
+      "town": "Wexfield",
+      "ward": "Wexfield",
       "ward_cast": "yes",
       "weeks": "0",
       "year": "2020"
@@ -325,78 +328,72 @@
       "at": {
         "kind": "municipality",
         "tier": "local",
-        "id": 3,
-        "name": "Oakaridge",
+        "id": 19,
+        "name": "Wexfield",
         "name_key": "jurisdiction-municipality"
       },
-      "constituency_number": 5,
+      "constituency_number": 1,
       "label_key": "body-council",
       "role_key": "role-councillor"
     },
     "stands": true,
     "opens": {
-      "day_number": 737551,
+      "day_number": 737556,
       "year": 2020,
       "month": 9,
-      "day": 9
+      "day": 14
     },
     "pitch_key": "pitch-rival",
     "standfirst_key": "pitch-rival-standfirst",
     "paper": {
-      "id": 3,
+      "id": 19,
       "name_key": "outlet-local_paper",
-      "place": "The Oakaridge Ledger",
+      "place": "The Wexfield Gazette",
       "kind": "town",
       "credibility": "medium"
     },
     "cast": [
       {
         "role": "rival",
-        "id": 1076,
-        "name": "Bianca Brackenfield",
+        "id": 663,
+        "name": "Ewan Carr",
         "role_key": "role-councillor",
         "elder": false
       },
       {
         "role": "chair",
-        "id": 1254,
-        "name": "Ada Sallow",
-        "role_key": "occupation-editor",
+        "id": 1410,
+        "name": "Kerstin Yatesfield",
+        "role_key": "occupation-journalist",
         "elder": false
       },
       {
         "role": "backer",
-        "id": 1253,
-        "name": "Aurel West",
-        "role_key": "occupation-clergy",
+        "id": 1411,
+        "name": "Lucan Quarryer",
+        "role_key": "occupation-business_leader",
         "elder": false
       },
       {
         "role": "ally",
-        "id": 1251,
-        "name": "Wim Wade",
-        "role_key": "occupation-teacher",
+        "id": 1408,
+        "name": "Otto Sedgeley",
+        "role_key": "occupation-organiser",
         "elder": false
       }
     ],
     "tag": {
       "template": "arc.rival",
-      "matter": "sector.knowledge",
+      "matter": "sector.retail",
       "post": "councillor",
-      "town_class": "city"
+      "town_class": "town"
     },
     "picture": {
       "kind": "place",
-      "id": 57
+      "id": 290
     },
     "picture_caption_key": "pitch-rival-picture"
   },
   "months_ahead": 0,
-  "scan_step_days": 30,
-  "opens": {
-    "day_number": 737301,
-    "year": 2020,
-    "month": 1,
-    "day": 2
-  }
+  "scan_step_days": 30
 }

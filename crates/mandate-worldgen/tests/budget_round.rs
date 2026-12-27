@@ -390,6 +390,7 @@ fn passive_and_engaged_scripts_reach_different_exits() {
     for seed in SEEDS {
         let mut passive = engine(&c, seed);
         let mut engaged = engine(&c, seed);
+        let start = passive.state().politics.characters.favours.clone();
         PASSIVE.play(&mut passive, 1, 60);
         let list = ENGAGED.play(&mut engaged, 1, 60);
         let (p, g) = (rounds(&passive)[0].clone(), rounds(&engaged)[0].clone());
@@ -446,13 +447,15 @@ fn passive_and_engaged_scripts_reach_different_exits() {
         let member = person(&p.cast, "member");
         let m = mandate_sim::player::home(passive.state()).unwrap().index();
         let late = |x: &ArcSummary| usize::from(x.exit == "late");
+        // The round moves the budget as a whole; another story of the town
+        // may move one line of it besides (in seed 2, 2026-12-27, one does).
+        let whole = |e: &Engine| {
+            let votes = &e.state().finance.local[m].voted;
+            votes.iter().filter(|v| v.category.is_none()).count()
+        };
+        assert_eq!(whole(&passive), late(&p), "seed {seed}");
         assert_eq!(
-            passive.state().finance.local[m].voted.len(),
-            late(&p),
-            "seed {seed}"
-        );
-        assert_eq!(
-            engaged.state().finance.local[m].voted.len(),
+            whole(&engaged),
             usize::from(factor.is_some()) + late(&g),
             "seed {seed}"
         );
@@ -490,9 +493,15 @@ fn passive_and_engaged_scripts_reach_different_exits() {
         }
 
         // The colleague whose ask the player kept thinks better of them,
-        // and owes them one; the passive player is owed nothing.
+        // and owes them one; the passive player is owed nothing new (one who
+        // brokered votes before play began may be owed for that: seed 2).
         let owed = |e: &Engine| characters::favours_owed(&e.state().politics, member, me(e));
-        assert_eq!(owed(&passive), 0, "seed {seed}");
+        let before: u32 = start
+            .iter()
+            .filter(|f| f.debtor == member && f.creditor == me(&passive))
+            .map(|f| f.count as u32)
+            .sum();
+        assert_eq!(owed(&passive), before, "seed {seed}");
         if has("seconded") {
             let opinion = |e: &Engine| characters::opinion(&e.state().politics, member, me(e));
             assert!(
@@ -501,7 +510,7 @@ fn passive_and_engaged_scripts_reach_different_exits() {
                 opinion(&engaged),
                 opinion(&passive)
             );
-            assert!(owed(&engaged) >= 1, "seed {seed}");
+            assert!(owed(&engaged) > before, "seed {seed}");
             // And the record of visible work: the ask kept shows (an act;
             // no exit moves the record).
             let record = |e: &Engine| {

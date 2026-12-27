@@ -409,6 +409,19 @@ pub struct BillView {
     #[ts(optional)]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub pass_pct: Option<u32>,
+    /// What the player's own ballot is worth on its next vote, while they
+    /// can still cast it (playtest 2026-12-26, finding 9): `close` (it may
+    /// decide it), `passes` or `fails` (settled by the others as things
+    /// stand, so a vote for the record). `None` in between, and when no vote
+    /// of theirs is ahead.
+    #[ts(optional)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub vote_weight: Option<String>,
+    /// Every vote on it has been taken and it waits for a signature: no
+    /// member is left to talk round, and it can no longer be amended.
+    #[ts(as = "Option<bool>", optional)]
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub awaiting_signature: bool,
     /// The player sits in the body and has declared no vote, so the
     /// forecast (`expected_yes`, `needed`, `pass_pct`) counts their seat
     /// absent, as the vote will (owner, 2026-12-15).
@@ -530,6 +543,34 @@ pub fn pass_chance(
         .map(|(_, x)| x)
         .sum::<f64>()
         .clamp(0.0, 1.0)
+}
+
+/// A ballot that turns a vote at least this often is worth calling close.
+pub const VOTE_CLOSE: f64 = 0.15;
+/// One that turns it less often than this is for the record.
+pub const VOTE_SETTLED: f64 = 0.05;
+
+/// What one more ballot is worth beside the others' chances: how often a yes
+/// carries the bill where a no does not ([`BillView::vote_weight`]).
+fn vote_weight(
+    others: &[f64],
+    rule: mandate_content::DecisionRule,
+    base: mandate_content::RuleBase,
+    seats: u32,
+) -> Option<&'static str> {
+    let with = |mine: f64| {
+        let mut c = others.to_vec();
+        c.push(mine);
+        pass_chance(&c, rule, base, seats)
+    };
+    let (yes, no) = (with(1.0), with(0.0));
+    if yes - no >= VOTE_CLOSE {
+        Some("close")
+    } else if yes - no < VOTE_SETTLED {
+        Some(if yes + no >= 1.0 { "passes" } else { "fails" })
+    } else {
+        None
+    }
 }
 
 /// A Fluent key and its arguments (a reason the engine states as a fact).
@@ -1281,6 +1322,9 @@ pub(crate) fn bill_view(engine: &Engine, p: &PolicyInstance) -> Option<BillView>
         }
         _ => None,
     };
+    // The votes on it are taken; it waits for a signature.
+    let awaiting_signature = p.status == PolicyStatus::UnderConsideration
+        && constitution.is_some_and(|c| !mandate_sim::policy::vote_ahead(c, p));
     // Tabled before play began, by the politician the player took over
     // (`policy::backing`): the player's on the record, never drafted in
     // play (playtest 2026-12-09).
@@ -1350,12 +1394,28 @@ pub(crate) fn bill_view(engine: &Engine, p: &PolicyInstance) -> Option<BillView>
             .to_string()
         });
     let powers = player_powers(st, content);
+    // What their ballot is worth, while it is theirs to cast.
+    let sits = whip.iter().any(|w| w.is_player);
+    let vote_weight = next_is_vote
+        .filter(|_| sits && my_vote.is_none() && p.status == PolicyStatus::UnderConsideration)
+        .and_then(|(base, rule)| {
+            let others: Vec<f64> = whip
+                .iter()
+                .filter(|w| !w.is_player)
+                .map(|w| w.yes_probability)
+                .collect();
+            vote_weight(&others, rule, base, seats)
+        });
     // The player's post in the bill's jurisdiction, if they hold one
     // (DEC-098: their posts, never where they live).
     let my_post = mandate_sim::player::posts(st)
         .into_iter()
         .find(|post| post.at() == p.at());
     let can_vote = p.status == PolicyStatus::UnderConsideration
+        && me.is_some_and(|pl| {
+            constitution
+                .is_some_and(|c| mandate_sim::policy::has_say(c, &st.politics, pl.politician, p))
+        })
         && p.sponsor != me.map(|pl| pl.politician)
         && my_post.is_some()
         && my_vote.is_none()
@@ -1440,6 +1500,8 @@ pub(crate) fn bill_view(engine: &Engine, p: &PolicyInstance) -> Option<BillView>
         side_effects: side_effects_view(t, p),
         my_vote,
         can_vote,
+        vote_weight: vote_weight.filter(|_| can_vote).map(Into::into),
+        awaiting_signature,
         player_signs,
         signer_absent,
         party_line: match party_stance.as_ref().map_or(0, |s| s.line) {
@@ -1539,7 +1601,11 @@ pub(crate) fn bill_view(engine: &Engine, p: &PolicyInstance) -> Option<BillView>
         }
         .into(),
         tabled_before_play,
-        whip: if whip_exact { whip } else { Vec::new() },
+        whip: if whip_exact && !awaiting_signature {
+            whip
+        } else {
+            Vec::new()
+        },
         whip_exact,
         signer,
         votes: p
@@ -1983,5 +2049,30 @@ pub(crate) fn param_view(
         step: p.step,
         default: p.default,
         today: paid.then_some(price_level),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use mandate_content::{DecisionRule, RuleBase};
+
+    #[test]
+    fn a_ballot_is_close_only_where_it_can_turn_the_vote() {
+        let of = |others: &[f64]| {
+            let seats = others.len() as u32 + 1;
+            vote_weight(others, DecisionRule::Majority, RuleBase::Seats, seats)
+        };
+        // Nine seats: four sure of each side leave it to the player.
+        let split = [1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0];
+        assert_eq!(of(&split), Some("close"));
+        // Settled by the others either way: a vote for the record.
+        assert_eq!(of(&[1.0; 8]), Some("passes"));
+        assert_eq!(of(&[0.0; 8]), Some("fails"));
+        // Leaning one way, and not beyond doubt: nothing is claimed.
+        let mut lean = [0.9; 8];
+        lean[..3].fill(0.12);
+        let w = of(&lean);
+        assert!(w.is_none() || w == Some("close"), "{w:?}");
     }
 }

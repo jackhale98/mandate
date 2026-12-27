@@ -93,7 +93,7 @@ ui-passage-skip = Tap to continue
 # Notebook; the ⋯ menu at the top; the bar's two counts.
 ui-skip-places = Skip to Places
 ui-game-bar = Game
-ui-agenda-choose = Choose an action.
+ui-agenda-choose = Choose an action. It walks you there.
 ui-pocket-tabs = Pocket sections
 ui-pocket-tab-today = Today
 ui-pocket-tab-notebook = Notebook
@@ -114,6 +114,13 @@ ui-under-way = Underway
 ui-nothing-waiting = Nothing is waiting on you.
 ui-need-decision = Decision
 ui-need-vote = Your vote
+## What the player's ballot is worth (`BillView.vote_weight`): short on Today, in full where the vote is cast.
+need-vote-close = it may decide it
+need-vote-passes = set to pass without it
+need-vote-fails = set to fail even with it
+ui-vote-weight-close = It is close. As things stand, your vote may decide it.
+ui-vote-weight-passes = As things stand it passes with or without you. Your vote is for the record.
+ui-vote-weight-fails = As things stand it fails with or without you. Your vote is for the record.
 ui-need-asks = { $who } asks
 ui-by-date = by { $date }
 ui-choose-label = Choose: { $what }
@@ -125,7 +132,7 @@ ui-and-more = And { $n } more
 ui-settled-lately = Settled lately
 ui-today-do = Things to do
 ui-take-action = Take an action
-ui-take-action-hint = Canvass, press, fundraise, lobby and { $n } more. Choosing one walks you there.
+ui-take-action-hint = Canvass, press, fundraise, lobby and { $n } more
 ui-election-in = { $n ->
     [0] Election this turn
     [one] Election tomorrow
@@ -277,6 +284,8 @@ talk-why-other = You can't ask that right now.
 ui-talk = Talk
 ui-talk-to = Talk to { $name }
 ui-talk-with = Talking with { $name }
+# Beside someone's role while they stand against you for the same post.
+ui-person-against = { $role } · running against you
 ui-talk-with-stranger = Talking with someone you haven't met
 ui-talk-about-none = Nothing in particular
 ui-talk-odds = { $pct }% chance
@@ -587,6 +596,7 @@ now-arc-talk = A word with them could move it
 now-decision = In a decision waiting on you
 now-vote-undecided = Undecided on your bill
 now-vote-member = Has a vote on your bill
+now-signs = Has your bill to sign
 now-here = Here with you now
 now-rival = Your rival in this election
 # A place.
@@ -601,6 +611,7 @@ now-clock-tomorrow = Moves on tomorrow
 now-clock-days = Moves on in { $days } days
 # The next dated thing, when nothing is waiting on the player.
 now-next-vote = A bill comes to a vote
+now-next-sign = A bill waits to be signed
 now-next-ask = A promise of yours falls due
 now-next-arc = Something underway moves on
 now-next-election = Election day
@@ -659,7 +670,7 @@ ui-scene-points = Points are hundredths of the room's lean, from −100 to +100.
 ui-scene-range = { $lo } to { $hi }
 ui-scene-chance = { $pct }% chance it stands up
 ui-scene-chance-short = { $pct }%
-# A line's tag on the stage when it lands the same way with every group in the room.
+# A line's tag when it lands the same way with every group in the room: "−− everyone", "Costs you with everyone".
 ui-scene-tag-all = everyone
 ui-scene-no-cost = No cost
 ui-scene-lands-up-1 = Lands a little with { $group }

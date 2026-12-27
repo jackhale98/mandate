@@ -1091,6 +1091,27 @@ fn section_of(s: &Subject) -> &'static str {
     }
 }
 
+/// The proposal a reference is to: itself, or for a policy family the last
+/// one of it raised in the town.
+fn proposal_of<'a>(
+    st: &'a State,
+    town: MunicipalityId,
+    policy: &PolicyRef,
+) -> Option<&'a mandate_sim::policy::families::FamilyInstance> {
+    match policy {
+        PolicyRef::Proposal { proposal } => st.policy.families.get(*proposal),
+        PolicyRef::Template { template } => {
+            let at = mandate_sim::world::Jurisdiction::town(town);
+            st.policy
+                .families
+                .instances
+                .iter()
+                .rev()
+                .find(|i| i.at == at && &i.family == template)
+        }
+    }
+}
+
 /// Concern name keys, strongest first, as the level reveals them.
 fn concern_args(args: &mut BTreeMap<String, String>, level: Level, keys: Vec<String>) {
     let n = match level {
@@ -1280,25 +1301,45 @@ pub(crate) fn subject_args(gate: &Gate<'_>, s: &Subject, level: Level) -> BTreeM
             }
         }
         Subject::PolicySupport { town, policy } => {
-            if let PolicyRef::Template { template } = policy
-                && let Some(t) = content.policies.get(template)
-            {
-                put!("policy_key", t.name_key.clone());
-                let hoods: Vec<usize> = st.world.hoods_of(*town).collect();
-                let at = mandate_sim::world::Jurisdiction::town(*town);
-                let need = mandate_sim::policy::need_in(st, content, t, None, at);
-                let overall = mandate_sim::policy::public_support(t, &need, &hoods);
-                put!(
-                    "band_key",
-                    format!("support-band-{}", support_band(overall))
-                );
-                if level >= Level::Known {
-                    let v = if level >= Level::Detailed {
-                        overall
-                    } else {
-                        coarse(overall, 0.1)
-                    };
-                    put!("support", format!("{:.0}", v * 100.0));
+            // Its name, a proposal's with the names it takes; its support as
+            // drafted now (a proposal's with its usual choices).
+            let measure = match policy {
+                PolicyRef::Template { template } if content.family(template).is_none() => {
+                    content.policies.get(template).map(|t| {
+                        let name = (t.name_key.clone(), BTreeMap::new());
+                        (name, Some(std::borrow::Cow::Borrowed(t)))
+                    })
+                }
+                _ => proposal_of(st, *town, policy).and_then(|i| {
+                    let t = crate::proposals::usual_template(engine, i);
+                    Some((
+                        crate::proposals::title(engine, i)?,
+                        t.map(std::borrow::Cow::Owned),
+                    ))
+                }),
+            };
+            if let Some(((key, names), t)) = measure {
+                put!("policy_key", key);
+                for (k, a) in names {
+                    args.entry(k).or_insert(a);
+                }
+                if let Some(t) = t {
+                    let hoods: Vec<usize> = st.world.hoods_of(*town).collect();
+                    let at = mandate_sim::world::Jurisdiction::town(*town);
+                    let need = mandate_sim::policy::need_in(st, content, &t, None, at);
+                    let overall = mandate_sim::policy::public_support(&t, &need, &hoods);
+                    put!(
+                        "band_key",
+                        format!("support-band-{}", support_band(overall))
+                    );
+                    if level >= Level::Known {
+                        let v = if level >= Level::Detailed {
+                            overall
+                        } else {
+                            coarse(overall, 0.1)
+                        };
+                        put!("support", format!("{:.0}", v * 100.0));
+                    }
                 }
             }
             if let PolicyRef::Proposal { proposal } = policy {
@@ -1307,17 +1348,26 @@ pub(crate) fn subject_args(gate: &Gate<'_>, s: &Subject, level: Level) -> BTreeM
         }
         Subject::Proposal { proposal } => {
             put!("proposal", proposal.0.to_string());
-            // Its title (`policy_key`) and the names it takes (F3).
-            if let Some((key, names)) = st
-                .policy
-                .families
-                .get(*proposal)
-                .and_then(|i| crate::proposals::title(engine, i))
-            {
-                put!("policy_key", key);
-                for (k, a) in names {
-                    args.entry(k).or_insert(a);
+            // Its title (`policy_key`) and the names it takes (F3), and
+            // whether it is still on the table, went in as a bill, or left.
+            if let Some(i) = st.policy.families.get(*proposal) {
+                if let Some((key, names)) = crate::proposals::title(engine, i) {
+                    put!("policy_key", key);
+                    for (k, a) in names {
+                        args.entry(k).or_insert(a);
+                    }
                 }
+                let drafted = st
+                    .policy
+                    .instances
+                    .iter()
+                    .any(|b| b.family.as_ref().is_some_and(|f| f.instance == *proposal));
+                let state = match i.status {
+                    _ if drafted => "drafted",
+                    mandate_sim::policy::families::FamilyStatus::Open => "open",
+                    mandate_sim::policy::families::FamilyStatus::Lapsed { .. } => "lapsed",
+                };
+                put!("state", state.to_string());
             }
         }
         Subject::Situational { template, .. } => {

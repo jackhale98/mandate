@@ -105,6 +105,29 @@ for (const [width, wide] of [[360, false], [390, false], [360, true], [320, true
   });
 }
 
+// A quiet turn's Skip ahead (DEC-122) is in the bar where it fits beside the date, and gives way where it does not:
+// Today still has it.
+test("the bar's Skip ahead gives way before the date is cut", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await start(page);
+  const skip = page.getByTestId("bar-skip");
+  await expect(skip).toBeVisible();
+  const cut = () =>
+    page.getByTestId("gamebar").evaluate((el) => [...el.querySelectorAll<HTMLElement>(".gamebar-date strong, .gamebar-sub")].some((n) => n.scrollWidth > n.clientWidth));
+  expect(await cut()).toBe(false);
+  await threeBadges(page);
+  await page.setViewportSize({ width: 320, height: 700 });
+  await expect(skip).toBeHidden();
+  expect(await cut()).toBe(false);
+  // Room again: it comes back.
+  await page.setViewportSize({ width: 430, height: 844 });
+  await expect(skip).toBeVisible();
+  expect(await cut()).toBe(false);
+  const box = await skip.boundingBox();
+  expect(box?.width ?? 0).toBeGreaterThanOrEqual(44);
+  expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+});
+
 test("on a wide screen the date stays whole", async ({ page }, info) => {
   test.skip(info.project.name !== "desktop", "desktop width");
   await start(page);

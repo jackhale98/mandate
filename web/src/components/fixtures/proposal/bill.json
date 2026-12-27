@@ -4,7 +4,7 @@
   "clauses": [],
   "counts": "cast",
   "end_reason": null,
-  "est_annual_cost": 1688800.341844765,
+  "est_annual_cost": 1679915.1059270864,
   "expected_yes": 5.0,
   "family": {
     "area": [],
@@ -26,7 +26,7 @@
     "sponsor": null
   },
   "funded_pct": 0.0,
-  "id": 607,
+  "id": 581,
   "impact": {
     "at": {
       "id": 8,
@@ -51,12 +51,12 @@
         "gap_key": "impact-room-gap",
         "key": "impact-room-none",
         "later_pct": 100,
-        "needs": 1688800.341844765,
+        "needs": 1679915.1059270864,
         "paid_by": "rates",
         "room": 0.0,
-        "unfunded": 1688800.341844765
+        "unfunded": 1679915.1059270864
       },
-      "yearly": 1688800.341844765
+      "yearly": 1679915.1059270864
     },
     "groups": [],
     "horizon_key": "impact-horizon-y1",
@@ -660,7 +660,7 @@
     }
   ],
   "signer": {
-    "lean": "lean_sign",
+    "lean": "sign",
     "office": {
       "at": {
         "id": 8,
@@ -677,7 +677,7 @@
     }
   },
   "sponsor_is_player": true,
-  "sponsor_name": "Gabe Kader",
+  "sponsor_name": "Amos Nashson",
   "status": "draft",
   "support": {
     "band": "divisive",
@@ -695,7 +695,7 @@
   "ward_certainty": "rough",
   "ward_for_pct": 50,
   "ward_lean": "split",
-  "ward_support": 0.0,
+  "ward_support": -0.0,
   "whip": [],
   "whip_exact": false
 }

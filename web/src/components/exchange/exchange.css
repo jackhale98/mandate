@@ -46,7 +46,18 @@
 .scn-box { min-height: 0; flex: 1 1 auto; padding-top: 8px; }
 .scn-head { padding-right: 40px; }
 .scn-mode { flex: none; font-size: 0.8rem; color: var(--dlg-rim-text); min-height: 44px; }
-.scn-body { flex: 1 1 auto; }
+/* Where the choices do not all fit (a small phone, an enlarged font), a shade at the edge says there is more: the paper's
+   own cover scrolls with the lines and hides it at either end. */
+.scn-body {
+  --scn-cover: 28px; --scn-shade: 10px;
+  flex: 1 1 auto;
+  background:
+    linear-gradient(var(--dlg-paper) 40%, transparent) top / 100% var(--scn-cover) no-repeat local,
+    linear-gradient(transparent, var(--dlg-paper) 60%) bottom / 100% var(--scn-cover) no-repeat local,
+    linear-gradient(color-mix(in srgb, var(--dlg-text) 28%, transparent), transparent) top / 100% var(--scn-shade) no-repeat scroll,
+    linear-gradient(transparent, color-mix(in srgb, var(--dlg-text) 28%, transparent)) bottom / 100% var(--scn-shade) no-repeat scroll,
+    var(--dlg-paper);
+}
 .scn-why-prompt { margin: 0 8px 2px; text-align: right; font-size: 0.8rem; }
 
 /* The audience strip: one chip a group, its width by its weight. */
@@ -71,19 +82,20 @@
 .scn-scale[data-step="?"] .scn-mark { color: var(--dlg-muted); font-weight: 700; }
 .scn-moved { position: absolute; right: -6px; top: -2px; font-size: 0.65rem; color: var(--dlg-text); }
 
-/* The lines: two rows each (the label, then its tags), a digit before. */
+/* The lines: the words the player will say, whole, then what kind of line it is and whom it moves. */
 .scn-options { padding-bottom: 2px; }
 .scn-opt-li { display: flex; align-items: stretch; }
 .scn-opt-li + .scn-opt-li, .scn-opt-li + .scn-locked { border-top: 1px dotted color-mix(in srgb, var(--dlg-muted) 35%, transparent); }
 .scn-opt { flex: 1 1 auto; min-width: 0; min-height: 52px; padding: 4px 6px 4px 26px; font-size: 0.9rem; }
 .scn-opt-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1 1 auto; }
-.scn-opt-label { overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; line-height: 1.25; }
+.scn-opt-label { overflow-wrap: anywhere; line-height: 1.25; }
 .scn-num { display: inline-block; min-width: 1.3em; margin-right: 4px; color: var(--dlg-rim-text); font-weight: 700; }
 /* Tags wrap to another line, each whole (playtest 2026-12-15: "lower inco…" cut at the edge). */
 .scn-tags { display: flex; flex-wrap: wrap; column-gap: 8px; row-gap: 0; min-width: 0; font-size: 0.74rem; color: var(--dlg-muted); line-height: 1.3; }
 .scn-tag { flex: none; white-space: nowrap; }
 .scn-tag b { color: var(--dlg-rim-text); letter-spacing: -0.05em; }
 .scn-tag[data-range] b { color: var(--dlg-muted); }
+.scn-tag-kind { flex: 0 1 auto; white-space: normal; font-weight: 700; color: var(--dlg-text); }
 .scn-tag-chance { color: var(--dlg-rim-text); font-weight: 700; }
 .scn-more {
   flex: none; width: 36px; border: 0; background: transparent; color: var(--dlg-muted); font: inherit; font-size: 1.3rem; font-weight: 700; cursor: pointer;
@@ -96,6 +108,7 @@
 
 /* A line's detail ("More"). */
 .scn-detail { padding: 0 6px 6px; font-size: 0.9rem; }
+.scn-detail-said { margin: 2px 0 6px; font-style: italic; }
 .scn-detail-h { margin: 6px 0 2px; font-weight: 700; font-size: 0.85rem; }
 .scn-detail-list, .scn-notes { margin: 0 0 6px; padding-left: 18px; }
 .scn-detail-list li, .scn-notes li { margin: 2px 0; }
@@ -156,7 +169,6 @@
 .scn-plain-said p, .scn-plain-prompt { margin: 4px 0; }
 .scn-plain-prompt { padding: 8px 10px; border-left: var(--dlg-px) solid var(--dlg-rim); background: var(--dlg-paper-2); }
 .scn-plain .scn-tags { flex-wrap: wrap; white-space: normal; gap: 2px 10px; }
-.scn-plain .scn-opt-label { -webkit-line-clamp: 4; line-clamp: 4; }
 .scn-plain .scn-opt { padding-left: 24px; }
 
 @media (max-width: 480px) {

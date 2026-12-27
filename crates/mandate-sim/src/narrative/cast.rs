@@ -173,7 +173,12 @@ impl<'a> View<'a> {
             return false;
         };
         let powers = crate::actions::powers_for(self.content(), &self.r.meta.constitution, me.role);
-        powers.contains(&Power::ApproveOrdinance) || powers.contains(&Power::Veto)
+        (powers.contains(&Power::ApproveOrdinance) || powers.contains(&Power::Veto))
+            && self
+                .content()
+                .constitutions
+                .get(&self.r.meta.constitution)
+                .is_some_and(|c| crate::policy::has_say(c, self.pol, pl.politician, p))
     }
 
     pub(crate) fn track(&self, t: TrackKey) -> Option<f64> {

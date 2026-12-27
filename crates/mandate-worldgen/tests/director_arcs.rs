@@ -32,7 +32,9 @@ const RIVAL: &str = "arc.rival";
 /// start: the zoning fight is raised in the first turns (the zoning fight's
 /// own seed, `arcs_zoning.rs`).
 /// 2 until mines became rarer (DEC-119, 2026-12-26): 5 is the first now.
-const ZONING_SEED: u64 = 5;
+/// 5 until the council weighs its votes (DEC-122, 2026-12-27): 2 is the first
+/// now (and 10 and 11).
+const ZONING_SEED: u64 = 2;
 
 /// The player owes a favour to a member of the town's body: the favour arc
 /// (a matter) is raised.
@@ -167,8 +169,9 @@ fn a_flood_runs_beside_the_round_and_leads_the_chapter() {
     // seed 99's town before the flood, so its arc has no meeting; 111 since
     // the DEC-106 worries moved the worlds, as `arcs.rs`; 112 since housing
     // by neighbourhood moved the towns: 111's round leads the chapter; 113
-    // since mines became rarer, DEC-119).
-    let mut e = world(&c, 113);
+    // since mines became rarer, DEC-119; 3, the first of 1 to 4 that does,
+    // since the council weighs its votes, DEC-122).
+    let mut e = world(&c, 3);
     plant_flood(&mut e, 0.9);
     let mut together = false;
     let mut flood_led = false;

@@ -160,15 +160,13 @@ export function EntryRows({ items, testId }: { items: NotebookItem[]; testId?: s
       {items.map((i) => (
         <Row
           key={i.key}
-          title={
-            <>
-              {itemTitle(tr, i)}
-              {i.isNew && (
-                <span className="badge rw-new" data-testid="notebook-new">
-                  {tr.t("ui-notebook-new")}
-                </span>
-              )}
-            </>
+          title={itemTitle(tr, i)}
+          badge={
+            i.isNew && (
+              <span className="badge rw-new" data-testid="notebook-new">
+                {tr.t("ui-notebook-new")}
+              </span>
+            )
           }
           sub={itemFacts(tr, i).join(" · ") || null}
           reason={i.entry?.note ? tr.event(i.entry.note.key, i.entry.note.args) : null}

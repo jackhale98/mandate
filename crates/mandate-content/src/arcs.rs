@@ -262,8 +262,17 @@ pub struct FrameSecret {
 
 /// The arguments a challenger's front page has beside its run's
 /// (`mandate_sim::arcs::opening::race_args`): the race's day, whether the
-/// seat's holder stands again (`yes`, `no`) and the points they won it by.
-pub const CHALLENGER_ARGS: &[&str] = &["race_day", "race_month", "holder_stands", "margin"];
+/// seat's holder stands again (`yes`, `no`), the points they won it by, and
+/// how the first polls have the player (`ahead`, `behind`, `close`, `none`)
+/// with their lead or gap in points.
+pub const CHALLENGER_ARGS: &[&str] = &[
+    "race_day",
+    "race_month",
+    "holder_stands",
+    "margin",
+    "poll",
+    "lead",
+];
 
 /// The front page's picture: a role of the cast, a place (the works, the
 /// hall) pictured at its door or an area (the neighbourhood), and its
@@ -310,6 +319,36 @@ impl ArcDef {
         self.stages
             .iter()
             .flat_map(|s| s.beats.iter().map(move |b| (s, b)))
+    }
+
+    /// Every mark something in the arc can leave on a run: its beats, the
+    /// options and replies in them, a scene's outcomes and offers, and the
+    /// kinds of line a scene allows.
+    pub fn sets_marks(&self) -> BTreeSet<&str> {
+        let mut out: BTreeSet<&str> = BTreeSet::new();
+        for (_, b) in self.beats() {
+            out.extend(b.sets.as_deref());
+            match &b.kind {
+                BeatKind::Decision { on, .. } => {
+                    out.extend(on.values().filter_map(|o| o.sets.as_deref()));
+                }
+                BeatKind::Talk { choice, .. } => {
+                    out.extend(choice.replies.iter().filter_map(|r| r.sets.as_deref()));
+                }
+                BeatKind::Exchange(x) => {
+                    out.extend(x.outcome.values().filter_map(|o| o.sets.as_deref()));
+                    out.extend(
+                        x.table
+                            .iter()
+                            .flat_map(|t| &t.offers)
+                            .filter_map(|o| o.sets.as_deref()),
+                    );
+                    out.extend(x.moves.iter().filter_map(|k| k.mark()));
+                }
+                _ => {}
+            }
+        }
+        out
     }
 }
 
@@ -1615,7 +1654,7 @@ impl Checker<'_> {
 
 /// Arguments an exchange's sentences may use beside the arc's own: the
 /// thing a prompt or a line names, as names and keys (facts, never prose).
-pub const EXCHANGE_ARGS: [&str; 28] = [
+pub const EXCHANGE_ARGS: [&str; 29] = [
     "answer",
     "group",
     "worry",
@@ -1642,6 +1681,7 @@ pub const EXCHANGE_ARGS: [&str; 28] = [
     "on_table",
     "bind",
     "law_state",
+    "whose",
     "effect",
     "amount",
 ];
@@ -1653,7 +1693,13 @@ pub fn exchange_shared_keys() -> Vec<String> {
     use crate::exchange::{MoveKind, Outcome};
     let mut out: Vec<String> = MoveKind::ALL
         .iter()
-        .map(|k| format!("exchange-label-{}", k.key()))
+        .flat_map(|k| {
+            // What it does, and what kind of line it is (its short name).
+            [
+                format!("exchange-label-{}", k.key()),
+                format!("exchange-kind-{}", k.key()),
+            ]
+        })
         .collect();
     for k in [
         "record",
@@ -2186,8 +2232,18 @@ impl Checker<'_> {
             }
         }
         for k in &x.moves {
-            for n in 1..=p.say_variants {
-                key(format!("{t}-say-{}-{n}", k.key()), issues);
+            // A term on a table is said in its own words: several are on
+            // offer at once.
+            let terms: Vec<String> = match &x.table {
+                Some(table) if *k == crate::exchange::MoveKind::Offer => {
+                    table.offers.iter().map(|o| format!("-{}", o.id)).collect()
+                }
+                _ => vec![String::new()],
+            };
+            for term in &terms {
+                for n in 1..=p.say_variants {
+                    key(format!("{t}-say-{}{term}-{n}", k.key()), issues);
+                }
             }
             if k.answerable() {
                 key(format!("{t}-reply-{}", k.key()), issues);

@@ -126,6 +126,10 @@ pub(super) fn cond_discrete(c: &Condition, words: &[String]) -> Option<(String, 
         ),
         C::IsBroker { slot, is } => (format!("{slot} is the broker"), [is.to_string()].into()),
         C::IsRival { slot, is } => (format!("{slot} is the rival"), [is.to_string()].into()),
+        C::Opponent { slot, race, is, .. } => (
+            format!("{slot} stands against the player ({race:?})"),
+            [is.to_string()].into(),
+        ),
         C::Voice { voices } => ("voice".into(), voices.iter().cloned().collect()),
         // The one top worry (two top-one worries that share none contradict).
         C::Concern { .. } => {

@@ -128,6 +128,7 @@ Accepted decisions are not changed silently. Revisions get a new entry that supe
 | [DEC-119](decisions/DEC-119.md) | Rarer mines: a town on rich ground begins with a mine, a quarry or an oil field, as its industries are | Accepted |
 | [DEC-120](decisions/DEC-120.md) | An announced scene is always held: no limit of one scene a chapter (revises DEC-112, answer 4) | Accepted |
 | [DEC-121](decisions/DEC-121.md) | The big moments are told on the conversation screen: a crisis's end, the first law, election night, a debate's last word, and decisions put by whoever asks | Accepted |
+| [DEC-122](decisions/DEC-122.md) | What the simulated playthrough found: a rival with a case of their own, the words on the choice, council votes in play, quiet turns that offer to skip ahead | Accepted |
 
 ---
 

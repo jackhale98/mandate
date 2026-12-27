@@ -21,7 +21,7 @@ import type { SupportView } from "../../engine/protocol/SupportView";
 import type { Translator } from "../../i18n/fluent";
 import { formatMoney } from "../../i18n/format";
 import { useGame } from "../../state/gameStore";
-import { ImpactLines, SupportBars, billName, impactLine } from "../BillCard";
+import { ImpactLines, SupportBars, billName, impactLine, statusText } from "../BillCard";
 import { ActionResult, useActionResult } from "../ActionResult";
 import { findRoute, goFirst } from "../../state/routing";
 import { placeName } from "../../places/labels";
@@ -257,12 +257,12 @@ function DraftedBills({ p, onAmend }: { p: ProposalView; onAmend: (b: BillView) 
       <h3 className="sub">{tr.t("ui-proposal-drafted")}</h3>
       <ul className="pp-bills">
         {bills.map((b) => {
-          const editable = b.sponsor_is_player && (b.status === "draft" || b.status === "under_consideration");
+          const editable = b.sponsor_is_player && (b.status === "draft" || (b.status === "under_consideration" && !b.awaiting_signature));
           return (
             <li key={b.id} className="pp-bill" data-testid={`proposal-bill-${b.id}`} data-status={b.status}>
               <span>
                 <strong>{billName(tr, b)}</strong>
-                <span className="muted small"> · {tr.t(`status-${b.status}`)}</span>
+                <span className="muted small"> · {statusText(tr, b)}</span>
               </span>
               {editable && (
                 <button type="button" className="btn btn-sm" onClick={() => onAmend(b)} data-testid="proposal-bill-amend">

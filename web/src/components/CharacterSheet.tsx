@@ -37,9 +37,10 @@ export function quoteKey(memoryKey: string): string {
   return memoryKey.replace(/^memory-/, "scene-quote-");
 }
 
-/** Someone's role line: their office or occupation (and ward). */
-export function roleText(tr: Translator, p: Pick<PersonRefView, "role_key">): string {
-  return p.role_key ? tr.t(p.role_key) : "";
+/** Someone's role line: their office or occupation, and whether they are standing against the player. */
+export function roleText(tr: Translator, p: Pick<PersonRefView, "role_key"> & { against?: boolean }): string {
+  const role = p.role_key ? tr.t(p.role_key) : "";
+  return p.against ? tr.t("ui-person-against", { role }) : role;
 }
 
 /**

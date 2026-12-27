@@ -23,7 +23,10 @@ use std::sync::Arc;
 /// term differs (FA1–FA3 with PS1–PS3): the burn-in's history changed.
 /// Re-pinned (a572d890 -> c568f14b) when reactions to laws began to weigh
 /// need and returns to diminish (F7): the burn-in's history changed.
-const PINNED_GEOGRAPHY: (&str, u64, &str) = ("small", 777, "233d440d");
+/// Re-pinned (233d440d -> 26229960) when members began to be talked round only
+/// so far and lines to hold only where there is someone to hold them against
+/// (DEC-122): the burn-in's history changed.
+const PINNED_GEOGRAPHY: (&str, u64, &str) = ("small", 777, "26229960");
 
 fn fnv1a(s: &str) -> String {
     let mut h: u32 = 0x811c_9dc5;

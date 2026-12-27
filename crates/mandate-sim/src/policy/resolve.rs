@@ -70,6 +70,24 @@ pub fn resolve<'a>(
     }
 }
 
+/// How a line names a bill or a law: its key (`law_key`), and a custom
+/// proposal's own words under `law.` (`law.hood`). They are its name's
+/// alone, so a line said in one neighborhood can name rent relief for
+/// another. `None` when the content no longer has it.
+pub fn law_args(
+    content: &ContentBundle,
+    st: &PolicyState,
+    policy: u32,
+) -> Option<Vec<(String, String)>> {
+    let p = st.instances.get(policy as usize)?;
+    let t = resolve(content, st, p)?;
+    Some(
+        std::iter::once(("law_key".to_string(), t.name_key.clone()))
+            .chain(t.args.iter().map(|(k, v)| (format!("law.{k}"), v.clone())))
+            .collect(),
+    )
+}
+
 /// The chosen option of every axis: `choices`, else the axis default.
 /// `None` if a choice names an option the axis lacks.
 pub fn chosen<'f>(

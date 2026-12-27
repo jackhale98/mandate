@@ -27,7 +27,7 @@ use crate::state::State;
 use crate::talk::AboutRef;
 use crate::talk::context::Ctx as TalkCtx;
 use crate::world::{Jurisdiction, MunicipalityId, NeighborhoodId, NeighborhoodKind};
-use mandate_content::condition::{CondTier, Phase, Worry};
+use mandate_content::condition::{CondTier, OpponentRace, Phase, Worry};
 use mandate_content::conversation::{ConcernOf, HoodOf};
 use mandate_content::routines::DayPart;
 use mandate_content::{Condition, HeardSubject, LawStatus, WaterFeature};
@@ -353,13 +353,8 @@ fn bill_costs(cx: &Ctx<'_>, slot: &str, taken_up: bool, args: &mut Args) -> bool
     let Some((bill, bind)) = costly_bill(cx.v, p, taken_up) else {
         return false;
     };
-    if let Some(t) =
-        cx.v.r
-            .policy()
-            .get(crate::policy::PolicyInstanceId(bill))
-            .and_then(|b| cx.v.content().policies.get(&b.template))
-    {
-        args.insert("law_key".into(), t.name_key.clone());
+    if let Some(law) = crate::policy::law_args(cx.v.content(), cx.v.r.policy(), bill) {
+        args.extend(law);
     }
     args.insert("bind".into(), bind.into());
     true
@@ -1593,7 +1588,12 @@ pub fn holds(cx: &Ctx<'_>, c: &Condition, args: &mut Args) -> bool {
             open == matches!(c, C::PlaceOpen { .. })
         }
         // --- Staged arcs (DEC-109) ---------------------------------------------------
-        C::Arc { arc, stages, here } => {
+        C::Arc {
+            arc,
+            stages,
+            here,
+            marks,
+        } => {
             let (Some(at), Some(arcs)) = (cx.at, v.r.arcs()) else {
                 return false;
             };
@@ -1602,6 +1602,7 @@ pub fn holds(cx: &Ctx<'_>, c: &Condition, args: &mut Args) -> bool {
                     && &run.template == arc
                     && (stages.is_empty() || stages.contains(&run.stage))
                     && here.as_ref().is_none_or(|role| arc_here(cx, run, role))
+                    && (marks.is_empty() || marks.iter().any(|m| run.has_mark(m)))
             })
         }
         C::ArcMark { mark, is } => cx.arc.is_some_and(|r| r.has_mark(mark) == *is),
@@ -1878,6 +1879,47 @@ pub fn holds(cx: &Ctx<'_>, c: &Condition, args: &mut Args) -> bool {
                 .filter(|r| r.candidates.iter().any(|c| c.politician == me))
                 .max_by_key(|r| r.date)
                 .is_some_and(|r| (r.winner == me) == *won)
+        }
+        C::Opponent {
+            slot,
+            race,
+            won,
+            within_days,
+            holds,
+            is,
+        } => {
+            let (Some(p), Some(pl)) = (cx.person(slot), v.player()) else {
+                return false;
+            };
+            let me = pl.politician;
+            let Some(them) = pol.characters.get(p).and_then(|c| c.politician) else {
+                return !*is;
+            };
+            // The post fought for, when they fight (or fought) the player
+            // for it.
+            let seat = match race {
+                OpponentRace::Now => characters::stands_against(pol, me, them),
+                OpponentRace::Last => pol
+                    .elections
+                    .results
+                    .iter()
+                    .filter(|r| r.candidates.iter().any(|c| c.politician == me))
+                    .max_by_key(|r| r.date)
+                    .filter(|r| {
+                        !characters::is_candidate(pol, me)
+                            && r.candidates.iter().any(|c| c.politician == them)
+                            && won.is_none_or(|w| r.winner == if w { me } else { them })
+                            && within_days.is_none_or(|d| r.date.days_until(today.max(r.date)) <= d)
+                    })
+                    .map(|r| r.seat),
+            };
+            let yes = them != me
+                && seat.is_some_and(|s| {
+                    holds.is_none_or(|h| {
+                        pol.get(them).is_some_and(|x| x.role.post() == Some(s)) == h
+                    })
+                });
+            yes == *is
         }
         C::Plant {
             slot,
@@ -2749,15 +2791,8 @@ fn player_did(
     if let Some(b) = deed_bill(d)
         && matches!(d, Deed::Vote { .. } | Deed::Introduce { .. })
     {
-        let content = cx.v.content();
-        let law = st
-            .policy
-            .instances
-            .get(b as usize)
-            .and_then(|i| crate::policy::resolve(content, &st.policy, i))
-            .map(|t| t.name_key.clone())
-            .unwrap_or_else(|| SUBJECT_FALLBACK.into());
-        args.insert("law_key".into(), law);
+        let law = crate::policy::law_args(cx.v.content(), &st.policy, b);
+        args.extend(law.unwrap_or_else(|| vec![("law_key".into(), SUBJECT_FALLBACK.into())]));
     }
     if let Deed::Vote { vote, .. } = d {
         let v = match vote {

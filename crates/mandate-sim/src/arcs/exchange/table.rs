@@ -56,7 +56,7 @@ impl Wanted {
                 v.r.policy()
                     .instances
                     .get(*policy as usize)
-                    .and_then(|i| attacks::worry_of(v, p, i)),
+                    .and_then(|i| attacks::worry_of(v, p, i, None)),
             ),
             Wanted::Relief { .. } => Subject::of(What::Arc, None),
         }

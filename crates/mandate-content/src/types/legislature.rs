@@ -220,6 +220,10 @@ pub struct NpcParams {
     /// share kept after a contact.
     pub lobby_closeness_keep: f64,
     pub contact_unknown_keep: f64,
+    /// Members talk each other round only so far: the most their pitches to
+    /// each other sway a colleague on one side of a bill (beyond it they have
+    /// heard it). What the player says is not held to it.
+    pub lobby_heard: f64,
     /// Ads: two buys above this ad score, one above this, and the reserve
     /// (in ad costs) a candidate keeps.
     pub two_ads_above: f64,

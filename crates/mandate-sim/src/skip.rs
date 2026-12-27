@@ -1035,25 +1035,14 @@ pub fn hand_back(state: &crate::State, content: &ContentBundle) -> Vec<HandBack>
     // The last day the coming turn plays (`Engine::end_one_turn`).
     let until = today.add_days(crate::characters::routines::turn_days(state, content));
     let mut out = Vec::new();
-    if rules.election_night {
-        let focus = pl.focus();
-        if let Some(r) = state
-            .politics
-            .elections
-            .races
-            .iter()
-            .filter(|r| r.election_day <= until)
-            .filter(|r| {
-                r.candidates.iter().any(|c| c.politician == me) || focus.contains(&r.seat.at())
-            })
-            .min_by_key(|r| r.election_day)
-        {
-            out.push(HandBack {
-                kind: "election_night",
-                key: format!("election:{}", r.election_day.0),
-                args: vec![("days".into(), today.days_until(r.election_day).to_string())],
-            });
-        }
+    if rules.election_night
+        && let Some(day) = crate::player::next_election(state).filter(|d| *d <= until)
+    {
+        out.push(HandBack {
+            kind: "election_night",
+            key: format!("election:{}", day.0),
+            args: vec![("days".into(), today.days_until(day).to_string())],
+        });
     }
     if rules.decisions {
         for d in state.narrative.pending().filter(|d| d.deadline <= until) {

@@ -6657,6 +6657,13 @@
                 "null"
               ]
             },
+            "marks": {
+              "description": "Only a run with one of these marks (what was done in it).",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
             "stages": {
               "items": {
                 "type": "string"
@@ -7199,6 +7206,64 @@
             "won": {
               "default": true,
               "type": "boolean"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "The person in the slot stands (or, `is: false`, does not stand)\nagainst the player for the same post: in the race now running, or,\nwith `race: \"last\"`, in the last one the player stood in, once it is\ndecided. `won` asks who took that last race (`true`: the player;\n`false`: this person, not merely someone else), `within_days` how\nlong ago at most, and `holds` whether the post is this person's\ntoday. Any tier: the race is read, never the kind of post.",
+          "oneOf": [
+            {
+              "required": [
+                "slot"
+              ]
+            },
+            {
+              "required": [
+                "role"
+              ]
+            }
+          ],
+          "properties": {
+            "holds": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "is": {
+              "type": "boolean"
+            },
+            "race": {
+              "$ref": "#/$defs/OpponentRace"
+            },
+            "role": {
+              "type": "string"
+            },
+            "slot": {
+              "type": "string"
+            },
+            "type": {
+              "const": "opponent",
+              "type": "string"
+            },
+            "within_days": {
+              "format": "uint32",
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "won": {
+              "type": [
+                "boolean",
+                "null"
+              ]
             }
           },
           "required": [
@@ -8720,6 +8785,12 @@
           "format": "double",
           "type": "number"
         },
+        "ask_again_days": {
+          "description": "Days in which an everyday scene of a kind (a town hall meeting, a\nspeech, an interview) does not put to the player what one before it\nthere did, while the room has something else on its mind.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
         "base": {
           "description": "Attacks held: `base + round(per_skill × skill)`.",
           "format": "double",
@@ -8795,6 +8866,7 @@
         "answers_per_skill",
         "sharp",
         "pick_top",
+        "ask_again_days",
         "weak_evidence",
         "integrity_bar",
         "bold_bar",
@@ -11538,6 +11610,9 @@
               "known": 1.0
             },
             "heard_max": 0,
+            "new_law": 0.6,
+            "new_law_days": 540,
+            "own_bill": 0.5,
             "pivot_base": 0.2,
             "pivot_caught": 0.3,
             "record_doubt": 0.0,
@@ -17578,6 +17653,20 @@
           "minimum": 0,
           "type": "integer"
         },
+        "new_law": {
+          "format": "double",
+          "type": "number"
+        },
+        "new_law_days": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "own_bill": {
+          "description": "A `record` line on a bill of the player's own that is before a vote,\nand on a law of theirs passed in the last `new_law_days` that has\nnothing to show yet: strengths. A law that is working speaks with\nwhat it delivered instead.",
+          "format": "double",
+          "type": "number"
+        },
         "pivot_base": {
           "description": "`pivot`: strength `pivot_base`; caught as a dodge with chance\n`pivot_caught × the other side's skill`.",
           "format": "double",
@@ -17616,6 +17705,9 @@
         }
       },
       "required": [
+        "own_bill",
+        "new_law",
+        "new_law_days",
         "stance_base",
         "stance_full",
         "stance_doubt",
@@ -18884,7 +18976,7 @@
         },
         {
           "additionalProperties": false,
-          "description": "No yes vote on (and no sponsoring of) any bill with this tag until\nthe deadline (`tax_rise`): kept at the deadline unless broken.",
+          "description": "No yes vote on (and no sponsoring of) any bill with this tag until\nthe deadline (`tax_rise`, `denser`): kept at the deadline unless\nbroken.",
           "properties": {
             "tag": {
               "type": "string"
@@ -19374,6 +19466,11 @@
           "format": "double",
           "type": "number"
         },
+        "lobby_heard": {
+          "description": "Members talk each other round only so far: the most their pitches to\neach other sway a colleague on one side of a bill (beyond it they have\nheard it). What the player says is not held to it.",
+          "format": "double",
+          "type": "number"
+        },
         "one_ad_above": {
           "format": "double",
           "type": "number"
@@ -19405,6 +19502,7 @@
         "comfortable_weight",
         "lobby_closeness_keep",
         "contact_unknown_keep",
+        "lobby_heard",
         "two_ads_above",
         "one_ad_above",
         "ad_reserve",
@@ -19751,6 +19849,21 @@
         "trust"
       ],
       "type": "object"
+    },
+    "OpponentRace": {
+      "description": "Which race an `opponent` condition reads.",
+      "oneOf": [
+        {
+          "const": "now",
+          "description": "The one now running.",
+          "type": "string"
+        },
+        {
+          "const": "last",
+          "description": "The last one the player stood in, once it is decided.",
+          "type": "string"
+        }
+      ]
     },
     "OptionDef": {
       "additionalProperties": false,
@@ -20175,6 +20288,10 @@
           "format": "double",
           "type": "number"
         },
+        "opposed_at": {
+          "format": "double",
+          "type": "number"
+        },
         "other_sponsor": {
           "format": "double",
           "type": "number"
@@ -20188,6 +20305,11 @@
           "description": "Weight of the bill's fit with the party's platform.",
           "format": "double",
           "type": "number"
+        },
+        "unopposed": {
+          "description": "A line binds only as hard as there is someone to hold it against\n(playtest 2026-12-26, finding 9): the share of `npc_pull` that is left\nin a body where every member is of the one party, and the share of\nthe seats held by others at which the line pulls in full (between\nthe two, in proportion).",
+          "format": "double",
+          "type": "number"
         }
       },
       "required": [
@@ -20196,7 +20318,9 @@
         "governing_sponsor",
         "other_sponsor",
         "free_band",
-        "npc_pull"
+        "npc_pull",
+        "unopposed",
+        "opposed_at"
       ],
       "type": "object"
     },
@@ -21672,8 +21796,14 @@
         },
         {
           "additionalProperties": false,
-          "description": "No one worry (a promise of presence, of honesty).",
+          "description": "No one worry of the voters' (a promise of presence, of honesty):\nalways on the menu. `about`: the worry it speaks to when someone\nasks about one (EXCHANGE_SCENES §17: a line keeps to the round's\ntopic); none: it is only ever said where no worry was asked about.",
           "properties": {
+            "about": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
             "type": {
               "const": "any",
               "type": "string"
@@ -24129,6 +24259,18 @@
           "format": "double",
           "type": "number"
         },
+        "case": {
+          "default": 0.4,
+          "description": "The other side's own case (DEC-122): a law of theirs that did all it\ncould for a worry (`their_record`; half of this for one that has\nonly begun to).",
+          "format": "double",
+          "type": "number"
+        },
+        "case_line": {
+          "default": 0.1,
+          "description": "How far their values must lean toward a worry of the room's (0..1)\nbefore they stand on it (`their_stand`, as hard as a question).",
+          "format": "double",
+          "type": "number"
+        },
         "contradiction": {
           "default": 0.7,
           "description": "A denial on the record that the story contradicts.",
@@ -24323,6 +24465,16 @@
         {
           "const": "crisis_record",
           "description": "A crisis in a place the player held a post that ended with no law\nof theirs among its answers (the record's other side, §17).",
+          "type": "string"
+        },
+        {
+          "const": "their_record",
+          "description": "The other side's own case (DEC-122): a law they brought in, or voted\nfor, that has done something about a worry this room feels.",
+          "type": "string"
+        },
+        {
+          "const": "their_stand",
+          "description": "The other side's own case: a worry of the room's they would put\nfirst, by their own values.",
           "type": "string"
         }
       ]

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useGame } from "../state/gameStore";
 import { formatCount, formatDate, formatDay, slotMarks } from "../i18n/format";
 import { MunicipalityPanel } from "../components/MunicipalityPanel";
@@ -16,6 +16,7 @@ import { StorySheet } from "../components/StorySheet";
 import { ArcSheet } from "../components/ArcSheet";
 import { RunBanner } from "../components/Newspaper";
 import { AbsentNote } from "../components/AbsentNote";
+import { useBarRoom } from "../components/useBarRoom";
 import { TalkSheet } from "../components/talk/TalkSheet";
 import { DoorSheet } from "../components/doors/DoorSheet";
 import { TermReview } from "../components/act/TermReview";
@@ -139,6 +140,9 @@ export function Game() {
   const [selected, setSelected] = useState<number | null>(null);
   const panelOpen = useGame((s) => s.openPlace !== null);
   const openLegacy = useGame((s) => s.openLegacy);
+  const openTermReview = useGame((s) => s.openTermReview);
+  const bar = useRef<HTMLElement>(null);
+  useBarRoom(bar, Boolean(pocket?.skip && !overview?.act?.ended_key));
 
   useEffect(() => {
     if (!map) void loadMap();
@@ -198,7 +202,7 @@ export function Game() {
       {pocket?.legal && <RunBanner l={pocket.legal} />}
       <AbsentNote />
 
-      <nav className="gamebar" aria-label={tr.t("ui-game-bar")} data-testid="gamebar">
+      <nav ref={bar} className="gamebar" aria-label={tr.t("ui-game-bar")} data-testid="gamebar">
         <button
           type="button"
           className="btn gamebar-map"
@@ -250,6 +254,23 @@ export function Game() {
           {needs > 0 && <Badge icon="❗" n={needs} text={tr.t("ui-needs-count", { n: needs })} cls="badge-decisions" testId="needs-badge" />}
           {notebookNew > 0 && <Badge icon="✎" n={notebookNew} text={tr.t("ui-notebook-new-count", { n: notebookNew })} cls="badge-notebook" testId="notebook-badge" />}
         </button>
+        {pocket?.skip && !overview.act?.ended_key && (
+          // A quiet turn: nothing waits, so going on by more than one turn is offered here (the ⋯ menu has it always).
+          <button
+            type="button"
+            className="btn gamebar-skip"
+            disabled={busy}
+            onClick={() => void openTermReview(true)}
+            title={tr.t("ui-skip-quiet", { target: pocket.skip.target, date: formatDate(tr, pocket.skip.date) })}
+            aria-label={tr.t("ui-term-review-open")}
+            data-testid="bar-skip"
+          >
+            <span aria-hidden="true">⏩</span>
+            <span className="gamebar-label" aria-hidden="true">
+              {tr.t("ui-term-review-open")}
+            </span>
+          </button>
+        )}
         {overview.act?.ended_key ? (
           // The act is over (DEC-006): its epilogue, not another turn.
           <button type="button" className="btn btn-primary gamebar-end" onClick={() => void openLegacy(true)} data-testid="open-epilogue">

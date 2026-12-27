@@ -309,17 +309,6 @@ fn in_chamber(e: &mut Engine) {
 #[test]
 fn the_whip_names_a_members_own_view_and_the_lobbying() {
     use mandate_sim::player::knowledge::{self, Level, Source, Subject};
-    // Seed 31 until power shapes (2026-12-10): its world moved; of seeds
-    // 31 to 38, 37 was the first where both whip tests held until the
-    // elections tuning pass (2026-12-15) moved the worlds: 32 is now.
-    // 33 for this one from 2026-12-16: need adding to a police law's
-    // approval (owner decision 2) moved the worlds, and in 32 the member it
-    // leaves unknown is one the player already knows. 36 from the same
-    // day's record weighted by delivery, which moved the worlds again (in
-    // 33 the member left unknown is named; 34 and 35 do not hold). 40
-    // from 2026-12-17: the tuning pass (party loyalty capped) moved the
-    // worlds; 37 to 39 do not hold. 41 since mines became rarer (DEC-119,
-    // 2026-12-26).
     let mut e = world(&no_arcs(), 41);
     let bill = table(&mut e);
     kit::end_turn(&mut e);
@@ -327,9 +316,13 @@ fn the_whip_names_a_members_own_view_and_the_lobbying() {
         .iter()
         .filter_map(|(id, _)| e.state().politics.get(*id).map(|m| m.character))
         .collect();
-    let unknown = people[0];
+    // One member the player does not know yet is left so; the rest are known.
+    let unknown = *people
+        .iter()
+        .find(|p| knowledge::knows(e.state(), &Subject::Person { person: **p }) < Level::Known)
+        .expect("a member the player does not know");
     e.setup(|st| {
-        for person in people.iter().skip(1) {
+        for person in people.iter().filter(|p| **p != unknown) {
             knowledge::teach_one(
                 st,
                 Subject::Person { person: *person },

@@ -15,6 +15,7 @@ import type { NextUpView } from "./NextUpView";
 import type { PocketBillView } from "./PocketBillView";
 import type { RecordLawView } from "./RecordLawView";
 import type { RouteView } from "./RouteView";
+import type { SkipTargetView } from "./SkipTargetView";
 import type { TracksView } from "./TracksView";
 import type { VerbTalkView } from "./VerbTalkView";
 import type { WorksNewsView } from "./WorksNewsView";
@@ -119,6 +120,12 @@ arcs: Array<ArcSummaryView>,
  * you. Next: …"); none when nothing is dated.
  */
 next_up: NextUpView | null, 
+/**
+ * A quiet turn (DEC-122): nothing waits on the player and they are not
+ * standing in a race, so skipping ahead is offered beside End turn, to
+ * this point. `None` on any other turn (the ⋯ menu still has it).
+ */
+skip: SkipTargetView | null, 
 /**
  * This fortnight's calendar (DEC-114; Today's "This fortnight"): the
  * events held on the day played, in the day's order, then any

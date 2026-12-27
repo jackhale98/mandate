@@ -25,7 +25,7 @@
         "risk": null,
         "shady": null,
         "with": {
-          "id": 1662,
+          "id": 1674,
           "ambient_slot": null,
           "name": "Ulric Stone",
           "role_key": "occupation-hotel_manager",
@@ -34,7 +34,8 @@
           "level": "heard",
           "rumoured": false,
           "can_talk": true,
-          "has_news": false
+          "has_news": false,
+          "against": false
         },
         "topic": "choice.fundraise.day"
       },
@@ -46,7 +47,7 @@
         "risk": null,
         "shady": null,
         "with": {
-          "id": 1662,
+          "id": 1674,
           "ambient_slot": null,
           "name": "Ulric Stone",
           "role_key": "occupation-hotel_manager",
@@ -55,7 +56,8 @@
           "level": "heard",
           "rumoured": false,
           "can_talk": true,
-          "has_news": false
+          "has_news": false,
+          "against": false
         },
         "topic": "choice.fundraise.late"
       }
@@ -69,7 +71,7 @@
     "newspaper": null,
     "people": [
       {
-        "id": 1662,
+        "id": 1674,
         "ambient_slot": null,
         "name": "Ulric Stone",
         "role_key": "occupation-hotel_manager",
@@ -78,10 +80,11 @@
         "level": "heard",
         "rumoured": false,
         "can_talk": true,
-        "has_news": false
+        "has_news": false,
+        "against": false
       },
       {
-        "id": 1329,
+        "id": 1338,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-party_chair",
@@ -90,10 +93,11 @@
         "level": "unknown",
         "rumoured": false,
         "can_talk": true,
-        "has_news": false
+        "has_news": false,
+        "against": false
       },
       {
-        "id": 1337,
+        "id": 1346,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-business_leader",
@@ -102,10 +106,11 @@
         "level": "unknown",
         "rumoured": false,
         "can_talk": true,
-        "has_news": false
+        "has_news": false,
+        "against": false
       },
       {
-        "id": 1339,
+        "id": 1348,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-plant_manager",
@@ -114,10 +119,11 @@
         "level": "unknown",
         "rumoured": false,
         "can_talk": true,
-        "has_news": false
+        "has_news": false,
+        "against": false
       },
       {
-        "id": 1564,
+        "id": 1573,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-plant_manager",
@@ -126,10 +132,11 @@
         "level": "unknown",
         "rumoured": false,
         "can_talk": true,
-        "has_news": false
+        "has_news": false,
+        "against": false
       },
       {
-        "id": 1581,
+        "id": 1590,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-plant_manager",
@@ -138,10 +145,11 @@
         "level": "unknown",
         "rumoured": false,
         "can_talk": true,
-        "has_news": false
+        "has_news": false,
+        "against": false
       },
       {
-        "id": 1596,
+        "id": 1600,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-plant_manager",
@@ -150,7 +158,8 @@
         "level": "unknown",
         "rumoured": false,
         "can_talk": true,
-        "has_news": false
+        "has_news": false,
+        "against": false
       }
     ],
     "here_as": [
@@ -971,7 +980,7 @@
           "key": "heard-player-unknown",
           "args": {
             "hood": "Mireenwick",
-            "player": "Wilma Fair",
+            "player": "Rolf Vargafield",
             "town": "Mireenwick"
           }
         },
@@ -996,7 +1005,7 @@
     "newspaper": null,
     "people": [
       {
-        "id": 1265,
+        "id": 1268,
         "ambient_slot": null,
         "name": "Leda Elmby",
         "role_key": "occupation-shopkeeper",
@@ -1005,19 +1014,8 @@
         "level": "heard",
         "rumoured": false,
         "can_talk": true,
-        "has_news": false
-      },
-      {
-        "id": 94,
-        "ambient_slot": null,
-        "name": "",
-        "role_key": "occupation-park_keeper",
-        "elder": false,
-        "tier": "named",
-        "level": "unknown",
-        "rumoured": false,
-        "can_talk": true,
-        "has_news": false
+        "has_news": false,
+        "against": false
       },
       {
         "id": 95,
@@ -1029,43 +1027,8 @@
         "level": "unknown",
         "rumoured": false,
         "can_talk": true,
-        "has_news": false
-      },
-      {
-        "id": 576,
-        "ambient_slot": null,
-        "name": "",
-        "role_key": "occupation-park_keeper",
-        "elder": false,
-        "tier": "named",
-        "level": "unknown",
-        "rumoured": false,
-        "can_talk": true,
-        "has_news": false
-      },
-      {
-        "id": 759,
-        "ambient_slot": null,
-        "name": "",
-        "role_key": "occupation-park_keeper",
-        "elder": true,
-        "tier": "named",
-        "level": "unknown",
-        "rumoured": false,
-        "can_talk": true,
-        "has_news": false
-      },
-      {
-        "id": 929,
-        "ambient_slot": null,
-        "name": "",
-        "role_key": "occupation-park_keeper",
-        "elder": false,
-        "tier": "named",
-        "level": "unknown",
-        "rumoured": false,
-        "can_talk": true,
-        "has_news": false
+        "has_news": false,
+        "against": false
       },
       {
         "id": null,
@@ -1077,7 +1040,8 @@
         "level": "unknown",
         "rumoured": false,
         "can_talk": true,
-        "has_news": false
+        "has_news": false,
+        "against": false
       },
       {
         "id": null,
@@ -1089,7 +1053,8 @@
         "level": "unknown",
         "rumoured": false,
         "can_talk": true,
-        "has_news": false
+        "has_news": false,
+        "against": false
       },
       {
         "id": null,
@@ -1101,7 +1066,8 @@
         "level": "unknown",
         "rumoured": false,
         "can_talk": true,
-        "has_news": false
+        "has_news": false,
+        "against": false
       },
       {
         "id": null,
@@ -1113,15 +1079,12 @@
         "level": "unknown",
         "rumoured": false,
         "can_talk": true,
-        "has_news": false
+        "has_news": false,
+        "against": false
       }
     ],
     "here_as": [
       "works",
-      "visitor",
-      "visitor",
-      "visitor",
-      "visitor",
       "visitor",
       "visitor",
       "visitor",

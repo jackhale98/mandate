@@ -206,11 +206,10 @@ export function DraftOpenings({ draft, busy, onChoose }: { draft: DraftView; bus
     [reduced],
   );
   if (count === 0) return <p className="muted" data-testid="draft-none">{tr.t("ui-draft-none")}</p>;
-  const opens = formatDate(tr, draft.opens);
   return (
     <>
       <p className="muted small press-date" data-testid="draft-date">
-        {tr.t("ui-draft-opens", { date: opens })}
+        {tr.t("ui-draft-opens")}
       </p>
       <ol
         ref={list}

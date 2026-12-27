@@ -45,6 +45,20 @@ pub struct SkipTargetView {
     pub target: SkipTargetDto,
     pub name_key: String,
     pub date: DateView,
+    /// The small asks still unanswered that run out on the way (a skip does
+    /// not stop for one, DEC-102 clause 7), soonest first.
+    pub lapses: Vec<LapsingAskView>,
+}
+
+/// An ask on offer that a skip would let run out.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct LapsingAskView {
+    pub id: u32,
+    pub title_key: String,
+    pub args: BTreeMap<String, String>,
+    /// The day it runs out.
+    pub by: DateView,
 }
 
 /// The points a skip can run to (the engine's contract).
@@ -128,6 +142,30 @@ pub struct TermReviewView {
     pub act_over: bool,
 }
 
+/// The points to skip to, soonest first (the sheet opens on the first).
+fn skip_targets(engine: &Engine) -> impl Iterator<Item = SkipTargetView> + '_ {
+    let mut targets = mandate_sim::skip::targets(engine.state(), engine.content());
+    targets.sort_by_key(|t| t.until);
+    targets.into_iter().map(move |t| SkipTargetView {
+        target: SkipTargetDto::of(t.target),
+        name_key: t.name_key,
+        date: DateView::of(t.until),
+        lapses: crate::asks::lapsing_before(engine, t.until),
+    })
+}
+
+/// A quiet turn (DEC-122): where the nearest skip runs to, while the player
+/// is not standing in a race. The client offers it only when nothing waits
+/// on the player (`PocketView::skip`).
+pub(crate) fn quiet_skip(engine: &Engine) -> Option<SkipTargetView> {
+    let st = engine.state();
+    let me = st.player.as_ref()?.politician;
+    if mandate_sim::characters::is_candidate(&st.politics, me) {
+        return None;
+    }
+    skip_targets(engine).next()
+}
+
 pub fn term_review_view(engine: &Engine) -> TermReviewView {
     let st = engine.state();
     let content = engine.content();
@@ -160,14 +198,7 @@ pub fn term_review_view(engine: &Engine) -> TermReviewView {
             }
         })
         .collect();
-    let targets = mandate_sim::skip::targets(st, content)
-        .into_iter()
-        .map(|t| SkipTargetView {
-            target: SkipTargetDto::of(t.target),
-            name_key: t.name_key,
-            date: DateView::of(t.until),
-        })
-        .collect();
+    let targets = skip_targets(engine).collect();
     let skipping = st.act.skip.as_ref().map(|r| {
         SkipProgressView::of(&SkipProgress::of(
             r,

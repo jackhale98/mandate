@@ -543,6 +543,9 @@ pub enum Condition {
         stages: Vec<String>,
         #[serde(default, skip_serializing_if = "Option::is_none")]
         here: Option<String>,
+        /// Only a run with one of these marks (what was done in it).
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        marks: Vec<String>,
     },
     /// The run has (or has not) this mark. Inside an arc only.
     ArcMark {
@@ -719,6 +722,27 @@ pub enum Condition {
     LastRace {
         #[serde(default = "yes")]
         won: bool,
+    },
+    /// The person in the slot stands (or, `is: false`, does not stand)
+    /// against the player for the same post: in the race now running, or,
+    /// with `race: "last"`, in the last one the player stood in, once it is
+    /// decided. `won` asks who took that last race (`true`: the player;
+    /// `false`: this person, not merely someone else), `within_days` how
+    /// long ago at most, and `holds` whether the post is this person's
+    /// today. Any tier: the race is read, never the kind of post.
+    Opponent {
+        #[serde(alias = "role")]
+        slot: String,
+        #[serde(default, skip_serializing_if = "OpponentRace::is_now")]
+        race: OpponentRace,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        won: Option<bool>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        within_days: Option<u32>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        holds: Option<bool>,
+        #[serde(default = "yes", skip_serializing_if = "is_yes")]
+        is: bool,
     },
     /// The person in the slot sponsors a bill the player can still declare
     /// a vote on.
@@ -1441,6 +1465,24 @@ pub enum Worry {
     Measured,
 }
 
+/// Which race an `opponent` condition reads.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum OpponentRace {
+    /// The one now running.
+    #[default]
+    Now,
+    /// The last one the player stood in, once it is decided.
+    Last,
+}
+
+impl OpponentRace {
+    #[allow(clippy::trivially_copy_pass_by_ref)]
+    fn is_now(&self) -> bool {
+        *self == OpponentRace::Now
+    }
+}
+
 /// A jurisdiction's phase.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
@@ -1585,6 +1627,7 @@ impl Condition {
             C::BodyMajority { .. } => "body_majority",
             C::BodySupport { .. } => "body_support",
             C::LastRace { .. } => "last_race",
+            C::Opponent { .. } => "opponent",
             C::SponsorsBill { .. } => "sponsors_bill",
             C::Plant { .. } => "plant",
             C::Investment { .. } => "investment",
@@ -1683,6 +1726,7 @@ impl Condition {
             | C::Met { .. }
             | C::Familiar { .. }
             | C::SponsorsBill { .. }
+            | C::Opponent { .. }
             | C::HiddenFact { .. }
             | C::IsBroker { .. }
             | C::IsRival { .. }
@@ -1803,6 +1847,7 @@ impl Condition {
             | C::Met { slot, .. }
             | C::Familiar { slot, .. }
             | C::SponsorsBill { slot }
+            | C::Opponent { slot, .. }
             | C::HiddenFact { slot, .. }
             | C::IsBroker { slot, .. }
             | C::IsRival { slot, .. }
@@ -2715,7 +2760,9 @@ fn fields(b: &ContentBundle, site: &Site<'_>, c: &Condition, issues: &mut Vec<Is
                 err(issues, format!("{} `min` must be in [0, 1]", c.key()));
             }
         }
-        C::Arc { arc, stages, .. } => match b.arcs.iter().find(|a| &a.id == arc) {
+        C::Arc {
+            arc, stages, marks, ..
+        } => match b.arcs.iter().find(|a| &a.id == arc) {
             // A pack may remove an arc: the condition then never holds.
             None => warn(
                 issues,
@@ -2725,6 +2772,12 @@ fn fields(b: &ContentBundle, site: &Site<'_>, c: &Condition, issues: &mut Vec<Is
                 for s in stages {
                     if a.stage(s).is_none() {
                         err(issues, format!("`{arc}` has no stage `{s}`"));
+                    }
+                }
+                let set = a.sets_marks();
+                for m in marks {
+                    if !set.contains(m.as_str()) {
+                        err(issues, format!("nothing in `{arc}` sets the mark `{m}`"));
                     }
                 }
             }
@@ -2999,6 +3052,23 @@ fn fields(b: &ContentBundle, site: &Site<'_>, c: &Condition, issues: &mut Vec<Is
         | C::CanVote { .. }
         | C::PlaceOpen { .. }
         | C::PlaceClosed { .. } => {}
+        C::Opponent {
+            race,
+            won,
+            within_days,
+            ..
+        } => {
+            if *race == OpponentRace::Now && (won.is_some() || within_days.is_some()) {
+                err(
+                    issues,
+                    "opponent: `won` and `within_days` are about the last race (`race: \"last\"`)"
+                        .into(),
+                );
+            }
+            if within_days.is_some_and(|d| !(1..=3650).contains(&d)) {
+                err(issues, "opponent: within_days must be 1–3650".into());
+            }
+        }
         C::NpcDid { within_days, .. } => {
             if !(1..=3650).contains(within_days) {
                 err(issues, "npc_did: within_days must be 1–3650".into());

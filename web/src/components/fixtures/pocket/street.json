@@ -20,7 +20,7 @@
       "action": "town_hall",
       "health": 1.0,
       "late_night": false,
-      "risk": 0.18404851804626773,
+      "risk": 0.17539330031628017,
       "shady": null,
       "slots": 1
     }
@@ -587,24 +587,24 @@
       {
         "fit": null,
         "fit_band": null,
-        "id": "concern.young_leaving",
-        "name_key": "concern-young-leaving",
-        "source": "town",
-        "top": false
-      },
-      {
-        "fit": null,
-        "fit_band": null,
-        "id": "concern.recovery",
-        "name_key": "concern-recovery",
-        "source": "town",
-        "top": false
-      },
-      {
-        "fit": null,
-        "fit_band": null,
         "id": "concern.development",
         "name_key": "concern-development",
+        "source": "town",
+        "top": false
+      },
+      {
+        "fit": null,
+        "fit_band": null,
+        "id": "concern.upkeep",
+        "name_key": "concern-upkeep",
+        "source": "town",
+        "top": false
+      },
+      {
+        "fit": null,
+        "fit_band": null,
+        "id": "concern.young_leaving",
+        "name_key": "concern-young-leaving",
         "source": "town",
         "top": false
       }
@@ -617,7 +617,7 @@
       },
       "asset": "play_area",
       "cue": "swing_new",
-      "event": 3550,
+      "event": 3318,
       "fixed_on": {
         "day": 7,
         "day_number": 737487,
@@ -661,7 +661,7 @@
       },
       "asset": "drain",
       "cue": "drain_flooded",
-      "event": 3576,
+      "event": 3350,
       "here": false,
       "id": 3,
       "kind": "fault.drain",
@@ -699,7 +699,7 @@
       },
       "asset": "road",
       "cue": "pothole",
-      "event": 3577,
+      "event": 3351,
       "here": false,
       "id": 4,
       "kind": "fault.pothole",
@@ -755,6 +755,7 @@
   "overheard": null,
   "people": [
     {
+      "against": false,
       "ambient_slot": null,
       "can_talk": false,
       "elder": false,
@@ -767,18 +768,20 @@
       "tier": "named"
     },
     {
+      "against": false,
       "ambient_slot": null,
       "can_talk": false,
       "elder": true,
       "has_news": false,
       "id": 368,
-      "level": "known",
+      "level": "detailed",
       "name": "Linus Tallis",
       "role_key": "role-councillor",
       "rumoured": false,
       "tier": "principal"
     },
     {
+      "against": false,
       "ambient_slot": 0,
       "can_talk": false,
       "elder": true,
@@ -791,6 +794,7 @@
       "tier": "ambient"
     },
     {
+      "against": false,
       "ambient_slot": 1,
       "can_talk": false,
       "elder": true,

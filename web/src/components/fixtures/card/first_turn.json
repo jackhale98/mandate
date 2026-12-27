@@ -1,7 +1,7 @@
 {
   "unfinished": true,
-  "name": "Gabe Kader",
-  "party": "Heritage Alliance",
+  "name": "Amos Nashson",
+  "party": "New Dawn League",
   "town": "Belenmouth",
   "world": {
     "size": "small",
@@ -28,7 +28,7 @@
         "name": "Belenmouth",
         "name_key": "jurisdiction-municipality"
       },
-      "constituency_number": 3,
+      "constituency_number": 4,
       "label_key": "body-council",
       "role_key": "role-councillor"
     },
@@ -45,19 +45,19 @@
       },
       "facts": [
         {
-          "factor": "party",
-          "key": "factor-party",
-          "margin_pm": 291
-        },
-        {
           "factor": "record",
           "key": "factor-record",
-          "margin_pm": 80
+          "margin_pm": 313
         },
         {
-          "factor": "issues",
-          "key": "factor-issues",
-          "margin_pm": -50
+          "factor": "party",
+          "key": "factor-party",
+          "margin_pm": -154
+        },
+        {
+          "factor": "valence",
+          "key": "factor-valence",
+          "margin_pm": 30
         }
       ]
     }
@@ -73,7 +73,7 @@
       "name": "Belenmouth",
       "name_key": "jurisdiction-municipality"
     },
-    "constituency_number": 3,
+    "constituency_number": 4,
     "label_key": "body-council",
     "role_key": "role-councillor"
   },
@@ -147,7 +147,7 @@
         "name": "Belenmouth",
         "name_key": "jurisdiction-municipality"
       },
-      "constituency_number": 3,
+      "constituency_number": 4,
       "label_key": "body-council",
       "role_key": "role-councillor"
     }
@@ -158,6 +158,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.3.S0.-.B2GE.BR43.-.YTMNS.9MI",
-  "build": "0.1.0 · f125cec1"
+  "code": "M1.3.S0.-.B2GE.BR43.-.U0F0M.RSW",
+  "build": "0.1.0 · 7dbf07ba"
 }

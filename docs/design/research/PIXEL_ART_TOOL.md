@@ -1111,6 +1111,14 @@ DEC-119 makes mines rarer and gives their place to quarries and oil fields. Pack
 - **One yard for all three** (`web/src/hub/layoutV2/plots.ts`, `worksYard`): the place registry's `signature` prop says which landmark stands in the yard and what lies by it, so a new kind of diggings needs a registry entry and two props, no layout rule.
 - **Sheds and signs:** both kinds are of the industrial family, with a sign of their own.
 
+### Round 13: glasses that read as glasses (2026-12-27)
+
+The simulated playthrough found that on darker skin some portraits' eye whites joined into a pale band across the nose. It was their glasses: lens, bridge and lens in one tint. Pack version `mandate-p0.13`; ten of the golden characters changed, every one of them wearing glasses, and nothing else did.
+
+- **The frame** (`GLASSES`, `characterParts.ts`) has a lens on each side of each eye, and the bridge and the lower rims in the skin's own shade, so the two eyes stay apart.
+- **The lens** is a pale tint on light skins and a deeper one on dark skins, where the pale one stood out as a stripe.
+- Four designs were compared at play size and as portraits. A dark bridge read as a stripe of its own.
+
 ### P1 — MVP for M6 (about 16 tasks)
 
 | Task | Output | Tasks |

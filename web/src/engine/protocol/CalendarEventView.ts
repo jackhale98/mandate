@@ -48,6 +48,11 @@ main: boolean,
  */
 now: boolean, 
 /**
+ * Held today, its part still to come: how many more slots the player
+ * spends before it begins (going there sooner finds an empty hall).
+ */
+starts_after: number | null, 
+/**
  * The player is there now.
  */
 here: boolean, 

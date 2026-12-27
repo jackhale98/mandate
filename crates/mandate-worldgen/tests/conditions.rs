@@ -1245,6 +1245,14 @@ fn every_variant_evaluates_in_a_synthetic_state() {
             .find(|h| *h != hood)
             .unwrap();
         assert!(!held(&w3.e, here, None, street(other)).0);
+        // `marks`: that run also carries one of these.
+        let marked = |m: &str| {
+            let s = format!(r#"{{ "type": "arc", "arc": "arc.flood", "marks": {m} }}"#);
+            held(&w3.e, &s, None, None).0
+        };
+        assert!(run.marks.contains(&"seen".to_string()));
+        assert!(marked(r#"["helped", "seen"]"#), "it carries one of them");
+        assert!(!marked(r#"["helped", "promised"]"#), "it carries neither");
         // `arc_last_turn`: the turn the last run of the template here
         // reached (climax memory by variant).
         let last = |s: &str| held(&w3.e, s, Some(&run), None).0;
@@ -1837,6 +1845,111 @@ fn every_variant_evaluates_in_a_synthetic_state() {
         ] {
             seen.insert(k.into());
         }
+    }
+    // --- `opponent` (DEC-122): the person in the slot stands against the
+    // player for the same post, or did in the last race decided.
+    {
+        let mut w5 = world();
+        let content = w5.e.content_arc();
+        let held = |e: &Engine, more: &str, who: CharacterId| {
+            let st = e.state();
+            let r = Reads::of_state(st, &content);
+            let v = View::new(&r, &st.politics);
+            let cast = [CastEntry {
+                role: "who".into(),
+                actor: Actor::Person { id: who },
+            }];
+            let mut cx = Ctx::new(&v, Some(st), Some(Jurisdiction::town(w5.town)));
+            cx.cast = &cast;
+            let s = format!(r#"{{ "type": "opponent", "slot": "who"{more} }}"#);
+            condition::holds(&cx, &parse(&s), &mut Args::new())
+        };
+        let person = |e: &Engine, p| e.state().politics.get(p).unwrap().character;
+        // A race decided between two people; the player was the loser.
+        let last =
+            w5.e.state()
+                .politics
+                .elections
+                .results
+                .iter()
+                .filter(|r| r.candidates.len() > 1)
+                .max_by_key(|r| r.date)
+                .unwrap()
+                .clone();
+        let lost = last
+            .candidates
+            .iter()
+            .map(|c| c.politician)
+            .find(|p| *p != last.winner)
+            .unwrap();
+        w5.e.setup(|st| {
+            st.politics.elections.races.clear();
+            let results = &mut st.politics.elections.results;
+            results.retain(|r| r.date <= last.date);
+            st.player.as_mut().unwrap().politician = lost;
+        });
+        let them = person(&w5.e, last.winner);
+        assert!(!held(&w5.e, "", them), "no race is running");
+        assert!(held(&w5.e, r#", "is": false"#, them));
+        assert!(held(&w5.e, r#", "race": "last""#, them));
+        assert!(held(&w5.e, r#", "race": "last", "won": false"#, them));
+        assert!(!held(&w5.e, r#", "race": "last", "won": true"#, them));
+        let ago = last.date.days_until(w5.e.state().calendar.date);
+        let within = |d: u32| format!(r#", "race": "last", "within_days": {d}"#);
+        assert!(held(&w5.e, &within(ago), them));
+        if ago > 0 {
+            assert!(!held(&w5.e, &within(ago - 1), them));
+        }
+        let sits =
+            w5.e.state()
+                .politics
+                .get(last.winner)
+                .is_some_and(|x| x.role.post() == Some(last.seat));
+        for holds in [true, false] {
+            let s = format!(r#", "race": "last", "holds": {holds}"#);
+            assert_eq!(held(&w5.e, &s, them), holds == sits);
+        }
+        // Somebody who stood in neither is nobody's opponent.
+        let aside =
+            w5.e.state()
+                .politics
+                .politicians
+                .iter()
+                .find(|p| p.id != lost && last.candidates.iter().all(|c| c.politician != p.id))
+                .unwrap()
+                .character;
+        assert!(!held(&w5.e, r#", "race": "last""#, aside));
+        // The same two in a race now running.
+        let mut e = world().e;
+        while !e
+            .state()
+            .politics
+            .elections
+            .races
+            .iter()
+            .any(|r| r.candidates.len() > 1)
+        {
+            e.apply(Command::EndTurn).unwrap();
+        }
+        let two: Vec<_> = e
+            .state()
+            .politics
+            .elections
+            .races
+            .iter()
+            .find(|r| r.candidates.len() > 1)
+            .unwrap()
+            .candidates
+            .iter()
+            .map(|c| c.politician)
+            .collect();
+        e.setup(|st| st.player.as_mut().unwrap().politician = two[0]);
+        let them = person(&e, two[1]);
+        assert!(held(&e, "", them));
+        assert!(!held(&e, r#", "is": false"#, them));
+        assert!(!held(&e, r#", "race": "last""#, them), "not decided yet");
+        assert!(!held(&e, "", person(&e, two[0])), "nobody opposes themself");
+        seen.insert("opponent".into());
     }
     // --- Money missing from the accounts (STAGED_ARCS §8 item 7): `case`
     // (the jurisdiction's open case, finance's) and `hidden_fact` (a fact

@@ -40,8 +40,9 @@ post: PostDto | null,
  */
 stands: boolean, 
 /**
- * The day play begins on this opening: the draft's (`DraftView.opens`),
- * or for a challenger the day after their race's campaign opens.
+ * The day play begins on this opening: the day its first turn is
+ * played (what the game bar then reads); a challenger's is in their
+ * race's campaign, later than the others'.
  */
 opens: DateView, 
 /**

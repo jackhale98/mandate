@@ -1,188 +1,188 @@
 {
-  "arc": 5,
+  "arc": 2,
   "beat": "showdown.debate",
   "phase": "done",
   "layout": "crowd",
   "title": {
     "key": "exchange-debate-title",
     "args": {
-      "ally": "Jalen Larker",
+      "ally": "Gabe Iron",
       "ally_cast": "yes",
       "ally_role_key": "occupation-party_chair",
-      "backer": "Jalen Flintwell",
+      "backer": "Greta Tamsinby",
       "backer_cast": "yes",
-      "backer_role_key": "occupation-union_steward",
-      "chair": "Rhea Everer",
+      "backer_role_key": "occupation-business_leader",
+      "chair": "Elan Larker",
       "chair_cast": "yes",
       "chair_role_key": "occupation-editor",
       "chamber_key": "talk-body-council",
-      "clock_day": "25",
+      "clock_day": "19",
       "clock_month_key": "month-10",
-      "day": "20",
-      "hall": "Hill Green",
+      "day": "13",
+      "hall": "Bridge Green",
       "held": "lost",
       "month_key": "month-9",
       "nation_chamber_key": "talk-body-house",
       "nation_office_key": "talk-office-president",
       "office_key": "talk-office-mayor",
-      "other": "Jalen Wren",
-      "paper": "The Dunford Chronicle",
+      "other": "Jalen Shawer",
+      "paper": "The Rosmoor Courier",
       "paper_cast": "yes",
-      "place": "Dunford",
-      "player": "Agnes Flintby",
-      "region": "Iverland",
+      "place": "Rosmoor",
+      "player": "Yara Novak",
+      "region": "Valiward",
       "region_chamber_key": "talk-body-regional-assembly",
       "region_office_key": "talk-office-governor",
-      "rival": "Jalen Wren",
+      "rival": "Jalen Shawer",
       "rival_role_key": "role-candidate",
-      "second": "Jalen Flintwell",
-      "town": "Dunford",
-      "ward": "Hill Green",
+      "second": "Greta Tamsinby",
+      "town": "Rosmoor",
+      "ward": "Rosmoor",
       "ward_cast": "yes",
-      "weeks": "2",
+      "weeks": "3",
       "year": "2020"
     }
   },
   "offer": {
     "key": "exchange-debate-offer",
     "args": {
-      "ally": "Jalen Larker",
+      "ally": "Gabe Iron",
       "ally_cast": "yes",
       "ally_role_key": "occupation-party_chair",
-      "backer": "Jalen Flintwell",
+      "backer": "Greta Tamsinby",
       "backer_cast": "yes",
-      "backer_role_key": "occupation-union_steward",
-      "chair": "Rhea Everer",
+      "backer_role_key": "occupation-business_leader",
+      "chair": "Elan Larker",
       "chair_cast": "yes",
       "chair_role_key": "occupation-editor",
       "chamber_key": "talk-body-council",
-      "clock_day": "25",
+      "clock_day": "19",
       "clock_month_key": "month-10",
-      "day": "20",
-      "hall": "Hill Green",
+      "day": "13",
+      "hall": "Bridge Green",
       "held": "lost",
       "month_key": "month-9",
       "nation_chamber_key": "talk-body-house",
       "nation_office_key": "talk-office-president",
       "office_key": "talk-office-mayor",
-      "other": "Jalen Wren",
-      "paper": "The Dunford Chronicle",
+      "other": "Jalen Shawer",
+      "paper": "The Rosmoor Courier",
       "paper_cast": "yes",
-      "place": "Dunford",
-      "player": "Agnes Flintby",
-      "region": "Iverland",
+      "place": "Rosmoor",
+      "player": "Yara Novak",
+      "region": "Valiward",
       "region_chamber_key": "talk-body-regional-assembly",
       "region_office_key": "talk-office-governor",
-      "rival": "Jalen Wren",
+      "rival": "Jalen Shawer",
       "rival_role_key": "role-candidate",
-      "second": "Jalen Flintwell",
-      "town": "Dunford",
-      "ward": "Hill Green",
+      "second": "Greta Tamsinby",
+      "town": "Rosmoor",
+      "ward": "Rosmoor",
       "ward_cast": "yes",
-      "weeks": "2",
+      "weeks": "3",
       "year": "2020"
     }
   },
   "opening": {
     "key": "exchange-debate-open",
     "args": {
-      "ally": "Jalen Larker",
+      "ally": "Gabe Iron",
       "ally_cast": "yes",
       "ally_role_key": "occupation-party_chair",
-      "backer": "Jalen Flintwell",
+      "backer": "Greta Tamsinby",
       "backer_cast": "yes",
-      "backer_role_key": "occupation-union_steward",
-      "chair": "Rhea Everer",
+      "backer_role_key": "occupation-business_leader",
+      "chair": "Elan Larker",
       "chair_cast": "yes",
       "chair_role_key": "occupation-editor",
       "chamber_key": "talk-body-council",
-      "clock_day": "25",
+      "clock_day": "19",
       "clock_month_key": "month-10",
-      "day": "20",
-      "hall": "Hill Green",
+      "day": "13",
+      "hall": "Bridge Green",
       "held": "lost",
       "month_key": "month-9",
       "nation_chamber_key": "talk-body-house",
       "nation_office_key": "talk-office-president",
       "office_key": "talk-office-mayor",
-      "other": "Jalen Wren",
-      "paper": "The Dunford Chronicle",
+      "other": "Jalen Shawer",
+      "paper": "The Rosmoor Courier",
       "paper_cast": "yes",
-      "place": "Dunford",
-      "player": "Agnes Flintby",
-      "region": "Iverland",
+      "place": "Rosmoor",
+      "player": "Yara Novak",
+      "region": "Valiward",
       "region_chamber_key": "talk-body-regional-assembly",
       "region_office_key": "talk-office-governor",
-      "rival": "Jalen Wren",
+      "rival": "Jalen Shawer",
       "rival_role_key": "role-candidate",
-      "second": "Jalen Flintwell",
-      "town": "Dunford",
-      "ward": "Hill Green",
+      "second": "Greta Tamsinby",
+      "town": "Rosmoor",
+      "ward": "Rosmoor",
       "ward_cast": "yes",
-      "weeks": "2",
+      "weeks": "3",
       "year": "2020"
     }
   },
   "args": {
-    "ally": "Jalen Larker",
+    "ally": "Gabe Iron",
     "ally_cast": "yes",
     "ally_role_key": "occupation-party_chair",
-    "backer": "Jalen Flintwell",
+    "backer": "Greta Tamsinby",
     "backer_cast": "yes",
-    "backer_role_key": "occupation-union_steward",
-    "chair": "Rhea Everer",
+    "backer_role_key": "occupation-business_leader",
+    "chair": "Elan Larker",
     "chair_cast": "yes",
     "chair_role_key": "occupation-editor",
     "chamber_key": "talk-body-council",
-    "clock_day": "25",
+    "clock_day": "19",
     "clock_month_key": "month-10",
-    "day": "20",
-    "hall": "Hill Green",
+    "day": "13",
+    "hall": "Bridge Green",
     "held": "lost",
     "month_key": "month-9",
     "nation_chamber_key": "talk-body-house",
     "nation_office_key": "talk-office-president",
     "office_key": "talk-office-mayor",
-    "other": "Jalen Wren",
-    "paper": "The Dunford Chronicle",
+    "other": "Jalen Shawer",
+    "paper": "The Rosmoor Courier",
     "paper_cast": "yes",
-    "place": "Dunford",
-    "player": "Agnes Flintby",
-    "region": "Iverland",
+    "place": "Rosmoor",
+    "player": "Yara Novak",
+    "region": "Valiward",
     "region_chamber_key": "talk-body-regional-assembly",
     "region_office_key": "talk-office-governor",
-    "rival": "Jalen Wren",
+    "rival": "Jalen Shawer",
     "rival_role_key": "role-candidate",
-    "second": "Jalen Flintwell",
-    "town": "Dunford",
-    "ward": "Hill Green",
+    "second": "Greta Tamsinby",
+    "town": "Rosmoor",
+    "ward": "Rosmoor",
     "ward_cast": "yes",
-    "weeks": "2",
+    "weeks": "3",
     "year": "2020"
   },
   "place": {
     "location": {
       "type": "place",
-      "place": 135
+      "place": 102
     },
     "kind_key": "community_centre",
     "name": "",
-    "neighborhood": 99,
-    "neighborhood_name": "Hill Green"
+    "neighborhood": 85,
+    "neighborhood_name": "Bridge Green"
   },
   "route": {
     "action": "visit",
     "late_night": false,
-    "neighborhood": 99,
+    "neighborhood": 85,
     "to": {
       "location": {
         "type": "place",
-        "place": 135
+        "place": 102
       },
       "kind_key": "community_centre",
       "name": "",
-      "neighborhood": 99,
-      "neighborhood_name": "Hill Green"
+      "neighborhood": 85,
+      "neighborhood_name": "Bridge Green"
     },
     "here": true
   },
@@ -190,56 +190,59 @@
   "available": false,
   "blocked_key": null,
   "before": {
-    "day_number": 737597,
+    "day_number": 737591,
     "year": 2020,
     "month": 10,
-    "day": 25
+    "day": 19
   },
-  "days_left": 16,
+  "days_left": 6,
   "other": {
-    "id": 348,
+    "id": 789,
     "ambient_slot": null,
-    "name": "Jalen Wren",
+    "name": "Jalen Shawer",
     "role_key": "role-candidate",
-    "elder": false,
-    "tier": "principal",
-    "level": "unknown",
-    "rumoured": false,
-    "can_talk": false,
-    "has_news": true
-  },
-  "chair": {
-    "id": 1411,
-    "ambient_slot": null,
-    "name": "Rhea Everer",
-    "role_key": "occupation-editor",
     "elder": true,
     "tier": "principal",
-    "level": "unknown",
+    "level": "heard",
     "rumoured": false,
     "can_talk": false,
-    "has_news": true
+    "has_news": true,
+    "against": true
   },
-  "second": {
-    "id": 1413,
+  "chair": {
+    "id": 1314,
     "ambient_slot": null,
-    "name": "Jalen Flintwell",
-    "role_key": "occupation-union_steward",
+    "name": "Elan Larker",
+    "role_key": "occupation-editor",
     "elder": false,
     "tier": "principal",
-    "level": "unknown",
+    "level": "heard",
     "rumoured": false,
     "can_talk": false,
-    "has_news": true
+    "has_news": true,
+    "against": false
+  },
+  "second": {
+    "id": 1316,
+    "ambient_slot": null,
+    "name": "Greta Tamsinby",
+    "role_key": "occupation-business_leader",
+    "elder": false,
+    "tier": "principal",
+    "level": "heard",
+    "rumoured": false,
+    "can_talk": false,
+    "has_news": true,
+    "against": false
   },
   "groups": [
     {
-      "key": "hood.102.c0",
+      "key": "hood.84.c0",
       "label": {
         "key": "exchange-group-class",
         "args": {
           "class_key": "exchange-class-0",
-          "name": "Harbour Green"
+          "name": "Abbeyvale"
         }
       },
       "short": {
@@ -247,23 +250,23 @@
         "args": {}
       },
       "person": null,
-      "size": 2,
+      "size": 3,
       "lean": {
-        "step": -1,
-        "points": -10,
-        "key": "exchange-lean-against-1"
+        "step": -2,
+        "points": -26,
+        "key": "exchange-lean-against-2"
       },
-      "lean_key": "exchange-lean-against-1",
-      "moved_steps": -1,
-      "moved_points": -4
+      "lean_key": "exchange-lean-against-2",
+      "moved_steps": 1,
+      "moved_points": 8
     },
     {
-      "key": "hood.102.c1",
+      "key": "hood.84.c1",
       "label": {
         "key": "exchange-group-class",
         "args": {
           "class_key": "exchange-class-1",
-          "name": "Harbour Green"
+          "name": "Abbeyvale"
         }
       },
       "short": {
@@ -273,21 +276,21 @@
       "person": null,
       "size": 3,
       "lean": {
-        "step": -1,
-        "points": -10,
-        "key": "exchange-lean-against-1"
+        "step": -2,
+        "points": -26,
+        "key": "exchange-lean-against-2"
       },
-      "lean_key": "exchange-lean-against-1",
-      "moved_steps": -1,
-      "moved_points": -4
+      "lean_key": "exchange-lean-against-2",
+      "moved_steps": 1,
+      "moved_points": 8
     },
     {
-      "key": "hood.102.c2",
+      "key": "hood.84.c2",
       "label": {
         "key": "exchange-group-class",
         "args": {
           "class_key": "exchange-class-2",
-          "name": "Harbour Green"
+          "name": "Abbeyvale"
         }
       },
       "short": {
@@ -295,41 +298,82 @@
         "args": {}
       },
       "person": null,
-      "size": 3,
+      "size": 2,
       "lean": {
-        "step": 0,
-        "points": -4,
-        "key": "exchange-lean-even"
+        "step": -2,
+        "points": -26,
+        "key": "exchange-lean-against-2"
       },
-      "lean_key": "exchange-lean-even",
-      "moved_steps": -1,
-      "moved_points": -4
+      "lean_key": "exchange-lean-against-2",
+      "moved_steps": 1,
+      "moved_points": 8
     }
   ],
   "room": [
     {
-      "id": 1900,
+      "id": 1312,
       "ambient_slot": null,
-      "name": "Dorian Dorne",
-      "role_key": "occupation-resident",
+      "name": "Nadia Langley",
+      "role_key": "occupation-organiser",
       "elder": false,
       "tier": "named",
-      "level": "unknown",
+      "level": "heard",
       "rumoured": false,
-      "can_talk": false,
-      "has_news": false
+      "can_talk": true,
+      "has_news": false,
+      "against": false
     },
     {
-      "id": 1901,
+      "id": 1313,
       "ambient_slot": null,
-      "name": "Perrin Langfield",
+      "name": "Reuben Wexlerfield",
+      "role_key": "occupation-clergy",
+      "elder": false,
+      "tier": "named",
+      "level": "heard",
+      "rumoured": false,
+      "can_talk": true,
+      "has_news": false,
+      "against": false
+    },
+    {
+      "id": 1808,
+      "ambient_slot": null,
+      "name": "Tess Dunmore",
+      "role_key": "occupation-resident",
+      "elder": true,
+      "tier": "named",
+      "level": "heard",
+      "rumoured": false,
+      "can_talk": false,
+      "has_news": false,
+      "against": false
+    },
+    {
+      "id": 1809,
+      "ambient_slot": null,
+      "name": "Liv Petrovson",
       "role_key": "occupation-retiree",
       "elder": true,
       "tier": "named",
       "level": "unknown",
       "rumoured": false,
       "can_talk": false,
-      "has_news": false
+      "has_news": false,
+      "against": false
+    },
+    {
+      "id": 1824,
+      "ambient_slot": null,
+      "name": "Selma Tuller",
+      "role_key": "occupation-resident",
+      "elder": true,
+      "tier": "named",
+      "level": "unknown",
+      "rumoured": false,
+      "can_talk": false,
+      "has_news": false,
+      "against": false
     }
   ],
   "round": 0,
@@ -340,87 +384,87 @@
   "played": [
     {
       "round": 1,
-      "prompt_key": "exchange-debate-prompt-thin_record-3",
+      "prompt_key": "exchange-debate-prompt-thin_record-2",
       "said_key": "exchange-debate-say-promise-2",
-      "option": "promise:promise.clean_politics",
+      "option": "promise:promise.jobs",
       "kind": "promise",
       "reply_key": null,
       "room_key": "exchange-room-flat",
       "stood": true,
       "moved": [
         {
-          "group": "hood.102.c0",
+          "group": "hood.84.c0",
           "steps": -1,
           "points": -4
         },
         {
-          "group": "hood.102.c1",
+          "group": "hood.84.c1",
           "steps": -1,
           "points": -4
         },
         {
-          "group": "hood.102.c2",
+          "group": "hood.84.c2",
           "steps": -1,
           "points": -4
         }
       ],
-      "event": 3937
+      "event": 3681
     },
     {
       "round": 2,
-      "prompt_key": "exchange-debate-prompt-top_worry-1",
-      "said_key": "exchange-debate-say-heard-2",
-      "option": "heard:hood.102.c2",
-      "kind": "heard",
+      "prompt_key": "exchange-debate-prompt-top_worry-2",
+      "said_key": "exchange-debate-say-turn-1",
+      "option": "turn:record",
+      "kind": "turn",
       "reply_key": null,
-      "room_key": "exchange-room-flat",
-      "stood": true,
+      "room_key": "exchange-room-failed",
+      "stood": false,
       "moved": [
         {
-          "group": "hood.102.c0",
-          "steps": -1,
-          "points": -5
+          "group": "hood.84.c0",
+          "steps": -3,
+          "points": -34
         },
         {
-          "group": "hood.102.c1",
-          "steps": -1,
-          "points": -5
+          "group": "hood.84.c1",
+          "steps": -3,
+          "points": -34
         },
         {
-          "group": "hood.102.c2",
-          "steps": 0,
-          "points": 1
+          "group": "hood.84.c2",
+          "steps": -3,
+          "points": -34
         }
       ],
-      "event": 3939
+      "event": 3683
     },
     {
       "round": 3,
-      "prompt_key": "exchange-debate-prompt-top_worry-2",
-      "said_key": "exchange-debate-say-pass-1",
-      "option": "pass",
-      "kind": "pass",
+      "prompt_key": "exchange-debate-prompt-top_worry-1",
+      "said_key": "exchange-debate-say-act-1",
+      "option": "act:policy.hardship_fund",
+      "kind": "act",
       "reply_key": null,
-      "room_key": "exchange-room-flat",
+      "room_key": "exchange-room-well",
       "stood": true,
       "moved": [
         {
-          "group": "hood.102.c0",
-          "steps": -1,
-          "points": -4
+          "group": "hood.84.c0",
+          "steps": 1,
+          "points": 8
         },
         {
-          "group": "hood.102.c1",
-          "steps": -1,
-          "points": -4
+          "group": "hood.84.c1",
+          "steps": 1,
+          "points": 8
         },
         {
-          "group": "hood.102.c2",
-          "steps": -1,
-          "points": -4
+          "group": "hood.84.c2",
+          "steps": 1,
+          "points": 8
         }
       ],
-      "event": 3940
+      "event": 3684
     }
   ],
   "result": {
@@ -429,192 +473,192 @@
     "text": {
       "key": "exchange-debate-result-lost",
       "args": {
-        "ally": "Jalen Larker",
+        "ally": "Gabe Iron",
         "ally_cast": "yes",
         "ally_role_key": "occupation-party_chair",
-        "backer": "Jalen Flintwell",
+        "backer": "Greta Tamsinby",
         "backer_cast": "yes",
-        "backer_role_key": "occupation-union_steward",
-        "chair": "Rhea Everer",
+        "backer_role_key": "occupation-business_leader",
+        "chair": "Elan Larker",
         "chair_cast": "yes",
         "chair_role_key": "occupation-editor",
         "chamber_key": "talk-body-council",
-        "clock_day": "25",
+        "clock_day": "19",
         "clock_month_key": "month-10",
-        "day": "20",
-        "hall": "Hill Green",
+        "day": "13",
+        "hall": "Bridge Green",
         "held": "lost",
         "month_key": "month-9",
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
-        "other": "Jalen Wren",
-        "paper": "The Dunford Chronicle",
+        "other": "Jalen Shawer",
+        "paper": "The Rosmoor Courier",
         "paper_cast": "yes",
-        "place": "Dunford",
-        "player": "Agnes Flintby",
-        "region": "Iverland",
+        "place": "Rosmoor",
+        "player": "Yara Novak",
+        "region": "Valiward",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
-        "rival": "Jalen Wren",
+        "rival": "Jalen Shawer",
         "rival_role_key": "role-candidate",
-        "second": "Jalen Flintwell",
-        "town": "Dunford",
-        "ward": "Hill Green",
+        "second": "Greta Tamsinby",
+        "town": "Rosmoor",
+        "ward": "Rosmoor",
         "ward_cast": "yes",
-        "weeks": "2",
+        "weeks": "3",
         "year": "2020"
       }
     },
     "headline": {
       "key": "exchange-debate-headline-lost",
       "args": {
-        "ally": "Jalen Larker",
+        "ally": "Gabe Iron",
         "ally_cast": "yes",
         "ally_role_key": "occupation-party_chair",
-        "backer": "Jalen Flintwell",
+        "backer": "Greta Tamsinby",
         "backer_cast": "yes",
-        "backer_role_key": "occupation-union_steward",
-        "chair": "Rhea Everer",
+        "backer_role_key": "occupation-business_leader",
+        "chair": "Elan Larker",
         "chair_cast": "yes",
         "chair_role_key": "occupation-editor",
         "chamber_key": "talk-body-council",
-        "clock_day": "25",
+        "clock_day": "19",
         "clock_month_key": "month-10",
-        "day": "20",
-        "hall": "Hill Green",
+        "day": "13",
+        "hall": "Bridge Green",
         "held": "lost",
         "month_key": "month-9",
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
-        "other": "Jalen Wren",
-        "paper": "The Dunford Chronicle",
+        "other": "Jalen Shawer",
+        "paper": "The Rosmoor Courier",
         "paper_cast": "yes",
-        "place": "Dunford",
-        "player": "Agnes Flintby",
-        "region": "Iverland",
+        "place": "Rosmoor",
+        "player": "Yara Novak",
+        "region": "Valiward",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
-        "rival": "Jalen Wren",
+        "rival": "Jalen Shawer",
         "rival_role_key": "role-candidate",
-        "second": "Jalen Flintwell",
-        "town": "Dunford",
-        "ward": "Hill Green",
+        "second": "Greta Tamsinby",
+        "town": "Rosmoor",
+        "ward": "Rosmoor",
         "ward_cast": "yes",
-        "weeks": "2",
+        "weeks": "3",
         "year": "2020"
       }
     },
     "closing": {
       "key": "exchange-debate-closing-lost",
       "args": {
-        "ally": "Jalen Larker",
+        "ally": "Gabe Iron",
         "ally_cast": "yes",
         "ally_role_key": "occupation-party_chair",
-        "backer": "Jalen Flintwell",
+        "backer": "Greta Tamsinby",
         "backer_cast": "yes",
-        "backer_role_key": "occupation-union_steward",
-        "chair": "Rhea Everer",
+        "backer_role_key": "occupation-business_leader",
+        "chair": "Elan Larker",
         "chair_cast": "yes",
         "chair_role_key": "occupation-editor",
         "chamber_key": "talk-body-council",
-        "clock_day": "25",
+        "clock_day": "19",
         "clock_month_key": "month-10",
-        "day": "20",
-        "hall": "Hill Green",
+        "day": "13",
+        "hall": "Bridge Green",
         "held": "lost",
         "month_key": "month-9",
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
-        "other": "Jalen Wren",
-        "paper": "The Dunford Chronicle",
+        "other": "Jalen Shawer",
+        "paper": "The Rosmoor Courier",
         "paper_cast": "yes",
-        "place": "Dunford",
-        "player": "Agnes Flintby",
-        "region": "Iverland",
+        "place": "Rosmoor",
+        "player": "Yara Novak",
+        "region": "Valiward",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
-        "rival": "Jalen Wren",
+        "rival": "Jalen Shawer",
         "rival_role_key": "role-candidate",
-        "second": "Jalen Flintwell",
-        "town": "Dunford",
-        "ward": "Hill Green",
+        "second": "Greta Tamsinby",
+        "town": "Rosmoor",
+        "ward": "Rosmoor",
         "ward_cast": "yes",
-        "weeks": "2",
+        "weeks": "3",
         "year": "2020"
       }
     },
     "groups": [
       {
-        "group": "hood.102.c0",
+        "group": "hood.84.c0",
         "before": {
           "step": 0,
-          "points": 3,
+          "points": 4,
           "key": "exchange-lean-even"
         },
         "after": {
-          "step": -1,
-          "points": -10,
-          "key": "exchange-lean-against-1"
+          "step": -2,
+          "points": -26,
+          "key": "exchange-lean-against-2"
         },
-        "steps": -2,
-        "points": -13,
+        "steps": -3,
+        "points": -30,
         "moved_key": "exchange-moved-against-much"
       },
       {
-        "group": "hood.102.c1",
+        "group": "hood.84.c1",
         "before": {
           "step": 0,
-          "points": 3,
+          "points": 4,
           "key": "exchange-lean-even"
         },
         "after": {
-          "step": -1,
-          "points": -10,
-          "key": "exchange-lean-against-1"
+          "step": -2,
+          "points": -26,
+          "key": "exchange-lean-against-2"
         },
-        "steps": -2,
-        "points": -13,
+        "steps": -3,
+        "points": -30,
         "moved_key": "exchange-moved-against-much"
       },
       {
-        "group": "hood.102.c2",
+        "group": "hood.84.c2",
         "before": {
           "step": 0,
-          "points": 3,
+          "points": 4,
           "key": "exchange-lean-even"
         },
         "after": {
-          "step": 0,
-          "points": -4,
-          "key": "exchange-lean-even"
+          "step": -2,
+          "points": -26,
+          "key": "exchange-lean-against-2"
         },
-        "steps": -1,
-        "points": -7,
-        "moved_key": "exchange-moved-against"
+        "steps": -3,
+        "points": -30,
+        "moved_key": "exchange-moved-against-much"
       }
     ],
     "promises": [
       {
-        "ask": 11,
+        "ask": 13,
         "title": {
-          "key": "promise-clean-politics",
+          "key": "promise-jobs",
           "args": {
             "chamber_key": "talk-body-council",
             "constituency_key": "ask-constituency",
-            "days": "1485",
+            "days": "1481",
             "history": "none",
             "nation_chamber_key": "talk-body-house",
             "nation_office_key": "talk-office-president",
-            "number": "4",
+            "number": "7",
             "office_key": "talk-office-mayor",
-            "player": "Agnes Flintby",
-            "region": "Iverland",
+            "player": "Yara Novak",
+            "region": "Valiward",
             "region_chamber_key": "talk-body-regional-assembly",
             "region_office_key": "talk-office-governor",
-            "town": "Dunford"
+            "town": "Rosmoor"
           }
         },
         "due": {
@@ -625,8 +669,8 @@
         }
       }
     ],
-    "event": 3941,
-    "approval": -5
+    "event": 3685,
+    "approval": -12
   },
   "table": null,
   "count": null

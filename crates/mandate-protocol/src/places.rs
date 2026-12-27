@@ -133,6 +133,15 @@ pub struct PocketBillView {
     /// The player may (and has not yet) declared a vote on it.
     pub can_vote: bool,
     pub my_vote: Option<String>,
+    /// What their ballot is worth (`BillView.vote_weight`).
+    #[ts(optional)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub vote_weight: Option<String>,
+    /// Voted through, and waiting for a signature
+    /// (`BillView.awaiting_signature`).
+    #[ts(as = "Option<bool>", optional)]
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub awaiting_signature: bool,
     /// Knowledge in words (DEC-113): one sentence, only where a gap or an
     /// old reading bears on this bill (`crate::notebook`).
     #[ts(optional)]
@@ -296,6 +305,10 @@ pub struct PocketView {
     /// The next dated thing ahead (the empty state: "Nothing is waiting on
     /// you. Next: …"); none when nothing is dated.
     pub next_up: Option<crate::pocket::NextUpView>,
+    /// A quiet turn (DEC-122): nothing waits on the player and they are not
+    /// standing in a race, so skipping ahead is offered beside End turn, to
+    /// this point. `None` on any other turn (the ⋯ menu still has it).
+    pub skip: Option<crate::act::SkipTargetView>,
     /// This fortnight's calendar (DEC-114; Today's "This fortnight"): the
     /// events held on the day played, in the day's order, then any
     /// reported as having happened.
@@ -1004,6 +1017,8 @@ pub fn pocket_view(engine: &Engine) -> Option<PocketView> {
             sponsor_is_player: b.sponsor_is_player,
             can_vote: b.can_vote,
             my_vote: b.my_vote,
+            vote_weight: b.vote_weight,
+            awaiting_signature: b.awaiting_signature,
             note: b.note,
         })
         .collect();
@@ -1141,6 +1156,10 @@ pub fn pocket_view(engine: &Engine) -> Option<PocketView> {
         asks_recent: crate::asks::recent_outcomes(engine, 28, 3),
         can_promise: crate::asks::can_promise(engine),
         needs_count: needs_you.len() as u32,
+        skip: needs_you
+            .is_empty()
+            .then(|| crate::act::quiet_skip(engine))
+            .flatten(),
         needs_you,
         arcs: crate::arcs::arc_summaries(engine),
         next_up: crate::pocket::next_up(engine),

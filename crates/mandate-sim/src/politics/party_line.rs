@@ -11,6 +11,7 @@
 use super::{PartyId, PoliticianId, PoliticsState, alignment};
 use crate::policy::PolicyState;
 use mandate_content::{ContentBundle, PartyLineParams};
+use mandate_core::math::{PortableFloat, clamp};
 
 /// Who sponsors a bill, as a party sees it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -140,8 +141,29 @@ pub fn member_stance(
     Some(stance(k, platform, signature, rel))
 }
 
+/// How much of a party's line is left in a body where others hold `others`
+/// of the seats (0..1): `unopposed` with nobody to hold it against, all of
+/// it from `opposed_at` up. A party that has a council to itself divides on
+/// the bill, not on the badge.
+pub fn cohesion(k: &PartyLineParams, others: f64) -> f64 {
+    let opposed = clamp(others / k.opposed_at.pmax(1e-6), 0.0, 1.0);
+    k.unopposed + (1.0 - k.unopposed) * opposed
+}
+
+/// The share of a body's members who are not of `party` (none of them: a
+/// body the party has to itself).
+pub fn others_share(pol: &PoliticsState, members: &[PoliticianId], party: Option<PartyId>) -> f64 {
+    let (mut n, mut others) = (0u32, 0u32);
+    for p in members.iter().filter_map(|m| pol.get(*m)) {
+        n += 1;
+        others += u32::from(p.party != party);
+    }
+    f64::from(others) / f64::from(n.max(1))
+}
+
 /// How hard an NPC member is pulled by their party (lean units, before the
-/// member's loyalty): nothing in a free vote.
+/// member's loyalty): nothing in a free vote, and less the fewer seats
+/// `others` hold in the body ([`cohesion`]).
 pub fn npc_pull(
     k: &PartyLineParams,
     pol: &PoliticsState,
@@ -149,9 +171,10 @@ pub fn npc_pull(
     sponsor_party: Option<PartyId>,
     governing: Option<PartyId>,
     signature: &[f64],
+    others: f64,
 ) -> f64 {
     match member_stance(k, pol, party, sponsor_party, governing, signature) {
-        Some(s) if s.line != 0 => k.npc_pull * s.score,
+        Some(s) if s.line != 0 => k.npc_pull * s.score * cohesion(k, others),
         _ => 0.0,
     }
 }

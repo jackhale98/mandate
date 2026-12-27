@@ -18,7 +18,7 @@
 //! through its owner's function, with the round's or the closing event as
 //! its cause (`effects::apply_now` here; `effects::post` from the step).
 
-use super::attacks::{self, KEY_LINE_HOLDS, KEY_SAY, Opponent};
+use super::attacks::{self, KEY_LINE_HOLDS, Opponent};
 use super::landing::{self, Ended, RoundIn};
 use super::moves::{self, Deed, Opt};
 use super::state::{ArcExchangeState, ExchangePlayed, GroupLean, PromptNow, RoundPlayed, What};
@@ -429,9 +429,7 @@ fn say(
     if answered {
         xs.answers_left = xs.answers_left.saturating_sub(1);
     }
-    let variants = i64::from(p.say_variants.max(1));
-    let variant =
-        attacks::keyed(seed, KEY_SAY, &run, &sc.bref, xs.round, key).range_i64(1, variants) as u8;
+    let variant = o.wording(p, seed, &run, &sc.bref, xs.round);
     let causes = round_causes(&state.events, &xs, &prompt, true);
     let said = Said {
         opt: &o,
@@ -505,9 +503,10 @@ fn say(
         xs.answers.retain(|a| a.kind != MoveKind::Promise);
     }
     // No attack is put twice, and a subject is said once.
-    let akey = prompt.attack.key();
-    if !xs.retired.contains(&akey) {
-        xs.retired.push(akey);
+    for k in prompt.attack.retires() {
+        if !xs.retired.contains(&k) {
+            xs.retired.push(k);
+        }
     }
     // A deflection is used too: the same worry is not turned to twice.
     if !o.kind.always_answers() || o.kind == MoveKind::Pivot {
@@ -581,7 +580,7 @@ fn say(
     }
     let run_now = state.arcs.run(id).cloned().unwrap_or(run);
     let mut res = ActionResult {
-        outcome_key: format!("{}-say-{}-{variant}", sc.def.text, o.kind.key()),
+        outcome_key: o.say_key(sc.def, variant),
         ..Default::default()
     };
     res.args.extend(text_args(state, content, &run_now));
@@ -685,9 +684,10 @@ pub(crate) fn unanswered(
         for (g, d) in xs.groups.iter_mut().zip(&deltas) {
             g.lean = (g.lean + d).clamp(-1.0, 1.0);
         }
-        let key = prompt.attack.key();
-        if !xs.retired.contains(&key) {
-            xs.retired.push(key);
+        for k in prompt.attack.retires() {
+            if !xs.retired.contains(&k) {
+                xs.retired.push(k);
+            }
         }
         out.push(Unanswered {
             prompt,

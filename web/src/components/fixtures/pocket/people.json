@@ -11,12 +11,12 @@
       "show": 12
     },
     {
-      "count": 46,
+      "count": 43,
       "group": "rest",
       "show": 12
     },
     {
-      "count": 11,
+      "count": 13,
       "group": "gone",
       "show": 12
     }
@@ -44,7 +44,7 @@
       },
       "group": "now",
       "here": true,
-      "id": 1389,
+      "id": 1395,
       "is_rival": false,
       "last_seen": {
         "args": {
@@ -100,11 +100,11 @@
               "nation_chamber_key": "talk-body-house",
               "nation_office_key": "talk-office-president",
               "office_key": "talk-office-mayor",
-              "official": "Mina Vaneson",
+              "official": "Amos Tallis",
               "official_role_key": "role-mayor",
               "organiser": "Emeric Ormeer",
               "organiser_role_key": "occupation-organiser",
-              "player": "Oona Harrow",
+              "player": "Aurel Garrowby",
               "region": "Loreshire",
               "region_chamber_key": "talk-body-regional-assembly",
               "region_office_key": "talk-office-governor",
@@ -141,9 +141,9 @@
               "nation_chamber_key": "talk-body-house",
               "nation_office_key": "talk-office-president",
               "office_key": "talk-office-mayor",
-              "official": "Mina Vaneson",
+              "official": "Amos Tallis",
               "official_role_key": "role-mayor",
-              "player": "Oona Harrow",
+              "player": "Aurel Garrowby",
               "region": "Loreshire",
               "region_chamber_key": "talk-body-regional-assembly",
               "region_office_key": "talk-office-governor",
@@ -181,7 +181,7 @@
     },
     {
       "can_talk": false,
-      "elder": true,
+      "elder": false,
       "familiar_key": null,
       "go": {
         "action": "talk",
@@ -205,11 +205,11 @@
       },
       "group": "now",
       "here": false,
-      "id": 1024,
+      "id": 1208,
       "is_rival": false,
       "last_seen": null,
       "level": "detailed",
-      "name": "Mina Vaneson",
+      "name": "Amos Tallis",
       "new_this_turn": true,
       "note": null,
       "now": [
@@ -236,11 +236,11 @@
               "nation_chamber_key": "talk-body-house",
               "nation_office_key": "talk-office-president",
               "office_key": "talk-office-mayor",
-              "official": "Mina Vaneson",
+              "official": "Amos Tallis",
               "official_role_key": "role-mayor",
               "organiser": "Emeric Ormeer",
               "organiser_role_key": "occupation-organiser",
-              "player": "Oona Harrow",
+              "player": "Aurel Garrowby",
               "region": "Loreshire",
               "region_chamber_key": "talk-body-regional-assembly",
               "region_office_key": "talk-office-governor",
@@ -277,9 +277,9 @@
               "nation_chamber_key": "talk-body-house",
               "nation_office_key": "talk-office-president",
               "office_key": "talk-office-mayor",
-              "official": "Mina Vaneson",
+              "official": "Amos Tallis",
               "official_role_key": "role-mayor",
-              "player": "Oona Harrow",
+              "player": "Aurel Garrowby",
               "region": "Loreshire",
               "region_chamber_key": "talk-body-regional-assembly",
               "region_office_key": "talk-office-governor",
@@ -291,7 +291,7 @@
       ],
       "opinion_band": "neutral",
       "owes_you": 0,
-      "party": 0,
+      "party": 1,
       "rank": 1,
       "role_key": "role-mayor",
       "stance": {
@@ -325,7 +325,7 @@
       },
       "group": "now",
       "here": true,
-      "id": 1390,
+      "id": 1396,
       "is_rival": false,
       "last_seen": {
         "args": {
@@ -461,9 +461,9 @@
       "id": 368,
       "is_rival": false,
       "last_seen": null,
-      "level": "known",
+      "level": "detailed",
       "name": "Linus Tallis",
-      "new_this_turn": false,
+      "new_this_turn": true,
       "note": null,
       "now": [],
       "opinion_band": "neutral",
@@ -506,12 +506,12 @@
       },
       "group": "office",
       "here": false,
-      "id": 1025,
+      "id": 1032,
       "is_rival": false,
       "last_seen": null,
-      "level": "known",
+      "level": "detailed",
       "name": "Nadia Gallowaywood",
-      "new_this_turn": false,
+      "new_this_turn": true,
       "note": null,
       "now": [],
       "opinion_band": "neutral",
@@ -550,12 +550,12 @@
       },
       "group": "office",
       "here": false,
-      "id": 1028,
+      "id": 1035,
       "is_rival": false,
       "last_seen": null,
-      "level": "known",
+      "level": "detailed",
       "name": "Nils Teagueer",
-      "new_this_turn": false,
+      "new_this_turn": true,
       "note": null,
       "now": [],
       "opinion_band": "neutral",
@@ -594,7 +594,7 @@
       },
       "group": "office",
       "here": false,
-      "id": 1029,
+      "id": 1036,
       "is_rival": false,
       "last_seen": null,
       "level": "known",
@@ -626,54 +626,6 @@
         "late_night": false,
         "neighborhood": 100,
         "to": {
-          "kind_key": "diner",
-          "location": {
-            "place": 130,
-            "type": "place"
-          },
-          "name": "Rolf's",
-          "neighborhood": 100,
-          "neighborhood_args": {
-            "centre_town": "Halobridge"
-          },
-          "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Halobridge"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 363,
-      "is_rival": true,
-      "last_seen": null,
-      "level": "known",
-      "name": "Aurel Garrowby",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": 0,
-      "rank": 0,
-      "role_key": "occupation-teacher",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "elder": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 100,
-        "to": {
           "kind_key": "streets",
           "location": {
             "neighborhood": 100,
@@ -693,7 +645,7 @@
       "id": 365,
       "is_rival": false,
       "last_seen": null,
-      "level": "heard",
+      "level": "detailed",
       "name": "Saul Garrow",
       "new_this_turn": true,
       "note": null,
@@ -701,7 +653,7 @@
       "opinion_band": "neutral",
       "owes_you": 0,
       "party": 0,
-      "rank": 1,
+      "rank": 0,
       "role_key": "occupation-clergy",
       "stance": {
         "band": "neutral",
@@ -741,7 +693,7 @@
       "id": 366,
       "is_rival": false,
       "last_seen": null,
-      "level": "known",
+      "level": "heard",
       "name": "Hal Farrow",
       "new_this_turn": true,
       "note": null,
@@ -749,7 +701,7 @@
       "opinion_band": "neutral",
       "owes_you": 0,
       "party": 0,
-      "rank": 2,
+      "rank": 1,
       "role_key": "occupation-teacher",
       "stance": {
         "band": "neutral",
@@ -785,7 +737,7 @@
       "id": 367,
       "is_rival": false,
       "last_seen": null,
-      "level": "detailed",
+      "level": "known",
       "name": "Rolf Bakr",
       "new_this_turn": true,
       "note": null,
@@ -793,7 +745,7 @@
       "opinion_band": "neutral",
       "owes_you": 0,
       "party": 0,
-      "rank": 3,
+      "rank": 2,
       "role_key": "occupation-teacher",
       "stance": {
         "band": "neutral",
@@ -829,7 +781,7 @@
       "id": 369,
       "is_rival": false,
       "last_seen": null,
-      "level": "known",
+      "level": "heard",
       "name": "Effie Iron",
       "new_this_turn": true,
       "note": null,
@@ -837,7 +789,7 @@
       "opinion_band": "neutral",
       "owes_you": 0,
       "party": 0,
-      "rank": 4,
+      "rank": 3,
       "role_key": "occupation-clergy",
       "stance": {
         "band": "neutral",
@@ -873,7 +825,7 @@
       "id": 370,
       "is_rival": false,
       "last_seen": null,
-      "level": "detailed",
+      "level": "known",
       "name": "Rosa Thatcher",
       "new_this_turn": true,
       "note": null,
@@ -881,7 +833,7 @@
       "opinion_band": "neutral",
       "owes_you": 0,
       "party": 0,
-      "rank": 5,
+      "rank": 4,
       "role_key": "occupation-clergy",
       "stance": {
         "band": "neutral",
@@ -917,7 +869,7 @@
       "id": 371,
       "is_rival": false,
       "last_seen": null,
-      "level": "heard",
+      "level": "detailed",
       "name": "Mirela Kellwood",
       "new_this_turn": true,
       "note": null,
@@ -925,56 +877,8 @@
       "opinion_band": "neutral",
       "owes_you": 0,
       "party": 0,
-      "rank": 6,
+      "rank": 5,
       "role_key": "occupation-clergy",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "elder": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 100,
-        "to": {
-          "kind_key": "market",
-          "location": {
-            "place": 131,
-            "type": "place"
-          },
-          "name": "",
-          "neighborhood": 100,
-          "neighborhood_args": {
-            "centre_town": "Halobridge"
-          },
-          "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Halobridge"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 623,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "known",
-      "name": "Greta Marshby",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": 0,
-      "rank": 7,
-      "role_key": "occupation-park_keeper",
       "stance": {
         "band": "neutral",
         "shape": "level"
@@ -1013,7 +917,55 @@
       "id": 624,
       "is_rival": false,
       "last_seen": null,
-      "level": "detailed",
+      "level": "heard",
+      "name": "Greta Marshby",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "neutral",
+      "owes_you": 0,
+      "party": 0,
+      "rank": 6,
+      "role_key": "occupation-park_keeper",
+      "stance": {
+        "band": "neutral",
+        "shape": "level"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "elder": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 100,
+        "to": {
+          "kind_key": "streets",
+          "location": {
+            "neighborhood": 100,
+            "type": "street"
+          },
+          "name": "",
+          "neighborhood": 100,
+          "neighborhood_args": {
+            "centre_town": "Halobridge"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Halobridge"
+        }
+      },
+      "group": "rest",
+      "here": false,
+      "id": 625,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "known",
       "name": "Lorcan Quarryer",
       "new_this_turn": true,
       "note": null,
@@ -1021,8 +973,8 @@
       "opinion_band": "neutral",
       "owes_you": 0,
       "party": 0,
-      "rank": 8,
-      "role_key": "occupation-diner_owner",
+      "rank": 7,
+      "role_key": "occupation-shopkeeper",
       "stance": {
         "band": "neutral",
         "shape": "level"
@@ -1054,10 +1006,10 @@
       },
       "group": "rest",
       "here": false,
-      "id": 625,
+      "id": 626,
       "is_rival": false,
       "last_seen": null,
-      "level": "heard",
+      "level": "detailed",
       "name": "Goran Vargawood",
       "new_this_turn": true,
       "note": null,
@@ -1065,52 +1017,8 @@
       "opinion_band": "neutral",
       "owes_you": 0,
       "party": 0,
-      "rank": 9,
+      "rank": 8,
       "role_key": "occupation-teacher",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "elder": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 101,
-        "to": {
-          "kind_key": "streets",
-          "location": {
-            "neighborhood": 101,
-            "type": "street"
-          },
-          "name": "",
-          "neighborhood": 101,
-          "neighborhood_name": "Orchardfield"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 626,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "known",
-      "name": "Iris Ferranteley",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": 0,
-      "rank": 10,
-      "role_key": "occupation-clergy",
       "stance": {
         "band": "neutral",
         "shape": "level"
@@ -1146,10 +1054,58 @@
       },
       "group": "rest",
       "here": false,
-      "id": 817,
+      "id": 627,
       "is_rival": false,
       "last_seen": null,
       "level": "heard",
+      "name": "Iris Ferranteley",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "neutral",
+      "owes_you": 0,
+      "party": 0,
+      "rank": 9,
+      "role_key": "occupation-clergy",
+      "stance": {
+        "band": "neutral",
+        "shape": "level"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "elder": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 100,
+        "to": {
+          "kind_key": "market",
+          "location": {
+            "place": 131,
+            "type": "place"
+          },
+          "name": "",
+          "neighborhood": 100,
+          "neighborhood_args": {
+            "centre_town": "Halobridge"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Halobridge"
+        }
+      },
+      "group": "rest",
+      "here": false,
+      "id": 825,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "detailed",
       "name": "Felix Oakwood",
       "new_this_turn": true,
       "note": null,
@@ -1157,8 +1113,8 @@
       "opinion_band": "neutral",
       "owes_you": 0,
       "party": 0,
-      "rank": 11,
-      "role_key": "occupation-journalist",
+      "rank": 10,
+      "role_key": "occupation-shop_steward",
       "stance": {
         "band": "neutral",
         "shape": "level"
@@ -1178,12 +1134,12 @@
         "late_night": false,
         "neighborhood": 100,
         "to": {
-          "kind_key": "streets",
+          "kind_key": "diner",
           "location": {
-            "neighborhood": 100,
-            "type": "street"
+            "place": 130,
+            "type": "place"
           },
-          "name": "",
+          "name": "Rolf's",
           "neighborhood": 100,
           "neighborhood_args": {
             "centre_town": "Halobridge"
@@ -1194,10 +1150,10 @@
       },
       "group": "rest",
       "here": false,
-      "id": 818,
+      "id": 826,
       "is_rival": false,
       "last_seen": null,
-      "level": "known",
+      "level": "heard",
       "name": "Felix Dornewood",
       "new_this_turn": true,
       "note": null,
@@ -1205,8 +1161,8 @@
       "opinion_band": "neutral",
       "owes_you": 0,
       "party": 0,
-      "rank": 12,
-      "role_key": "occupation-nurse",
+      "rank": 11,
+      "role_key": "occupation-clergy",
       "stance": {
         "band": "neutral",
         "shape": "level"
@@ -1238,10 +1194,10 @@
       },
       "group": "rest",
       "here": false,
-      "id": 1026,
+      "id": 1033,
       "is_rival": false,
       "last_seen": null,
-      "level": "known",
+      "level": "heard",
       "name": "Hugo Wexler",
       "new_this_turn": true,
       "note": null,
@@ -1249,7 +1205,7 @@
       "opinion_band": "cool",
       "owes_you": 0,
       "party": 0,
-      "rank": 13,
+      "rank": 12,
       "role_key": "occupation-clergy",
       "stance": {
         "band": "cool",
@@ -1268,24 +1224,28 @@
         "action": "talk",
         "here": false,
         "late_night": false,
-        "neighborhood": 105,
+        "neighborhood": 100,
         "to": {
-          "kind_key": "streets",
+          "kind_key": "market",
           "location": {
-            "neighborhood": 105,
-            "type": "street"
+            "place": 131,
+            "type": "place"
           },
           "name": "",
-          "neighborhood": 105,
-          "neighborhood_name": "Churchfield"
+          "neighborhood": 100,
+          "neighborhood_args": {
+            "centre_town": "Halobridge"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Halobridge"
         }
       },
       "group": "rest",
       "here": false,
-      "id": 1027,
+      "id": 1034,
       "is_rival": false,
       "last_seen": null,
-      "level": "detailed",
+      "level": "known",
       "name": "Wim North",
       "new_this_turn": true,
       "note": null,
@@ -1293,7 +1253,7 @@
       "opinion_band": "neutral",
       "owes_you": 0,
       "party": 0,
-      "rank": 14,
+      "rank": 13,
       "role_key": "occupation-shopkeeper",
       "stance": {
         "band": "neutral",
@@ -1312,65 +1272,25 @@
         "action": "talk",
         "here": false,
         "late_night": false,
-        "neighborhood": 101,
+        "neighborhood": 100,
         "to": {
-          "kind_key": "streets",
+          "kind_key": "diner",
           "location": {
-            "neighborhood": 101,
-            "type": "street"
+            "place": 130,
+            "type": "place"
           },
-          "name": "",
-          "neighborhood": 101,
-          "neighborhood_name": "Orchardfield"
+          "name": "Rolf's",
+          "neighborhood": 100,
+          "neighborhood_args": {
+            "centre_town": "Halobridge"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Halobridge"
         }
       },
       "group": "rest",
       "here": false,
-      "id": 1200,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "detailed",
-      "name": "Amos Tallis",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": 1,
-      "rank": 15,
-      "role_key": "occupation-park_keeper",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "elder": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 104,
-        "to": {
-          "kind_key": "streets",
-          "location": {
-            "neighborhood": 104,
-            "type": "street"
-          },
-          "name": "",
-          "neighborhood": 104,
-          "neighborhood_name": "Bridgegate"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 1201,
+      "id": 1209,
       "is_rival": false,
       "last_seen": null,
       "level": "heard",
@@ -1381,7 +1301,7 @@
       "opinion_band": "neutral",
       "owes_you": 0,
       "party": 0,
-      "rank": 16,
+      "rank": 14,
       "role_key": "occupation-park_keeper",
       "stance": {
         "band": "neutral",
@@ -1418,7 +1338,7 @@
       },
       "group": "rest",
       "here": false,
-      "id": 1385,
+      "id": 1391,
       "is_rival": false,
       "last_seen": null,
       "level": "known",
@@ -1429,7 +1349,7 @@
       "opinion_band": "neutral",
       "owes_you": 0,
       "party": null,
-      "rank": 17,
+      "rank": 15,
       "role_key": "occupation-party_chair",
       "stance": {
         "band": "neutral",
@@ -1466,18 +1386,18 @@
       },
       "group": "rest",
       "here": false,
-      "id": 1386,
+      "id": 1392,
       "is_rival": false,
       "last_seen": null,
       "level": "detailed",
-      "name": "Enzo Gallowaywood",
+      "name": "Enzo Teagueer",
       "new_this_turn": true,
       "note": null,
       "now": [],
       "opinion_band": "neutral",
       "owes_you": 0,
       "party": null,
-      "rank": 18,
+      "rank": 16,
       "role_key": "occupation-diner_owner",
       "stance": {
         "band": "neutral",
@@ -1514,7 +1434,7 @@
       },
       "group": "rest",
       "here": false,
-      "id": 1387,
+      "id": 1393,
       "is_rival": false,
       "last_seen": null,
       "level": "heard",
@@ -1525,7 +1445,7 @@
       "opinion_band": "neutral",
       "owes_you": 0,
       "party": null,
-      "rank": 19,
+      "rank": 17,
       "role_key": "occupation-shopkeeper",
       "stance": {
         "band": "neutral",
@@ -1558,7 +1478,7 @@
       },
       "group": "rest",
       "here": false,
-      "id": 1388,
+      "id": 1394,
       "is_rival": false,
       "last_seen": null,
       "level": "known",
@@ -1569,7 +1489,7 @@
       "opinion_band": "warm",
       "owes_you": 0,
       "party": null,
-      "rank": 20,
+      "rank": 18,
       "role_key": "occupation-teacher",
       "stance": {
         "band": "warm",
@@ -1606,7 +1526,7 @@
       },
       "group": "rest",
       "here": false,
-      "id": 1391,
+      "id": 1397,
       "is_rival": false,
       "last_seen": null,
       "level": "known",
@@ -1617,7 +1537,7 @@
       "opinion_band": "neutral",
       "owes_you": 0,
       "party": null,
-      "rank": 21,
+      "rank": 19,
       "role_key": "occupation-editor",
       "stance": {
         "band": "neutral",
@@ -1654,7 +1574,7 @@
       },
       "group": "rest",
       "here": false,
-      "id": 1392,
+      "id": 1398,
       "is_rival": false,
       "last_seen": null,
       "level": "detailed",
@@ -1665,7 +1585,7 @@
       "opinion_band": "neutral",
       "owes_you": 0,
       "party": null,
-      "rank": 22,
+      "rank": 20,
       "role_key": "occupation-journalist",
       "stance": {
         "band": "neutral",
@@ -1686,9 +1606,9 @@
         "late_night": false,
         "neighborhood": 100,
         "to": {
-          "kind_key": "business_association",
+          "kind_key": "market",
           "location": {
-            "place": 137,
+            "place": 131,
             "type": "place"
           },
           "name": "",
@@ -1702,18 +1622,18 @@
       },
       "group": "rest",
       "here": false,
-      "id": 1393,
+      "id": 1399,
       "is_rival": false,
       "last_seen": null,
       "level": "heard",
-      "name": "Piet Teagueer",
+      "name": "Piet Wadewood",
       "new_this_turn": true,
       "note": null,
       "now": [],
       "opinion_band": "cool",
       "owes_you": 0,
       "party": null,
-      "rank": 23,
+      "rank": 21,
       "role_key": "occupation-business_leader",
       "stance": {
         "band": "cool",
@@ -1746,7 +1666,7 @@
       },
       "group": "rest",
       "here": false,
-      "id": 1394,
+      "id": 1400,
       "is_rival": false,
       "last_seen": null,
       "level": "known",
@@ -1757,7 +1677,7 @@
       "opinion_band": "warm",
       "owes_you": 0,
       "party": null,
-      "rank": 24,
+      "rank": 22,
       "role_key": "occupation-union_steward",
       "stance": {
         "band": "warm",
@@ -1795,7 +1715,7 @@
       },
       "group": "rest",
       "here": false,
-      "id": 1395,
+      "id": 1401,
       "is_rival": false,
       "last_seen": null,
       "level": "detailed",
@@ -1806,7 +1726,7 @@
       "opinion_band": "neutral",
       "owes_you": 0,
       "party": null,
-      "rank": 25,
+      "rank": 23,
       "role_key": "occupation-plant_manager",
       "stance": {
         "band": "neutral",
@@ -1844,7 +1764,7 @@
       },
       "group": "rest",
       "here": false,
-      "id": 1620,
+      "id": 1626,
       "is_rival": false,
       "last_seen": null,
       "level": "heard",
@@ -1855,56 +1775,7 @@
       "opinion_band": "neutral",
       "owes_you": 0,
       "party": null,
-      "rank": 26,
-      "role_key": "occupation-plant_manager",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "elder": true,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 102,
-        "to": {
-          "kind_key": "factory",
-          "location": {
-            "place": 551,
-            "type": "place"
-          },
-          "name": "",
-          "name_args": {
-            "stem": "Halobridge",
-            "works_key": "works-creamery"
-          },
-          "name_key": "place-plant-place",
-          "neighborhood": 102,
-          "neighborhood_name": "Abbey Green"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 1647,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "known",
-      "name": "Neve Wren",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": null,
-      "rank": 27,
+      "rank": 24,
       "role_key": "occupation-plant_manager",
       "stance": {
         "band": "neutral",
@@ -1937,10 +1808,10 @@
       },
       "group": "rest",
       "here": false,
-      "id": 1706,
+      "id": 1712,
       "is_rival": false,
       "last_seen": null,
-      "level": "detailed",
+      "level": "known",
       "name": "Ruth Rowe",
       "new_this_turn": true,
       "note": null,
@@ -1948,7 +1819,7 @@
       "opinion_band": "neutral",
       "owes_you": 0,
       "party": null,
-      "rank": 28,
+      "rank": 25,
       "role_key": "occupation-head_teacher",
       "stance": {
         "band": "neutral",
@@ -1985,10 +1856,10 @@
       },
       "group": "rest",
       "here": false,
-      "id": 1707,
+      "id": 1713,
       "is_rival": false,
       "last_seen": null,
-      "level": "heard",
+      "level": "detailed",
       "name": "Rune Tamsinson",
       "new_this_turn": true,
       "note": null,
@@ -1996,7 +1867,7 @@
       "opinion_band": "neutral",
       "owes_you": 0,
       "party": null,
-      "rank": 29,
+      "rank": 26,
       "role_key": "occupation-gp",
       "stance": {
         "band": "neutral",
@@ -2033,10 +1904,10 @@
       },
       "group": "rest",
       "here": false,
-      "id": 1708,
+      "id": 1714,
       "is_rival": false,
       "last_seen": null,
-      "level": "known",
+      "level": "heard",
       "name": "Yara Lindqvistwood",
       "new_this_turn": true,
       "note": null,
@@ -2044,7 +1915,7 @@
       "opinion_band": "neutral",
       "owes_you": 0,
       "party": null,
-      "rank": 30,
+      "rank": 27,
       "role_key": "occupation-park_keeper",
       "stance": {
         "band": "neutral",
@@ -2082,10 +1953,10 @@
       },
       "group": "rest",
       "here": false,
-      "id": 1709,
+      "id": 1715,
       "is_rival": false,
       "last_seen": null,
-      "level": "detailed",
+      "level": "known",
       "name": "Imre Stonefield",
       "new_this_turn": true,
       "note": null,
@@ -2093,7 +1964,7 @@
       "opinion_band": "neutral",
       "owes_you": 0,
       "party": null,
-      "rank": 31,
+      "rank": 28,
       "role_key": "occupation-shop_steward",
       "stance": {
         "band": "neutral",
@@ -2112,29 +1983,24 @@
         "action": "talk",
         "here": false,
         "late_night": false,
-        "neighborhood": 103,
+        "neighborhood": 102,
         "to": {
-          "kind_key": "quarry",
+          "kind_key": "union_hall",
           "location": {
-            "place": 432,
+            "place": 138,
             "type": "place"
           },
           "name": "",
-          "name_args": {
-            "stem": "Wharfvale",
-            "works_key": "works-brickworks"
-          },
-          "name_key": "place-plant-hood",
-          "neighborhood": 103,
-          "neighborhood_name": "Wharfvale"
+          "neighborhood": 102,
+          "neighborhood_name": "Abbey Green"
         }
       },
       "group": "rest",
       "here": false,
-      "id": 1824,
+      "id": 1830,
       "is_rival": false,
       "last_seen": null,
-      "level": "heard",
+      "level": "detailed",
       "name": "Nadia Marsh",
       "new_this_turn": true,
       "note": null,
@@ -2142,7 +2008,7 @@
       "opinion_band": "warm",
       "owes_you": 0,
       "party": null,
-      "rank": 32,
+      "rank": 29,
       "role_key": "occupation-shop_steward",
       "stance": {
         "band": "warm",
@@ -2165,7 +2031,7 @@
         "to": {
           "kind_key": "factory",
           "location": {
-            "place": 551,
+            "place": 555,
             "type": "place"
           },
           "name": "",
@@ -2180,18 +2046,18 @@
       },
       "group": "rest",
       "here": false,
-      "id": 1859,
+      "id": 1869,
       "is_rival": false,
       "last_seen": null,
-      "level": "known",
-      "name": "Nadia Thorneby",
+      "level": "heard",
+      "name": "Juno Moreaufield",
       "new_this_turn": true,
       "note": null,
       "now": [],
       "opinion_band": "neutral",
       "owes_you": 0,
       "party": null,
-      "rank": 33,
+      "rank": 30,
       "role_key": "occupation-shop_steward",
       "stance": {
         "band": "neutral",
@@ -2212,298 +2078,18 @@
         "late_night": false,
         "neighborhood": 100,
         "to": {
-          "kind_key": "market",
-          "location": {
-            "place": 131,
-            "type": "place"
-          },
-          "name": "",
-          "neighborhood": 100,
-          "neighborhood_args": {
-            "centre_town": "Halobridge"
-          },
-          "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Halobridge"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 1864,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "detailed",
-      "name": "Vera Arden",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "warm",
-      "owes_you": 0,
-      "party": null,
-      "rank": 34,
-      "role_key": "occupation-resident",
-      "stance": {
-        "band": "warm",
-        "shape": "up"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "elder": true,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 100,
-        "to": {
-          "kind_key": "market",
-          "location": {
-            "place": 131,
-            "type": "place"
-          },
-          "name": "",
-          "neighborhood": 100,
-          "neighborhood_args": {
-            "centre_town": "Halobridge"
-          },
-          "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Halobridge"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 1865,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "heard",
-      "name": "Rolf Prycefield",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "cool",
-      "owes_you": 0,
-      "party": null,
-      "rank": 35,
-      "role_key": "occupation-retiree",
-      "stance": {
-        "band": "cool",
-        "shape": "down"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "elder": true,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 101,
-        "to": {
           "kind_key": "streets",
           "location": {
-            "neighborhood": 101,
+            "neighborhood": 100,
             "type": "street"
           },
           "name": "",
-          "neighborhood": 101,
-          "neighborhood_name": "Orchardfield"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 1866,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "known",
-      "name": "Lena Eskerwell",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": null,
-      "rank": 36,
-      "role_key": "occupation-resident",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "elder": true,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 100,
-        "to": {
-          "kind_key": "market",
-          "location": {
-            "place": 131,
-            "type": "place"
-          },
-          "name": "",
           "neighborhood": 100,
           "neighborhood_args": {
             "centre_town": "Halobridge"
           },
           "neighborhood_key": "ui-hood-centre",
           "neighborhood_name": "Halobridge"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 1867,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "detailed",
-      "name": "Hedda Stoneby",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": null,
-      "rank": 37,
-      "role_key": "occupation-retiree",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "elder": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 100,
-        "to": {
-          "kind_key": "market",
-          "location": {
-            "place": 131,
-            "type": "place"
-          },
-          "name": "",
-          "neighborhood": 100,
-          "neighborhood_args": {
-            "centre_town": "Halobridge"
-          },
-          "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Halobridge"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 1868,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "heard",
-      "name": "Maud Moss",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": null,
-      "rank": 38,
-      "role_key": "occupation-resident",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "elder": true,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 100,
-        "to": {
-          "kind_key": "park",
-          "location": {
-            "place": 135,
-            "type": "place"
-          },
-          "name": "",
-          "neighborhood": 100,
-          "neighborhood_args": {
-            "centre_town": "Halobridge"
-          },
-          "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Halobridge"
-        }
-      },
-      "group": "rest",
-      "here": false,
-      "id": 1869,
-      "is_rival": false,
-      "last_seen": null,
-      "level": "known",
-      "name": "Tobias Castellwell",
-      "new_this_turn": true,
-      "note": null,
-      "now": [],
-      "opinion_band": "neutral",
-      "owes_you": 0,
-      "party": null,
-      "rank": 39,
-      "role_key": "occupation-retiree",
-      "stance": {
-        "band": "neutral",
-        "shape": "level"
-      },
-      "trust_band": "some",
-      "usually": null,
-      "ward_number": null,
-      "you_owe": 0
-    },
-    {
-      "can_talk": false,
-      "elder": false,
-      "familiar_key": null,
-      "go": {
-        "action": "talk",
-        "here": false,
-        "late_night": false,
-        "neighborhood": 103,
-        "to": {
-          "kind_key": "streets",
-          "location": {
-            "neighborhood": 103,
-            "type": "street"
-          },
-          "name": "",
-          "neighborhood": 103,
-          "neighborhood_name": "Wharfvale"
         }
       },
       "group": "rest",
@@ -2511,19 +2097,19 @@
       "id": 1870,
       "is_rival": false,
       "last_seen": null,
-      "level": "detailed",
-      "name": "Wilma Dunmoreer",
+      "level": "known",
+      "name": "Dita Wrenwell",
       "new_this_turn": true,
       "note": null,
       "now": [],
-      "opinion_band": "cool",
+      "opinion_band": "neutral",
       "owes_you": 0,
       "party": null,
-      "rank": 40,
+      "rank": 31,
       "role_key": "occupation-resident",
       "stance": {
-        "band": "cool",
-        "shape": "down"
+        "band": "neutral",
+        "shape": "level"
       },
       "trust_band": "some",
       "usually": null,
@@ -2559,15 +2145,15 @@
       "id": 1871,
       "is_rival": false,
       "last_seen": null,
-      "level": "heard",
-      "name": "Ulric Marsher",
+      "level": "detailed",
+      "name": "Ewan Shawwell",
       "new_this_turn": true,
       "note": null,
       "now": [],
       "opinion_band": "neutral",
       "owes_you": 0,
       "party": null,
-      "rank": 41,
+      "rank": 32,
       "role_key": "occupation-retiree",
       "stance": {
         "band": "neutral",
@@ -2607,19 +2193,19 @@
       "id": 1872,
       "is_rival": false,
       "last_seen": null,
-      "level": "known",
-      "name": "Lucan Stone",
+      "level": "heard",
+      "name": "Rafe Nashby",
       "new_this_turn": true,
       "note": null,
       "now": [],
-      "opinion_band": "cool",
+      "opinion_band": "neutral",
       "owes_you": 0,
       "party": null,
-      "rank": 42,
+      "rank": 33,
       "role_key": "occupation-resident",
       "stance": {
-        "band": "cool",
-        "shape": "down"
+        "band": "neutral",
+        "shape": "level"
       },
       "trust_band": "some",
       "usually": null,
@@ -2655,15 +2241,15 @@
       "id": 1873,
       "is_rival": false,
       "last_seen": null,
-      "level": "detailed",
-      "name": "Mirela Janssenwood",
+      "level": "known",
+      "name": "Juno Ironley",
       "new_this_turn": true,
       "note": null,
       "now": [],
       "opinion_band": "neutral",
       "owes_you": 0,
       "party": null,
-      "rank": 43,
+      "rank": 34,
       "role_key": "occupation-retiree",
       "stance": {
         "band": "neutral",
@@ -2703,15 +2289,15 @@
       "id": 1874,
       "is_rival": false,
       "last_seen": null,
-      "level": "heard",
-      "name": "Amara Grayson",
+      "level": "detailed",
+      "name": "Xan Galloway",
       "new_this_turn": true,
       "note": null,
       "now": [],
       "opinion_band": "neutral",
       "owes_you": 0,
       "party": null,
-      "rank": 44,
+      "rank": 35,
       "role_key": "occupation-resident",
       "stance": {
         "band": "neutral",
@@ -2751,15 +2337,303 @@
       "id": 1875,
       "is_rival": false,
       "last_seen": null,
-      "level": "known",
-      "name": "Vic Achterwell",
+      "level": "heard",
+      "name": "Ines Stoneson",
       "new_this_turn": true,
       "note": null,
       "now": [],
       "opinion_band": "neutral",
       "owes_you": 0,
       "party": null,
-      "rank": 45,
+      "rank": 36,
+      "role_key": "occupation-retiree",
+      "stance": {
+        "band": "neutral",
+        "shape": "level"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "elder": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 100,
+        "to": {
+          "kind_key": "market",
+          "location": {
+            "place": 131,
+            "type": "place"
+          },
+          "name": "",
+          "neighborhood": 100,
+          "neighborhood_args": {
+            "centre_town": "Halobridge"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Halobridge"
+        }
+      },
+      "group": "rest",
+      "here": false,
+      "id": 1876,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "known",
+      "name": "Rhea Yarrow",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "neutral",
+      "owes_you": 0,
+      "party": null,
+      "rank": 37,
+      "role_key": "occupation-resident",
+      "stance": {
+        "band": "neutral",
+        "shape": "level"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "elder": true,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 100,
+        "to": {
+          "kind_key": "market",
+          "location": {
+            "place": 131,
+            "type": "place"
+          },
+          "name": "",
+          "neighborhood": 100,
+          "neighborhood_args": {
+            "centre_town": "Halobridge"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Halobridge"
+        }
+      },
+      "group": "rest",
+      "here": false,
+      "id": 1877,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "detailed",
+      "name": "Neve Dorne",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "neutral",
+      "owes_you": 0,
+      "party": null,
+      "rank": 38,
+      "role_key": "occupation-retiree",
+      "stance": {
+        "band": "neutral",
+        "shape": "level"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "elder": true,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 100,
+        "to": {
+          "kind_key": "market",
+          "location": {
+            "place": 131,
+            "type": "place"
+          },
+          "name": "",
+          "neighborhood": 100,
+          "neighborhood_args": {
+            "centre_town": "Halobridge"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Halobridge"
+        }
+      },
+      "group": "rest",
+      "here": false,
+      "id": 1878,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "heard",
+      "name": "Nadia Birch",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "neutral",
+      "owes_you": 0,
+      "party": null,
+      "rank": 39,
+      "role_key": "occupation-resident",
+      "stance": {
+        "band": "neutral",
+        "shape": "level"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "elder": true,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 100,
+        "to": {
+          "kind_key": "park",
+          "location": {
+            "place": 135,
+            "type": "place"
+          },
+          "name": "",
+          "neighborhood": 100,
+          "neighborhood_args": {
+            "centre_town": "Halobridge"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Halobridge"
+        }
+      },
+      "group": "rest",
+      "here": false,
+      "id": 1879,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "known",
+      "name": "Rania Northson",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "warm",
+      "owes_you": 0,
+      "party": null,
+      "rank": 40,
+      "role_key": "occupation-retiree",
+      "stance": {
+        "band": "warm",
+        "shape": "up"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "elder": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 100,
+        "to": {
+          "kind_key": "market",
+          "location": {
+            "place": 131,
+            "type": "place"
+          },
+          "name": "",
+          "neighborhood": 100,
+          "neighborhood_args": {
+            "centre_town": "Halobridge"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Halobridge"
+        }
+      },
+      "group": "rest",
+      "here": false,
+      "id": 1880,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "detailed",
+      "name": "Otto Zellerer",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "neutral",
+      "owes_you": 0,
+      "party": null,
+      "rank": 41,
+      "role_key": "occupation-resident",
+      "stance": {
+        "band": "neutral",
+        "shape": "level"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "elder": true,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 100,
+        "to": {
+          "kind_key": "market",
+          "location": {
+            "place": 131,
+            "type": "place"
+          },
+          "name": "",
+          "neighborhood": 100,
+          "neighborhood_args": {
+            "centre_town": "Halobridge"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Halobridge"
+        }
+      },
+      "group": "rest",
+      "here": false,
+      "id": 1881,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "heard",
+      "name": "Vera Asher",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "neutral",
+      "owes_you": 0,
+      "party": null,
+      "rank": 42,
       "role_key": "occupation-retiree",
       "stance": {
         "band": "neutral",
@@ -3071,7 +2945,7 @@
       "id": 364,
       "is_rival": false,
       "last_seen": null,
-      "level": "detailed",
+      "level": "known",
       "name": "Ines Kellby",
       "new_this_turn": true,
       "note": null,
@@ -3116,10 +2990,10 @@
       },
       "group": "gone",
       "here": false,
-      "id": 627,
+      "id": 628,
       "is_rival": false,
       "last_seen": null,
-      "level": "detailed",
+      "level": "known",
       "name": "Celia Novakfield",
       "new_this_turn": true,
       "note": null,
@@ -3128,7 +3002,7 @@
       "owes_you": 0,
       "party": 1,
       "rank": 7,
-      "role_key": "occupation-clergy",
+      "role_key": "occupation-diner_owner",
       "stance": {
         "band": "neutral",
         "shape": "level"
@@ -3148,12 +3022,12 @@
         "late_night": false,
         "neighborhood": 100,
         "to": {
-          "kind_key": "market",
+          "kind_key": "diner",
           "location": {
-            "place": 131,
+            "place": 130,
             "type": "place"
           },
-          "name": "",
+          "name": "Rolf's",
           "neighborhood": 100,
           "neighborhood_args": {
             "centre_town": "Halobridge"
@@ -3164,10 +3038,10 @@
       },
       "group": "gone",
       "here": false,
-      "id": 819,
+      "id": 827,
       "is_rival": false,
       "last_seen": null,
-      "level": "detailed",
+      "level": "known",
       "name": "Maud Pryce",
       "new_this_turn": true,
       "note": null,
@@ -3194,24 +3068,28 @@
         "action": "talk",
         "here": false,
         "late_night": false,
-        "neighborhood": 102,
+        "neighborhood": 100,
         "to": {
-          "kind_key": "streets",
+          "kind_key": "diner",
           "location": {
-            "neighborhood": 102,
-            "type": "street"
+            "place": 130,
+            "type": "place"
           },
-          "name": "",
-          "neighborhood": 102,
-          "neighborhood_name": "Abbey Green"
+          "name": "Rolf's",
+          "neighborhood": 100,
+          "neighborhood_args": {
+            "centre_town": "Halobridge"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Halobridge"
         }
       },
       "group": "gone",
       "here": false,
-      "id": 820,
+      "id": 828,
       "is_rival": false,
       "last_seen": null,
-      "level": "heard",
+      "level": "detailed",
       "name": "Vic Gold",
       "new_this_turn": true,
       "note": null,
@@ -3220,7 +3098,7 @@
       "owes_you": 0,
       "party": 1,
       "rank": 9,
-      "role_key": "occupation-shopkeeper",
+      "role_key": "occupation-park_keeper",
       "stance": {
         "band": "neutral",
         "shape": "level"
@@ -3238,12 +3116,56 @@
         "action": "talk",
         "here": false,
         "late_night": false,
+        "neighborhood": 103,
+        "to": {
+          "kind_key": "streets",
+          "location": {
+            "neighborhood": 103,
+            "type": "street"
+          },
+          "name": "",
+          "neighborhood": 103,
+          "neighborhood_name": "Wharfvale"
+        }
+      },
+      "group": "gone",
+      "here": false,
+      "id": 829,
+      "is_rival": false,
+      "last_seen": null,
+      "level": "heard",
+      "name": "Oona Moreauley",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "warm",
+      "owes_you": 0,
+      "party": 0,
+      "rank": 10,
+      "role_key": "occupation-clergy",
+      "stance": {
+        "band": "warm",
+        "shape": "up"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "elder": true,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
         "neighborhood": 100,
         "to": {
-          "kind_key": "market",
+          "kind_key": "streets",
           "location": {
-            "place": 131,
-            "type": "place"
+            "neighborhood": 100,
+            "type": "street"
           },
           "name": "",
           "neighborhood": 100,
@@ -3256,19 +3178,63 @@
       },
       "group": "gone",
       "here": false,
-      "id": 821,
+      "id": 1031,
       "is_rival": false,
       "last_seen": null,
       "level": "known",
-      "name": "Oona Moreauley",
+      "name": "Mina Vaneson",
       "new_this_turn": true,
       "note": null,
       "now": [],
       "opinion_band": "neutral",
       "owes_you": 0,
       "party": 0,
-      "rank": 10,
+      "rank": 11,
       "role_key": "occupation-clergy",
+      "stance": {
+        "band": "neutral",
+        "shape": "level"
+      },
+      "trust_band": "some",
+      "usually": null,
+      "ward_number": null,
+      "you_owe": 0
+    },
+    {
+      "can_talk": false,
+      "elder": false,
+      "familiar_key": null,
+      "go": {
+        "action": "talk",
+        "here": false,
+        "late_night": false,
+        "neighborhood": 103,
+        "to": {
+          "kind_key": "streets",
+          "location": {
+            "neighborhood": 103,
+            "type": "street"
+          },
+          "name": "",
+          "neighborhood": 103,
+          "neighborhood_name": "Wharfvale"
+        }
+      },
+      "group": "gone",
+      "here": false,
+      "id": 1037,
+      "is_rival": true,
+      "last_seen": null,
+      "level": "known",
+      "name": "Oona Harrow",
+      "new_this_turn": true,
+      "note": null,
+      "now": [],
+      "opinion_band": "neutral",
+      "owes_you": 0,
+      "party": 1,
+      "rank": 12,
+      "role_key": "occupation-diner_owner",
       "stance": {
         "band": "neutral",
         "shape": "level"

@@ -310,7 +310,7 @@ pub fn promise_menu(state: &State, content: &ContentBundle) -> Vec<PromiseOption
                 concern: Some(concern.clone()),
             }],
             PromiseAnswers::Concern { .. } => Vec::new(),
-            PromiseAnswers::Any => vec![PromiseOption {
+            PromiseAnswers::Any { .. } => vec![PromiseOption {
                 template: t.id.clone(),
                 answer: None,
                 concern: None,

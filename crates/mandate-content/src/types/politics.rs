@@ -63,6 +63,13 @@ pub struct PartyLineParams {
     /// How hard a whipped NPC member is pulled: lean = this × score × the
     /// member's loyalty factor.
     pub npc_pull: f64,
+    /// A line binds only as hard as there is someone to hold it against
+    /// (playtest 2026-12-26, finding 9): the share of `npc_pull` that is left
+    /// in a body where every member is of the one party, and the share of
+    /// the seats held by others at which the line pulls in full (between
+    /// the two, in proportion).
+    pub unopposed: f64,
+    pub opposed_at: f64,
 }
 
 // --- NPC utility AI (DEC-030, DEC-071 §8) ---------------------------------------

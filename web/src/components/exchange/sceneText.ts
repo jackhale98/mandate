@@ -28,9 +28,10 @@ export function arrows(c: { lo_steps: number; hi_steps: number }): string {
   return (n > 0 ? "+" : "−").repeat(Math.min(3, Math.abs(n)));
 }
 
-/** A change in words: "Lands well with Quarryrow", "Not known how it lands with Millfield". */
-export function landsText(tr: Translator, v: ArcSceneView, c: SceneChangeView, short = false): string {
-  const group = groupName(tr, v, c.group, short);
+/** A change in words: "Lands well with Quarryrow", "Not known how it lands with Millfield"; `company` names another
+ *  company than the change's own group ("everyone"). */
+export function landsText(tr: Translator, v: ArcSceneView, c: SceneChangeView, short = false, company?: string): string {
+  const group = company ?? groupName(tr, v, c.group, short);
   const a = arrows(c);
   if (a === "?") return tr.t("ui-scene-lands-unknown", { group });
   const n = Math.max(Math.abs(c.lo_steps), Math.abs(c.hi_steps));

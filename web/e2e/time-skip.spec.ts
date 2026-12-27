@@ -1,8 +1,8 @@
 import { expect, test, type Page } from "@playwright/test";
-import { pocketMenu } from "./pocket";
+import { openPocket, pocketMenu } from "./pocket";
 import { seedFor } from "./seeds";
 
-// Time skips (DEC-012, M6): Term in review from the pocket: set directives,
+// Time skips (DEC-012, M6): Skip ahead from the pocket: set directives,
 // pick a point the engine offers, Skip; progress with Cancel; then the
 // summary of what happened while away (interrupted, or the target reached).
 // The Legacy record opens from the pocket too. Desktop and phone.
@@ -27,7 +27,7 @@ test("set directives, skip ahead, and read what happened while away", async ({ p
   await (await pocketMenu(page)).getByTestId("open-term-review").click();
   const review = page.getByTestId("term-review");
   await expect(review).toBeVisible();
-  await expect(review.getByRole("heading", { name: "Term in review" })).toBeVisible();
+  await expect(review.getByRole("heading", { name: "Skip ahead" })).toBeVisible();
 
   // Directives: the engine's options, the choice kept.
   const ground = review.getByTestId("directive-directive.ground").locator("select");
@@ -82,4 +82,30 @@ test("a skip can be cancelled between turns", async ({ page }) => {
   const summary = page.getByTestId("skip-summary");
   await expect(summary).toBeVisible({ timeout: 60_000 });
   await expect(summary.getByTestId("skip-stop")).toHaveAttribute("data-stop", /^(cancelled|reached|interrupted|act_ended)$/);
+});
+
+// A turn with nothing waiting offers to go on by more than one (DEC-122): in the bar and on Today, to the same
+// stop, and gone as soon as something waits. The bar holds it on the narrowest phones without a sideways scroll.
+test("a quiet turn offers to skip ahead from the bar and from Today", async ({ page }) => {
+  await start(page, seedFor("first_skip_plays_a_turn_medium"));
+  const bar = page.getByTestId("bar-skip");
+  const endTurn = page.getByRole("button", { name: "End turn" });
+  for (let i = 0; i < 8 && !(await bar.isVisible()); i++) {
+    // Something waits, and nothing offers to skip it.
+    await endTurn.click();
+    await expect(endTurn).toBeEnabled({ timeout: 20_000 });
+    await expect(page.getByTestId("turn-passage")).toHaveCount(0, { timeout: 20_000 });
+  }
+  await expect(bar).toBeVisible();
+  await expect(page.getByTestId("needs-badge")).toHaveCount(0);
+  const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(wide).toBeLessThanOrEqual(0);
+  await bar.click();
+  const review = page.getByTestId("term-review");
+  await expect(review.getByTestId("skip-go")).toBeEnabled();
+  await review.getByRole("button", { name: "Close" }).click();
+  const today = (await openPocket(page)).getByTestId("today-skip");
+  await expect(today).toContainText(/^Skip ahead to /);
+  await today.click();
+  await expect(review).toBeVisible();
 });

@@ -28,18 +28,18 @@
     "industry_share": 0.25,
     "priorities": [
       {
+        "id": "concern.development",
+        "name_key": "concern-development",
+        "weight": 0.6000000000000001
+      },
+      {
         "id": "concern.recovery",
         "name_key": "concern-recovery",
         "weight": 0.6000000000000001
       },
       {
-        "id": "concern.young_leaving",
-        "name_key": "concern-young-leaving",
-        "weight": 0.5
-      },
-      {
-        "id": "concern.development",
-        "name_key": "concern-development",
+        "id": "concern.upkeep",
+        "name_key": "concern-upkeep",
         "weight": 0.5
       }
     ],
@@ -50,14 +50,15 @@
       "stale": false
     },
     "rival": {
+      "against": false,
       "ambient_slot": null,
       "can_talk": false,
       "elder": false,
       "has_news": false,
-      "id": 363,
+      "id": 1037,
       "level": "known",
-      "name": "Aurel Garrowby",
-      "role_key": "occupation-teacher",
+      "name": "Oona Harrow",
+      "role_key": "occupation-diner_owner",
       "rumoured": false,
       "tier": "named"
     },
@@ -462,11 +463,11 @@
                   "nation_chamber_key": "talk-body-house",
                   "nation_office_key": "talk-office-president",
                   "office_key": "talk-office-mayor",
-                  "official": "Mina Vaneson",
+                  "official": "Amos Tallis",
                   "official_role_key": "role-mayor",
                   "organiser": "Emeric Ormeer",
                   "organiser_role_key": "occupation-organiser",
-                  "player": "Oona Harrow",
+                  "player": "Aurel Garrowby",
                   "region": "Loreshire",
                   "region_chamber_key": "talk-body-regional-assembly",
                   "region_office_key": "talk-office-governor",
@@ -581,7 +582,7 @@
           "location": {
             "kind_key": "factory",
             "location": {
-              "place": 551,
+              "place": 555,
               "type": "place"
             },
             "name": "",
@@ -613,7 +614,7 @@
         "level": "known",
         "stale": false
       },
-      "doors": 49,
+      "doors": 48,
       "id": 103,
       "in_ward": true,
       "is_home": true,
@@ -692,7 +693,7 @@
           ]
         }
       ],
-      "top_concern_key": "concern-young-leaving",
+      "top_concern_key": "concern-upkeep",
       "ward_number": 6
     },
     {
@@ -788,26 +789,26 @@
               "title": {
                 "args": {
                   "above": "Loreshire",
-                  "away": "365",
+                  "away": "363",
                   "chamber_key": "talk-body-council",
                   "clock_day": "4",
                   "clock_month_key": "month-3",
                   "crisis_key": "crisis-disaster_recovery",
                   "day": "1",
                   "hall": "Bridgegate",
-                  "homes": "280",
+                  "homes": "274",
                   "hood": "Orchardfield",
                   "month_key": "month-2",
                   "nation_chamber_key": "talk-body-house",
                   "nation_office_key": "talk-office-president",
                   "office_key": "talk-office-mayor",
-                  "official": "Mina Vaneson",
+                  "official": "Amos Tallis",
                   "official_cast": "yes",
                   "official_role_key": "role-mayor",
                   "organiser": "Emeric Ormeer",
                   "organiser_role_key": "occupation-organiser",
                   "place": "Halobridge",
-                  "player": "Oona Harrow",
+                  "player": "Aurel Garrowby",
                   "region": "Loreshire",
                   "region_chamber_key": "talk-body-regional-assembly",
                   "region_office_key": "talk-office-governor",
@@ -839,7 +840,7 @@
           ]
         }
       ],
-      "top_concern_key": "concern-young-leaving",
+      "top_concern_key": "concern-development",
       "ward_number": 2
     },
     {

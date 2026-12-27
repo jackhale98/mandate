@@ -49,6 +49,11 @@ export function ForecastAbsent({ bill }: { bill: BillView }) {
   );
 }
 
+/** Where a bill stands, in words: one voted through waits for its signature, no longer for a vote. */
+export function statusText(tr: Translator, b: { status: string; awaiting_signature?: boolean | undefined }): string {
+  return tr.t(b.awaiting_signature ? "status-awaiting_signature" : `status-${b.status}`);
+}
+
 /** Signed −1..1 score shown as −100..+100 with a text label (never colour alone, DEC-051). */
 export function SupportBars({ s }: { s: SupportView }) {
   const tr = useGame((st) => st.tr);
@@ -376,13 +381,13 @@ export function BillCard({
   const [clauses, setClauses] = useState<ClauseDto[]>(bill.clauses);
   const mine = bill.sponsor_is_player;
   const editable =
-    mine && (bill.status === "draft" || bill.status === "under_consideration");
+    mine && (bill.status === "draft" || (bill.status === "under_consideration" && !bill.awaiting_signature));
   const pending = bill.status === "under_consideration";
 
   const status =
     bill.status === "ended" && bill.end_reason
       ? tr.t(`end-${bill.end_reason}`)
-      : tr.t(`status-${bill.status}`);
+      : statusText(tr, bill);
   const hasClause = (t: ClauseDto["type"]) => clauses.some((c) => c.type === t);
   // A bill drafted from a proposal (DEC-092): its name takes the proposal's arguments, and it is amended on the proposal's sheet.
   const fam = bill.family;
@@ -424,23 +429,26 @@ export function BillCard({
             date: formatDate(tr, bill.next_vote),
           })}
           <br />
-          <strong>
-            {bill.whip_exact
-              ? tr.t("ui-whip", {
-                  yes: formatExpected(bill.expected_yes),
-                  seats: bill.seats,
-                  needed: bill.needed,
-                })
-              : tr.t("ui-whip-about", {
-                  yes: bill.expected_yes,
-                  seats: bill.seats,
-                  needed: bill.needed,
-                })}
-          </strong>
+          {/* Once it is voted through there is no count left to make: only who signs it. */}
+          {!bill.awaiting_signature && (
+            <strong>
+              {bill.whip_exact
+                ? tr.t("ui-whip", {
+                    yes: formatExpected(bill.expected_yes),
+                    seats: bill.seats,
+                    needed: bill.needed,
+                  })
+                : tr.t("ui-whip-about", {
+                    yes: bill.expected_yes,
+                    seats: bill.seats,
+                    needed: bill.needed,
+                  })}
+            </strong>
+          )}
           {bill.signer && (
             <span data-testid="signer-lean">
-              {" "}
-              · {signerText(tr, bill.signer)}
+              {bill.awaiting_signature ? "" : " · "}
+              {signerText(tr, bill.signer)}
             </span>
           )}
           {bill.pass_pct !== undefined && (

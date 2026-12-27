@@ -58,6 +58,19 @@ whip: Array<WhipView>, whip_exact: boolean, expected_yes: number, seats: number,
  */
 pass_pct?: number, 
 /**
+ * What the player's own ballot is worth on its next vote, while they
+ * can still cast it (playtest 2026-12-26, finding 9): `close` (it may
+ * decide it), `passes` or `fails` (settled by the others as things
+ * stand, so a vote for the record). `None` in between, and when no vote
+ * of theirs is ahead.
+ */
+vote_weight?: string, 
+/**
+ * Every vote on it has been taken and it waits for a signature: no
+ * member is left to talk round, and it can no longer be amended.
+ */
+awaiting_signature?: boolean, 
+/**
  * The player sits in the body and has declared no vote, so the
  * forecast (`expected_yes`, `needed`, `pass_pct`) counts their seat
  * absent, as the vote will (owner, 2026-12-15).

@@ -62,3 +62,21 @@ describe("the notebook's arrangement (DEC-113)", () => {
     expect(matches("anything", "  ")).toBe(true);
   });
 });
+
+describe("a proposal in the notebook (playtest 2026-12-26)", () => {
+  it("is named, and says whether it is still on the table", () => {
+    const v = notebookFixture();
+    const first = v.sections[0]?.entries[0];
+    if (!first) throw new Error("the fixture is empty");
+    const of = (state: string) => {
+      const entry = { ...first, subject: { type: "proposal" as const, proposal: 3 }, title_key: "notebook-proposal", args: { policy_key: "policy-rent-relief", state } };
+      const item = groupNotebook({ ...v, sections: [{ key: "support", entries: [entry] }] }).policies[0];
+      if (!item) throw new Error("not filed under Policies");
+      return { title: itemTitle(tr, item), facts: itemFacts(tr, item) };
+    };
+    expect(of("open").title).toBe(tr.t("policy-rent-relief"));
+    expect(of("open").facts).toEqual(["A proposal on the table"]);
+    expect(of("drafted").facts).toEqual(["A proposal, now a bill"]);
+    expect(of("lapsed").facts).toEqual(["A proposal that left the table"]);
+  });
+});

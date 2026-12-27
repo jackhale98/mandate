@@ -47,6 +47,19 @@ pub struct PersonRefView {
     /// player last asked them. The engine decides (`news`); a passer-by not
     /// met yet: never.
     pub has_news: bool,
+    /// They are standing against the player for the same post in a race now
+    /// running: public, so never gated (DEC-091).
+    pub against: bool,
+}
+
+/// Whether someone is standing against the player now.
+fn against(engine: &Engine, id: CharacterId) -> bool {
+    let pol = &engine.state().politics;
+    let them = pol.characters.get(id).and_then(|c| c.politician);
+    match (engine.state().player.as_ref(), them) {
+        (Some(pl), Some(them)) => characters::stands_against(pol, pl.politician, them).is_some(),
+        _ => false,
+    }
 }
 
 /// What a memory or favour is about.
@@ -365,6 +378,7 @@ pub fn person_ref(engine: &Engine, id: CharacterId) -> Option<PersonRefView> {
         rumoured: false,
         can_talk: mandate_sim::talk::can_talk(st, engine.content(), id),
         has_news: has_news(engine, id),
+        against: against(engine, id),
     })
 }
 
@@ -836,6 +850,7 @@ pub fn people_at(engine: &Engine, loc: Location) -> Vec<PersonRefView> {
             can_talk: here,
             // A stranger has nothing for the player until met.
             has_news: false,
+            against: false,
         });
     }
     out

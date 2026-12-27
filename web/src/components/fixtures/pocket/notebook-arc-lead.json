@@ -459,12 +459,12 @@
     },
     {
       "args": {
-        "rival": "Aurel Garrowby",
+        "rival": "Oona Harrow",
         "town": "Halobridge"
       },
       "lead": {
         "args": {
-          "rival": "Aurel Garrowby",
+          "rival": "Oona Harrow",
           "to_kind_key": "place-party_office",
           "to_place_key": "talk-place-party_office",
           "town": "Halobridge"
@@ -1253,7 +1253,7 @@
           },
           "stale": false,
           "subject": {
-            "person": 1389,
+            "person": 1395,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -1316,7 +1316,7 @@
           },
           "stale": false,
           "subject": {
-            "person": 1390,
+            "person": 1396,
             "type": "person"
           },
           "title_key": "notebook-person"
@@ -1328,7 +1328,7 @@
       "entries": [
         {
           "args": {
-            "concern_key": "concern-young-leaving",
+            "concern_key": "concern-development",
             "hood": "Bridgegate"
           },
           "as_of": null,
@@ -1351,7 +1351,7 @@
           ],
           "lead": {
             "args": {
-              "concern_key": "concern-young-leaving",
+              "concern_key": "concern-development",
               "hood": "Bridgegate",
               "to_hood": "Bridgegate"
             },

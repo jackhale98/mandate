@@ -19,6 +19,15 @@ about_yes: number, seats: number, needed: number, sponsor_is_player: boolean,
  */
 can_vote: boolean, my_vote: string | null, 
 /**
+ * What their ballot is worth (`BillView.vote_weight`).
+ */
+vote_weight?: string, 
+/**
+ * Voted through, and waiting for a signature
+ * (`BillView.awaiting_signature`).
+ */
+awaiting_signature?: boolean, 
+/**
  * Knowledge in words (DEC-113): one sentence, only where a gap or an
  * old reading bears on this bill (`crate::notebook`).
  */

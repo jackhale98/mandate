@@ -132,8 +132,14 @@ fn a_runs_people_are_drawn_leaning_to_the_list() {
         }
         println!("seed {seed}: {by_occ:?}");
         assert!(people.len() > 1, "seed {seed}: one neighbour every time");
-        let top = by_occ.iter().max_by_key(|x| *x.1).unwrap().0.clone();
-        assert_eq!(top, "occupation.retiree", "seed {seed}: {by_occ:?}");
+        // The leaning is a person's: two residents together may be cast more
+        // than the one retiree (seed 2 since DEC-122), neither of them is.
+        let top = *people.iter().max_by_key(|x| *x.1).unwrap().0;
+        assert_eq!(
+            occupation_of(&e, top),
+            "occupation.retiree",
+            "seed {seed}: {by_occ:?}"
+        );
 
         // Someone cast lately is drawn less often, but still drawn.
         let (fav, n) = people

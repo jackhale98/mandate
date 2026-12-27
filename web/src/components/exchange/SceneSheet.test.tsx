@@ -212,6 +212,39 @@ describe("the scene's screen", () => {
     expect(scene.textContent).toMatch(/Lands|Costs you|Barely moves|Not known how/);
   });
 
+  it("an offer, a line turned back and a friend's word carry their matter; the others say their kind", () => {
+    const v = load("round");
+    const first = v.options[0];
+    if (!first) throw new Error("no line on offer");
+    const said = { key: "exchange-table-say-offer-next-1", args: {} };
+    const label = { key: "exchange-label-offer", args: { ...v.args, on_table: "yes", offer_key: "exchange-table-offer-vote", law_key: "policy-property-tax" } };
+    const second = { key: "exchange-label-second", args: { ...v.args, second: "Ana Reyes" } };
+    const options = [
+      { ...first, id: "offer:a", kind: "offer" as const, label, said },
+      { ...first, id: "second:a", kind: "second" as const, label: second, said },
+      { ...first, id: "pass", kind: "pass" as const },
+    ];
+    for (const plain of [false, true]) {
+      setup({ ...v, options }, plain);
+      const kinds = screen.getAllByTestId("scene-option").map((r) => r.querySelector(".scn-tag-kind")?.textContent ?? "");
+      expect(kinds[0]).toMatch(/^Put it on the table: /);
+      expect(kinds[1]).toBe("Let Ana Reyes speak for you");
+      expect(kinds[2]).toBe("Move on");
+      cleanup();
+    }
+  });
+
+  it("in plain words too, a line that lands alike with the whole room says so once", () => {
+    const v = load("round");
+    expect(v.groups.length).toBeGreaterThan(1);
+    const alike = v.groups.map((g) => ({ group: g.key, lo: -3, hi: -3, lo_steps: -1, hi_steps: -1, exact: true }));
+    setup({ ...v, options: v.options.map((o) => ({ ...o, tags: alike })) }, true);
+    for (const row of screen.getAllByTestId("scene-option")) {
+      expect([...row.querySelectorAll(".scn-tag")].filter((t) => t.textContent === "Costs you a little with everyone")).toHaveLength(1);
+      expect(row.textContent).not.toMatch(/Costs you a little with (?!everyone)/);
+    }
+  });
+
   describe("the plain list follows the device's Settings", () => {
     afterEach(() => {
       useGame.setState({ quickMode: false });

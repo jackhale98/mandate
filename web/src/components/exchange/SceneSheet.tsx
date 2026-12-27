@@ -49,6 +49,10 @@ import { reducedMotion } from "../../state/settings";
 const TYPE_STEP = 3;
 const TYPE_MS = 24;
 
+/** Kinds whose sentence may not name its matter ("Your own record is not clean"): the row carries the whole label (what is
+ *  offered, what it is turned on, who speaks), where the others say their kind. */
+const LABELLED: ReadonlySet<string> = new Set(["offer", "turn", "second"]);
+
 /** The scene layer: shown while a scene is open (from Today or an arc's sheet). */
 export function SceneSheet() {
   const open = useScene((s) => s.open);
@@ -319,20 +323,20 @@ function Scene({ v }: { v: ArcSceneView }) {
           {cost}
         </span>,
       );
-    // On the stage, a line that lands the same way with every group in the room says so once ("−− everyone"),
-    // so the row keeps to its lines on a phone (playtest 2026-12-15).
+    // A line that lands the same way with every group in the room says so once ("−− everyone", or in words), so the
+    // rows keep to a phone (playtest 2026-12-15; in plain words too since the choices carry the whole sentence).
     const t0 = o.tags[0];
-    if (
-      !spelled &&
-      t0 &&
-      v.groups.length > 1 &&
-      o.tags.length === v.groups.length &&
-      o.tags.every((t) => arrows(t) === arrows(t0) && t.exact === t0.exact)
-    ) {
+    if (t0 && v.groups.length > 1 && o.tags.length === v.groups.length && o.tags.every((t) => arrows(t) === arrows(t0) && t.exact === t0.exact)) {
       out.push(
-        <span key="all" className="scn-tag" data-range={t0.exact ? undefined : "true"}>
-          <b aria-hidden="true">{arrows(t0)}</b> {tr.t("ui-scene-tag-all")}
-        </span>,
+        spelled ? (
+          <span key="all" className="scn-tag">
+            {landsText(tr, v, t0, true, tr.t("ui-scene-tag-all"))}
+          </span>
+        ) : (
+          <span key="all" className="scn-tag" data-range={t0.exact ? undefined : "true"}>
+            <b aria-hidden="true">{arrows(t0)}</b> {tr.t("ui-scene-tag-all")}
+          </span>
+        ),
       );
       return out;
     }
@@ -381,9 +385,13 @@ function Scene({ v }: { v: ArcSceneView }) {
                 <span className="visually-hidden">. </span>
               </span>
             )}
-            {say(tr, o.label)}
+            {/* The words said when it is chosen, whole (playtest 2026-12-27). */}
+            {say(tr, o.said)}
           </span>
-          <span className="scn-tags">{tagsOf(o, plain)}</span>
+          <span className="scn-tags">
+            <span className="scn-tag scn-tag-kind">{LABELLED.has(o.kind) ? say(tr, o.label) : tr.t(`exchange-kind-${o.kind}`)}</span>
+            {tagsOf(o, plain)}
+          </span>
           {optionDetail(tr, v, o, plain) && <span className="visually-hidden">. {optionDetail(tr, v, o, plain)}</span>}
         </span>
       </button>
@@ -421,6 +429,7 @@ function Scene({ v }: { v: ArcSceneView }) {
           </button>
           <h3 className="dlg-step-title">{say(tr, o.label)}</h3>
         </div>
+        <p className="scn-detail-said">{say(tr, o.said)}</p>
         <p className="scn-detail-h">{o.chance !== null ? tr.t("ui-scene-if-stands", { pct: o.chance }) : tr.t("ui-scene-lands")}</p>
         <ul className="scn-detail-list" data-testid="scene-detail-stands">
           {o.stands.map((c) => (

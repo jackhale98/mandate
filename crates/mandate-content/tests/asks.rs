@@ -193,3 +193,25 @@ fn the_intent_curves_are_well_formed() {
     assert!(e.iter().any(|x| x.contains("x must increase")), "{e:?}");
     assert!(e.iter().any(|x| x.contains("0 at max_open")), "{e:?}");
 }
+
+/// Whatever the voters worry about, a candidate asked about it has a word to
+/// give (DEC-122). Two are left out: rebuilding after a disaster is promised
+/// as one of the crisis's answers, and no law or vote speaks to newcomers.
+#[test]
+fn every_worry_has_a_promise_that_answers_it() {
+    let src =
+        read_dir_sources(&Path::new(env!("CARGO_MANIFEST_DIR")).join("../../content")).unwrap();
+    let b = load(&src).unwrap().0;
+    let missing: Vec<&str> = b
+        .concerns
+        .iter()
+        .map(|c| c.id.as_str())
+        .filter(|c| !["concern.recovery", "concern.newcomers"].contains(c))
+        .filter(|c| {
+            !b.promises
+                .iter()
+                .any(|p| p.answers.about().is_some_and(|a| a == c))
+        })
+        .collect();
+    assert!(missing.is_empty(), "no promise answers {missing:?}");
+}

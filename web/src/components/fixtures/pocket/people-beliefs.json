@@ -15,40 +15,40 @@
         "action": "talk",
         "here": false,
         "late_night": false,
-        "neighborhood": 81,
+        "neighborhood": 98,
         "to": {
           "kind_key": "party_office",
           "location": {
-            "place": 98,
+            "place": 131,
             "type": "place"
           },
           "name": "",
-          "neighborhood": 81,
+          "neighborhood": 98,
           "neighborhood_args": {
-            "centre_town": "Vellenbridge"
+            "centre_town": "Pellholm"
           },
           "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Vellenbridge"
+          "neighborhood_name": "Pellholm"
         }
       },
       "group": "rest",
       "here": false,
-      "id": 1288,
+      "id": 1338,
       "is_rival": false,
       "last_seen": null,
       "level": "heard",
-      "name": "Hector Tallis",
+      "name": "Fiora Achter",
       "new_this_turn": true,
       "note": null,
       "now": [],
-      "opinion_band": "cool",
+      "opinion_band": "neutral",
       "owes_you": 0,
       "party": null,
       "rank": 0,
       "role_key": "occupation-party_chair",
       "stance": {
-        "band": "cool",
-        "shape": "down"
+        "band": "neutral",
+        "shape": "level"
       },
       "trust_band": "some",
       "usually": null,
@@ -63,29 +63,29 @@
         "action": "talk",
         "here": false,
         "late_night": false,
-        "neighborhood": 81,
+        "neighborhood": 98,
         "to": {
           "kind_key": "diner",
           "location": {
-            "place": 99,
+            "place": 132,
             "type": "place"
           },
-          "name": "Dov's",
-          "neighborhood": 81,
+          "name": "Aurel's",
+          "neighborhood": 98,
           "neighborhood_args": {
-            "centre_town": "Vellenbridge"
+            "centre_town": "Pellholm"
           },
           "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Vellenbridge"
+          "neighborhood_name": "Pellholm"
         }
       },
       "group": "rest",
       "here": false,
-      "id": 1289,
+      "id": 1339,
       "is_rival": false,
       "last_seen": null,
       "level": "heard",
-      "name": "Keir Goldley",
+      "name": "Mara Mossley",
       "new_this_turn": true,
       "note": null,
       "now": [],
@@ -111,29 +111,29 @@
         "action": "talk",
         "here": false,
         "late_night": false,
-        "neighborhood": 81,
+        "neighborhood": 98,
         "to": {
           "kind_key": "market",
           "location": {
-            "place": 100,
+            "place": 133,
             "type": "place"
           },
           "name": "",
-          "neighborhood": 81,
+          "neighborhood": 98,
           "neighborhood_args": {
-            "centre_town": "Vellenbridge"
+            "centre_town": "Pellholm"
           },
           "neighborhood_key": "ui-hood-centre",
-          "neighborhood_name": "Vellenbridge"
+          "neighborhood_name": "Pellholm"
         }
       },
       "group": "rest",
       "here": false,
-      "id": 1290,
+      "id": 1340,
       "is_rival": false,
       "last_seen": null,
       "level": "heard",
-      "name": "Zeno Birchley",
+      "name": "Tobias Ironley",
       "new_this_turn": true,
       "note": null,
       "now": [],
@@ -153,31 +153,35 @@
     },
     {
       "can_talk": false,
-      "elder": true,
+      "elder": false,
       "familiar_key": null,
       "go": {
         "action": "talk",
         "here": false,
         "late_night": false,
-        "neighborhood": 83,
+        "neighborhood": 98,
         "to": {
-          "kind_key": "school",
+          "kind_key": "clinic",
           "location": {
-            "place": 101,
+            "place": 135,
             "type": "place"
           },
           "name": "",
-          "neighborhood": 83,
-          "neighborhood_name": "Orchard Green"
+          "neighborhood": 98,
+          "neighborhood_args": {
+            "centre_town": "Pellholm"
+          },
+          "neighborhood_key": "ui-hood-centre",
+          "neighborhood_name": "Pellholm"
         }
       },
       "group": "rest",
       "here": false,
-      "id": 1291,
+      "id": 1341,
       "is_rival": false,
       "last_seen": null,
       "level": "known",
-      "name": "Marek Fenn",
+      "name": "Pavel Novak",
       "new_this_turn": true,
       "note": null,
       "now": [],
@@ -185,7 +189,7 @@
       "owes_you": 0,
       "party": null,
       "rank": 3,
-      "role_key": "occupation-teacher",
+      "role_key": "occupation-nurse",
       "stance": {
         "band": "neutral",
         "shape": "level"

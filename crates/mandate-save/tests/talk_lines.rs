@@ -922,6 +922,153 @@ fn the_concern_condition_reads_the_top_concern() {
 
 // --- Conversations that remember (E13) ------------------------------------------------
 
+/// Whoever stands against the player opens as that (DEC-122): the first
+/// campaign is played to, then its rival is met in every mood, sitting in
+/// the post or not, near the vote, after each mark of the rival's arc, and
+/// once the race is decided either way. Adds what renders to `rendered`.
+fn render_the_rivals_lines(
+    seed: u64,
+    c: &Arc<ContentBundle>,
+    ftl: &Ftl,
+    lines: &[&mandate_content::conversation::TalkLineDef],
+    rendered: &mut BTreeSet<String>,
+) {
+    use mandate_sim::arcs::{ArcId, ArcRun};
+    use mandate_sim::politics::Role;
+    use mandate_sim::politics::elections::{CandidateResult, RaceResult};
+    let mut e = game(seed, c);
+    let mine = e.state().player.as_ref().unwrap().politician;
+    let mut turns = 0;
+    let race = loop {
+        let races = &e.state().politics.elections.races;
+        if let Some(r) = races
+            .iter()
+            .find(|r| r.candidates.len() > 1 && r.candidates.iter().any(|x| x.politician == mine))
+        {
+            break r.clone();
+        }
+        turns += 1;
+        assert!(turns < 60, "seed {seed}: the player stood in no race");
+        e.apply(Command::EndTurn).unwrap();
+    };
+    let them = race
+        .candidates
+        .iter()
+        .map(|x| x.politician)
+        .find(|p| *p != mine)
+        .unwrap();
+    let rival = e.state().politics.get(them).unwrap().character;
+    let mut say = |e: &mut Engine| {
+        for (opinion, trust) in [(-60.0, 0.3), (0.0, 0.5), (60.0, 0.8)] {
+            relate(e, rival, opinion, trust);
+            let ctx = ctx_for(e, c, rival, None);
+            for l in lines {
+                let mut args = talk::context_args(&ctx);
+                if !ctx.all_hold(&l.when, &mut args) {
+                    continue;
+                }
+                let text = ftl.message(&l.key, &args);
+                assert!(!text.contains("  "), "double space: {text}");
+                rendered.insert(l.id.clone());
+            }
+        }
+    };
+    let home = town(&e);
+    let today = e.state().calendar.date;
+    let holds = |e: &mut Engine, yes: bool| {
+        e.setup(|st| {
+            let role = match race.seat {
+                _ if !yes => Role::Private { home },
+                mandate_sim::politics::Post::Seat {
+                    body,
+                    at,
+                    constituency,
+                } => Role::Seat {
+                    body,
+                    at,
+                    constituency,
+                },
+                mandate_sim::politics::Post::Office { office, at } => Role::Office { office, at },
+            };
+            st.politics.get_mut(them).unwrap().role = role;
+        });
+    };
+    for yes in [true, false] {
+        holds(&mut e, yes);
+        say(&mut e);
+    }
+    // A week before the vote.
+    e.setup(|st| {
+        for r in &mut st.politics.elections.races {
+            r.election_day = mandate_core::SimDate(today.0 + 7);
+        }
+    });
+    say(&mut e);
+    // After each mark of the rival's arc.
+    for mark in [
+        "pact",
+        "refused",
+        "debate_won",
+        "debate_split",
+        "debate_lost",
+        "debate_ducked",
+    ] {
+        e.setup(|st| {
+            st.arcs.runs.retain(|r| r.template != "arc.rival");
+            st.arcs.runs.push(ArcRun {
+                id: ArcId(9_999),
+                template: "arc.rival".into(),
+                at: mandate_sim::world::Jurisdiction::town(home),
+                cast: Vec::new(),
+                stage: "race".into(),
+                since: today,
+                started: today,
+                began: today,
+                clock: None,
+                heat: 0.5,
+                marks: vec![mark.into()],
+                done: Vec::new(),
+                open: Vec::new(),
+                base: Vec::new(),
+                root: None,
+                turn: None,
+                before: None,
+                exchange: None,
+                played: Vec::new(),
+            });
+        });
+        say(&mut e);
+    }
+    // The race decided, either way.
+    for winner in [mine, them] {
+        e.setup(|st| {
+            let el = &mut st.politics.elections;
+            el.races.clear();
+            el.results.push(RaceResult {
+                seat: race.seat,
+                date: today,
+                candidates: race
+                    .candidates
+                    .iter()
+                    .map(|x| CandidateResult {
+                        politician: x.politician,
+                        party: None,
+                        votes: 1,
+                        share: 0.5,
+                        final_poll: None,
+                    })
+                    .collect(),
+                winner,
+                incumbent: None,
+                turnout: 0.5,
+                decomposition: Vec::new(),
+                hood_winner_share: Vec::new(),
+            });
+        });
+        say(&mut e);
+    }
+}
+
 /// Every line of priority 2 or more (ENGAGEMENT §4.8: reactive and story
 /// lines) renders in four towns: each speaker is given deeds of the
 /// player's (a vote, a statement and a bill on their bill, a canvass and a
@@ -958,6 +1105,7 @@ fn every_memory_line_renders_in_four_towns() {
         .unwrap();
         let bill = e.state().policy.instances.last().unwrap().id.0;
         let mut rendered: BTreeSet<String> = BTreeSet::new();
+        render_the_rivals_lines(seed, &c, &ftl, &lines, &mut rendered);
         let mut n = 0usize;
         'spots: for loc in spots(&e) {
             go(&mut e, loc);

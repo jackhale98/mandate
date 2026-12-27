@@ -52,14 +52,25 @@ pub(crate) const KEY_SITTING: u64 = 0xC4A8;
 /// counts as under way), and with none left it is late at night.
 /// Without a player (lab runs), the morning.
 pub fn day_part(state: &State) -> DayPart {
-    let Some(pl) = state.player.as_ref() else {
+    let Some((used, cap)) = day_so_far(state) else {
         return DayPart::Morning;
     };
+    part_at(used, cap)
+}
+
+/// The standard slots the player has spent (a half still under way is not),
+/// and how many their day has.
+fn day_so_far(state: &State) -> Option<(u32, u32)> {
+    let pl = state.player.as_ref()?;
     let cap = pl.slot_cap().max(1) as u32;
     // A slot half spent on a conversation is still under way (the next
     // conversation finishes it), so the day moves on when it is spent.
     let open = pl.talk.half_slot == Some(state.calendar.turn) && pl.slots_used > 0;
-    let used = (pl.slots_used as u32 - open as u32).min(cap);
+    Some(((pl.slots_used as u32 - open as u32).min(cap), cap))
+}
+
+/// The part of a day of `cap` slots with `used` of them spent.
+fn part_at(used: u32, cap: u32) -> DayPart {
     if used >= cap {
         return DayPart::LateNight;
     }
@@ -68,6 +79,16 @@ pub fn day_part(state: &State) -> DayPart {
         1 => DayPart::Afternoon,
         _ => DayPart::Evening,
     }
+}
+
+/// How many more slots the player spends before a part of their day begins:
+/// 0 while they are in it. `None` when it is over, or when their day is too
+/// short to reach it (an exhausted player's ends in the afternoon).
+pub fn slots_until(state: &State, part: DayPart) -> Option<u32> {
+    let (used, cap) = day_so_far(state)?;
+    (used..=cap)
+        .find(|u| part_at(*u, cap) == part)
+        .map(|u| u - used)
 }
 
 /// Days the current turn spans (as `Engine::turn_days`).

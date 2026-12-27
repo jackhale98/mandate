@@ -25,7 +25,7 @@
         "risk": null,
         "shady": null,
         "with": {
-          "id": 1271,
+          "id": 1274,
           "ambient_slot": null,
           "name": "Farah Daceson",
           "role_key": "occupation-business_leader",
@@ -34,7 +34,8 @@
           "level": "known",
           "rumoured": false,
           "can_talk": true,
-          "has_news": false
+          "has_news": false,
+          "against": false
         },
         "topic": "choice.fundraise.day"
       },
@@ -64,7 +65,7 @@
     "newspaper": null,
     "people": [
       {
-        "id": 1271,
+        "id": 1274,
         "ambient_slot": null,
         "name": "Farah Daceson",
         "role_key": "occupation-business_leader",
@@ -73,10 +74,11 @@
         "level": "known",
         "rumoured": false,
         "can_talk": true,
-        "has_news": false
+        "has_news": false,
+        "against": false
       },
       {
-        "id": 1263,
+        "id": 1266,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-party_chair",
@@ -85,10 +87,11 @@
         "level": "unknown",
         "rumoured": false,
         "can_talk": true,
-        "has_news": false
+        "has_news": false,
+        "against": false
       },
       {
-        "id": 1273,
+        "id": 1276,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-plant_manager",
@@ -97,10 +100,11 @@
         "level": "unknown",
         "rumoured": false,
         "can_talk": true,
-        "has_news": false
+        "has_news": false,
+        "against": false
       },
       {
-        "id": 1495,
+        "id": 1498,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-plant_manager",
@@ -109,10 +113,11 @@
         "level": "unknown",
         "rumoured": false,
         "can_talk": true,
-        "has_news": false
+        "has_news": false,
+        "against": false
       },
       {
-        "id": 1514,
+        "id": 1522,
         "ambient_slot": null,
         "name": "",
         "role_key": "occupation-plant_manager",
@@ -121,7 +126,8 @@
         "level": "unknown",
         "rumoured": false,
         "can_talk": true,
-        "has_news": false
+        "has_news": false,
+        "against": false
       }
     ],
     "here_as": [
@@ -836,7 +842,7 @@
     "newspaper": null,
     "people": [
       {
-        "id": 1266,
+        "id": 1269,
         "ambient_slot": null,
         "name": "Celia Haleson",
         "role_key": "occupation-nurse",
@@ -845,10 +851,11 @@
         "level": "heard",
         "rumoured": false,
         "can_talk": true,
-        "has_news": false
+        "has_news": false,
+        "against": false
       },
       {
-        "id": 1588,
+        "id": 1590,
         "ambient_slot": null,
         "name": "Stellan Abbot",
         "role_key": "occupation-gp",
@@ -857,7 +864,8 @@
         "level": "heard",
         "rumoured": false,
         "can_talk": true,
-        "has_news": false
+        "has_news": false,
+        "against": false
       },
       {
         "id": null,
@@ -869,7 +877,8 @@
         "level": "unknown",
         "rumoured": false,
         "can_talk": true,
-        "has_news": false
+        "has_news": false,
+        "against": false
       }
     ],
     "here_as": [
@@ -1493,7 +1502,7 @@
     "newspaper": null,
     "people": [
       {
-        "id": 1587,
+        "id": 1589,
         "ambient_slot": null,
         "name": "Veda Petrov",
         "role_key": "occupation-head_teacher",
@@ -1502,7 +1511,8 @@
         "level": "heard",
         "rumoured": false,
         "can_talk": true,
-        "has_news": false
+        "has_news": false,
+        "against": false
       },
       {
         "id": null,
@@ -1514,7 +1524,8 @@
         "level": "unknown",
         "rumoured": false,
         "can_talk": true,
-        "has_news": false
+        "has_news": false,
+        "against": false
       },
       {
         "id": null,
@@ -1526,7 +1537,8 @@
         "level": "unknown",
         "rumoured": false,
         "can_talk": true,
-        "has_news": false
+        "has_news": false,
+        "against": false
       }
     ],
     "here_as": [
@@ -2346,7 +2358,7 @@
         "late_night": false,
         "available": true,
         "blocked_key": null,
-        "risk": 0.06884869383455403
+        "risk": 0.06334582050384727
       }
     ],
     "town_data": null,
@@ -2356,7 +2368,7 @@
     "newspaper": null,
     "people": [
       {
-        "id": 1273,
+        "id": 1276,
         "ambient_slot": null,
         "name": "Odile Hollisley",
         "role_key": "occupation-plant_manager",
@@ -2365,24 +2377,12 @@
         "level": "heard",
         "rumoured": false,
         "can_talk": true,
-        "has_news": false
-      },
-      {
-        "id": 1590,
-        "ambient_slot": null,
-        "name": "Flora Dace",
-        "role_key": "occupation-shop_steward",
-        "elder": false,
-        "tier": "named",
-        "level": "heard",
-        "rumoured": false,
-        "can_talk": true,
-        "has_news": false
+        "has_news": false,
+        "against": false
       }
     ],
     "here_as": [
-      "presiding",
-      "works"
+      "presiding"
     ],
     "interior": {
       "also": [

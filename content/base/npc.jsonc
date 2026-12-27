@@ -15,6 +15,7 @@
     "comfortable_weight": 0.6,     // weight of a count already on the right side
     "lobby_closeness_keep": 0.7,   // planning: closeness left after lobbying
     "contact_unknown_keep": 0.9,   // planning: unknown share left after a contact
+    "lobby_heard": 0.15,           // most that members' pitches to each other sway a colleague on one side of a bill
     "two_ads_above": 0.5,          // ad score for two buys
     "one_ad_above": 0.25,          // ad score for one buy
     "ad_reserve": 1.5,             // ad costs kept in reserve

@@ -152,6 +152,9 @@ export function itemFacts(tr: Translator, i: NotebookItem): string[] {
     case "place":
       if (a.kind_key) out.push(tr.t("ui-notebook-place-kind", { kind: k(a.kind_key) }));
       break;
+    case "proposal":
+      if (a.state) out.push(tr.t("ui-notebook-proposal-state", { state: a.state }));
+      break;
     case "situational":
       if (a.reason_key) out.push(tr.t("ui-notebook-proposal-reason", { reason: k(a.reason_key) }));
       break;
@@ -167,7 +170,9 @@ export function itemFacts(tr: Translator, i: NotebookItem): string[] {
 
 function signedPoints(v: string): string {
   const n = Number(v);
-  return Number.isFinite(n) && n > 0 ? `+${n}` : v;
+  if (!Number.isFinite(n)) return v;
+  // Support that rounds to nothing is "0", from either side.
+  return n > 0 ? `+${n}` : String(n + 0);
 }
 
 /** The confidence word of what the player believes on an entry, where people can be wrong about it (never a number). */

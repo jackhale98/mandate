@@ -32,7 +32,7 @@ pub mod resolve;
 pub mod tabled;
 pub mod works;
 use mandate_core::math::PortableFloat;
-pub use resolve::{Resolved, resolve};
+pub use resolve::{Resolved, law_args, resolve};
 
 define_id!(
     /// A policy instance (a bill or law).
@@ -169,6 +169,50 @@ pub fn ballot_of(pol: &PoliticsState, member: PoliticianId, inst: &PolicyInstanc
         Some(0) => Ballot::Abstains,
         Some(d) => Ballot::Declared(d > 0),
     }
+}
+
+/// The stages a bill still has to pass, the one it is at first.
+fn stages_ahead<'a>(
+    c: &'a ConstitutionDef,
+    inst: &PolicyInstance,
+) -> impl Iterator<Item = &'a StageDef> {
+    c.tier(inst.tier)
+        .and_then(|t| t.procedure("ordinance"))
+        .map(|p| p.stages.as_slice())
+        .unwrap_or_default()
+        .iter()
+        .skip(inst.stage as usize)
+}
+
+/// Whether a politician still has a say on a bill (playtest 2026-12-26: a
+/// member could be argued with, and asked to vote, after their body had
+/// voted): it is under consideration, and a stage still ahead of it is a
+/// vote of a body they sit in or the signature of an office they hold. An
+/// override is no stage of its own: it is settled on the day of the veto,
+/// by the members as they stand.
+pub fn has_say(
+    c: &ConstitutionDef,
+    pol: &PoliticsState,
+    who: PoliticianId,
+    inst: &PolicyInstance,
+) -> bool {
+    let at = inst.at();
+    inst.status == PolicyStatus::UnderConsideration
+        && stages_ahead(c, inst).any(|s| match s {
+            StageDef::Vote { body, .. } => {
+                crate::politics::members_of(pol, body, at).contains(&who)
+            }
+            StageDef::Sign { office, .. } => {
+                crate::politics::holder_of(pol, office, at) == Some(who)
+            }
+        })
+}
+
+/// Whether a vote of a body is still ahead of a bill under consideration
+/// (after the last one it waits only for a signature).
+pub fn vote_ahead(c: &ConstitutionDef, inst: &PolicyInstance) -> bool {
+    inst.status == PolicyStatus::UnderConsideration
+        && stages_ahead(c, inst).any(|s| matches!(s, StageDef::Vote { .. }))
 }
 
 /// What a body's decision rules are taken of (`BodyDef.counts`, by the
@@ -1329,6 +1373,7 @@ pub fn member_parts(
                             sponsor_party,
                             governing,
                             &t.signature_weights,
+                            crate::politics::party_line::others_share(pol, members, p.party),
                         ),
                         declared: pol.declared_votes.get(&(p.id.0, inst.id.0)).copied(),
                         noise: noise_for(k, seed, p.id.0, inst.id.0),
@@ -1433,6 +1478,8 @@ pub fn signer_lean(
                 inst.sponsor.and_then(|s| pol.get(s)).and_then(|s| s.party),
                 m.party,
                 &t.signature_weights,
+                // One office signs: no body for the line to be held in.
+                1.0,
             ),
             declared: pol.declared_votes.get(&(m.id.0, inst.id.0)).copied(),
             noise: noise_for(k, seed, m.id.0, inst.id.0),

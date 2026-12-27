@@ -122,6 +122,17 @@ impl Span {
     fn dates(&self) -> impl Iterator<Item = SimDate> + '_ {
         (0..self.days).map(|i| self.start.add_days(i))
     }
+
+    /// The span up to a day (that day left out; at least its first day).
+    fn before(self, day: Option<SimDate>) -> Span {
+        match day {
+            Some(d) if self.contains(d) => Span {
+                days: self.start.days_until(d).max(1),
+                ..self
+            },
+            _ => self,
+        }
+    }
 }
 
 /// The jurisdictions whose legislature has business in a span: a
@@ -336,7 +347,10 @@ fn player_expected(
 }
 
 /// A turn's events in a town, and the day played. With `day` given (the
-/// stored day) the events are laid on it; without, the day is chosen.
+/// stored day) the events are laid on it; without, the day is chosen. The
+/// votes are counted as the turn ends, so a turn Election Day falls in is
+/// played on a day before it: the clock never reads past an election still
+/// to come (the playtest of 2026-12-21).
 pub fn plan(
     state: &State,
     content: &ContentBundle,
@@ -378,9 +392,12 @@ pub fn plan(
             .then(a.0.cmp(&b.0))
             .then(a.3.cmp(&b.3))
     });
-    let day = day.unwrap_or_else(|| match occasions.first() {
-        Some(o) => o.3,
-        None => working_day(seed, at, span),
+    let day = day.unwrap_or_else(|| {
+        let open = span.before(crate::player::next_election(state));
+        match occasions.iter().find(|o| open.contains(o.3)) {
+            Some(o) => o.3,
+            None => working_day(seed, at, open),
+        }
     });
     let weekday = RoutineDay::of(day);
     let mut taken: Vec<DayPart> = Vec::new();

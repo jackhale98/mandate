@@ -289,7 +289,9 @@ const ROW_SEED: u64 = 3;
 /// of 53 to 76, 76 is the first that holds.
 /// 76 until mines became rarer (DEC-119, 2026-12-26): of 77 on, 81 is the
 /// first that holds.
-const BRANCH_SEED: u64 = 81;
+/// 81 until the council weighs its votes (DEC-122, 2026-12-27): 2 is the first
+/// that holds (and 24 and 25).
+const BRANCH_SEED: u64 = 2;
 
 /// A colleague of the player's party with a secret fated to come out; its
 /// subject.

@@ -2,6 +2,7 @@
 import type { DateView } from "./DateView";
 import type { NeedKind } from "./NeedKind";
 import type { NeedTargetDto } from "./NeedTargetDto";
+import type { TextView } from "./TextView";
 
 /**
  * Something that waits on the player (Today's "Needs you").
@@ -15,4 +16,9 @@ title_key: string, args: { [key in string]: string }, due: DateView | null, days
 /**
  * The arc run it belongs to (`QueryDto::Arc`), if any.
  */
-arc: number | null, };
+arc: number | null, 
+/**
+ * One short fact about it: for a vote, what the player's ballot is
+ * worth (`need-vote-<BillView.vote_weight>`).
+ */
+note?: TextView, };

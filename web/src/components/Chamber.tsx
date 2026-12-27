@@ -4,7 +4,7 @@ import type { BillView } from "../engine/protocol/BillView";
 import type { VoteDto } from "../engine/protocol/VoteDto";
 import { useGame } from "../state/gameStore";
 import { formatDate, formatExpected } from "../i18n/format";
-import { ForecastAbsent, ImpactLines, billName } from "./BillCard";
+import { ForecastAbsent, ImpactLines, billName, statusText } from "./BillCard";
 import { personName } from "./Knowing";
 import { legislature, signerText } from "./posts";
 import { useTalkFocus } from "./talk/focus";
@@ -120,6 +120,12 @@ export function YourVote({ bill }: { bill: BillView }) {
         </li>
         {bill.owe_sponsor && <li>{tr.t("ui-owe-sponsor", { name: personName(tr, bill.sponsor_name) })}</li>}
       </ul>
+      {/* What the ballot is worth, before it is cast (the engine's): deciding, or for the record. */}
+      {bill.vote_weight && !bill.my_vote && (
+        <p className="small" data-testid="vote-weight" data-weight={bill.vote_weight}>
+          <strong>{tr.t(`ui-vote-weight-${bill.vote_weight}`)}</strong>
+        </p>
+      )}
       {bill.my_vote ? (
         <p className="chip">{signs ? tr.t(`ui-signed-${bill.my_vote}`) : tr.t(`ui-voted-${bill.my_vote}`)}</p>
       ) : (
@@ -193,10 +199,18 @@ export function ChamberWhip() {
             {bill.next_vote && bill.next_stage_key && (
               <p className="small">{tr.t("ui-next-vote", { stage: tr.t(bill.next_stage_key), date: formatDate(tr, bill.next_vote) })}</p>
             )}
+            {bill.awaiting_signature && (
+              <p className="small" data-testid="whip-awaiting-signature">
+                <strong>{statusText(tr, bill)}</strong>
+                {bill.signer && <span> · {signerText(tr, bill.signer)}</span>}
+              </p>
+            )}
+            {!bill.awaiting_signature && (
             <p className="small">
               <strong>{bill.whip_exact ? tr.t("ui-whip", { yes: formatExpected(bill.expected_yes), seats: bill.seats, needed: bill.needed }) : tr.t("ui-whip-about", { yes: bill.expected_yes, seats: bill.seats, needed: bill.needed })}</strong>
               {bill.signer && <span data-testid="signer-lean"> · {signerText(tr, bill.signer)}</span>}
             </p>
+            )}
             {bill.pass_pct !== undefined && (
               <p className="small" data-testid="pass-chance">
                 {tr.t(bill.whip_exact ? "ui-pass-chance" : "ui-pass-chance-about", { pct: bill.pass_pct })}
@@ -204,7 +218,7 @@ export function ChamberWhip() {
             )}
             <ForecastAbsent bill={bill} />
             <YourVote bill={bill} />
-            <p className="hint">{tr.t("ui-whip-help")}</p>
+            {!bill.awaiting_signature && <p className="hint">{tr.t("ui-whip-help")}</p>}
             <ul className="whip-list">
               {bill.whip.map((w) => {
                 const who = personName(tr, w.name);

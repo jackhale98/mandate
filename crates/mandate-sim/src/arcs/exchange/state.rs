@@ -233,6 +233,19 @@ impl Attack {
         };
         format!("{}:{what}", self.source.key())
     }
+
+    /// The keys that are not put again once this has been: its own, and
+    /// for the other side's own case the room's question on that worry
+    /// (it has been argued).
+    pub fn retires(&self) -> Vec<String> {
+        let mut out = vec![self.key()];
+        if self.source.case()
+            && let Some(c) = &self.subject.concern
+        {
+            out.push(format!("{}:{c}", SourceKind::TopWorry.key()));
+        }
+        out
+    }
 }
 
 /// An answer the other side holds to a kind of line (§4.3).

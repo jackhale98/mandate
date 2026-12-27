@@ -1,7 +1,7 @@
 {
   "unfinished": true,
-  "name": "Mags Ormeby",
-  "party": "Open Society Union",
+  "name": "Teo Abbot",
+  "party": "Family Coalition",
   "town": "Fenerholm",
   "world": {
     "size": "small",
@@ -28,7 +28,7 @@
         "name": "Fenerholm",
         "name_key": "jurisdiction-municipality"
       },
-      "constituency_number": 3,
+      "constituency_number": 5,
       "label_key": "body-council",
       "role_key": "role-councillor"
     },
@@ -45,19 +45,19 @@
       },
       "facts": [
         {
-          "factor": "shock",
-          "key": "factor-shock",
-          "margin_pm": 94
+          "factor": "party",
+          "key": "factor-party",
+          "margin_pm": 277
         },
         {
           "factor": "valence",
           "key": "factor-valence",
-          "margin_pm": 72
+          "margin_pm": 91
         },
         {
-          "factor": "record",
-          "key": "factor-record",
-          "margin_pm": 54
+          "factor": "shock",
+          "key": "factor-shock",
+          "margin_pm": -91
         }
       ]
     }
@@ -73,7 +73,7 @@
       "name": "Fenerholm",
       "name_key": "jurisdiction-municipality"
     },
-    "constituency_number": 3,
+    "constituency_number": 5,
     "label_key": "body-council",
     "role_key": "role-councillor"
   },
@@ -81,90 +81,6 @@
   "years_tenths": 3,
   "decisions": [],
   "arcs": [
-    {
-      "title": {
-        "key": "arc-plant",
-        "args": {
-          "chamber_key": "talk-body-council",
-          "clock_day": "25",
-          "clock_month_key": "month-2",
-          "closed_year": "2020",
-          "crisis_key": "crisis-plant_closure",
-          "day": "1",
-          "founded": "1946",
-          "hall": "Bridge Hill",
-          "hood": "Southheath",
-          "industry_key": "industry-quarrying",
-          "jobs": "562",
-          "month_key": "month-10",
-          "nation_chamber_key": "talk-body-house",
-          "nation_office_key": "talk-office-president",
-          "office_key": "talk-office-mayor",
-          "owner": "Edda Hollisfield",
-          "owner_role_key": "occupation-business_leader",
-          "place": "Fenerholm",
-          "plant_key": "plant-name-hood",
-          "player": "Mags Ormeby",
-          "product_key": "product-stone",
-          "region": "Orward",
-          "region_chamber_key": "talk-body-regional-assembly",
-          "region_office_key": "talk-office-governor",
-          "site": "Southheath",
-          "stem": "Southheath",
-          "steward": "Gil Blackley",
-          "steward_role_key": "occupation-shop_steward",
-          "town": "Fenerholm",
-          "weeks": "22",
-          "works_key": "works-quarry",
-          "year": "2019"
-        }
-      },
-      "text": {
-        "key": "legacy-arc-plant-answered",
-        "args": {
-          "chamber_key": "talk-body-council",
-          "clock_day": "25",
-          "clock_month_key": "month-2",
-          "closed_year": "2020",
-          "crisis_key": "crisis-plant_closure",
-          "day": "1",
-          "founded": "1946",
-          "hall": "Bridge Hill",
-          "hood": "Southheath",
-          "industry_key": "industry-quarrying",
-          "jobs": "562",
-          "month_key": "month-10",
-          "nation_chamber_key": "talk-body-house",
-          "nation_office_key": "talk-office-president",
-          "office_key": "talk-office-mayor",
-          "owner": "Edda Hollisfield",
-          "owner_role_key": "occupation-business_leader",
-          "place": "Fenerholm",
-          "plant_key": "plant-name-hood",
-          "player": "Mags Ormeby",
-          "product_key": "product-stone",
-          "region": "Orward",
-          "region_chamber_key": "talk-body-regional-assembly",
-          "region_office_key": "talk-office-governor",
-          "site": "Southheath",
-          "stem": "Southheath",
-          "steward": "Gil Blackley",
-          "steward_role_key": "occupation-shop_steward",
-          "town": "Fenerholm",
-          "weeks": "22",
-          "works_key": "works-quarry",
-          "year": "2019"
-        }
-      },
-      "on": {
-        "day_number": 737366,
-        "year": 2020,
-        "month": 3,
-        "day": 8
-      },
-      "under_way": false,
-      "crisis": null
-    },
     {
       "title": {
         "key": "arc-layoffs",
@@ -177,25 +93,25 @@
           "crisis_told": "crisis.plant_closure",
           "day": "1",
           "hood": "Bridge Hill",
-          "member": "Emeric Rasku",
+          "member": "Teo Tull",
           "member_cast": "yes",
           "member_role_key": "role-councillor",
-          "month_key": "month-10",
+          "month_key": "month-1",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
-          "owner": "Edda Hollisfield",
-          "owner_role_key": "occupation-business_leader",
+          "owner": "Wilma Tamsin",
+          "owner_role_key": "occupation-plant_manager",
           "place": "Fenerholm",
-          "player": "Mags Ormeby",
+          "player": "Teo Abbot",
           "region": "Orward",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
           "steward": "Felix Leachby",
           "steward_role_key": "occupation-shop_steward",
           "town": "Fenerholm",
-          "weeks": "23",
-          "year": "2019"
+          "weeks": "10",
+          "year": "2020"
         }
       },
       "text": {
@@ -209,25 +125,25 @@
           "crisis_told": "crisis.plant_closure",
           "day": "1",
           "hood": "Bridge Hill",
-          "member": "Emeric Rasku",
+          "member": "Teo Tull",
           "member_cast": "yes",
           "member_role_key": "role-councillor",
-          "month_key": "month-10",
+          "month_key": "month-1",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
-          "owner": "Edda Hollisfield",
-          "owner_role_key": "occupation-business_leader",
+          "owner": "Wilma Tamsin",
+          "owner_role_key": "occupation-plant_manager",
           "place": "Fenerholm",
-          "player": "Mags Ormeby",
+          "player": "Teo Abbot",
           "region": "Orward",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
           "steward": "Felix Leachby",
           "steward_role_key": "occupation-shop_steward",
           "town": "Fenerholm",
-          "weeks": "23",
-          "year": "2019"
+          "weeks": "10",
+          "year": "2020"
         }
       },
       "on": {
@@ -247,7 +163,7 @@
         "key": "arc-strike",
         "args": {
           "chamber_key": "talk-body-council",
-          "clock_day": "8",
+          "clock_day": "15",
           "clock_month_key": "month-4",
           "crisis_key": "crisis-plant_closure",
           "day": "1",
@@ -255,19 +171,19 @@
           "hall": "Bridge Hill",
           "hood": "Southheath",
           "industry_key": "industry-timber_paper",
-          "jobs": "3381",
-          "manager": "Edda Hollisfield",
-          "manager_role_key": "occupation-business_leader",
-          "month_key": "month-10",
+          "jobs": "3457",
+          "manager": "Wilma Tamsin",
+          "manager_role_key": "occupation-plant_manager",
+          "month_key": "month-8",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
-          "official": "Gideon Dace",
+          "official": "Damaris Pikewood",
           "official_cast": "yes",
           "official_role_key": "role-mayor",
           "place": "Fenerholm",
           "plant_key": "plant-name-place",
-          "player": "Mags Ormeby",
+          "player": "Teo Abbot",
           "product_key": "product-sawn_timber",
           "region": "Orward",
           "region_chamber_key": "talk-body-regional-assembly",
@@ -276,8 +192,8 @@
           "steward": "Felix Leachby",
           "steward_role_key": "occupation-shop_steward",
           "town": "Fenerholm",
-          "union_share": "55",
-          "weeks": "25",
+          "union_share": "56",
+          "weeks": "33",
           "works": "Southheath",
           "works_key": "works-sawmill",
           "year": "2019"
@@ -287,7 +203,7 @@
         "key": "arc-strike-claim",
         "args": {
           "chamber_key": "talk-body-council",
-          "clock_day": "8",
+          "clock_day": "15",
           "clock_month_key": "month-4",
           "crisis_key": "crisis-plant_closure",
           "day": "1",
@@ -295,19 +211,19 @@
           "hall": "Bridge Hill",
           "hood": "Southheath",
           "industry_key": "industry-timber_paper",
-          "jobs": "3381",
-          "manager": "Edda Hollisfield",
-          "manager_role_key": "occupation-business_leader",
-          "month_key": "month-10",
+          "jobs": "3457",
+          "manager": "Wilma Tamsin",
+          "manager_role_key": "occupation-plant_manager",
+          "month_key": "month-8",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
-          "official": "Gideon Dace",
+          "official": "Damaris Pikewood",
           "official_cast": "yes",
           "official_role_key": "role-mayor",
           "place": "Fenerholm",
           "plant_key": "plant-name-place",
-          "player": "Mags Ormeby",
+          "player": "Teo Abbot",
           "product_key": "product-sawn_timber",
           "region": "Orward",
           "region_chamber_key": "talk-body-regional-assembly",
@@ -316,18 +232,18 @@
           "steward": "Felix Leachby",
           "steward_role_key": "occupation-shop_steward",
           "town": "Fenerholm",
-          "union_share": "55",
-          "weeks": "25",
+          "union_share": "56",
+          "weeks": "33",
           "works": "Southheath",
           "works_key": "works-sawmill",
           "year": "2019"
         }
       },
       "on": {
-        "day_number": 737366,
+        "day_number": 737373,
         "year": 2020,
         "month": 3,
-        "day": 8
+        "day": 15
       },
       "under_way": true,
       "crisis": null
@@ -399,7 +315,7 @@
         "name": "Fenerholm",
         "name_key": "jurisdiction-municipality"
       },
-      "constituency_number": 3,
+      "constituency_number": 5,
       "label_key": "body-council",
       "role_key": "role-councillor"
     }
@@ -410,6 +326,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.V.S0.-.B2GE.BR43.-.YTMNS.HTP",
-  "build": "0.1.0 · f125cec1"
+  "code": "M1.V.S0.-.B2GE.BR43.-.U0F0M.C3F",
+  "build": "0.1.0 · 7dbf07ba"
 }

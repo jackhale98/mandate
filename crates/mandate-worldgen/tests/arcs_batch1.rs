@@ -321,7 +321,9 @@ const NEWCOMERS: &str = "arc.newcomers";
 /// 53 until a law's labour-supply effect counts once and a law
 /// passed again replaces the one in force (2026-12-23):
 /// of 54 to 57, 57 is the first that holds.
-const NEWCOMERS_SEED: u64 = 57;
+/// 57 until the council weighs its votes (DEC-122, 2026-12-27): of 1 to 54, 22
+/// is the first that holds, and 52 does too.
+const NEWCOMERS_SEED: u64 = 22;
 
 #[test]
 fn arrivals_that_outrun_the_homes_raise_the_waits() {

@@ -37,7 +37,8 @@ test("go to the fortnight's event from Today, and find it full", async ({ page }
   const pocket = await openPocket(page, "today");
   const section = pocket.getByTestId("pocket-fortnight");
   await expect(section).toBeVisible();
-  const row = section.locator("[data-cal='held'], [data-cal='expected']").first();
+  // One under way now (Go is there while it is on; one later in the day says when it starts).
+  const row = section.locator("[data-cal='held'][data-now='1'], [data-cal='expected'][data-now='1']").first();
   await expect(row).toBeVisible();
   const id = ((await row.getAttribute("data-testid")) ?? "").replace(/^cal-/, "");
   await expect(row).toContainText(/(in the morning|in the afternoon|in the evening)/);

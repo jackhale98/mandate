@@ -224,7 +224,9 @@ function NeedRow({ n, p }: { n: NeedView; p: PocketView }) {
   if (t.type === "bill") {
     const route = routeFor(p, { action: "vote", lateNight: false, neighborhood: null });
     const where = route?.to ? placeName(tr, route.to) : null;
-    const sub = [tr.t("ui-need-vote"), where].filter(Boolean).join(" · ");
+    // What the vote is worth sits beside its name: "Your vote: it may decide it".
+    const vote = n.note ? `${tr.t("ui-need-vote")}: ${tr.event(n.note.key, n.note.args)}` : tr.t("ui-need-vote");
+    const sub = [vote, where].filter(Boolean).join(" · ");
     return (
       <Row
         mark={NEED_MARK.vote}
@@ -261,7 +263,8 @@ export function ArcRow({ a }: { a: ArcSummaryView }) {
     <Row
       mark="⏳"
       title={title}
-      role={a.place}
+      // A title that names its place needs no second mention, and gets the room.
+      role={a.place && title.includes(a.place) ? undefined : a.place}
       sub={stage}
       onActivate={() => void openArc(a.id)}
       end={todo || a.clock ? <When top={todo ?? (a.clock ? tr.t("ui-days-left", { n: a.clock.days_left }) : "")} under={todo && a.clock ? tr.t("ui-days-left", { n: a.clock.days_left }) : null} /> : undefined}
@@ -306,10 +309,12 @@ function UnderWay({ p }: { p: PocketView }) {
   );
 }
 
-/** Nothing waiting: say so, and name the next dated thing (the engine's `next_up`). */
+/** Nothing waiting: say so, name the next dated thing (the engine's `next_up`), and offer to skip ahead (`skip`, a quiet turn's). */
 function NextUp({ p }: { p: PocketView }) {
   const tr = useGame((s) => s.tr);
   const openArc = useGame((s) => s.openArc);
+  const openTermReview = useGame((s) => s.openTermReview);
+  const busy = useGame((s) => s.busy);
   const n = p.next_up;
   return (
     <div className="today-next" data-testid="pocket-next-up">
@@ -326,13 +331,18 @@ function NextUp({ p }: { p: PocketView }) {
           />
         </RowList>
       )}
+      {p.skip && (
+        <button type="button" className="btn btn-sm today-skip" disabled={busy} onClick={() => void openTermReview(true)} data-testid="today-skip">
+          {tr.t("ui-skip-quiet", { target: p.skip.target, date: shortDate(tr, p.skip.date) })}
+        </button>
+      )}
     </div>
   );
 }
 
 const CAL_MARK = "🔔";
 
-/** One event of the fortnight (DEC-114 §5.5): its name, part and place, and "Go" (walk there and in, or open the place in quick mode). */
+/** One event of the fortnight (DEC-114 §5.5): its name, part and place, and "Go" while it is on (walk there and in, or open the place in quick mode). Before then it says when it starts: going early finds the hall empty. */
 function CalendarRow({ e }: { e: CalendarEventView }) {
   const tr = useGame((s) => s.tr);
   const busy = useGame((s) => s.busy);
@@ -345,23 +355,25 @@ function CalendarRow({ e }: { e: CalendarEventView }) {
     return <Row mark={CAL_MARK} title={title} sub={sub} li={{ "data-testid": `cal-${e.id}`, "data-cal": "reported" }} />;
   }
   const line = tr.t("ui-cal-row", { part: e.part_key ? tr.t(e.part_key) : "", place: where });
-  const state = e.attended ? tr.t("ui-cal-you-were-there") : e.expected ? tr.t("ui-cal-expected") : e.now ? tr.t("ui-cal-here-now") : null;
-  const sub = [line, state].filter(Boolean).join(" · ");
+  const state = e.attended ? tr.t("ui-cal-you-were-there") : e.expected ? tr.t("ui-cal-expected") : null;
+  const when = e.attended ? null : e.now ? tr.t("ui-cal-here-now") : e.starts_after ? tr.t("ui-cal-starts-after", { n: e.starts_after }) : tr.t("ui-cal-over");
+  const sub = [line, state, when].filter(Boolean).join(" · ");
+  const canGo = e.now && !e.here;
   const go = () => void goInto(e.place.location);
   return (
     <Row
       mark={CAL_MARK}
       title={title}
       sub={sub}
-      onActivate={e.here ? undefined : go}
+      onActivate={canGo ? go : undefined}
       end={
-        e.here ? undefined : (
+        canGo ? (
           <button type="button" className="btn btn-sm btn-primary rw-go" tabIndex={-1} disabled={busy} aria-label={tr.t("ui-cal-go-label", { event: title })} onClick={go} data-testid={`cal-go-${e.id}`}>
             {tr.t("ui-go")}
           </button>
-        )
+        ) : undefined
       }
-      li={{ "data-testid": `cal-${e.id}`, "data-cal": e.expected ? "expected" : "held" }}
+      li={{ "data-testid": `cal-${e.id}`, "data-cal": e.expected ? "expected" : "held", "data-now": e.now ? "1" : "0" }}
     />
   );
 }

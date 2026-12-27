@@ -224,6 +224,19 @@ fn stood_against_lately(
     })
 }
 
+/// Whether they have leaned on the members over a bill before (they remember
+/// who asked, and about what): asked again it would only be said twice
+/// (playtest 2026-12-27: six members in turn had the broker lean on the same
+/// colleague over one bill).
+fn leaned_already(state: &State, broker: CharacterId, bill: u32) -> bool {
+    state.politics.characters.get(broker).is_some_and(|c| {
+        c.memories.iter().any(|m| {
+            m.kind == MemoryKind::LobbiedMe
+                && m.subject == Some(characters::Subject::Policy { id: bill })
+        })
+    })
+}
+
 /// What an opening would do now for the player, if it is open (`None`:
 /// it is not).
 pub fn preview(
@@ -287,7 +300,14 @@ pub fn preview_by(
     match opening {
         Opening::Lobby { policy } => {
             let inst = state.policy.instances.get(policy as usize)?;
-            if inst.status != PolicyStatus::UnderConsideration || seen(inst.at()) != Some(broker) {
+            // The broker leans on members, so only while a vote is ahead, and
+            // on a bill once: the members have had the word, whoever asked
+            // for it.
+            let c = content.constitutions.get(&state.meta.constitution)?;
+            if !crate::policy::vote_ahead(c, inst)
+                || seen(inst.at()) != Some(broker)
+                || leaned_already(state, broker, policy)
+            {
                 return None;
             }
             where_ = inst.at();
@@ -627,14 +647,15 @@ pub fn apply(state: &mut State, content: &ContentBundle, o: Opening, p: &Preview
             } else {
                 characters::repay(&mut state.politics, p.broker, me);
             }
-            push(
-                &mut reqs,
-                Effect::Opinion {
-                    holder: p.broker,
-                    toward: me,
-                    delta: 0.0,
-                    memory: Some(MemoryKind::LobbiedMe),
-                },
+            characters::remember(
+                &mut state.politics,
+                content,
+                date,
+                p.broker,
+                me,
+                MemoryKind::LobbiedMe,
+                subject,
+                Some(0.0),
             );
         }
         Opening::Favour => {

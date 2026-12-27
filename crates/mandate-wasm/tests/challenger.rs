@@ -133,7 +133,10 @@ fn every_draft_carries_the_challenger_and_it_opens_on_a_campaign() {
         assert_eq!(o.template, c.template);
     }
     assert!(
-        c.opens.day_number > d.opens.day_number,
+        d.openings
+            .iter()
+            .filter(|o| !o.stands)
+            .all(|o| c.opens.day_number > o.opens.day_number),
         "the race is not ahead of the draft"
     );
     let o = challenge(&mut s);
@@ -141,7 +144,7 @@ fn every_draft_carries_the_challenger_and_it_opens_on_a_campaign() {
     let st = e.state();
     assert_eq!(st.calendar.turn, 0);
     assert!(e.command_log().is_empty(), "the start logged commands");
-    assert_eq!(st.calendar.date.0, c.opens.day_number);
+    assert_eq!(st.calendar.day.0, c.opens.day_number);
     assert_eq!(mandate_sim::player::home(st).map(|h| h.0), Some(c.town));
     assert_eq!(player_post(e), None, "a challenger holds no post");
     assert!(

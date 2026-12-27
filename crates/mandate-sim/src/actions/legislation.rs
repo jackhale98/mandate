@@ -31,6 +31,15 @@ pub(super) fn amend(
     ) {
         return Err(bad("only drafts and bills can be amended"));
     }
+    // What was voted on is what goes to be signed.
+    if status == PolicyStatus::UnderConsideration
+        && !content
+            .constitutions
+            .get(&state.meta.constitution)
+            .is_some_and(|c| crate::policy::vote_ahead(c, p))
+    {
+        return Err(bad("the vote on this bill has been taken"));
+    }
     if choices.is_some() && !family {
         return Err(bad("only a proposal's bill has choices"));
     }
@@ -214,6 +223,13 @@ pub(crate) fn declare_vote(
         && !player_holds_power_at(state, content, Power::Veto, at)
     {
         return Err(bad("you have no vote on this bill"));
+    }
+    if !content
+        .constitutions
+        .get(&state.meta.constitution)
+        .is_some_and(|c| crate::policy::has_say(c, &state.politics, pl.politician, p))
+    {
+        return Err(bad("the vote on this bill has been taken"));
     }
     let key = (pl.politician.0, *policy);
     if state.politics.declared_votes.contains_key(&key) {

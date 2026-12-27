@@ -1,7 +1,7 @@
 {
   "pocket_asks": [
     {
-      "id": 11,
+      "id": 12,
       "template": "ask.casework",
       "promise": false,
       "title_key": "ask-casework",
@@ -19,7 +19,7 @@
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
-        "player": "Hugo Ibarrafield",
+        "player": "Bianca Novaker",
         "region": "Loroward",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
@@ -28,7 +28,7 @@
       "asker": {
         "type": "person",
         "person": {
-          "id": 1288,
+          "id": 1306,
           "ambient_slot": null,
           "name": "Hector Tallis",
           "role_key": "occupation-party_chair",
@@ -37,7 +37,8 @@
           "level": "unknown",
           "rumoured": false,
           "can_talk": false,
-          "has_news": true
+          "has_news": true,
+          "against": false
         }
       },
       "status": "offered",
@@ -145,7 +146,7 @@
       ]
     },
     {
-      "id": 10,
+      "id": 11,
       "template": "ask.casework",
       "promise": false,
       "title_key": "ask-casework",
@@ -163,7 +164,7 @@
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
-        "player": "Hugo Ibarrafield",
+        "player": "Bianca Novaker",
         "region": "Loroward",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
@@ -172,7 +173,7 @@
       "asker": {
         "type": "person",
         "person": {
-          "id": 1288,
+          "id": 1306,
           "ambient_slot": null,
           "name": "Hector Tallis",
           "role_key": "occupation-party_chair",
@@ -181,7 +182,8 @@
           "level": "unknown",
           "rumoured": false,
           "can_talk": false,
-          "has_news": true
+          "has_news": true,
+          "against": false
         }
       },
       "status": "accepted",
@@ -277,7 +279,7 @@
   ],
   "asks_recent": [
     {
-      "id": 9,
+      "id": 10,
       "template": "ask.casework",
       "promise": false,
       "title_key": "ask-casework",
@@ -295,7 +297,7 @@
         "nation_chamber_key": "talk-body-house",
         "nation_office_key": "talk-office-president",
         "office_key": "talk-office-mayor",
-        "player": "Hugo Ibarrafield",
+        "player": "Bianca Novaker",
         "region": "Loroward",
         "region_chamber_key": "talk-body-regional-assembly",
         "region_office_key": "talk-office-governor",
@@ -304,7 +306,7 @@
       "asker": {
         "type": "person",
         "person": {
-          "id": 1288,
+          "id": 1306,
           "ambient_slot": null,
           "name": "Hector Tallis",
           "role_key": "occupation-party_chair",
@@ -313,7 +315,8 @@
           "level": "unknown",
           "rumoured": false,
           "can_talk": false,
-          "has_news": true
+          "has_news": true,
+          "against": false
         }
       },
       "status": "kept",
@@ -410,15 +413,122 @@
           "history": "none",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
-          "number": "1",
+          "number": "2",
           "office_key": "talk-office-mayor",
-          "player": "Hugo Ibarrafield",
+          "player": "Bianca Novaker",
           "region": "Loroward",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
           "town": "Vellenbridge"
         },
         "due_key": "ui-promise-due-days",
+        "keep_lines": [
+          {
+            "key": "effect-approval",
+            "args": {
+              "delta": "+2",
+              "who_key": "effect-who-ward"
+            },
+            "tone": "gain"
+          }
+        ],
+        "break_lines": [
+          {
+            "key": "effect-approval",
+            "args": {
+              "delta": "−3",
+              "who_key": "effect-who-ward"
+            },
+            "tone": "cost"
+          },
+          {
+            "key": "effect-standing",
+            "args": {
+              "delta": "−1"
+            },
+            "tone": "cost"
+          }
+        ]
+      },
+      {
+        "template": "promise.housing",
+        "answer": null,
+        "concern": "concern.housing",
+        "title_key": "promise-housing",
+        "detail_key": "promise-housing-detail",
+        "need_key": "promise-housing-need",
+        "args": {
+          "chamber_key": "talk-body-council",
+          "constituency_key": "ask-constituency",
+          "history": "none",
+          "nation_chamber_key": "talk-body-house",
+          "nation_office_key": "talk-office-president",
+          "number": "2",
+          "office_key": "talk-office-mayor",
+          "player": "Bianca Novaker",
+          "region": "Loroward",
+          "region_chamber_key": "talk-body-regional-assembly",
+          "region_office_key": "talk-office-governor",
+          "town": "Vellenbridge"
+        },
+        "due_key": "ui-promise-due-term",
+        "keep_lines": [
+          {
+            "key": "effect-approval",
+            "args": {
+              "delta": "+2",
+              "who_key": "effect-who-ward"
+            },
+            "tone": "gain"
+          },
+          {
+            "key": "effect-standing",
+            "args": {
+              "delta": "+1"
+            },
+            "tone": "gain"
+          }
+        ],
+        "break_lines": [
+          {
+            "key": "effect-approval",
+            "args": {
+              "delta": "−3",
+              "who_key": "effect-who-ward"
+            },
+            "tone": "cost"
+          },
+          {
+            "key": "effect-standing",
+            "args": {
+              "delta": "−1"
+            },
+            "tone": "cost"
+          }
+        ]
+      },
+      {
+        "template": "promise.development",
+        "answer": null,
+        "concern": "concern.development",
+        "title_key": "promise-development",
+        "detail_key": "promise-development-detail",
+        "need_key": "promise-development-need",
+        "args": {
+          "chamber_key": "talk-body-council",
+          "constituency_key": "ask-constituency",
+          "history": "none",
+          "nation_chamber_key": "talk-body-house",
+          "nation_office_key": "talk-office-president",
+          "number": "2",
+          "office_key": "talk-office-mayor",
+          "player": "Bianca Novaker",
+          "region": "Loroward",
+          "region_chamber_key": "talk-body-regional-assembly",
+          "region_office_key": "talk-office-governor",
+          "town": "Vellenbridge"
+        },
+        "due_key": "ui-promise-due-term",
         "keep_lines": [
           {
             "key": "effect-approval",
@@ -460,9 +570,9 @@
           "history": "none",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
-          "number": "1",
+          "number": "2",
           "office_key": "talk-office-mayor",
-          "player": "Hugo Ibarrafield",
+          "player": "Bianca Novaker",
           "region": "Loroward",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
@@ -503,7 +613,7 @@
     "voters": {
       "type": "constituency",
       "name_key": "ask-constituency",
-      "number": 1
+      "number": 2
     },
     "voters_args": {
       "chamber_key": "talk-body-council",
@@ -511,9 +621,9 @@
       "history": "none",
       "nation_chamber_key": "talk-body-house",
       "nation_office_key": "talk-office-president",
-      "number": "1",
+      "number": "2",
       "office_key": "talk-office-mayor",
-      "player": "Hugo Ibarrafield",
+      "player": "Bianca Novaker",
       "region": "Loroward",
       "region_chamber_key": "talk-body-regional-assembly",
       "region_office_key": "talk-office-governor",
@@ -523,7 +633,7 @@
   "asks": {
     "open": [
       {
-        "id": 11,
+        "id": 12,
         "template": "ask.casework",
         "promise": false,
         "title_key": "ask-casework",
@@ -541,7 +651,7 @@
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
-          "player": "Hugo Ibarrafield",
+          "player": "Bianca Novaker",
           "region": "Loroward",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
@@ -550,7 +660,7 @@
         "asker": {
           "type": "person",
           "person": {
-            "id": 1288,
+            "id": 1306,
             "ambient_slot": null,
             "name": "Hector Tallis",
             "role_key": "occupation-party_chair",
@@ -559,7 +669,8 @@
             "level": "unknown",
             "rumoured": false,
             "can_talk": false,
-            "has_news": true
+            "has_news": true,
+            "against": false
           }
         },
         "status": "offered",
@@ -667,7 +778,7 @@
         ]
       },
       {
-        "id": 10,
+        "id": 11,
         "template": "ask.casework",
         "promise": false,
         "title_key": "ask-casework",
@@ -685,7 +796,7 @@
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
-          "player": "Hugo Ibarrafield",
+          "player": "Bianca Novaker",
           "region": "Loroward",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
@@ -694,7 +805,7 @@
         "asker": {
           "type": "person",
           "person": {
-            "id": 1288,
+            "id": 1306,
             "ambient_slot": null,
             "name": "Hector Tallis",
             "role_key": "occupation-party_chair",
@@ -703,7 +814,8 @@
             "level": "unknown",
             "rumoured": false,
             "can_talk": false,
-            "has_news": true
+            "has_news": true,
+            "against": false
           }
         },
         "status": "accepted",
@@ -799,7 +911,7 @@
     ],
     "recent": [
       {
-        "id": 9,
+        "id": 10,
         "template": "ask.casework",
         "promise": false,
         "title_key": "ask-casework",
@@ -817,7 +929,7 @@
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
-          "player": "Hugo Ibarrafield",
+          "player": "Bianca Novaker",
           "region": "Loroward",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
@@ -826,7 +938,7 @@
         "asker": {
           "type": "person",
           "person": {
-            "id": 1288,
+            "id": 1306,
             "ambient_slot": null,
             "name": "Hector Tallis",
             "role_key": "occupation-party_chair",
@@ -835,7 +947,8 @@
             "level": "unknown",
             "rumoured": false,
             "can_talk": false,
-            "has_news": true
+            "has_news": true,
+            "against": false
           }
         },
         "status": "kept",
@@ -917,7 +1030,7 @@
     ],
     "promises": [],
     "tally": {
-      "offered": 9,
+      "offered": 10,
       "accepted": 0,
       "declined": 8,
       "lapsed": 8,

@@ -1,0 +1,18 @@
+/* Skip ahead (TermReview.tsx): how far to go, then how things run meanwhile. */
+.skip-targets { display: flex; flex-direction: column; gap: 6px; }
+.skip-target {
+  display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 8px 12px;
+  border: var(--rule-line); background: var(--surface); cursor: pointer;
+}
+.skip-target input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
+.skip-target:focus-within { outline: 3px solid var(--info); outline-offset: 2px; }
+.skip-target-on { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.skip-target-name { flex: 1; min-width: 0; font-family: var(--serif); font-weight: 700; line-height: 1.25; }
+.skip-target-date { flex: none; }
+.skip-lapses { margin: 10px 0 0; padding-left: 10px; border-left: 3px solid var(--accent); }
+.skip-lapses p { margin: 0; }
+.skip-lapses ul { margin: 2px 0 0; padding-left: 18px; }
+
+/* A quiet turn: End turn's neighbour. Its words are for screen readers until there is room for them. */
+.gamebar-skip { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 44px; padding: 0 12px; }
+@media (max-width: 899px) { .gamebar-skip { padding: 0 8px; } .gamebar-skip .gamebar-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }

@@ -697,16 +697,22 @@ fn an_answers_odds_come_from_state() {
     }
     assert!(compared > 0, "no world offered a stance");
     // A deflection is caught as a dodge by a sharper questioner.
-    let mut e = game(2);
-    let s = open(&mut e, interview.clone());
-    let pivot = |e: &Engine| {
-        view(e, &s)
+    // In the first world whose opening question can be turned.
+    let turned = |e: &Engine, s: &(u32, String)| {
+        view(e, s)
             .options
             .iter()
             .find(|o| o.kind == MoveKind::Pivot)
             .map(|o| o.chance)
-            .expect("a deflection")
     };
+    let (e, s) = (1..=12u64)
+        .find_map(|seed| {
+            let mut e = game(seed);
+            let s = open(&mut e, interview.clone());
+            turned(&e, &s).is_some().then_some((e, s))
+        })
+        .expect("no world offered a deflection");
+    let pivot = |e: &Engine| turned(e, &s).expect("a deflection");
     let reporter = view(&e, &s).other.unwrap();
     let mut sharp = fork(&e);
     let mut dull = fork(&e);

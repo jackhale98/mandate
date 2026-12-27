@@ -31,8 +31,10 @@ use std::collections::BTreeMap;
 
 /// A small world whose home town has districts of several kinds (a core or
 /// inner one where shops trade, and a suburb, rural or industrial one with
-/// no hotel, where they do not lean).
-const SEED: u64 = 3;
+/// no hotel, where they do not lean). 3 until the council weighed its votes
+/// (DEC-122, 2026-12-27): it passes a parks law of its own there; 1 holds,
+/// and 2, 4 and 5 do.
+const SEED: u64 = 1;
 /// Turns a test waits for a law to come into force and deliver.
 const WAIT: u32 = 12;
 

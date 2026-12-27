@@ -55,6 +55,12 @@ ui-cal-row = { $part }, { $place }
 ui-cal-expected = You are expected
 ui-cal-you-were-there = You were there
 ui-cal-here-now = Underway now
+# Later the same day: time moves on as the player spends their slots.
+ui-cal-starts-after = { $n ->
+        [one] Starts once you have done one more thing today
+       *[other] Starts once you have done { $n } more things today
+    }
+ui-cal-over = Over for today
 ui-cal-went-ahead = Went ahead on { $weekday }, { $month } { $day }
 ui-cal-next-expected = The next two weeks: { $event }, { $weekday } { $part }, { $place }. You are expected.
 ui-cal-go-label = Go to { $event }

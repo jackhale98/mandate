@@ -1052,6 +1052,7 @@ fn the_unprepared_can_still_carry_a_room() {
                     matches!(
                         o.kind,
                         MoveKind::Record
+                            | MoveKind::Stance
                             | MoveKind::Promise
                             | MoveKind::Act
                             | MoveKind::Own
@@ -1746,10 +1747,10 @@ fn a_worked_debate() {
 /// was and where the room went.
 #[test]
 fn what_decided_a_debate_is_recorded() {
-    // Three worlds whose unprepared debate is lost. Re-picked 2026-12-16 (a
-    // record weighted by delivery): seed 2's unprepared player now carries
-    // the room, so its closing fact names no `unprepared`; 1, 3 and 7 hold.
-    for seed in [1, 3, 7] {
+    // Three worlds whose unprepared debate is not won: one who carries the
+    // room all the same is not told they came unprepared.
+    let mut lost = 0;
+    for seed in 1..=16 {
         let (mut e, d) = at_debate(seed);
         begin(&mut e, &d);
         blank(&mut e);
@@ -1762,6 +1763,10 @@ fn what_decided_a_debate_is_recorded() {
             say(&mut e, &d, &o);
         }
         let done = played(&e).expect("played");
+        if done.outcome == Outcome::Won {
+            continue;
+        }
+        lost += 1;
         let ev = e.state().events.get(done.event).expect("its closing fact");
         let EventKind::ArcExchangeEnded { decided, .. } = &ev.kind else {
             panic!("seed {seed}: {:?}", ev.kind);
@@ -1779,5 +1784,9 @@ fn what_decided_a_debate_is_recorded() {
                 assert!(!room.is_empty() && !strength.is_empty(), "seed {seed}");
             }
         }
+        if lost == 3 {
+            return;
+        }
     }
+    panic!("only {lost} unprepared debates of 16 were not won");
 }

@@ -238,31 +238,14 @@ pub fn race_standing(engine: &Engine) -> Option<RaceStandingView> {
             .cmp(&a.is_player)
             .then(b.share.unwrap_or(0.0).pcmp(&a.share.unwrap_or(0.0)))
     });
-    let me_share = rows.first().and_then(|r| r.share);
-    let best_other = rows
-        .iter()
-        .skip(1)
-        .filter_map(|r| r.share)
-        .fold(None::<f64>, |m, x| Some(m.map_or(x, |m| m.pmax(x))));
-    let lead = me_share
-        .zip(best_other)
-        .map(|(a, b)| ((a - b) * 100.0).round() as i32);
-    // Within the polls' own error (two standard errors of a lead in a
-    // sample of the pollsters' size): too close to call.
-    let n = f64::from(engine.content().politics.polls.sample_size.max(1));
-    let margin = (2.0 * mandate_core::math::sqrt(0.5 / n) * 100.0).round() as i32;
-    let status = match lead {
-        None => "unpolled",
-        Some(l) if l.abs() <= margin => "close",
-        Some(l) if l > 0 => "ahead",
-        Some(_) => "behind",
-    };
+    let read = elections::poll_lead(el, engine.content(), ri, me);
+    let status = read.map_or("unpolled", |(_, s)| s.key());
     Some(RaceStandingView {
         post: post_dto(engine, race.seat),
         rows,
         polled: mine.last().map(|p| DateView::of(p.date)),
         polls: mine.len() as u32,
-        lead,
+        lead: read.map(|(l, _)| l),
         status_key: format!("race-standing-{status}"),
     })
 }

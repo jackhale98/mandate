@@ -100,7 +100,6 @@ h2 { font-size: 1.3rem; }
 .draft-seat { margin: 0; color: var(--muted); }
 .draft-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .draft-working { display: flex; flex-direction: column; align-items: center; gap: 12px; }
-.draft-working progress { width: 100%; }
 .draft-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .draft-actions .btn { flex: 1 1 140px; }
 
@@ -224,13 +223,22 @@ h2 { font-size: 1.3rem; }
 .bar-fill { display: block; height: 100%; }
 .bar-good { background: var(--good); }
 .bar-risk { background: var(--bad); }
+.bar-ink { background: var(--ink); }
 .place-list { margin: 0; padding-left: 18px; columns: 2; font-family: var(--sans); font-size: 0.9rem; }
 .row-btn { width: 100%; display: flex; justify-content: space-between; gap: 8px; min-height: 44px; align-items: center; background: none; border: 0; color: inherit; font: inherit; padding: 0; cursor: pointer; text-align: left; }
 .row-btn:focus-visible { outline: 3px solid var(--info); }
 .region-accordion > li { flex-direction: column; align-items: stretch; }
 .town-list { list-style: none; margin: 0 0 6px; padding: 0 0 0 12px; border-left: 2px solid var(--border); }
 .progress { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; font-family: var(--sans); font-size: 0.9rem; color: var(--muted); }
-.progress progress { width: 100%; accent-color: var(--accent); }
+/* How far along: a ruled strip that fills with ink, never the browser's own bar. */
+progress { appearance: none; -webkit-appearance: none; display: block; width: 100%; height: 12px; border: 1px solid var(--ink); background: var(--surface); color: var(--ink); overflow: hidden; }
+progress::-webkit-progress-bar { background: var(--surface); }
+progress::-webkit-progress-value { background: var(--ink); transition: width 0.2s linear; }
+progress::-moz-progress-bar { background: var(--ink); }
+/* Under way, with no way of telling how far. */
+progress:indeterminate { background: repeating-linear-gradient(-45deg, var(--ink) 0 6px, var(--surface) 6px 12px); }
+progress:indeterminate::-webkit-progress-bar { background: transparent; }
+progress:indeterminate::-moz-progress-bar { background: transparent; }
 
 /* Game screen fills the viewport; content areas scroll internally. The page itself never scrolls while the game
    is shown (owner, 2026-11-25: on a phone, a drag at the bottom of the screen or on a short sheet scrolled the whole
@@ -719,6 +727,8 @@ html:has(.game), html:has(.game) body { overflow: hidden; overscroll-behavior: n
 .gamebar-slots { color: var(--text); letter-spacing: 0.05em; }
 .gamebar-more, .gamebar-span { white-space: nowrap; }
 .gamebar-end { min-width: 104px; }
+/* Skip ahead gives way where the date would be cut (`useBarRoom`). */
+.gamebar[data-tight] .gamebar-skip { display: none; }
 .pocket-btn { padding: 0 12px; }
 .pocket-btn .badge { display: inline-flex; gap: 2px; }
 @media (max-width: 599px) {
@@ -737,6 +747,7 @@ html:has(.game), html:has(.game) body { overflow: hidden; overscroll-behavior: n
      keep 44 px by their own minimum, and the date takes what the buttons leave. */
   .gamebar { gap: 4px; padding-left: 6px; padding-right: 6px; }
   .gamebar-map, .gamebar-end { min-width: 44px; }
+  .gamebar-skip { width: 44px; padding: 0; }
   .gamebar-map { padding: 0; justify-content: center; }
   .gamebar-end { padding: 0 8px; }
   .gamebar-date { flex: 1 1 0; min-width: 0; }
@@ -871,7 +882,12 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
 [data-testid="pocket-needs-list"] .rw-title { white-space: normal; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; line-height: 1.2; }
 [data-testid="pocket-needs-list"] .rw-li:not(.rw-li-open) .rw-l2 { -webkit-line-clamp: 1; line-clamp: 1; }
 [data-testid="pocket-needs-list"] .rw-l1 { align-items: flex-start; }
-[data-testid="pocket-needs-list"] .rw-li:not(.rw-li-open):has(.rw-l3) .rw-title { -webkit-line-clamp: 1; line-clamp: 1; }
+/* With a third line: what is at stake comes straight after the title, and where or when it stands gives way when the
+   title needs both its lines (the box is two title lines and one more, so a line shows whole or not at all). */
+[data-testid="pocket-needs-list"] .rw-li:not(.rw-li-open):has(.rw-l3) .rw-main { display: flex; flex-direction: column; justify-content: flex-start; gap: 0; max-height: 3.523rem; overflow: hidden; }
+[data-testid="pocket-needs-list"] .rw-li:not(.rw-li-open):has(.rw-l3) .rw-main > * { flex: none; }
+[data-testid="pocket-needs-list"] .rw-li:not(.rw-li-open) .rw-l3 { order: 1; line-height: 1.25; }
+[data-testid="pocket-needs-list"] .rw-li:not(.rw-li-open):has(.rw-l3) .rw-l2 { order: 2; line-height: 1.25; }
 
 /* A sheet opened from a place's window takes its place on a phone, not a layer over it (playtest 2026-12-15). */
 .under-sheet { display: contents; }

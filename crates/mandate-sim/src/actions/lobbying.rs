@@ -240,20 +240,28 @@ pub fn party_whip(
         .map(|p| p.id)
 }
 
-/// Whether the target may be lobbied on this bill at all: a holder of a
-/// post in the bill's jurisdiction (a member, or whoever signs it), not the
-/// actor, not settled.
-fn lobbyable(state: &State, actor: PoliticianId, target: PoliticianId, policy: u32) -> bool {
+/// Whether the target may be lobbied on this bill at all: they still have a
+/// say on it (a member of a body yet to vote, or whoever signs it;
+/// [`crate::policy::has_say`]), are not the actor, and are not settled.
+fn lobbyable(
+    state: &State,
+    content: &ContentBundle,
+    actor: PoliticianId,
+    target: PoliticianId,
+    policy: u32,
+) -> bool {
+    let Some(c) = content.constitutions.get(&state.meta.constitution) else {
+        return false;
+    };
     let Some(inst) = state.policy.instances.get(policy as usize) else {
         return false;
     };
     let Some(t) = state.politics.get(target) else {
         return false;
     };
-    inst.status == PolicyStatus::UnderConsideration
-        && target != actor
+    target != actor
         && !t.is_player
-        && t.role.post().is_some_and(|p| p.at() == inst.at())
+        && crate::policy::has_say(c, &state.politics, target, inst)
         && !settled(state, target, policy)
 }
 
@@ -444,7 +452,7 @@ pub fn pitch(
     argument: Argument,
     side: f64,
 ) -> Option<Pitch> {
-    if !lobbyable(state, actor, target, policy) {
+    if !lobbyable(state, content, actor, target, policy) {
         return None;
     }
     let me = state.politics.get(actor)?;
@@ -603,7 +611,7 @@ pub fn pitch(
             );
             let party = state.politics.get(target).and_then(|x| x.party);
             for (id, lean) in leans {
-                if id == target || !lobbyable(state, actor, id, policy) {
+                if id == target || !lobbyable(state, content, actor, id, policy) {
                     continue;
                 }
                 let Some(oc) = character_of(state, id) else {
@@ -795,7 +803,7 @@ pub fn open_bills(state: &State, content: &ContentBundle, speaker: CharacterId) 
         .iter()
         .filter(|i| i.status == PolicyStatus::UnderConsideration && focus.contains(&i.at()))
         .map(|i| i.id.0)
-        .filter(|b| lobbyable(state, me, target, *b))
+        .filter(|b| lobbyable(state, content, me, target, *b))
         .filter(|b| exchanges_this_week(state, speaker, *b) < limit)
         .collect()
 }

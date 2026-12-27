@@ -204,6 +204,8 @@ pub fn param_ranges(b: &ContentBundle) -> Vec<(String, f64, f64, f64)> {
         ("other_sponsor", pl.other_sponsor, -5.0, 5.0),
         ("free_band", pl.free_band, 0.0, 2.0),
         ("npc_pull", pl.npc_pull, 0.0, 2.0),
+        ("unopposed", pl.unopposed, 0.0, 1.0),
+        ("opposed_at", pl.opposed_at, 0.01, 1.0),
     ] {
         r(&format!("politics.party_line.{name}"), x, lo, hi);
     }
@@ -682,6 +684,7 @@ pub fn param_ranges(b: &ContentBundle) -> Vec<(String, f64, f64, f64)> {
         ("comfortable_weight", n.comfortable_weight, 0.0, 1.0),
         ("lobby_closeness_keep", n.lobby_closeness_keep, 0.0, 1.0),
         ("contact_unknown_keep", n.contact_unknown_keep, 0.0, 1.0),
+        ("lobby_heard", n.lobby_heard, 0.0, 5.0),
         ("two_ads_above", n.two_ads_above, 0.0, 10.0),
         ("one_ad_above", n.one_ad_above, 0.0, 10.0),
         ("ad_reserve", n.ad_reserve, 0.0, 100.0),

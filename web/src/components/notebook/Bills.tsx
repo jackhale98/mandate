@@ -9,7 +9,7 @@ import { placeIcon, placeName } from "../../places/labels";
 import { useGame } from "../../state/gameStore";
 import { routeFor } from "../../state/routing";
 import { Row, When, shortDate, useFold } from "./rows";
-import { billName } from "../BillCard";
+import { billName, statusText } from "../BillCard";
 
 
 export function BillRow({ b, p, testId }: { b: PocketBillView; p: PocketView; testId: string }) {
@@ -20,8 +20,8 @@ export function BillRow({ b, p, testId }: { b: PocketBillView; p: PocketView; te
   const route = routeFor(p, { action: b.status === "draft" ? "draft" : "vote", lateNight: false, neighborhood: null });
   // A bill drafted from a proposal names its bound things (`name_args`).
   const name = billName(tr, b);
-  const status = [tr.t(`status-${b.status}`)];
-  if (b.status === "under_consideration") status.push(tr.t("ui-whip-about", { yes: b.about_yes, seats: b.seats, needed: b.needed }));
+  const status = [statusText(tr, b)];
+  if (b.status === "under_consideration" && !b.awaiting_signature) status.push(tr.t("ui-whip-about", { yes: b.about_yes, seats: b.seats, needed: b.needed }));
   if (b.can_vote) status.push(tr.t("ui-awaits-your-vote"));
   return (
     <Row

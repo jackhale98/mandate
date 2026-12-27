@@ -531,6 +531,23 @@ pub fn is_candidate(pol: &PoliticsState, p: PoliticianId) -> bool {
         .any(|r| r.candidates.iter().any(|c| c.politician == p))
 }
 
+/// The post this person and the player are both standing for in a race now
+/// running: they stand against each other. `None` when they do not.
+pub fn stands_against(
+    pol: &PoliticsState,
+    me: PoliticianId,
+    them: PoliticianId,
+) -> Option<crate::politics::Post> {
+    let stands = |r: &crate::politics::elections::Race, p: PoliticianId| {
+        r.candidates.iter().any(|c| c.politician == p)
+    };
+    pol.elections
+        .races
+        .iter()
+        .find(|r| me != them && stands(r, me) && stands(r, them))
+        .map(|r| r.seat)
+}
+
 /// A character's tier (DEC-018): derived, not stored.
 pub fn tier_of(pol: &PoliticsState, content: &ContentBundle, id: CharacterId) -> Tier {
     let Some(c) = pol.characters.get(id) else {

@@ -339,6 +339,24 @@ pub fn posts(state: &crate::State) -> Vec<crate::politics::Post> {
         .unwrap_or_default()
 }
 
+/// The next Election Day the player has a part in or lives through: of a
+/// race they stand in, or one in a jurisdiction they follow.
+pub fn next_election(state: &crate::State) -> Option<SimDate> {
+    let pl = state.player.as_ref()?;
+    let focus = pl.focus();
+    state
+        .politics
+        .elections
+        .races
+        .iter()
+        .filter(|r| {
+            focus.contains(&r.seat.at())
+                || r.candidates.iter().any(|c| c.politician == pl.politician)
+        })
+        .map(|r| r.election_day)
+        .min()
+}
+
 /// Monthly: Mandate from the player's standing with their own voters, and
 /// slow movement of the pressure tracks.
 pub fn monthly(pl: &mut PlayerState, r: &Reads<'_>, _out: &mut Outs<'_>) {

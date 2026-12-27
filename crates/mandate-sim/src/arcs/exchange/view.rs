@@ -80,7 +80,7 @@ pub struct OptionView {
     pub kind: MoveKind,
     /// `exchange-label-<kind>`.
     pub label_key: String,
-    /// `<text>-say-<kind>`: the sentence, less its wording's number.
+    /// `<text>-say-<kind>-<n>`: the sentence the player will say.
     pub say_key: String,
     pub args: Vec<(String, String)>,
     /// The group a targeted line names (an index into the groups).
@@ -355,7 +355,7 @@ fn build(
                 ),
                 say_key: r
                     .kind
-                    .map(|k| format!("{}-say-{}-{}", sc.def.text, k.key(), r.variant)),
+                    .map(|k| super::moves::say_key(sc.def, k, &r.option, r.variant)),
                 reply_key: r
                     .kind
                     .filter(|_| r.answered)
@@ -422,7 +422,7 @@ fn build(
                 wants.insert(0, (format!("{}-want-vote", sc.def.text), Vec::new()));
             }
             let args = bill
-                .map(|b| prompt_law(state, content, b))
+                .map(|b| crate::policy::law_args(content, &state.policy, b).unwrap_or_default())
                 .unwrap_or_default();
             let tabled = xs
                 .map(|x| x.table.clone())
@@ -506,7 +506,7 @@ fn build(
         Speaker::Crowd => None,
     };
     let mut pargs: Vec<(String, String)> = super::play::text_args(state, content, run);
-    pargs.extend(prompt_args(state, content, &prompt.attack));
+    pargs.extend(prompt_args(state, content, &prompt.attack, speaker));
     out.prompt = Some(PromptView {
         by: prompt.by,
         speaker,
@@ -539,7 +539,10 @@ fn build(
             id: o.id.clone(),
             kind: o.kind,
             label_key: format!("exchange-label-{}", o.kind.key()),
-            say_key: format!("{}-say-{}", sc.def.text, o.kind.key()),
+            say_key: o.say_key(
+                sc.def,
+                o.wording(p, state.meta.seed, run, &sc.bref, xs.round),
+            ),
             args: o.args.clone(),
             target: o.target,
             answers: o.line.answers,
@@ -573,22 +576,16 @@ fn prompt_args(
     state: &State,
     content: &ContentBundle,
     a: &super::state::Attack,
+    speaker: Option<CharacterId>,
 ) -> Vec<(String, String)> {
     let mut out: Vec<(String, String)> = Vec::new();
-    let law_key = |policy: u32| {
-        state
-            .policy
-            .instances
-            .get(policy as usize)
-            .and_then(|i| content.policies.get(&i.template))
-            .map(|t| t.name_key.clone())
-            .unwrap_or_default()
-    };
+    let law =
+        |policy: u32| crate::policy::law_args(content, &state.policy, policy).unwrap_or_default();
     match &a.subject.what {
         // Whether the law is still in force (`law_state`): an attack on one
         // that is does not say people are waiting for it to start.
         What::Law { policy } => {
-            out.push(("law_key".into(), law_key(*policy)));
+            out.extend(law(*policy));
             let live = state
                 .policy
                 .instances
@@ -598,10 +595,25 @@ fn prompt_args(
                 "law_state".into(),
                 if live { "in_force" } else { "ended" }.into(),
             ));
+            // The other side's own case: theirs, or one they voted for.
+            if a.source == SourceKind::TheirRecord {
+                let them = speaker
+                    .and_then(|c| state.politics.characters.get(c))
+                    .and_then(|c| c.politician);
+                let theirs = state
+                    .policy
+                    .instances
+                    .get(*policy as usize)
+                    .is_some_and(|i| i.sponsor.is_some() && i.sponsor == them);
+                out.push((
+                    "whose".into(),
+                    if theirs { "passed" } else { "voted" }.into(),
+                ));
+            }
         }
         // What a yes would cost (`bind`): the seat, the party, a promise.
         What::Bill { policy } if a.source == SourceKind::Bind => {
-            out.push(("law_key".into(), law_key(*policy)));
+            out.extend(law(*policy));
             out.push(("matter".into(), "bill".into()));
             if let Some(b) =
                 crate::condition::on_state(state, content, |v| super::table::bind(v, *policy))
@@ -611,7 +623,7 @@ fn prompt_args(
         }
         // The matter a scene is about: a bill, else a worry (`$matter`).
         What::Bill { policy } => {
-            out.push(("law_key".into(), law_key(*policy)));
+            out.extend(law(*policy));
             out.push(("matter".into(), "bill".into()));
         }
         What::Promise { ask } => {
@@ -672,17 +684,6 @@ fn prompt_args(
         format!("{}", (f64::from(a.size) * 100.0).round() as i64),
     ));
     out
-}
-
-/// A bill's name, as its arguments.
-fn prompt_law(state: &State, content: &ContentBundle, policy: u32) -> Vec<(String, String)> {
-    state
-        .policy
-        .instances
-        .get(policy as usize)
-        .and_then(|i| content.policies.get(&i.template))
-        .map(|t| vec![("law_key".to_string(), t.name_key.clone())])
-        .unwrap_or_default()
 }
 
 /// The title of an ended arc, as a Fluent key.

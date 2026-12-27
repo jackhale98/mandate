@@ -86,14 +86,25 @@ ending-served-text = You served out { $elections_won ->
 } in office.
 
 ## The Term in review screen, skip progress, summary and epilogue
-ui-term-review = Term in review
+ui-term-review = Skip ahead
 ui-term-review-open = Skip ahead
-ui-term-review-intro = Set how you want things run while you are away, then choose how far to skip. The town goes on as normal; you are called back when something needs you.
-ui-term-review-directives = Directives
+ui-term-review-intro = The town goes on as normal while you are away, and you are called back when something needs you.
+ui-term-review-directives = While you are away
 ui-term-review-target = Skip to
-ui-term-review-skip = Skip
+ui-term-review-skip = Skip ahead
+# The game bar and Today, on a turn with nothing waiting: where the nearest skip runs to.
+ui-skip-quiet = Skip ahead to { $target ->
+        [next_session] the next session
+        [campaign] the campaign
+        [election] election week
+       *[end_of_term] election night
+    }, { $date }
+ui-term-review-lapses = { $n ->
+    [one] Answer this first, or it runs out on the way:
+   *[other] Answer these first, or they run out on the way:
+}
+ui-term-review-lapse = { $ask }, by { $date }
 ui-term-review-none = There is nothing to skip to now.
-ui-skip-target-date = { $name } ({ $date })
 ui-skipping = Skipping ahead…
 ui-skipping-progress = { $date } · { $turns ->
     [one] 1 turn

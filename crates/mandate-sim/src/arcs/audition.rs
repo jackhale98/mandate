@@ -1796,6 +1796,7 @@ mod tests {
                 post: None,
                 stands: false,
                 opens: mandate_core::SimDate(0),
+                day: mandate_core::SimDate(0),
                 first_beat: true,
                 args: Args::new(),
                 cast: Vec::new(),

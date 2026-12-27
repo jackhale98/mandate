@@ -46,6 +46,8 @@ export interface RowProps {
   /** An icon or a portrait before the lines (decorative). */
   mark?: ReactNode | undefined;
   title: ReactNode;
+  /** After the title, never cut with it ("New"). */
+  badge?: ReactNode | undefined;
   /** Beside the title, muted (a role, a place). */
   role?: ReactNode | undefined;
   /** The second line. */
@@ -72,14 +74,19 @@ function Stop({ comma = false }: { comma?: boolean }) {
   return <span className="visually-hidden">{comma ? ", " : ". "}</span>;
 }
 
+/** A title this long takes two lines on a phone and in the wide screen's columns; the second line then keeps to one,
+ *  so a closed row stays within its 80 px (L4). */
+const LONG_TITLE = 26;
+
 /** One row: its lines are one button (the whole row is the target); an action may sit at its end. Its accessible
  *  name is what it shows, in order, with a stop between lines (WCAG 2.5.3: the name holds the visible words). */
-export function Row({ mark, title, role, sub, reason, end, open, onToggle, onActivate, mainTestId, children, className = "", li = {}, disabled }: RowProps) {
+export function Row({ mark, title, badge, role, sub, reason, end, open, onToggle, onActivate, mainTestId, children, className = "", li = {}, disabled }: RowProps) {
   const expands = onToggle !== undefined;
   // Lines after the first: the first ends with a stop.
   const more = Boolean(sub || reason);
+  const long = typeof title === "string" && title.length > LONG_TITLE && !role && !(sub && reason);
   return (
-    <li className={["rw-li", open ? "rw-li-open" : "", className].filter(Boolean).join(" ")} {...li}>
+    <li className={["rw-li", open ? "rw-li-open" : "", long ? "rw-long" : "", className].filter(Boolean).join(" ")} {...li}>
       <div className="rw-row">
         {mark !== undefined && (
           <span className="rw-mark" aria-hidden="true">
@@ -100,6 +107,7 @@ export function Row({ mark, title, role, sub, reason, end, open, onToggle, onAct
               {title}
               {role ? <Stop comma /> : more && <Stop />}
             </strong>
+            {badge}
             {role && (
               <span className="rw-role">
                 {role}

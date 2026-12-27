@@ -1,15 +1,15 @@
 {
   "unfinished": true,
-  "name": "Agnes Flintby",
-  "party": "Solidarity Coalition",
-  "town": "Dunford",
+  "name": "Yara Novak",
+  "party": "Decency League",
+  "town": "Rosmoor",
   "world": {
     "size": "small",
     "scenario_key": null,
     "constitution_key": "constitution-federal_presidential"
   },
   "opening": {
-    "town": "Dunford",
+    "town": "Rosmoor",
     "arc": null,
     "months_ahead": 0,
     "began": {
@@ -24,11 +24,11 @@
       "at": {
         "kind": "municipality",
         "tier": "local",
-        "id": 8,
-        "name": "Dunford",
+        "id": 6,
+        "name": "Rosmoor",
         "name_key": "jurisdiction-municipality"
       },
-      "constituency_number": 4,
+      "constituency_number": 7,
       "label_key": "body-council",
       "role_key": "role-councillor"
     },
@@ -47,17 +47,17 @@
         {
           "factor": "record",
           "key": "factor-record",
-          "margin_pm": 213
+          "margin_pm": 390
+        },
+        {
+          "factor": "party",
+          "key": "factor-party",
+          "margin_pm": 256
         },
         {
           "factor": "shock",
           "key": "factor-shock",
-          "margin_pm": 71
-        },
-        {
-          "factor": "campaign",
-          "key": "factor-campaign",
-          "margin_pm": 13
+          "margin_pm": -96
         }
       ]
     }
@@ -70,11 +70,11 @@
         "at": {
           "kind": "municipality",
           "tier": "local",
-          "id": 8,
-          "name": "Dunford",
+          "id": 6,
+          "name": "Rosmoor",
           "name_key": "jurisdiction-municipality"
         },
-        "constituency_number": 4,
+        "constituency_number": 7,
         "label_key": "body-council",
         "role_key": "role-councillor"
       },
@@ -86,8 +86,8 @@
       },
       "rating": {
         "plays": 4,
-        "wins": 4,
-        "win_pm": 1000,
+        "wins": 2,
+        "win_pm": 500,
         "on_ballot": 4,
         "rated_on": {
           "day_number": 737552,
@@ -97,19 +97,19 @@
         },
         "facts": [
           {
-            "factor": "shock",
-            "key": "factor-shock",
-            "margin_pm": 128
+            "factor": "party",
+            "key": "factor-party",
+            "margin_pm": 446
           },
           {
-            "factor": "record",
-            "key": "factor-record",
-            "margin_pm": 79
+            "factor": "shock",
+            "key": "factor-shock",
+            "margin_pm": -282
           },
           {
             "factor": "campaign",
             "key": "factor-campaign",
-            "margin_pm": 51
+            "margin_pm": 166
           }
         ]
       },
@@ -123,324 +123,86 @@
     "at": {
       "kind": "municipality",
       "tier": "local",
-      "id": 8,
-      "name": "Dunford",
+      "id": 6,
+      "name": "Rosmoor",
       "name_key": "jurisdiction-municipality"
     },
-    "constituency_number": 4,
+    "constituency_number": 7,
     "label_key": "body-council",
     "role_key": "role-councillor"
   },
-  "days_served": 281,
+  "days_served": 285,
   "years_tenths": 8,
   "decisions": [],
   "arcs": [
     {
       "title": {
-        "key": "arc-zoning",
-        "args": {
-          "chamber_key": "talk-body-council",
-          "clock_day": "14",
-          "clock_month_key": "month-2",
-          "day": "4",
-          "developer": "Benno Shaw",
-          "developer_role_key": "occupation-business_leader",
-          "hall": "Dunford",
-          "hood": "Dunford",
-          "member": "Joss Crane",
-          "member_cast": "yes",
-          "member_role_key": "role-councillor",
-          "month_key": "month-1",
-          "nation_chamber_key": "talk-body-house",
-          "nation_office_key": "talk-office-president",
-          "neighbour": "Aldo Reed",
-          "neighbour_role_key": "occupation-resident",
-          "office_key": "talk-office-mayor",
-          "organiser": "Edda Ever",
-          "organiser_role_key": "occupation-organiser",
-          "place": "Dunford",
-          "player": "Agnes Flintby",
-          "region": "Iverland",
-          "region_chamber_key": "talk-body-regional-assembly",
-          "region_office_key": "talk-office-governor",
-          "town": "Dunford",
-          "weeks": "5",
-          "year": "2020"
-        }
-      },
-      "text": {
-        "key": "legacy-arc-zoning-public-homes",
-        "args": {
-          "chamber_key": "talk-body-council",
-          "clock_day": "14",
-          "clock_month_key": "month-2",
-          "day": "4",
-          "developer": "Benno Shaw",
-          "developer_role_key": "occupation-business_leader",
-          "hall": "Dunford",
-          "hood": "Dunford",
-          "member": "Joss Crane",
-          "member_cast": "yes",
-          "member_role_key": "role-councillor",
-          "month_key": "month-1",
-          "nation_chamber_key": "talk-body-house",
-          "nation_office_key": "talk-office-president",
-          "neighbour": "Aldo Reed",
-          "neighbour_role_key": "occupation-resident",
-          "office_key": "talk-office-mayor",
-          "organiser": "Edda Ever",
-          "organiser_role_key": "occupation-organiser",
-          "place": "Dunford",
-          "player": "Agnes Flintby",
-          "region": "Iverland",
-          "region_chamber_key": "talk-body-regional-assembly",
-          "region_office_key": "talk-office-governor",
-          "town": "Dunford",
-          "weeks": "5",
-          "year": "2020"
-        }
-      },
-      "on": {
-        "day_number": 737338,
-        "year": 2020,
-        "month": 2,
-        "day": 8
-      },
-      "under_way": false,
-      "crisis": null
-    },
-    {
-      "title": {
-        "key": "arc-strike",
-        "args": {
-          "chamber_key": "talk-body-council",
-          "clock_day": "6",
-          "clock_month_key": "month-3",
-          "day": "1",
-          "founded": "1920",
-          "hall": "Southheath",
-          "hood": "Southheath",
-          "industry_key": "industry-food_processing",
-          "jobs": "997",
-          "manager": "Una Quint",
-          "manager_role_key": "occupation-plant_manager",
-          "month_key": "month-7",
-          "nation_chamber_key": "talk-body-house",
-          "nation_office_key": "talk-office-president",
-          "office_key": "talk-office-mayor",
-          "official": "Zeno Quint",
-          "official_cast": "yes",
-          "official_role_key": "role-mayor",
-          "place": "Dunford",
-          "plant_key": "plant-name-family",
-          "player": "Agnes Flintby",
-          "product_key": "product-dairy",
-          "region": "Iverland",
-          "region_chamber_key": "talk-body-regional-assembly",
-          "region_office_key": "talk-office-governor",
-          "stem": "Haddad",
-          "steward": "Ivo Crane",
-          "steward_role_key": "occupation-shop_steward",
-          "town": "Dunford",
-          "union_share": "54",
-          "weeks": "87",
-          "works": "Southheath",
-          "works_key": "works-creamery",
-          "year": "2018"
-        }
-      },
-      "text": {
-        "key": "legacy-arc-strike-won",
-        "args": {
-          "chamber_key": "talk-body-council",
-          "clock_day": "6",
-          "clock_month_key": "month-3",
-          "day": "1",
-          "founded": "1920",
-          "hall": "Southheath",
-          "hood": "Southheath",
-          "industry_key": "industry-food_processing",
-          "jobs": "997",
-          "manager": "Una Quint",
-          "manager_role_key": "occupation-plant_manager",
-          "month_key": "month-7",
-          "nation_chamber_key": "talk-body-house",
-          "nation_office_key": "talk-office-president",
-          "office_key": "talk-office-mayor",
-          "official": "Zeno Quint",
-          "official_cast": "yes",
-          "official_role_key": "role-mayor",
-          "place": "Dunford",
-          "plant_key": "plant-name-family",
-          "player": "Agnes Flintby",
-          "product_key": "product-dairy",
-          "region": "Iverland",
-          "region_chamber_key": "talk-body-regional-assembly",
-          "region_office_key": "talk-office-governor",
-          "stem": "Haddad",
-          "steward": "Ivo Crane",
-          "steward_role_key": "occupation-shop_steward",
-          "town": "Dunford",
-          "union_share": "54",
-          "weeks": "87",
-          "works": "Southheath",
-          "works_key": "works-creamery",
-          "year": "2018"
-        }
-      },
-      "on": {
-        "day_number": 737364,
-        "year": 2020,
-        "month": 3,
-        "day": 6
-      },
-      "under_way": false,
-      "crisis": null
-    },
-    {
-      "title": {
-        "key": "arc-streets",
-        "args": {
-          "backers": "5",
-          "chamber_key": "talk-body-council",
-          "clock_day": "8",
-          "clock_month_key": "month-6",
-          "day": "19",
-          "hood": "Harbour Green",
-          "member": "Noor Raskuson",
-          "member_cast": "yes",
-          "member_role_key": "role-councillor",
-          "members": "6",
-          "month_key": "month-4",
-          "nation_chamber_key": "talk-body-house",
-          "nation_office_key": "talk-office-president",
-          "office_key": "talk-office-mayor",
-          "organiser": "Pia Everwood",
-          "organiser_role_key": "occupation-retiree",
-          "place": "Dunford",
-          "player": "Agnes Flintby",
-          "proposer": "Zeno Quint",
-          "proposer_cast": "yes",
-          "proposer_role_key": "role-mayor",
-          "region": "Iverland",
-          "region_chamber_key": "talk-body-regional-assembly",
-          "region_office_key": "talk-office-governor",
-          "site": "Hill Green",
-          "town": "Dunford",
-          "weeks": "7",
-          "year": "2020"
-        }
-      },
-      "text": {
-        "key": "arc-streets-filed",
-        "args": {
-          "backers": "5",
-          "chamber_key": "talk-body-council",
-          "clock_day": "8",
-          "clock_month_key": "month-6",
-          "day": "19",
-          "hood": "Harbour Green",
-          "member": "Noor Raskuson",
-          "member_cast": "yes",
-          "member_role_key": "role-councillor",
-          "members": "6",
-          "month_key": "month-4",
-          "nation_chamber_key": "talk-body-house",
-          "nation_office_key": "talk-office-president",
-          "office_key": "talk-office-mayor",
-          "organiser": "Pia Everwood",
-          "organiser_role_key": "occupation-retiree",
-          "place": "Dunford",
-          "player": "Agnes Flintby",
-          "proposer": "Zeno Quint",
-          "proposer_cast": "yes",
-          "proposer_role_key": "role-mayor",
-          "region": "Iverland",
-          "region_chamber_key": "talk-body-regional-assembly",
-          "region_office_key": "talk-office-governor",
-          "site": "Hill Green",
-          "town": "Dunford",
-          "weeks": "7",
-          "year": "2020"
-        }
-      },
-      "on": {
-        "day_number": 737458,
-        "year": 2020,
-        "month": 6,
-        "day": 8
-      },
-      "under_way": false,
-      "crisis": null
-    },
-    {
-      "title": {
         "key": "arc-budget",
         "args": {
-          "backers": "5",
+          "backers": "4",
           "books": "over",
           "chamber_key": "talk-body-council",
-          "clock_day": "25",
+          "clock_day": "20",
           "clock_month_key": "month-8",
-          "day": "21",
-          "gap": "5",
-          "hall": "Dunford",
-          "hood": "Hill Green",
-          "member": "Joss Crane",
+          "day": "26",
+          "gap": "7",
+          "hall": "Rosmoor",
+          "hood": "Rosmoor",
+          "member": "Kalinda Zellerwood",
           "member_role_key": "role-councillor",
           "members": "6",
-          "month_key": "month-6",
+          "month_key": "month-4",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
-          "place": "Dunford",
-          "player": "Agnes Flintby",
-          "proposer": "Zeno Quint",
+          "place": "Rosmoor",
+          "player": "Yara Novak",
+          "proposer": "Bettina Pryce",
           "proposer_role_key": "role-mayor",
-          "region": "Iverland",
+          "region": "Valiward",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
-          "town": "Dunford",
-          "weeks": "9",
+          "town": "Rosmoor",
+          "weeks": "16",
           "year": "2020"
         }
       },
       "text": {
         "key": "arc-budget-passed",
         "args": {
-          "backers": "5",
+          "backers": "4",
           "books": "over",
           "chamber_key": "talk-body-council",
-          "clock_day": "25",
+          "clock_day": "20",
           "clock_month_key": "month-8",
-          "day": "21",
-          "gap": "5",
-          "hall": "Dunford",
-          "hood": "Hill Green",
-          "member": "Joss Crane",
+          "day": "26",
+          "gap": "7",
+          "hall": "Rosmoor",
+          "hood": "Rosmoor",
+          "member": "Kalinda Zellerwood",
           "member_role_key": "role-councillor",
           "members": "6",
-          "month_key": "month-6",
+          "month_key": "month-4",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
-          "place": "Dunford",
-          "player": "Agnes Flintby",
-          "proposer": "Zeno Quint",
+          "place": "Rosmoor",
+          "player": "Yara Novak",
+          "proposer": "Bettina Pryce",
           "proposer_role_key": "role-mayor",
-          "region": "Iverland",
+          "region": "Valiward",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
-          "town": "Dunford",
-          "weeks": "9",
+          "town": "Rosmoor",
+          "weeks": "16",
           "year": "2020"
         }
       },
       "on": {
-        "day_number": 737536,
+        "day_number": 737531,
         "year": 2020,
         "month": 8,
-        "day": 25
+        "day": 20
       },
       "under_way": false,
       "crisis": null
@@ -449,84 +211,84 @@
       "title": {
         "key": "arc-rival",
         "args": {
-          "ally": "Jalen Larker",
+          "ally": "Gabe Iron",
           "ally_cast": "yes",
           "ally_role_key": "occupation-party_chair",
-          "backer": "Jalen Flintwell",
+          "backer": "Greta Tamsinby",
           "backer_cast": "yes",
-          "backer_role_key": "occupation-union_steward",
-          "chair": "Rhea Everer",
+          "backer_role_key": "occupation-business_leader",
+          "chair": "Elan Larker",
           "chair_cast": "yes",
           "chair_role_key": "occupation-editor",
           "chamber_key": "talk-body-council",
-          "clock_day": "25",
+          "clock_day": "19",
           "clock_month_key": "month-10",
-          "day": "20",
-          "hall": "Hill Green",
+          "day": "13",
+          "hall": "Bridge Green",
           "held": "no",
           "month_key": "month-9",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
-          "paper": "The Dunford Chronicle",
+          "paper": "The Rosmoor Courier",
           "paper_cast": "yes",
-          "place": "Dunford",
-          "player": "Agnes Flintby",
-          "region": "Iverland",
+          "place": "Rosmoor",
+          "player": "Yara Novak",
+          "region": "Valiward",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
-          "rival": "Jalen Wren",
+          "rival": "Jalen Shawer",
           "rival_role_key": "role-candidate",
-          "town": "Dunford",
-          "ward": "Hill Green",
+          "town": "Rosmoor",
+          "ward": "Rosmoor",
           "ward_cast": "yes",
-          "weeks": "2",
+          "weeks": "3",
           "year": "2020"
         }
       },
       "text": {
         "key": "arc-rival-showdown",
         "args": {
-          "ally": "Jalen Larker",
+          "ally": "Gabe Iron",
           "ally_cast": "yes",
           "ally_role_key": "occupation-party_chair",
-          "backer": "Jalen Flintwell",
+          "backer": "Greta Tamsinby",
           "backer_cast": "yes",
-          "backer_role_key": "occupation-union_steward",
-          "chair": "Rhea Everer",
+          "backer_role_key": "occupation-business_leader",
+          "chair": "Elan Larker",
           "chair_cast": "yes",
           "chair_role_key": "occupation-editor",
           "chamber_key": "talk-body-council",
-          "clock_day": "25",
+          "clock_day": "19",
           "clock_month_key": "month-10",
-          "day": "20",
-          "hall": "Hill Green",
+          "day": "13",
+          "hall": "Bridge Green",
           "held": "no",
           "month_key": "month-9",
           "nation_chamber_key": "talk-body-house",
           "nation_office_key": "talk-office-president",
           "office_key": "talk-office-mayor",
-          "paper": "The Dunford Chronicle",
+          "paper": "The Rosmoor Courier",
           "paper_cast": "yes",
-          "place": "Dunford",
-          "player": "Agnes Flintby",
-          "region": "Iverland",
+          "place": "Rosmoor",
+          "player": "Yara Novak",
+          "region": "Valiward",
           "region_chamber_key": "talk-body-regional-assembly",
           "region_office_key": "talk-office-governor",
-          "rival": "Jalen Wren",
+          "rival": "Jalen Shawer",
           "rival_role_key": "role-candidate",
-          "town": "Dunford",
-          "ward": "Hill Green",
+          "town": "Rosmoor",
+          "ward": "Rosmoor",
           "ward_cast": "yes",
-          "weeks": "2",
+          "weeks": "3",
           "year": "2020"
         }
       },
       "on": {
-        "day_number": 737562,
+        "day_number": 737555,
         "year": 2020,
         "month": 9,
-        "day": 20
+        "day": 13
       },
       "under_way": true,
       "crisis": null
@@ -539,10 +301,10 @@
     "text_key": "ending-stepped_away-text",
     "tone": "neutral",
     "date": {
-      "day_number": 737581,
+      "day_number": 737585,
       "year": 2020,
       "month": 10,
-      "day": 9
+      "day": 13
     },
     "facts": [
       {
@@ -582,10 +344,10 @@
     }
   },
   "ended_on": {
-    "day_number": 737581,
+    "day_number": 737585,
     "year": 2020,
     "month": 10,
-    "day": 9
+    "day": 13
   },
   "ended_posts": [
     {
@@ -594,11 +356,11 @@
       "at": {
         "kind": "municipality",
         "tier": "local",
-        "id": 8,
-        "name": "Dunford",
+        "id": 6,
+        "name": "Rosmoor",
         "name_key": "jurisdiction-municipality"
       },
-      "constituency_number": 4,
+      "constituency_number": 7,
       "label_key": "body-council",
       "role_key": "role-councillor"
     }
@@ -609,6 +371,6 @@
     "expected_pm": 0,
     "over_pm": 0
   },
-  "code": "M1.6.S0.-.B2GE.BR43.-.YTMNS.XD4",
-  "build": "0.1.0 · f125cec1"
+  "code": "M1.K.S0.-.B2GE.BR43.-.U0F0M.KRD",
+  "build": "0.1.0 · 7dbf07ba"
 }

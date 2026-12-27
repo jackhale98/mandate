@@ -53,6 +53,12 @@
       "debt_record": 0.5,
       "bind": 0.5,
       "contradiction": 0.7,
+      // The other side's own case (DEC-122): a law of theirs that did all
+      // it could for a worry (half of it for one that has only begun to,
+      // or that they only voted for);
+      // how far their values must lean toward a worry to stand on it.
+      "case": 0.4,
+      "case_line": 0.1,
     },
     "public_share": 0.6,
     "voted_share": 0.5,
@@ -98,7 +104,7 @@
     "deck": {
       "base": 2.0, "per_skill": 4.0,
       "answers_base": 1.0, "answers_per_skill": 2.0,
-      "sharp": 0.6, "pick_top": 2,
+      "sharp": 0.6, "pick_top": 2, "ask_again_days": 180,
       "weak_evidence": 0.5, "integrity_bar": 0.6, "bold_bar": 0.6,
       "bold_personal": 0.3, "grudge_personal": 0.3, "grudge_traits": ["trait.grudge_holder"],
       "warm_question": 0.2,
@@ -184,6 +190,10 @@
       "vary": 0,
       "heard_depth": { "heard": 1.0, "known": 1.0, "detailed": 1.0 },
       "record_doubt": 0.0,
+      // The player's own bill before a vote, and their own law while it is
+      // new and has nothing to show (playtest 2026-12-27): no less than an
+      // offer to write one (`act_base`), less than a law that works.
+      "own_bill": 0.5, "new_law": 0.6, "new_law_days": 540,
       "stance_base": 0.4, "stance_full": 0.5, "stance_doubt": 0.3,
       "figures_base": 1.0, "figures_floor": 0.3,
       "pivot_base": 0.2, "pivot_caught": 0.3,

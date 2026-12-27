@@ -172,6 +172,18 @@ test("a debate from Today, in quick mode, by keyboard alone in twelve activation
   await expect(pocket.locator("[data-need='scene']")).toHaveCount(0);
 });
 
+/** Which lines on offer are wholly in view inside the scene's box. */
+async function inView(scene: Locator): Promise<boolean[]> {
+  return scene.evaluate((s) => {
+    const body = s.querySelector(".scn-body") as HTMLElement;
+    const box = body.getBoundingClientRect();
+    return [...s.querySelectorAll("[data-testid='scene-option']")].map((o) => {
+      const r = o.getBoundingClientRect();
+      return r.top >= box.top - 1 && r.bottom <= box.bottom + 1 && r.bottom <= window.innerHeight;
+    });
+  });
+}
+
 test("the staged scene at phone widths with wide fonts, and on a desktop", async ({ page }, info) => {
   test.skip(info.project.name !== "phone", "it sets its own sizes");
   test.setTimeout(300_000);
@@ -191,17 +203,16 @@ test("the staged scene at phone widths with wide fonts, and on a desktop", async
     // Nothing runs off the side.
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     if (width === 320) continue;
-    // Every line on offer is in view without scrolling the box.
-    const fit = await scene.evaluate((s) => {
-      const body = s.querySelector(".scn-body") as HTMLElement;
-      const box = body.getBoundingClientRect();
-      return [...s.querySelectorAll("[data-testid='scene-option']")].map((o) => {
-        const r = o.getBoundingClientRect();
-        return r.top >= box.top - 1 && r.bottom <= box.bottom + 1 && r.bottom <= window.innerHeight;
-      });
-    });
+    // Each line is a whole sentence (DEC-122). In the widest font the box may scroll on a phone: most are in view, and
+    // the last one is reached inside the box.
+    const fit = await inView(scene);
     expect(fit.length).toBeGreaterThanOrEqual(4);
-    expect(fit.every(Boolean), `${width} px: ${JSON.stringify(fit)}`).toBe(true);
+    if (width === 1280) expect(fit.every(Boolean), `${width} px: ${JSON.stringify(fit)}`).toBe(true);
+    else {
+      expect(fit.filter(Boolean).length, `${width} px: ${JSON.stringify(fit)}`).toBeGreaterThanOrEqual(3);
+      await scene.getByTestId("scene-option").last().evaluate((el) => el.scrollIntoView({ block: "nearest" }));
+      expect((await inView(scene)).at(-1), `${width} px, scrolled`).toBe(true);
+    }
     await noRaw(scene);
   }
   await page.setViewportSize({ width: 360, height: 740 });
@@ -228,6 +239,31 @@ test("the staged scene at phone widths with wide fonts, and on a desktop", async
   await expect(scene.getByTestId("scene-result")).toBeVisible();
   await noRaw(scene);
   await a11y(page);
+});
+
+test("on a phone, every line of a round is in view at once, whole sentences and all", async ({ page }, info) => {
+  test.skip(info.project.name !== "phone", "it sets its own sizes");
+  test.setTimeout(300_000);
+  await page.setViewportSize({ width: 360, height: 740 });
+  const row = await toDebate(page);
+  await row.locator(".rw-main").click();
+  const scene = page.getByTestId("scene");
+  await expect(scene).toBeVisible();
+  if ((await scene.getAttribute("data-mode")) === "plain") await scene.getByTestId("scene-plain-toggle").click();
+  await scene.getByTestId("scene-begin").click();
+  await expect(scene).toHaveAttribute("data-phase", "under_way", { timeout: 15_000 });
+  for (let round = 1; round <= 3; round++) {
+    for (const width of [360, 390]) {
+      await page.setViewportSize({ width, height: 740 });
+      await expect(scene.getByTestId("scene-option").first()).toBeVisible();
+      const fit = await inView(scene);
+      expect(fit.length).toBeGreaterThanOrEqual(4);
+      expect(fit.every(Boolean), `round ${round}, ${width} px: ${JSON.stringify(fit)}`).toBe(true);
+    }
+    await scene.getByTestId("scene-option").last().locator("[data-choice]").click();
+    await scene.getByTestId("scene-continue").click();
+  }
+  await expect(scene.getByTestId("scene-result")).toBeVisible();
 });
 
 // Screenshots for review: a round and the result card at 393 px (2x), light and dark, and both at 1280 px.

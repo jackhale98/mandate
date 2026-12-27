@@ -40,7 +40,9 @@ use std::sync::Arc;
 /// moved the drafts; of 23 to 25, 25 is the first that holds.
 /// 25 until mines became rarer (DEC-119, 2026-12-26): 2 is the first that
 /// holds.
-const SEED: u64 = 2;
+/// 2 until the council weighs its votes (DEC-122, 2026-12-27): 4 is the first
+/// that holds.
+const SEED: u64 = 4;
 /// A small world whose draft offers the developer (seed 2 did before audit
 /// fixes 4 and 7; 15 until housing by neighbourhood, 2026-12-02, moved the
 /// towns; 27 until arc reach, 2026-12-02, read the shortage in the tightest
@@ -60,7 +62,9 @@ const SEED: u64 = 2;
 /// 18 is the first; 18 until a law's labour-supply effect counts once
 /// (2026-12-23): of 1 to 9, 9 is the first now).
 /// 9 until mines became rarer (DEC-119, 2026-12-26): 12 is the first now.
-const DEVELOPER_SEED: u64 = 12;
+/// 12 until the council weighs its votes (DEC-122, 2026-12-27): 10 is the only
+/// one of 1 to 24 now.
+const DEVELOPER_SEED: u64 = 10;
 
 /// The draft of the world `SEED`, and the opening of `template` in it.
 fn opening_of(c: &Arc<mandate_content::ContentBundle>, template: &str) -> (Engine, OpeningChoice) {

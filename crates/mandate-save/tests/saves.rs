@@ -141,7 +141,7 @@ fn state_shape_matches_format_version() {
     // v68 -> v69: old saves are no longer upgraded. The ledger lost the
     // source and the origin `migrated`, and the log `storyline_stage`: only
     // an upgraded save ever held them, so the shape is what it was.
-    const EXPECTED: (u16, &str) = (69, "e06183277ed5e705");
+    const EXPECTED: (u16, &str) = (69, "f0a4aba0eaf87aa4");
     let c = content();
     let mut e = generate(
         &WorldConfig {

@@ -556,7 +556,12 @@ fn a_debate_answers_with_a_law_that_delivered() {
         l.status = mandate_sim::policy::PolicyStatus::InEffect;
         l.enacted_on = Some(mandate_core::SimDate(date.0.saturating_sub(200)));
         l.progress = 1.0;
-        l.ledger = [(reading.clone(), amount)].into_iter().collect();
+        // A reading by sector (`jobs_added_`) is kept under each sector's own.
+        let kept = match r.key.strip_suffix('_') {
+            Some(_) => format!("{}construction", r.key),
+            None => reading.clone(),
+        };
+        l.ledger = [(kept, amount)].into_iter().collect();
         // A law that pays out is a fund (the playtest's hardship fund).
         if reading == "paid_per_person" && content.policies.contains_key("policy.hardship_fund") {
             l.template = "policy.hardship_fund".into();

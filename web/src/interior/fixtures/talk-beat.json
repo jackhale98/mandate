@@ -1,5 +1,5 @@
 {
-  "person": 1721,
+  "person": 1733,
   "label": {
     "key": "talk-arc-plant-short",
     "args": {
@@ -7,13 +7,12 @@
       "closes_day": "1",
       "closes_month_key": "month-8",
       "closes_year": "2021",
-      "crisis_key": "crisis-plant_closure",
       "day": "1",
       "founded": "1985",
       "hall": "Castle Green",
       "hood": "Castle Green",
       "industry_key": "industry-food_processing",
-      "jobs": "1519",
+      "jobs": "1520",
       "month_key": "month-3",
       "nation_chamber_key": "talk-body-house",
       "nation_office_key": "talk-office-president",

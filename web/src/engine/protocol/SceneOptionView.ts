@@ -16,9 +16,15 @@ id: string,
  */
 kind: string, 
 /**
- * The row's label (`exchange-label-<kind>`).
+ * What saying it does, in a few words (`exchange-label-<kind>`).
  */
 label: TextView, 
+/**
+ * The words the player will say (`<text>-say-<kind>-<n>`, a table's
+ * term `<text>-say-offer-<term>-<n>`): the same sentence the round
+ * then shows as said.
+ */
+said: TextView, 
 /**
  * The line's own arguments (a law, a group, a promise): what the
  * sentence said, its answer and the round's notes read.

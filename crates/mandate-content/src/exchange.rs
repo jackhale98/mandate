@@ -199,10 +199,16 @@ pub enum SourceKind {
     /// A crisis in a place the player held a post that ended with no law
     /// of theirs among its answers (the record's other side, §17).
     CrisisRecord,
+    /// The other side's own case (DEC-122): a law they brought in, or voted
+    /// for, that has done something about a worry this room feels.
+    TheirRecord,
+    /// The other side's own case: a worry of the room's they would put
+    /// first, by their own values.
+    TheirStand,
 }
 
 impl SourceKind {
-    pub const ALL: [SourceKind; 21] = [
+    pub const ALL: [SourceKind; 23] = [
         SourceKind::BrokenPromise,
         SourceKind::VoteAgainstLean,
         SourceKind::FailedLaw,
@@ -224,6 +230,8 @@ impl SourceKind {
         SourceKind::Fitness,
         SourceKind::TopWorry,
         SourceKind::CrisisRecord,
+        SourceKind::TheirRecord,
+        SourceKind::TheirStand,
     ];
 
     pub fn key(self) -> &'static str {
@@ -249,6 +257,8 @@ impl SourceKind {
             SourceKind::Fitness => "fitness",
             SourceKind::TopWorry => "top_worry",
             SourceKind::CrisisRecord => "crisis_record",
+            SourceKind::TheirRecord => "their_record",
+            SourceKind::TheirStand => "their_stand",
         }
     }
 
@@ -259,6 +269,12 @@ impl SourceKind {
             self,
             SourceKind::TopWorry | SourceKind::TheMatter | SourceKind::Terms | SourceKind::Fitness
         )
+    }
+
+    /// The other side's case for themselves, true of them: a round that has
+    /// nothing against the player hears it before the room's question.
+    pub fn case(self) -> bool {
+        matches!(self, SourceKind::TheirRecord | SourceKind::TheirStand)
     }
 
     /// A fault of the player's own: the `own` line answers it.
@@ -326,6 +342,8 @@ impl SourceKind {
                 | SourceKind::Contradiction
                 | SourceKind::EvidenceHeld
                 | SourceKind::Fitness
+                | SourceKind::TheirRecord
+                | SourceKind::TheirStand
         )
     }
 }
@@ -794,6 +812,13 @@ pub struct LineParams {
     /// lean with a vote): a thin record may not hold.
     #[serde(default)]
     pub record_doubt: f64,
+    /// A `record` line on a bill of the player's own that is before a vote,
+    /// and on a law of theirs passed in the last `new_law_days` that has
+    /// nothing to show yet: strengths. A law that is working speaks with
+    /// what it delivered instead.
+    pub own_bill: f64,
+    pub new_law: f64,
+    pub new_law_days: u32,
     /// `stance`: strength `stance_base × min(1, alignment ÷ stance_full)`,
     /// the alignment of the player's own attitudes with the worry's. It
     /// stands with chance `1 − stance_doubt × (1 − integrity)` (the
@@ -828,6 +853,9 @@ impl Default for LineParams {
             vary: 0,
             heard_depth: full_hold(),
             record_doubt: 0.0,
+            own_bill: 0.5,
+            new_law: 0.6,
+            new_law_days: 540,
             stance_base: 0.4,
             stance_full: 0.5,
             stance_doubt: 0.3,
@@ -896,6 +924,23 @@ pub struct SizeParams {
     /// A denial on the record that the story contradicts.
     #[serde(default = "contradiction")]
     pub contradiction: f64,
+    /// The other side's own case (DEC-122): a law of theirs that did all it
+    /// could for a worry (`their_record`; half of this for one that has
+    /// only begun to).
+    #[serde(default = "their_case")]
+    pub case: f64,
+    /// How far their values must lean toward a worry of the room's (0..1)
+    /// before they stand on it (`their_stand`, as hard as a question).
+    #[serde(default = "case_line")]
+    pub case_line: f64,
+}
+
+fn their_case() -> f64 {
+    0.4
+}
+
+fn case_line() -> f64 {
+    0.1
 }
 
 fn demand() -> f64 {
@@ -933,6 +978,10 @@ pub struct DeckParams {
     pub sharp: f64,
     /// A weaker opponent picks among their best this many.
     pub pick_top: u8,
+    /// Days in which an everyday scene of a kind (a town hall meeting, a
+    /// speech, an interview) does not put to the player what one before it
+    /// there did, while the room has something else on its mind.
+    pub ask_again_days: u32,
     /// A hidden fact held on evidence under this is kept out by integrity
     /// at or over `integrity_bar`, and used only by boldness at or over
     /// `bold_bar`.
@@ -1163,6 +1212,8 @@ impl Default for ExchangeParams {
                 debt_record: 0.5,
                 bind: 0.5,
                 contradiction: 0.7,
+                case: their_case(),
+                case_line: case_line(),
             },
             public_share: 0.6,
             voted_share: 0.5,
@@ -1229,6 +1280,7 @@ impl Default for ExchangeParams {
                 answers_per_skill: 2.0,
                 sharp: 0.6,
                 pick_top: 2,
+                ask_again_days: 180,
                 weak_evidence: 0.5,
                 integrity_bar: 0.6,
                 bold_bar: 0.6,
@@ -1408,6 +1460,10 @@ impl ExchangeParams {
             ("size.promise", self.size.promise),
             ("size.question", self.size.question),
             ("size.absent", self.size.absent),
+            ("size.case", self.size.case),
+            ("size.case_line", self.size.case_line),
+            ("lines.own_bill", self.lines.own_bill),
+            ("lines.new_law", self.lines.new_law),
             ("world.approve", self.world.approve),
             ("world.aware", self.world.aware),
             ("worry_match", self.worry_match),

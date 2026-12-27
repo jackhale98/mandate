@@ -41,6 +41,9 @@
 .rw-li-open .rw-l2, .rw-li-open .rw-l3 { -webkit-line-clamp: 4; line-clamp: 4; }
 /* A place's row: what can be done there on one line, so a row with a reason stays within 80 px (L4). */
 .spot .rw-l2 { -webkit-line-clamp: 1; line-clamp: 1; }
+/* A long title is read whole, on two lines; the line under it then keeps to one (L4). */
+.rw-long .rw-title { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; line-height: 1.2; }
+.rw-long:not(.rw-li-open) .rw-l2 { -webkit-line-clamp: 1; line-clamp: 1; }
 .rw-stance { font-weight: 600; color: var(--text); white-space: nowrap; }
 .rw-when { font-family: var(--sans); font-size: 0.8rem; font-weight: 700; white-space: nowrap; text-align: right; }
 .rw-when small { display: block; font-weight: 400; color: var(--muted); font-size: 0.72rem; }
@@ -93,6 +96,7 @@
 .today-strip b { font-size: 1.25rem; line-height: 1.2; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .today-where { margin: 0; }
 .today-empty { margin: 0; color: var(--muted); font-style: italic; }
+.today-skip { margin-top: 10px; }
 
 /* The Notebook's one row of tabs, with search at its end: a paper's sections, under the masthead's double rule. */
 .nb-tabs { display: flex; gap: 2px; margin: 8px -16px 0; padding: 0 8px; border-top: var(--rule-head); align-items: stretch; }
