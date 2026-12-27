@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { mkdirSync } from "node:fs";
 import { endTurnSettled, leaveNight, startRun } from "./midrun";
-import { openPocket } from "./pocket";
+import { openPocket, quickMode, showPlaces } from "./pocket";
 import { seedFor } from "./seeds";
 
 // The big moments on the conversation's screen (DEC-121), in the browser with
@@ -38,7 +38,7 @@ async function fits(page: Page, testId: string) {
 test("a decision is put by whoever asks, and going to them adds what they say", async ({ page }, info) => {
   test.setTimeout(300_000);
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await startRun(page, String(seedFor("decision_waits_early")), false);
+  await startRun(page, seedFor("decision_waits_early"), false);
   const waiting = () => page.getByTestId("pocket").locator("[data-need='decision']").count();
   for (let t = 0; t < 12; t++) {
     await openPocket(page, "today");
@@ -74,7 +74,7 @@ test("a crisis's end is told by one of its people, then the recap opens", async 
   test.setTimeout(300_000);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.addInitScript(() => localStorage.setItem("mandate.recapAfterTurn", "1"));
-  await startRun(page, String(seedFor("crisis_arc_ends_early")), false);
+  await startRun(page, seedFor("crisis_arc_ends_early"), false);
   const moment = page.getByTestId("moment");
   const recap = page.getByTestId("recap");
   let told = false;
@@ -101,6 +101,44 @@ test("a crisis's end is told by one of its people, then the recap opens", async 
   await expect(recap).toBeVisible();
   if ((await recap.getByTestId("recap-more").count()) > 0) await recap.getByTestId("recap-more").click();
   await expect(recap).toContainText(text.trim());
+});
+
+test("the first law is told by a member who voted for it, with the count", async ({ page }, info) => {
+  test.setTimeout(300_000);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.addInitScript(() => localStorage.setItem("mandate.recapAfterTurn", "1"));
+  // Quick mode: every place from the Places tab, no walking.
+  await quickMode(page);
+  await startRun(page, seedFor("player_homes_bill_builds_early"), false);
+  await showPlaces(page);
+  await page.getByTestId("spot-town_hall").click();
+  const panel = page.getByTestId("place-panel");
+  const catalog = panel.getByTestId("catalog");
+  await catalog.getByRole("button", { name: /Affordable housing/ }).first().click();
+  await catalog.getByRole("button", { name: "Create draft" }).click();
+  await expect(page.getByTestId("toast")).toHaveText(/Draft created/);
+  await panel.getByTestId("bills").getByRole("button", { name: "Introduce to council" }).click();
+  await expect(page.getByTestId("toast")).toHaveText(/Bill introduced/);
+  await panel.getByRole("button", { name: "Close" }).first().click();
+  const moment = page.getByTestId("moment");
+  const recap = page.getByTestId("recap");
+  const law = moment.filter({ hasText: "Your bill is law" });
+  for (let t = 0; t < 12 && (await law.count()) === 0; t++) {
+    await endTurnSettled(page);
+    await expect(moment.or(recap).first()).toBeVisible({ timeout: 30_000 });
+    // Anything else the night held comes first, one at a time.
+    for (let i = 0; i < 6 && (await moment.count()) > 0 && (await law.count()) === 0; i++) await page.keyboard.press("Enter");
+    if ((await law.count()) > 0) break;
+    await recap.getByTestId("recap-close").click();
+    await expect(recap).toHaveCount(0);
+  }
+  await fits(page, "moment");
+  await expect(law.getByTestId("moment-text")).toContainText(/is law in .+, by \d+ votes to \d+/);
+  await expect(law.getByTestId("moment-speaker")).not.toBeEmpty();
+  await shot(page, info.project.name, "law");
+  await page.keyboard.press("Escape");
+  await expect(moment).toHaveCount(0);
+  await expect(recap).toBeVisible();
 });
 
 test("election night on the ballot: the count, the opponent's words, the party's, then every result", async ({ page }, info) => {
