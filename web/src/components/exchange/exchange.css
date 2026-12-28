@@ -105,6 +105,16 @@
 .scn-locked-open { min-height: 44px; font-size: 0.8rem; color: var(--dlg-muted); text-align: left; }
 .scn-locked-text { margin: 4px 0; }
 .scn-room { margin-top: 6px; }
+/* A phone: the frame's spacing goes to the lines, so five whole sentences are in view at 360 x 740 in any plain font. */
+@media (max-width: 480px) {
+  .scn-box { padding-top: 2px; }
+  .scn-head { padding-top: 0; padding-bottom: 0; }
+  .scn-strip { margin-top: 2px; }
+  .scn-body { padding-top: 0; }
+  .scn-options { padding-bottom: 0; }
+  .scn-opt { padding: 3px 4px 3px 20px; }
+  .scn-tags { column-gap: 6px; line-height: 1.25; }
+}
 
 /* A line's detail ("More"). */
 .scn-detail { padding: 0 6px 6px; font-size: 0.9rem; }

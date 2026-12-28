@@ -2,7 +2,7 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
 import { playTo, startRun } from "./midrun";
 import { openPocket, quickMode } from "./pocket";
 import { seedFor } from "./seeds";
-import { useWideFont } from "./wide-font";
+import { PLAIN_FONT_CSS, useWideFont } from "./wide-font";
 
 // The debate's screen (DEC-112; EXCHANGE_SCENES §7, task X2): a scene of an
 // arc, played in the conversation view, and in quick mode as a plain list.
@@ -244,6 +244,7 @@ test("the staged scene at phone widths with wide fonts, and on a desktop", async
 test("on a phone, every line of a round is in view at once, whole sentences and all", async ({ page }, info) => {
   test.skip(info.project.name !== "phone", "it sets its own sizes");
   test.setTimeout(300_000);
+  await useWideFont(page, PLAIN_FONT_CSS);
   await page.setViewportSize({ width: 360, height: 740 });
   const row = await toDebate(page);
   await row.locator(".rw-main").click();

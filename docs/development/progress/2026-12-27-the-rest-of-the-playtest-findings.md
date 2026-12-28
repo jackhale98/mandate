@@ -34,7 +34,7 @@ The simulated playthrough of 2026-12-26 left nine findings and a list of smaller
 
 - Six members in turn had the power broker lean on the same colleagues over one bill (sway of 1.2, where one word is worth 0.2). The broker now leans over a bill once, whoever asks. A test for the limit on members' pitches found it.
 - The nearest stop to skip to was the first in content order, not the soonest: January's session was offered with a campaign opening in September.
-- With whole sentences on the choices, three things stopped fitting, and the browser tests found them. An offer across a table no longer said what was offered: its label is on the row, and each term has its own sentence. Five sentences ran off a phone in the plain list: an effect shared by the whole room is said once. In the widest font on a small phone the choices scroll: a shade at the edge says there are more.
+- With whole sentences on the choices, three things stopped fitting, and the browser tests found them. An offer across a table no longer said what was offered: its label is on the row, and each term has its own sentence. Five sentences ran off a phone in the plain list: an effect shared by the whole room is said once. On the stage the frame's spacing goes to the lines on a phone, so all five are in view at 360 x 740 in any plain font (CI's own font had cut the last one). Enlarged text on a small phone scrolls: a shade at the edge says there are more.
 - Skip ahead squeezed the date out of the bar on the narrowest phones. The button gives way there, and Today still has it.
 
 **Measuring**
