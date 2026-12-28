@@ -113,6 +113,8 @@
   .scn-body { padding-top: 0; }
   .scn-options { padding-bottom: 0; }
   .scn-opt { padding: 3px 4px 3px 20px; }
+  .dlg-choice.scn-opt::before { left: 5px; }
+  .scn-locked { padding-left: 20px; }
   .scn-tags { column-gap: 6px; line-height: 1.25; }
 }
 
